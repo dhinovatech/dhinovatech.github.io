@@ -131,11 +131,11 @@ APPS = {
     og="/assets/images/pubmaker-og.png", ogw=1200, ogh=630,
     ogalt="PubMaker - free pub file editor and desktop publishing for Windows", large=True),
  'aes-vault': dict(
-    name="AES Vault", os="Windows", cat="SecurityApplication",
+    name="AES Vault: File Encryption & Folder Lock", os="Windows", cat="SecurityApplication",
     store="https://apps.microsoft.com/detail/9N8XWF00VRNJ",
     icon="/assets/images/aes-vault-icon.png",
-    og="/assets/images/aes-vault-icon.png", ogw=300, ogh=300,
-    ogalt="AES Vault file and folder encryption icon", large=False),
+    og="/assets/images/aes-vault-og.png", ogw=1200, ogh=630,
+    ogalt="AES Vault - file encryption and folder lock for Windows", large=True),
 }
 
 # Every app the home page shows, for its ItemList. GlowCompare for Windows

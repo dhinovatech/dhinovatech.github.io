@@ -109,6 +109,8 @@ SPEC = {
     "sortwise-og.png":                    dict(max_dim=1200, webp=False),
     # Drawn by tools/build-pubmaker-shots.py, for the same reason.
     "pubmaker-og.png":                    dict(max_dim=1200, webp=False),
+    # Drawn by tools/build-aes-vault-shots.py, for the same reason.
+    "aes-vault-og.png":                   dict(max_dim=1200, webp=False),
 
     # store screenshots render at roughly 300 CSS px wide
     "glowcompare-screenshot-1.png":       dict(max_dim=592,  webp=True,  q=86, keep=False),

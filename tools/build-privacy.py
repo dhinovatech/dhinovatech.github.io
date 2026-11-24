@@ -44,6 +44,8 @@ EFFECTIVE = "August 19, 2026"
 # and section 2 now describes them. Moving the shared EFFECTIVE would have
 # restamped six app policies that say exactly what they said in August.
 SITE_EFFECTIVE = "September 9, 2026"   # advertising consent, second revision
+# An app whose own facts changed later carries its own "effective" date in
+# privacy-facts.json, for the same reason.
 
 with io.open(FACTS, encoding="utf-8") as _fh:
     F = json.load(_fh)
@@ -257,7 +259,8 @@ def app_page(key, f):
     </header>
 
 %s
-%s%s""" % (key, e(f["name"]), e(f["subtitle"]), EFFECTIVE, toc(items), secs, footer())
+%s%s""" % (key, e(f["name"]), e(f["subtitle"]), f.get("effective", EFFECTIVE),
+         toc(items), secs, footer())
 
     return shell("Privacy Policy | %s" % f["name"],
                  "How %s handles your data: what stays on your device, what it "
