@@ -395,7 +395,7 @@ def seo_block(p, locales, skip=frozenset()):
     graph = []
     if url_of(p) == '/':
         graph.append({"@type": "Organization", "@id": ORG, "name": "Dhinovatech",
-            "url": SITE + "/", "email": "dhinovatech@gmail.com",
+            "url": SITE + "/", "email": "contact@dhinovatech.com",
             "logo": {"@type": "ImageObject",
                      "url": SITE + "/assets/images/LogoWithText.png",
                      "width": img_dims("LogoWithText.png", (1096, 176))[0],

@@ -364,7 +364,7 @@ FOOTER = """  <footer class="footer-dhin">
         </div>
         <div class="col-lg-3">
           <h4 class="h6 text-white fw-bold mb-3">Support &amp; Legal</h4>
-          <p class="small text-secondary mb-2"><i class="bi bi-envelope-fill me-2 text-primary" aria-hidden="true"></i>dhinovatech@gmail.com</p>
+          <p class="small text-secondary mb-2"><i class="bi bi-envelope-fill me-2 text-primary" aria-hidden="true"></i>support@dhinovatech.com</p>
           <p class="small text-secondary"><i class="bi bi-globe me-2 text-primary" aria-hidden="true"></i>www.dhinovatech.com</p>
         </div>
       </div>

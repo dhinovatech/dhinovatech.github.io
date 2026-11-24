@@ -1,6 +1,6 @@
 # Smart Photos — Privacy Policy
 
-Effective: 2026-09-26 · Publisher: Dhinovatech (www.dhinovatech.com) · Contact: dhinovatech@gmail.com
+Effective: 2026-09-26 · Publisher: Dhinovatech (www.dhinovatech.com) · Contact: support@dhinovatech.com
 
 > Owner: host this page at a public URL (for example www.dhinovatech.com/smartphotos/privacy) and enter that URL in
 > Partner Center (Store Policy 10.5.1). The in-app summary is Settings → Privacy → "How privacy works".
@@ -44,7 +44,7 @@ Reporting may send crash information to Microsoft if you allow it in Windows set
 
 ## Things you choose to send
 - **Report a problem / Report a wrong AI result.** These open a draft in your own email app, addressed to
-  dhinovatech@gmail.com. You can read and change it, and nothing is sent unless you send it. A report contains the app
+  support@dhinovatech.com. You can read and change it, and nothing is sent unless you send it. A report contains the app
   version, Windows version, language and what you write; an AI report also contains what you were looking at (for
   example, the search you typed and how the app understood it, or the photo's file type and camera model). Reports never
   contain photos, file names, folder paths or locations. We use reports only to fix problems and reply to you, and delete
@@ -78,4 +78,4 @@ If this policy changes, the new version will be posted at the same address with 
 Photos collects no data, a change can never apply to data collected earlier.
 
 ## Contact
-Dhinovatech — dhinovatech@gmail.com — www.dhinovatech.com
+Dhinovatech — support@dhinovatech.com — www.dhinovatech.com

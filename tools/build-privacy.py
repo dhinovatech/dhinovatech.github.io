@@ -34,7 +34,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FACTS = os.path.join(ROOT, "tools", "privacy-facts.json")
 
 SITE = "https://www.dhinovatech.com"
-EMAIL = "dhinovatech@gmail.com"
+EMAIL = "support@dhinovatech.com"
+CONTACT_EMAIL = "contact@dhinovatech.com"
 COMPANY = "Dhinova Tech"
 EFFECTIVE = "August 19, 2026"
 
@@ -515,7 +516,7 @@ def terms_page():
           "the update."))
 
     add("terms-contact", "Contact",
-        p("Questions about these terms: %s." % EMAIL))
+        p("Questions about these terms: %s." % CONTACT_EMAIL))
 
     body = """<main id="main" class="page">
 
