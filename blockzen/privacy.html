@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+  <!-- BEGIN generated analytics + consent block -->
+  <!-- Google tag (gtag.js), gated by Consent Mode v2. -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-T0S5ZW1QGM"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+
+    /* Which version of the consent notice this page is showing.
+       assets/js/consent.js draws the banner again when a reader's stored
+       answer was given against an older one, and the block further down
+       refuses to read an older acceptance as consent to advertising. It is
+       declared here rather than in consent.js because the head block needs it
+       before consent.js has loaded, and one value beats two that can drift. */
+    window.DHIN_NOTICE = '2026-09-09b';
+
+    /* Two defaults. Order between them does not matter: Consent Mode applies
+       the most specific region match, and the call without a region key is the
+       catch-all for everyone the first one does not name.
+
+       Google resolves which one applies on its own side, from the request.
+       Nothing here reads, derives or stores a location, and the page itself
+       never learns where the reader is - which is why the banner below is
+       drawn for everyone rather than being hidden by region.
+
+       EEA/UK/CH: everything denied until the reader accepts. This runs before
+       gtag.js has loaded, so there is no window in which anything is granted
+       by default, and it holds even if the banner script never runs at all.
+       wait_for_update gives a returning reader's stored answer time to land
+       before the first hit is sent. */
+    gtag('consent', 'default', {
+      'ad_storage': 'denied',
+      'ad_user_data': 'denied',
+      'ad_personalization': 'denied',
+      'analytics_storage': 'denied',
+      'functionality_storage': 'granted',
+      'security_storage': 'granted',
+      'region': [
+        'AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR',
+        'DE', 'GR', 'HU', 'IE', 'IT', 'LV', 'LT', 'LU', 'MT', 'NL',
+        'PL', 'PT', 'RO', 'SK', 'SI', 'ES', 'SE', 'IS', 'LI', 'NO',
+        'GB', 'CH'
+      ],
+      'wait_for_update': 500
+    });
+    /* Everywhere else the notice is an opt-out rather than a gate, and that
+       now covers ad measurement as well as analytics. Section 2 of
+       /privacy.html says so in as many words.
+
+       ad_personalization stays denied in every region, accepted or not. It is
+       the one that builds remarketing audiences and personalises ads, and
+       none of the campaigns need it: what they need is to know whether a
+       click became a visit to a store listing, which is ad_storage and
+       ad_user_data. Denying the third costs nothing and is the difference
+       between measuring an ad and profiling a reader. */
+    gtag('consent', 'default', {
+      'ad_storage': 'granted',
+      'ad_user_data': 'granted',
+      'ad_personalization': 'denied',
+      'analytics_storage': 'granted',
+      'functionality_storage': 'granted',
+      'security_storage': 'granted'
+    });
+    /* A stored answer overrides the default in either direction. 'denied' has
+       to be re-applied and not just skipped: a reader outside the EEA who
+       declined would otherwise be granted again by the catch-all on their
+       next visit.
+
+       An acceptance only reaches advertising if it was given against the
+       notice currently on the page. Readers who accepted the previous one
+       agreed to analytics at a time when the notice promised no advertising
+       cookie was set; treating that as agreement to advertising would be
+       helping ourselves to consent that was never given. They keep analytics
+       and are asked again. A refusal carries in full either way - nobody who
+       declined meant "except for ads". */
+    (function () {
+      try {
+        var answered = localStorage.getItem('dhin-consent');
+        if (answered !== 'granted' && answered !== 'denied') return;
+        var update = {'analytics_storage': answered};
+        if (answered === 'denied') {
+          update.ad_storage = 'denied';
+          update.ad_user_data = 'denied';
+        } else if (localStorage.getItem('dhin-consent-notice') === window.DHIN_NOTICE) {
+          update.ad_storage = 'granted';
+          update.ad_user_data = 'granted';
+        }
+        gtag('consent', 'update', update);
+      } catch (e) { /* storage blocked - the defaults above stand */ }
+    })();
+    gtag('js', new Date());
+    gtag('config', 'G-T0S5ZW1QGM');
+    gtag('config', 'AW-18122344867');
+  </script>
+  <!-- Microsoft Advertising UET. -->
+  <script>
+    /* UET reads window.uetq as it initialises, so the default is queued
+       before the tag is inserted, exactly as the gtag defaults above are
+       armed before gtag.js loads.
+
+       Denied here for everyone, in every region, which is stricter than the
+       Google side above - not by preference but because UET has no region
+       parameter. Google resolves the reader's region on its own side, so a
+       default can be scoped to the EEA; Microsoft's consent call takes
+       ad_storage and nothing else, and this site deliberately never works out
+       where anyone is. Denying by default everywhere and granting on
+       acceptance is the only version of that which is correct in the EEA, so
+       it is the version everyone gets.
+
+       Microsoft's own guidance is that the tag must load before the reader
+       answers, with the default denied, and be updated to granted once they
+       accept - which is what the block below does on a return visit and
+       consent.js does on the click itself. */
+    window.uetq = window.uetq || [];
+    window.uetq.push('consent', 'default', {'ad_storage': 'denied'});
+    (function () {
+      try {
+        if (localStorage.getItem('dhin-consent') === 'granted' &&
+            localStorage.getItem('dhin-consent-notice') === window.DHIN_NOTICE) {
+          window.uetq.push('consent', 'update', {'ad_storage': 'granted'});
+        }
+      } catch (e) { /* storage blocked - denied stands */ }
+    })();
+  </script>
+  <script>(function(w, d, t, u, o) {w[u] = w[u] || [], o.ts = (new Date).getTime();var n = d.createElement(t);n.src = "https://bat.bing.net/bat.js?ti=" + o.ti + ("uetq" != u ? "&q=" + u : ""),n.async = 1, n.onload = n.onreadystatechange = function() {var s = this.readyState;s && "loaded" !== s && "complete" !== s ||(o.q = w[u], w[u] = new UET(o), w[u].push("pageLoad"),n.onload = n.onreadystatechange = null)};var i = d.getElementsByTagName(t)[0];i.parentNode.insertBefore(n, i);})(window, document, "script", "uetq", {ti:"97267869",enableAutoSpaTracking: true});</script>
+  <!-- END generated analytics + consent block -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy | Blockzen: Block Puzzle Smash</title>
+  <meta name="description" content="Blockzen is a block puzzle that plays fully offline with no account, ads, analytics or tracking. Scores and saves stay on your PC. The only network use is the Microsoft Store checking for Pro.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="/assets/css/legal.css">
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="apple-touch-icon" href="/favicon.png">
+  <!-- BEGIN generated SEO block (canonical/hreflang/social/schema) -->
+  <link rel="canonical" href="https://www.dhinovatech.com/blockzen/privacy.html">
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Dhinovatech">
+  <meta property="og:title" content="Privacy Policy | Blockzen: Block Puzzle Smash">
+  <meta property="og:description" content="Blockzen is a block puzzle that plays fully offline with no account, ads, analytics or tracking. Scores and saves stay on your PC. The only network use is the Microsoft Store checking for Pro.">
+  <meta property="og:url" content="https://www.dhinovatech.com/blockzen/privacy.html">
+  <meta property="og:image" content="https://www.dhinovatech.com/assets/images/dhinovatech-hero.jpg">
+  <meta property="og:image:width" content="1376">
+  <meta property="og:image:height" content="768">
+  <meta property="og:image:alt" content="Dhinovatech privacy-first apps for Android and Windows">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Privacy Policy | Blockzen: Block Puzzle Smash">
+  <meta name="twitter:description" content="Blockzen is a block puzzle that plays fully offline with no account, ads, analytics or tracking. Scores and saves stay on your PC. The only network use is the Microsoft Store checking for Pro.">
+  <meta name="twitter:image" content="https://www.dhinovatech.com/assets/images/dhinovatech-hero.jpg">
+  <meta name="twitter:image:alt" content="Dhinovatech privacy-first apps for Android and Windows">
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://www.dhinovatech.com/#organization","name":"Dhinovatech","url":"https://www.dhinovatech.com/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.dhinovatech.com/"},{"@type":"ListItem","position":2,"name":"Privacy Policy","item":"https://www.dhinovatech.com/blockzen/privacy.html"}]}]}
+  </script>
+  <!-- END generated SEO block -->
+  <!-- BEGIN generated resource hints -->
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap">
+  <link rel="preconnect" href="https://www.googletagmanager.com">
+  <link rel="dns-prefetch" href="https://www.googletagmanager.com">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="theme-color" content="#080c14">
+  <meta name="color-scheme" content="dark light">
+  <!-- END generated resource hints -->
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<main id="main" class="page">
+
+    <header class="header">
+      <a href="/">&larr; Dhinova Tech</a>
+      <h1>Privacy Policy: Blockzen: Block Puzzle Smash</h1>
+      <p class="subtitle">Applies to Blockzen for Windows, all versions. Developed and maintained by Dhinovatech, <a href="https://www.dhinovatech.com">www.dhinovatech.com</a>.</p>
+      <span class="effective-date">Last updated: 26 November 2026</span>
+    </header>
+
+    <div class="callout highlight">
+      <p><strong>The short version.</strong> Blockzen collects nothing. It has no account, no ads, no analytics and no tracking. Your scores, games and settings stay on your PC. We, the developer, receive no data from this game at all, and we have no server that could receive it.</p>
+      <p>The only network use is the Microsoft Store checking whether you own Blockzen Pro, which Windows performs. Blockzen's app package does not declare the internet capability, and the game plays fully offline.</p>
+    </div>
+
+    <nav class="toc" aria-label="Table of contents">
+      <p class="toc-title">Contents</p>
+      <ol>
+        <li><a href="#storage">What Blockzen keeps on your PC</a></li>
+        <li><a href="#internet">Network use</a></li>
+        <li><a href="#daily">Daily Challenge</a></li>
+        <li><a href="#reminders">Reminders and the Jump List</a></li>
+        <li><a href="#export">Stats export</a></li>
+        <li><a href="#purchases">Blockzen Pro, rating and referrals</a></li>
+        <li><a href="#feedback">Sending feedback</a></li>
+        <li><a href="#log">Error log</a></li>
+        <li><a href="#permissions">Permissions Blockzen asks for</a></li>
+        <li><a href="#control">Your control over your data</a></li>
+        <li><a href="#children">Children</a></li>
+        <li><a href="#sharing">Data sharing and sale</a></li>
+        <li><a href="#changes">Changes to this policy</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ol>
+    </nav>
+
+    <section class="section" id="storage">
+      <h2>1. What Blockzen keeps on your PC</h2>
+      <p>To save your progress, Blockzen keeps a few files in its own app data folder on your PC (<code>%LOCALAPPDATA%\Packages\60075dhinakarraj.Blockzen_z7e3vvvgv0b9p\LocalState</code>):</p>
+      <ul>
+        <li><code>save.json</code>: the game in progress, saved after every move so you can carry on exactly where you left off</li>
+        <li><code>profile.json</code>: your best scores, Daily Challenge results and streak, trophies, a count of where on the board you place pieces (for the heat map in Stats), the date you first played, when Blockzen last asked for a rating, and the last answer from the Store about Blockzen Pro</li>
+        <li><code>history.json</code>: a record of finished games (date, mode, board size, score, moves, lines, combos, undos used, length and medal) for the Stats page</li>
+        <li><code>settings.json</code>: your theme, sound and music switches and volume, motion and pattern options, language, reminder time and Zen board size</li>
+        <li><code>cache\</code>: the game's sounds and music, which Blockzen makes itself the first time it runs</li>
+        <li><code>errors.log</code>: a plain-text error log (section 8)</li>
+      </ul>
+      <p>None of this contains your name, email address or any other personal information, and none of it is ever sent anywhere. Windows removes this folder when you uninstall Blockzen.</p>
+    </section>
+
+    <section class="section" id="internet">
+      <h2>2. Network use</h2>
+      <p>Blockzen has no telemetry, no crash reporting service, no usage analytics, no advertising code, no online leaderboards, no update check of its own and no sign-in. Updates come through the Microsoft Store, like any other Store app.</p>
+      <p>The one exception is the Microsoft Store itself: Windows checks your Store licence to tell Blockzen whether you own Blockzen Pro, and shows the price and purchase window when you ask for them. Blockzen keeps the last answer on your PC so Pro also works offline. That exchange is between Windows and Microsoft. No scores, games or usage information are part of it.</p>
+      <p>A few buttons hand something over to another app on your PC: <em>Like it? Rate it</em> opens the Microsoft Store, <em>Send feedback</em> opens your email app and <em>Refer a friend</em> opens the Windows share sheet. Whatever those apps do is under their own privacy terms. Blockzen itself sends nothing.</p>
+    </section>
+
+    <section class="section" id="daily">
+      <h2>3. Daily Challenge</h2>
+      <p>Everyone gets the same Daily Challenge each day without Blockzen going online: the puzzle is worked out on your PC from the date, and so are the medal targets. Your results and streak are kept only on your PC. There is no online leaderboard, and nobody else sees your scores.</p>
+    </section>
+
+    <section class="section" id="reminders">
+      <h2>4. Reminders and the Jump List</h2>
+      <p>The daily reminder is off until you turn it on in Settings. When it is on, Blockzen schedules ordinary Windows notifications on your PC, at the time you choose, saying only whether today's challenge is done. They are made on your PC and sent to no one. Turning the reminder off removes them.</p>
+      <p>The <em>Continue game</em>, <em>Daily Challenge</em> and <em>New game</em> shortcuts on Blockzen's taskbar Jump List are kept by Windows on your PC.</p>
+    </section>
+
+    <section class="section" id="export">
+      <h2>5. Stats export</h2>
+      <p>With Blockzen Pro you can export your game history as a CSV file. Blockzen writes it only where you choose in the Save dialog. It holds the same game records as the Stats page and nothing about you or your PC.</p>
+    </section>
+
+    <section class="section" id="purchases">
+      <h2>6. Blockzen Pro, rating and referrals</h2>
+      <p><strong>Blockzen Pro.</strong> Blockzen is free to play, with no ads and no limit on games. The optional Pro add-on is sold through the Microsoft Store. The Store, not Blockzen, handles the payment, and Microsoft's privacy statement (<a href="https://privacy.microsoft.com/privacystatement">privacy.microsoft.com</a>) covers it. We never see your payment details, your name or your Microsoft account. <em>Restore purchases</em> simply asks the Store again.</p>
+      <p><strong>Rating.</strong> Now and then, right after a new personal best or a Daily gold, Blockzen may show the Microsoft Store's own rating window: never in your first two days and at most once every 90 days. Anything you write there goes to Microsoft under their terms, not to the game. Blockzen remembers on your PC only when it last asked and whether you rated.</p>
+      <p><strong>Refer a friend.</strong> This hands a short message with Blockzen's plain Microsoft Store link to the Windows share sheet, or copies it to your clipboard. The link carries no referral code or tracking tag, and Blockzen keeps no record of who you sent it to.</p>
+    </section>
+
+    <section class="section" id="feedback">
+      <h2>7. Sending feedback</h2>
+      <p><em>Send feedback</em> opens a new email in your own email app, addressed to Dhinovatech support and filled in with the Blockzen version, the Windows version and your display language. You can read and change all of it before sending. Nothing is sent unless you send that email yourself. If you do, we use your message and email address only to reply to you.</p>
+    </section>
+
+    <section class="section" id="log">
+      <h2>8. Error log</h2>
+      <p>If something goes wrong, Blockzen writes the technical error details to <code>errors.log</code> in its data folder, which it keeps under half a megabyte. The log is never sent anywhere. It is yours to open, attach to an email to us if you choose, or delete.</p>
+    </section>
+
+    <section class="section" id="permissions">
+      <h2>9. Permissions Blockzen asks for</h2>
+      <ul>
+        <li><strong>Full trust (<code>runFullTrust</code>):</strong> Blockzen is a WinUI desktop app, and Windows packages every such app with this capability. It does not need or ask for administrator rights.</li>
+      </ul>
+      <p>Blockzen does not ask for internet access, your location, camera, microphone, contacts or account details.</p>
+    </section>
+
+    <section class="section" id="control">
+      <h2>10. Your control over your data</h2>
+      <ul>
+        <li><strong>Stats:</strong> reset them on the Stats page. Best scores, medals and trophies are kept.</li>
+        <li><strong>Reminders:</strong> turn the daily reminder on or off in Settings at any time.</li>
+        <li><strong>Delete everything:</strong> uninstall Blockzen. Windows removes its app data folder, including your saved game, scores, history, trophies, settings and log.</li>
+      </ul>
+      <p>Because we never receive your data, there is nothing for us to delete for you and no account for you to close.</p>
+    </section>
+
+    <section class="section" id="children">
+      <h2>11. Children</h2>
+      <p>Blockzen is a puzzle game suitable for all ages. It collects no personal information from anyone, children included: it has no account, chat, ads, online play or way to contact other players. Buying Blockzen Pro goes through the Microsoft Store, where parents can require approval for purchases with Microsoft Family Safety.</p>
+    </section>
+
+    <section class="section" id="sharing">
+      <h2>12. Data sharing and sale</h2>
+      <p>We do not sell, rent, trade or share your data, because we never have it. The game contains no third-party advertising, tracking or profiling code.</p>
+    </section>
+
+    <section class="section" id="changes">
+      <h2>13. Changes to this policy</h2>
+      <p>If this policy changes, the new version will be published at this address and the "Last updated" date above will change. If Blockzen ever needed the internet for anything beyond the Microsoft Store licence check, such as online leaderboards, that would be a change to this policy, and it would also be described in the game's release notes.</p>
+    </section>
+
+    <section class="section" id="contact">
+      <h2>14. Contact</h2>
+      <p>Questions about this policy or about privacy in Blockzen: <a href="mailto:support@dhinovatech.com">support@dhinovatech.com</a></p>
+      <p>Developed and maintained by Dhinovatech, <a href="https://www.dhinovatech.com">www.dhinovatech.com</a>.</p>
+    </section>
+
+    <footer class="footer">
+      <p>&copy; 2026 Dhinova Tech. All rights reserved.</p>
+      <p>
+        <a href="/">Home</a> &middot;
+        <a href="/privacy.html">Website privacy</a> &middot;
+        <a href="/terms.html">Terms</a> &middot;
+        <a href="mailto:support@dhinovatech.com">Contact</a>
+      </p>
+    </footer>
+
+  </main>
+<!-- BEGIN generated UX block -->
+<button type="button" class="to-top" aria-label="Back to top" title="Back to top">
+  <i class="bi bi-arrow-up" aria-hidden="true"></i>
+</button>
+<script src="/assets/js/ux.js"></script>
+<!-- END generated UX block -->
+<!-- BEGIN generated consent banner -->
+<div class="consent-bar" id="consentBar" role="region" aria-label="Cookie consent" hidden>
+  <p class="consent-bar-text">Google Analytics tells us how this site is used; Google and Microsoft ad tags measure whether our ads work. Both may set cookies to do it — decline and they stop. Neither is used to build an advertising profile. <a href="/privacy.html" class="consent-bar-link">Privacy Policy</a></p>
+  <div class="consent-bar-actions">
+    <button type="button" class="consent-btn consent-btn-ghost" data-consent="deny">Decline</button>
+    <button type="button" class="consent-btn consent-btn-solid" data-consent="allow">Accept</button>
+  </div>
+</div>
+<script src="/assets/js/consent.js"></script>
+<!-- END generated consent banner -->
+</body>
+</html>
