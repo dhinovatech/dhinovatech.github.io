@@ -407,6 +407,8 @@ FOOTER = """  <footer class="footer-dhin">
             <li><a href="/steptell/" class="footer-link">Steptell Steps Recorder</a></li>
             <li><a href="/Sortwise/" class="footer-link">Sortwise File Organizer</a></li>
             <li><a href="/pubmaker/" class="footer-link text-primary fw-semibold">PubMaker Pub File Editor</a></li>
+            <li><a href="/plantell/" class="footer-link">PlanTell MPP Viewer</a></li>
+            <li><a href="/blockzen/" class="footer-link">Blockzen Block Puzzle</a></li>
             <li><a href="/nudge/" class="footer-link">Nudge Offline Journal &amp; AI</a></li>
             <li><a href="/stow/" class="footer-link">Stow Photo &amp; File Organizer</a></li>
             <li><a href="/glowcompare/" class="footer-link">GlowCompare</a></li>

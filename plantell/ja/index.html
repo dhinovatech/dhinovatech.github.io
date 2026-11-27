@@ -1,0 +1,1641 @@
+<!DOCTYPE html>
+<html lang="ja" dir="ltr" data-bs-theme="dark">
+<head>
+  <!-- BEGIN generated analytics + consent block -->
+  <!-- Google tag (gtag.js), gated by Consent Mode v2. -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-T0S5ZW1QGM"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+
+    /* Which version of the consent notice this page is showing.
+       assets/js/consent.js draws the banner again when a reader's stored
+       answer was given against an older one, and the block further down
+       refuses to read an older acceptance as consent to advertising. It is
+       declared here rather than in consent.js because the head block needs it
+       before consent.js has loaded, and one value beats two that can drift. */
+    window.DHIN_NOTICE = '2026-09-09b';
+
+    /* Two defaults. Order between them does not matter: Consent Mode applies
+       the most specific region match, and the call without a region key is the
+       catch-all for everyone the first one does not name.
+
+       Google resolves which one applies on its own side, from the request.
+       Nothing here reads, derives or stores a location, and the page itself
+       never learns where the reader is - which is why the banner below is
+       drawn for everyone rather than being hidden by region.
+
+       EEA/UK/CH: everything denied until the reader accepts. This runs before
+       gtag.js has loaded, so there is no window in which anything is granted
+       by default, and it holds even if the banner script never runs at all.
+       wait_for_update gives a returning reader's stored answer time to land
+       before the first hit is sent. */
+    gtag('consent', 'default', {
+      'ad_storage': 'denied',
+      'ad_user_data': 'denied',
+      'ad_personalization': 'denied',
+      'analytics_storage': 'denied',
+      'functionality_storage': 'granted',
+      'security_storage': 'granted',
+      'region': [
+        'AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR',
+        'DE', 'GR', 'HU', 'IE', 'IT', 'LV', 'LT', 'LU', 'MT', 'NL',
+        'PL', 'PT', 'RO', 'SK', 'SI', 'ES', 'SE', 'IS', 'LI', 'NO',
+        'GB', 'CH'
+      ],
+      'wait_for_update': 500
+    });
+    /* Everywhere else the notice is an opt-out rather than a gate, and that
+       now covers ad measurement as well as analytics. Section 2 of
+       /privacy.html says so in as many words.
+
+       ad_personalization stays denied in every region, accepted or not. It is
+       the one that builds remarketing audiences and personalises ads, and
+       none of the campaigns need it: what they need is to know whether a
+       click became a visit to a store listing, which is ad_storage and
+       ad_user_data. Denying the third costs nothing and is the difference
+       between measuring an ad and profiling a reader. */
+    gtag('consent', 'default', {
+      'ad_storage': 'granted',
+      'ad_user_data': 'granted',
+      'ad_personalization': 'denied',
+      'analytics_storage': 'granted',
+      'functionality_storage': 'granted',
+      'security_storage': 'granted'
+    });
+    /* A stored answer overrides the default in either direction. 'denied' has
+       to be re-applied and not just skipped: a reader outside the EEA who
+       declined would otherwise be granted again by the catch-all on their
+       next visit.
+
+       An acceptance only reaches advertising if it was given against the
+       notice currently on the page. Readers who accepted the previous one
+       agreed to analytics at a time when the notice promised no advertising
+       cookie was set; treating that as agreement to advertising would be
+       helping ourselves to consent that was never given. They keep analytics
+       and are asked again. A refusal carries in full either way - nobody who
+       declined meant "except for ads". */
+    (function () {
+      try {
+        var answered = localStorage.getItem('dhin-consent');
+        if (answered !== 'granted' && answered !== 'denied') return;
+        var update = {'analytics_storage': answered};
+        if (answered === 'denied') {
+          update.ad_storage = 'denied';
+          update.ad_user_data = 'denied';
+        } else if (localStorage.getItem('dhin-consent-notice') === window.DHIN_NOTICE) {
+          update.ad_storage = 'granted';
+          update.ad_user_data = 'granted';
+        }
+        gtag('consent', 'update', update);
+      } catch (e) { /* storage blocked - the defaults above stand */ }
+    })();
+    gtag('js', new Date());
+    gtag('config', 'G-T0S5ZW1QGM');
+    gtag('config', 'AW-18122344867');
+  </script>
+  <!-- Microsoft Advertising UET. -->
+  <script>
+    /* UET reads window.uetq as it initialises, so the default is queued
+       before the tag is inserted, exactly as the gtag defaults above are
+       armed before gtag.js loads.
+
+       Denied here for everyone, in every region, which is stricter than the
+       Google side above - not by preference but because UET has no region
+       parameter. Google resolves the reader's region on its own side, so a
+       default can be scoped to the EEA; Microsoft's consent call takes
+       ad_storage and nothing else, and this site deliberately never works out
+       where anyone is. Denying by default everywhere and granting on
+       acceptance is the only version of that which is correct in the EEA, so
+       it is the version everyone gets.
+
+       Microsoft's own guidance is that the tag must load before the reader
+       answers, with the default denied, and be updated to granted once they
+       accept - which is what the block below does on a return visit and
+       consent.js does on the click itself. */
+    window.uetq = window.uetq || [];
+    window.uetq.push('consent', 'default', {'ad_storage': 'denied'});
+    (function () {
+      try {
+        if (localStorage.getItem('dhin-consent') === 'granted' &&
+            localStorage.getItem('dhin-consent-notice') === window.DHIN_NOTICE) {
+          window.uetq.push('consent', 'update', {'ad_storage': 'granted'});
+        }
+      } catch (e) { /* storage blocked - denied stands */ }
+    })();
+  </script>
+  <script>(function(w, d, t, u, o) {w[u] = w[u] || [], o.ts = (new Date).getTime();var n = d.createElement(t);n.src = "https://bat.bing.net/bat.js?ti=" + o.ti + ("uetq" != u ? "&q=" + u : ""),n.async = 1, n.onload = n.onreadystatechange = function() {var s = this.readyState;s && "loaded" !== s && "complete" !== s ||(o.q = w[u], w[u] = new UET(o), w[u].push("pageLoad"),n.onload = n.onreadystatechange = null)};var i = d.getElementsByTagName(t)[0];i.parentNode.insertBefore(n, i);})(window, document, "script", "uetq", {ti:"97267869",enableAutoSpaTracking: true});</script>
+  <!-- END generated analytics + consent block -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PlanTell: 無料の MPP ビューアー for Windows – Microsoft Project なしで MPP ファイルを開く</title>
+  <meta name="description" content="Windows 11 / 10 で .mpp ファイルを無料で開けます。ガントチャート、クリティカル パス、ネットワーク図、S カーブ、印刷、PDF・Excel 出力。Primavera XER にも対応。サインイン不要、オフライン。">
+
+  <!-- Bootstrap 5.3 CDN & Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="/assets/css/custom.css">
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="apple-touch-icon" href="/favicon.png">
+
+  <style>
+    :root {
+      --dhin-accent-blue: #ffc83d;
+      --dhin-border-glow: rgba(255, 200, 61, 0.32);
+      --dhin-shadow-glow: 0 0 25px rgba(255, 200, 61, 0.16);
+      --dhin-gradient-primary: linear-gradient(135deg, #ffc83d 0%, #2a5cde 100%);
+      --av-gold: #ffc83d;
+      --av-sky: #8fb0ff;
+      --av-ink: #14142a;
+    }
+    :root, [data-bs-theme="dark"] {
+      --bs-primary-rgb: 255, 200, 61;
+      --bs-primary-bg-subtle: rgba(255, 200, 61, 0.12);
+      --bs-primary-border-subtle: rgba(255, 200, 61, 0.32);
+      --bs-primary-text-emphasis: #ffe08f;
+    }
+    .text-gradient {
+      background: linear-gradient(135deg, #fff1c4 0%, #ffc83d 55%, #8fb0ff 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .btn-dhin-primary { box-shadow: 0 4px 15px rgba(255, 200, 61, 0.24); }
+    .btn-dhin-primary:hover { box-shadow: 0 8px 25px rgba(255, 200, 61, 0.38); }
+    .btn-dhin-outline:hover { background: rgba(255, 200, 61, 0.1); }
+    .hero-section {
+      padding: 56px 0 64px;
+      background: radial-gradient(circle at 22% 18%, rgba(42, 92, 222, 0.42) 0%, rgba(8, 12, 20, 0) 62%);
+    }
+    @media (max-width: 991.98px) { .hero-section { padding: 32px 0 48px; } }
+    .hero-title { overflow-wrap: anywhere; }
+
+    .glow-aura-blue { box-shadow: 0 0 45px rgba(42, 92, 222, 0.5); }
+    .av-icon-box {
+      width: 52px; height: 52px; border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem; flex-shrink: 0;
+      background: linear-gradient(135deg, rgba(255, 200, 61,0.16), rgba(42, 92, 222,0.18));
+      color: var(--av-gold); border: 1px solid rgba(255, 200, 61,0.3);
+    }
+    .av-icon-box-sm { width: 38px; height: 38px; font-size: 1.1rem; border-radius: 10px; }
+    .av-badge-row { display: flex; flex-wrap: wrap; gap: .5rem; }
+    .av-step {
+      width: 42px; height: 42px; border-radius: 50%; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 1.1rem;
+      background: rgba(255, 200, 61,0.16); color: var(--av-gold);
+      border: 1px solid rgba(255, 200, 61,0.4);
+    }
+
+    .av-hero-icon { width: 60px; height: 60px; flex-shrink: 0; }
+    .av-hero-icon img { width: 100%; height: 100%; object-fit: contain; display: block; }
+    .av-hero-kind { font-weight: 600; color: #e2e8f0; font-size: .95rem; line-height: 1.3; }
+    .av-hero-tagline {
+      font-size: clamp(1.15rem, 1rem + 0.8vw, 1.6rem); font-weight: 500;
+      line-height: 1.35; letter-spacing: 0; color: #ffe08f; margin-top: .6rem;
+    }
+    .av-cta-strip .av-price { margin: 0; }
+    .av-price {
+      display: flex; align-items: center; gap: .5rem; flex-wrap: wrap;
+      font-size: .92rem; color: #cbd5e1;
+    }
+    .av-price-tag {
+      background: var(--av-gold); color: var(--av-ink);
+      border-radius: 20px; padding: 3px 14px; font-size: .95rem; font-weight: 800;
+      white-space: nowrap; text-decoration: none;
+      box-shadow: 0 0 18px rgba(255, 200, 61, .3);
+    }
+    .av-price-tag:hover { color: var(--av-ink); background: #ffd978; }
+    .av-window {
+      border-radius: 14px; overflow: hidden; background: #2a5cde;
+      border: 1px solid rgba(255,255,255,.12);
+      box-shadow: 0 30px 70px -25px rgba(0,0,0,.9);
+    }
+    .av-window img { display: block; width: 100%; height: auto; }
+
+    .av-narrow { max-width: 760px; }
+
+    .av-glance-def { font-size: 1.1rem; color: #e2e8f0; line-height: 1.6; }
+    .av-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0; margin: 0; }
+    .av-fact { padding: 1rem 1.1rem; border-top: 1px solid rgba(255,255,255,.08); }
+    .av-fact dt { font-size: .75rem; text-transform: uppercase; letter-spacing: .06em; color: var(--av-gold); font-weight: 700; margin-bottom: .3rem; }
+    .av-fact dd { margin: 0; font-size: .92rem; color: #cbd5e1; }
+
+    .av-notice { background: rgba(143, 176, 255, .07); border: 1px solid rgba(143, 176, 255, .3) !important; }
+    .av-notice-head { color: var(--av-sky); }
+    .av-warn { background: rgba(255, 200, 61, .07); border: 1px solid rgba(255, 200, 61, .32) !important; }
+
+    .av-shot { overflow: hidden; margin: 0; }
+    .av-shot img { display: block; width: 100%; height: auto; border-bottom: 1px solid rgba(255,255,255,.07); }
+    .av-shot figcaption { padding: 1rem 1.1rem 1.1rem; }
+    .av-shot-kicker { font-size: .72rem; letter-spacing: .08em; font-weight: 700; color: var(--av-gold); text-transform: uppercase; }
+    .av-shot-title { font-size: 1.02rem; font-weight: 700; color: #fff; margin: .25rem 0 .6rem; }
+    .av-shot ul { margin: 0; padding: 0; list-style: none; }
+    .av-shot li { font-size: .86rem; color: #cbd5e1; display: flex; gap: .5rem; margin-bottom: .25rem; }
+    .av-shot li i { color: var(--av-gold); flex-shrink: 0; }
+
+    .invariant-card { border-left: 3px solid var(--av-gold) !important; transition: transform .2s ease, box-shadow .2s ease; }
+    [dir="rtl"] .invariant-card { border-left: 0 !important; border-right: 3px solid var(--av-gold) !important; }
+    .invariant-card:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(255, 200, 61, 0.1); }
+    .pillar-card { transition: transform .2s ease, border-color .2s ease; }
+    .pillar-card:hover { transform: translateY(-3px); border-color: rgba(255, 200, 61, 0.4) !important; }
+    .av-check-list li { display: flex; gap: .6rem; margin-bottom: .6rem; font-size: .9rem; color: #cbd5e1; }
+    .av-check-list li i { color: var(--av-gold); flex-shrink: 0; margin-top: .1rem; }
+    .av-detail-head { font-size: .78rem; letter-spacing: .07em; font-weight: 700; color: var(--av-sky); text-transform: uppercase; }
+
+    .peer-table { font-size: .9rem; border-collapse: separate; border-spacing: 0; }
+    .peer-table th, .peer-table td { padding: .8rem .85rem; border-bottom: 1px solid rgba(255,255,255,.07); vertical-align: top; min-width: 150px; }
+    .peer-table thead th { background: rgba(17, 24, 39, .95); color: #94a3b8; font-weight: 600; }
+    .peer-table th.av-col, .peer-table td.av-col { background: rgba(255, 200, 61, .07); border-left: 1px solid rgba(255, 200, 61,.25); border-right: 1px solid rgba(255, 200, 61,.25); }
+    .peer-table thead th.av-col { color: var(--av-gold); border-top: 2px solid var(--av-gold); }
+    .peer-table tbody th { min-width: 170px; font-weight: 600; }
+    .peer-cell { display: flex; gap: .45rem; align-items: flex-start; }
+    .peer-cell i { flex-shrink: 0; margin-top: .15rem; }
+    .peer-y { color: #34d399; }
+    .peer-p { color: var(--av-gold); }
+    .peer-n { color: #f87171; }
+
+    .av-plan { display: flex; flex-direction: column; border: 1px solid rgba(255,255,255,.1) !important; }
+    .av-plan-main { border: 2px solid var(--av-gold) !important; box-shadow: 0 0 40px rgba(255, 200, 61, .14); }
+    .av-plan-price { font-size: 2.6rem; font-weight: 800; line-height: 1.1; color: var(--av-gold); }
+    .av-plan-price-sm { font-size: 1.15rem; font-weight: 600; color: #e2e8f0; line-height: 1.4; min-height: 2.6rem; display: flex; align-items: center; }
+    .av-quota {
+      display: flex; align-items: center; gap: .9rem;
+      padding: .9rem 1.1rem; border-radius: 14px;
+      background: rgba(255, 200, 61, .1); border: 1px solid rgba(255, 200, 61, .38);
+    }
+    .av-quota-num { font-size: 2.2rem; font-weight: 800; line-height: 1; color: var(--av-gold); flex-shrink: 0; }
+    .av-quota-label { font-weight: 700; color: #fff; line-height: 1.3; }
+    .av-quota-full { background: rgba(143, 176, 255, .1); border-color: rgba(143, 176, 255, .38); }
+    .av-quota-full .av-quota-num { color: var(--av-sky); }
+
+    .accordion-button:not(.collapsed) { background: rgba(255, 200, 61, 0.08); color: var(--av-gold); box-shadow: none; }
+    .accordion-button:focus { box-shadow: 0 0 0 0.2rem rgba(255, 200, 61, 0.25); }
+    .accordion-button::after { filter: invert(1) grayscale(100%) brightness(200%); }
+    [dir="rtl"] .accordion-button::after { margin-left: 0; margin-right: auto; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .invariant-card, .pillar-card { transition: none; }
+    }
+  </style>
+
+  <!-- BEGIN SEO block (canonical/hreflang/social/schema) -->
+  <link rel="canonical" href="https://www.dhinovatech.com/plantell/ja/">
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+  <link rel="alternate" hreflang="x-default" href="https://www.dhinovatech.com/plantell/">
+  <link rel="alternate" hreflang="en" href="https://www.dhinovatech.com/plantell/">
+  <link rel="alternate" hreflang="de" href="https://www.dhinovatech.com/plantell/de/">
+  <link rel="alternate" hreflang="fr" href="https://www.dhinovatech.com/plantell/fr/">
+  <link rel="alternate" hreflang="es" href="https://www.dhinovatech.com/plantell/es/">
+  <link rel="alternate" hreflang="it" href="https://www.dhinovatech.com/plantell/it/">
+  <link rel="alternate" hreflang="pt-BR" href="https://www.dhinovatech.com/plantell/pt/">
+  <link rel="alternate" hreflang="nl" href="https://www.dhinovatech.com/plantell/nl/">
+  <link rel="alternate" hreflang="pl" href="https://www.dhinovatech.com/plantell/pl/">
+  <link rel="alternate" hreflang="cs" href="https://www.dhinovatech.com/plantell/cs/">
+  <link rel="alternate" hreflang="sv" href="https://www.dhinovatech.com/plantell/sv/">
+  <link rel="alternate" hreflang="da" href="https://www.dhinovatech.com/plantell/da/">
+  <link rel="alternate" hreflang="nb" href="https://www.dhinovatech.com/plantell/nb/">
+  <link rel="alternate" hreflang="fi" href="https://www.dhinovatech.com/plantell/fi/">
+  <link rel="alternate" hreflang="tr" href="https://www.dhinovatech.com/plantell/tr/">
+  <link rel="alternate" hreflang="ja" href="https://www.dhinovatech.com/plantell/ja/">
+  <link rel="alternate" hreflang="ko" href="https://www.dhinovatech.com/plantell/ko/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://www.dhinovatech.com/plantell/zh/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://www.dhinovatech.com/plantell/zh-tw/">
+  <link rel="alternate" hreflang="id" href="https://www.dhinovatech.com/plantell/id/">
+  <link rel="alternate" hreflang="ms" href="https://www.dhinovatech.com/plantell/ms/">
+  <link rel="alternate" hreflang="vi" href="https://www.dhinovatech.com/plantell/vi/">
+  <link rel="alternate" hreflang="th" href="https://www.dhinovatech.com/plantell/th/">
+  <link rel="alternate" hreflang="hi" href="https://www.dhinovatech.com/plantell/hi/">
+  <link rel="alternate" hreflang="ar" href="https://www.dhinovatech.com/plantell/ar/">
+  <link rel="alternate" hreflang="he" href="https://www.dhinovatech.com/plantell/he/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Dhinovatech">
+  <meta property="og:title" content="PlanTell: 無料の MPP ビューアー for Windows – Microsoft Project なしで MPP ファイルを開く">
+  <meta property="og:description" content="Windows 11 / 10 で .mpp ファイルを無料で開けます。ガントチャート、クリティカル パス、ネットワーク図、S カーブ、印刷、PDF・Excel 出力。Primavera XER にも対応。サインイン不要、オフライン。">
+  <meta property="og:url" content="https://www.dhinovatech.com/plantell/ja/">
+  <meta property="og:image" content="https://www.dhinovatech.com/assets/images/plantell-og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="PlanTell - MPP viewer for Windows: Gantt chart, critical path, PDF and Excel export, Primavera XER. All features free">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="de_DE">
+  <meta property="og:locale:alternate" content="fr_FR">
+  <meta property="og:locale:alternate" content="es_ES">
+  <meta property="og:locale:alternate" content="it_IT">
+  <meta property="og:locale:alternate" content="pt_BR">
+  <meta property="og:locale:alternate" content="nl_NL">
+  <meta property="og:locale:alternate" content="pl_PL">
+  <meta property="og:locale:alternate" content="cs_CZ">
+  <meta property="og:locale:alternate" content="sv_SE">
+  <meta property="og:locale:alternate" content="da_DK">
+  <meta property="og:locale:alternate" content="nb_NO">
+  <meta property="og:locale:alternate" content="fi_FI">
+  <meta property="og:locale:alternate" content="tr_TR">
+  <meta property="og:locale:alternate" content="ko_KR">
+  <meta property="og:locale:alternate" content="zh_CN">
+  <meta property="og:locale:alternate" content="zh_TW">
+  <meta property="og:locale:alternate" content="id_ID">
+  <meta property="og:locale:alternate" content="ms_MY">
+  <meta property="og:locale:alternate" content="vi_VN">
+  <meta property="og:locale:alternate" content="th_TH">
+  <meta property="og:locale:alternate" content="hi_IN">
+  <meta property="og:locale:alternate" content="ar_AR">
+  <meta property="og:locale:alternate" content="he_IL">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="PlanTell: 無料の MPP ビューアー for Windows – Microsoft Project なしで MPP ファイルを開く">
+  <meta name="twitter:description" content="Windows 11 / 10 で .mpp ファイルを無料で開けます。ガントチャート、クリティカル パス、ネットワーク図、S カーブ、印刷、PDF・Excel 出力。Primavera XER にも対応。サインイン不要、オフライン。">
+  <meta name="twitter:image" content="https://www.dhinovatech.com/assets/images/plantell-og.png">
+  <meta name="twitter:image:alt" content="PlanTell - MPP viewer for Windows: Gantt chart, critical path, PDF and Excel export, Primavera XER. All features free">
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://www.dhinovatech.com/#organization","name":"Dhinovatech","url":"https://www.dhinovatech.com/"},{"@type":"SoftwareApplication","@id":"https://www.dhinovatech.com/plantell/#software","name":"PlanTell","alternateName":"PlanTell: MPP Viewer - MPP ビューアー, MPP ファイル, ガントチャート, 工程表","operatingSystem":"Windows 10, Windows 11","applicationCategory":"BusinessApplication","applicationSubCategory":"MPP viewer and project schedule viewer","description":"Windows 11 / 10 で .mpp ファイルを無料で開けます。ガントチャート、クリティカル パス、ネットワーク図、S カーブ、印刷、PDF・Excel 出力。Primavera XER にも対応。サインイン不要、オフライン。","abstract":"MPP ファイルを無料で開き、すべての機能が使えます。PlanTell は Windows 用の MPP ビューアーです。ガントチャート、クリティカルパス、ネットワーク図、カレンダー、タイムライン、リソース配分、S カーブを表示。版の比較、工程表の品質チェック、印刷、PDF や Excel での保存ができます。Primavera P6 XER をはじめ 20 以上の工程表形式も開けます。アカウント不要、広告なし、計画データが PC の外に出ることはありません。","url":"https://www.dhinovatech.com/plantell/ja/","inLanguage":["en","de","fr","es","it","pt-BR","nl","pl","cs","sv","da","nb","fi","tr","ja","ko","zh-Hans","zh-Hant","id","ms","vi","th","hi","ar","he"],"image":"https://www.dhinovatech.com/assets/images/plantell-icon.png","downloadUrl":"https://apps.microsoft.com/detail/9NMB4ND1JF0J","installUrl":"https://apps.microsoft.com/detail/9NMB4ND1JF0J","softwareVersion":"1","featureList":["Project 98 から最新版までの MPP ファイル、MPT、MPX、Project XML を開く","Primavera P6 XER・PMXML、Asta Powerproject、GanttProject、ProjectLibre などを開く","すべての機能が無料: ビュー、フィルター、レポート、印刷、出力","クリティカルパスと基準計画付きのガントチャート","ネットワーク図、カレンダー、タイムライン、チーム プランナー","リソース配分、タスク配分、リソース グラフ","ワンクリック フィルター: 今週、2 週間・6 週間、遅延、クリティカル、マイルストーン","開いたときの概要: 終了日、達成率、基準計画からの遅れ","14 項目の工程表チェック","S カーブ、基準計画との差異、出来高","2 つの版を比較: 追加、削除、移動","A4 から A0 までの印刷プレビュー、ページに合わせる、壁掛け工程表","PDF、Excel、PowerPoint、画像、HTML、カレンダーで保存","Project XML、Primavera XER、PMXML、MPX で保存","進捗を入力し、新しい Project XML ファイルで送信","タスクへのレビュー コメントとレビュー レポート","元のファイルは決して変更されません","オフライン: アカウント不要、広告なし、追跡なし","ライト・ダーク テーマ、25 言語"],"keywords":"mpp ビューア, mpp ファイル, 工程表, ガントチャート ビューア, xer viewer, mpp file viewer, project viewer","offers":{"@type":"Offer","price":"0","priceCurrency":"USD","description":"すべての機能が無料","availability":"https://schema.org/InStock","url":"https://apps.microsoft.com/detail/9NMB4ND1JF0J"},"screenshot":["https://www.dhinovatech.com/assets/images/plantell/ja/mpp-viewer-open-mpp-files-free.webp","https://www.dhinovatech.com/assets/images/plantell/ja/compare-project-versions-what-changed.webp","https://www.dhinovatech.com/assets/images/plantell/ja/critical-path-two-week-lookahead.webp","https://www.dhinovatech.com/assets/images/plantell/ja/schedule-health-check.webp","https://www.dhinovatech.com/assets/images/plantell/ja/gantt-chart-timeline-network-diagram.webp","https://www.dhinovatech.com/assets/images/plantell/ja/resource-graph-s-curve.webp","https://www.dhinovatech.com/assets/images/plantell/ja/primavera-p6-xer-viewer.webp","https://www.dhinovatech.com/assets/images/plantell/ja/update-progress-project-xml.webp","https://www.dhinovatech.com/assets/images/plantell/ja/print-mpp-to-pdf-a4-a0.webp"],"publisher":{"@id":"https://www.dhinovatech.com/#organization"},"author":{"@id":"https://www.dhinovatech.com/#organization"}},{"@type":"WebPage","@id":"https://www.dhinovatech.com/plantell/ja/#webpage","url":"https://www.dhinovatech.com/plantell/ja/","name":"PlanTell: 無料の MPP ビューアー for Windows – Microsoft Project なしで MPP ファイルを開く","description":"Windows 11 / 10 で .mpp ファイルを無料で開けます。ガントチャート、クリティカル パス、ネットワーク図、S カーブ、印刷、PDF・Excel 出力。Primavera XER にも対応。サインイン不要、オフライン。","inLanguage":"ja","dateModified":"2026-11-27","about":{"@id":"https://www.dhinovatech.com/plantell/#software"},"mainEntity":{"@id":"https://www.dhinovatech.com/plantell/#software"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.dhinovatech.com/"},{"@type":"ListItem","position":2,"name":"PlanTell","item":"https://www.dhinovatech.com/plantell/"},{"@type":"ListItem","position":3,"name":"PlanTell (ja)","item":"https://www.dhinovatech.com/plantell/ja/"}]},{"@type":"HowTo","@id":"https://www.dhinovatech.com/plantell/ja/#how-to","name":"Microsoft Project なしで MPP ファイルを開く方法","inLanguage":"ja","step":[{"@type":"HowToStep","position":1,"name":"PlanTell をインストール","text":"Microsoft Store から無料で入手できます。アカウントもサインインも試用期間もなく、最初からすべての機能が使えます。"},{"@type":"HowToStep","position":2,"name":".mpp ファイルを開く","text":"ファイルをダブルクリックするか、PlanTell にドラッグするか、[開く] を選びます。MPP、MPX、Project XML、Primavera XER も同じように開けます。"},{"@type":"HowToStep","position":3,"name":"見る、絞り込む、印刷する","text":"ガントチャートとクリティカル パスを確認し、[次の 2 週間] や [遅延] で絞り込み、印刷や PDF・Excel 保存ができます。"}]},{"@type":"FAQPage","@id":"https://www.dhinovatech.com/plantell/ja/#faq","inLanguage":"ja","mainEntity":[{"@type":"Question","name":"Microsoft Project なしで MPP ファイルを開くには?","acceptedAnswer":{"@type":"Answer","text":"Microsoft Store から PlanTell を無料でインストールし、.mpp ファイルをダブルクリックするか PlanTell にドラッグします。ガントチャート、クリティカル パス、すべてのタスク、リソース、メモ付きで開きます。Project のライセンス、アカウント、アップロードは不要です。"}},{"@type":"Question","name":"PlanTell は本当に無料ですか?","acceptedAnswer":{"@type":"Answer","text":"はい。すべてのビュー、フィルター、レポート、印刷、出力が無料で、期間の制限もありません。印刷・出力したファイルには小さな一行「Created with PlanTell from dhinovatech.com」が入ります。任意のデイ パス (24 時間) または永久版で消せます。ほかは何も変わりません。"}},{"@type":"Question","name":"どのバージョンの Microsoft Project のファイルを開けますか?","acceptedAnswer":{"@type":"Answer","text":"Project 98 から最新の Microsoft 365 版までの MPP ファイルに加え、MPT テンプレート、MPX、Project XML ファイルを開けます。"}},{"@type":"Question","name":"Primavera P6 の XER ファイルも開けますか?","acceptedAnswer":{"@type":"Answer","text":"はい。Primavera P6 の XER と PMXML、Primavera P3、SureTrak、Asta Powerproject、Phoenix Project Manager、GanttProject、ProjectLibre、Planner、Merlin など 20 種類以上の工程表形式を開けます。"}},{"@type":"Question","name":"MPP ファイルを PDF や Excel に変換するには?","acceptedAnswer":{"@type":"Answer","text":"ファイルを開き、ビューとフィルターを選び、[印刷] で A4〜A0 の本物のプレビューを見て PDF に保存するか、[エクスポート] で Excel、CSV、PowerPoint、PNG、SVG、HTML、カレンダー形式で保存します。"}},{"@type":"Question","name":"PlanTell で MPP ファイルを編集できますか?","acceptedAnswer":{"@type":"Answer","text":"PlanTell は主にビューアーです。進捗 (進捗率、実績日、残作業) の入力や、期間・開始日の軽い変更ができ、Microsoft Project で開ける新しい Project XML ファイルとして保存します。元の .mpp ファイルは変更されません。"}},{"@type":"Question","name":"クリティカル パスは表示されますか?","acceptedAnswer":{"@type":"Answer","text":"はい。クリティカル タスクはガントチャートで赤く表示され、ワンクリックでクリティカル、遅延、マイルストーン、今週、次の 2 週・6 週に絞り込めます。"}},{"@type":"Question","name":"工程表の 2 つの版で何が変わったかわかりますか?","acceptedAnswer":{"@type":"Answer","text":"はい。新しい版を開くと、前回から計画が変わったことを PlanTell が知らせます。任意の 2 ファイルの比較もでき、追加・削除・移動したタスクが一覧で強調表示され、Excel や PDF に出力できます。"}},{"@type":"Question","name":"プロジェクト ファイルはどこかにアップロードされますか?","acceptedAnswer":{"@type":"Answer","text":"いいえ。PlanTell はオフラインで動作し、PC 上でファイルを読みます。アカウント、広告、追跡はありません。インターネットはアドオンの所有を Microsoft Store が確認するときだけ使います。"}},{"@type":"Question","name":"Windows 11 用の MPP ビューアーはありますか?","acceptedAnswer":{"@type":"Answer","text":"はい。PlanTell は Windows 11 と Windows 10 (バージョン 1809 以降) で動作し、Microsoft Store からインストールするので自動で更新されます。"}},{"@type":"Question","name":"14 項目の工程表チェックとは?","acceptedAnswer":{"@type":"Answer","text":"工程管理者が工程表を評価するためのチェックです。ロジック、リード、ラグ、制約、余裕日数、未達タスク、CPLI、BEI を確認し、不合格の項目をクリックすると該当タスクが表示されます。"}},{"@type":"Question","name":"対応言語は?","acceptedAnswer":{"@type":"Answer","text":"日本語、英語、ドイツ語、フランス語、スペイン語、イタリア語、ポルトガル語、オランダ語、ポーランド語、チェコ語、スウェーデン語、デンマーク語、ノルウェー語、フィンランド語、トルコ語、韓国語、中国語 (簡体字・繁体字)、インドネシア語、マレー語、ベトナム語、タイ語、ヒンディー語、アラビア語、ヘブライ語の 25 言語です。どの文字の工程表も正しく表示されます。"}}]}]}
+  </script>
+  <!-- END SEO block -->
+  <!-- BEGIN resource hints -->
+  <link rel="preload" as="image" href="/assets/images/plantell/ja/mpp-viewer-open-mpp-files-free.webp" fetchpriority="high">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
+  <link rel="preconnect" href="https://www.googletagmanager.com">
+  <link rel="dns-prefetch" href="https://www.googletagmanager.com">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="theme-color" content="#080c14">
+  <meta name="color-scheme" content="dark light">
+  <!-- END resource hints -->
+</head>
+<body>
+<a class="skip-link" href="#main">メインコンテンツへスキップ</a>
+<!-- Navigation Bar (independent PlanTell tree) -->
+  <nav class="navbar navbar-expand-lg navbar-dhin sticky-top py-3">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="/">
+        <img src="/assets/images/LogoWithText.webp" alt="Dhinovatech" class="brand-logo-with-text-img" decoding="async" width="512" height="82">
+      </a>
+      <button class="navbar-toggler border-0 text-white" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <i class="bi bi-list fs-2" aria-hidden="true"></i>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto align-items-lg-center">
+          <li class="nav-item">
+            <a class="nav-link nav-link-custom" href="/">Home</a>
+          </li>
+
+          <!-- Our Apps - PlanTell owns its own language tree; build-nav-apps.py
+               adds the other generated apps above it -->
+          <li class="nav-item dropdown">
+            <a class="nav-link nav-link-custom dropdown-toggle active" href="#" id="appsDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              Our Apps
+            </a>
+            <ul class="dropdown-menu dropdown-menu-dark border-secondary shadow-lg mt-2" aria-labelledby="appsDropdown">
+              <!-- BEGIN Smart Photos menu -->
+              <li class="dropdown-submenu position-relative">
+                <a class="dropdown-item py-2 d-flex align-items-center justify-content-between" href="/smart-photos/">
+                  <span><img src="/assets/images/smart-photos-icon.webp" alt="Smart Photos Icon" style="width: 20px; height: 20px; border-radius: 5px; object-fit: contain;" class="me-2" decoding="async" width="256" height="256">Smart Photos</span>
+                  <span class="badge bg-success-subtle text-success border border-success-subtle rounded-pill ms-2 extra-small submenu-toggle-btn" role="button" title="View 25 Languages">25 Languages <i class="bi bi-chevron-down ms-1" aria-hidden="true"></i></span>
+                </a>
+                <ul class="dropdown-menu dropdown-menu-dark border-secondary shadow-lg scrollable-menu" style="max-height: 360px; overflow-y: auto;">
+                  <li><a class="dropdown-item py-1 small" href="/smart-photos/"><i class="bi bi-globe text-success me-2" aria-hidden="true"></i>English</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/smart-photos/es/"><i class="bi bi-globe text-success me-2" aria-hidden="true"></i>Español (Spanish)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/smart-photos/fr/"><i class="bi bi-globe text-success me-2" aria-hidden="true"></i>Français (French)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/smart-photos/de/"><i class="bi bi-globe text-success me-2" aria-hidden="true"></i>Deutsch (German)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/smart-photos/it/"><i class="bi bi-globe text-success me-2" aria-hidden="true"></i>Italiano (Italian)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/smart-photos/pt/"><i class="bi bi-globe text-success me-2" aria-hidden="true"></i>Português (Portuguese)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/smart-photos/nl/"><i class="bi bi-globe text-success me-2" aria-hidden="true"></i>Nederlands (Dutch)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/smart-photos/pl/"><i class="bi bi-globe text-success me-2" aria-hidden="true"></i>Polski (Polish)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/smart-photos/cs/"><i class="bi bi-globe text-success me-2" aria-hidden="true"></i>Čeština (Czech)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/smart-photos/da/"><i class="bi bi-globe text-success me-2" aria-hidden="true"></i>Dansk (Danish)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/smart-photos/sv/"><i class="bi bi-globe text-success me-2" aria-hidden="true"></i>Svenska (Swedish)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/smart-photos/nb/"><i class="bi bi-globe text-success me-2" aria-hidden="true"></i>Norsk (Norwegian)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/smart-photos/fi/"><i class="bi bi-globe text-success me-2" aria-hidden="true"></i>Suomi (Finnish)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/smart-photos/tr/"><i class="bi bi-globe text-success me-2" aria-hidden="true"></i>Türkçe (Turkish)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/smart-photos/ja/"><i class="bi bi-globe text-success me-2" aria-hidden="true"></i>日本語 (Japanese)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/smart-photos/ko/"><i class="bi bi-globe text-success me-2" aria-hidden="true"></i>한국어 (Korean)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/smart-photos/zh/"><i class="bi bi-globe text-success me-2" aria-hidden="true"></i>简体中文 (Simplified Chinese)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/smart-photos/zh-tw/"><i class="bi bi-globe text-success me-2" aria-hidden="true"></i>繁體中文 (Traditional Chinese)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/smart-photos/th/"><i class="bi bi-globe text-success me-2" aria-hidden="true"></i>ไทย (Thai)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/smart-photos/vi/"><i class="bi bi-globe text-success me-2" aria-hidden="true"></i>Tiếng Việt (Vietnamese)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/smart-photos/id/"><i class="bi bi-globe text-success me-2" aria-hidden="true"></i>Bahasa Indonesia (Indonesian)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/smart-photos/hi/"><i class="bi bi-globe text-success me-2" aria-hidden="true"></i>हिन्दी (Hindi)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/smart-photos/ta/"><i class="bi bi-globe text-success me-2" aria-hidden="true"></i>தமிழ் (Tamil)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/smart-photos/ar/"><i class="bi bi-globe text-success me-2" aria-hidden="true"></i>العربية (Arabic)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/smart-photos/he/"><i class="bi bi-globe text-success me-2" aria-hidden="true"></i>עברית (Hebrew)</a></li>
+                </ul>
+              </li>
+              <!-- END Smart Photos menu -->
+              <!-- BEGIN KeepOne menu -->
+              <li class="dropdown-submenu position-relative">
+                <a class="dropdown-item py-2 d-flex align-items-center justify-content-between" href="/KeepOne/">
+                  <span><img src="/assets/images/keepone-icon.webp" alt="KeepOne Icon" style="width: 20px; height: 20px; border-radius: 5px; object-fit: cover;" class="me-2" decoding="async" width="256" height="256">KeepOne Duplicate Finder</span>
+                  <span class="badge bg-info-subtle text-info border border-info-subtle rounded-pill ms-2 extra-small submenu-toggle-btn" role="button" title="View 23 Languages">23 Languages <i class="bi bi-chevron-down ms-1" aria-hidden="true"></i></span>
+                </a>
+                <ul class="dropdown-menu dropdown-menu-dark border-secondary shadow-lg scrollable-menu" style="max-height: 360px; overflow-y: auto;">
+                  <li><a class="dropdown-item py-1 small" href="/KeepOne/"><i class="bi bi-globe text-info me-2" aria-hidden="true"></i>English</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/KeepOne/es/"><i class="bi bi-globe text-info me-2" aria-hidden="true"></i>Español (Spanish)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/KeepOne/fr/"><i class="bi bi-globe text-info me-2" aria-hidden="true"></i>Français (French)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/KeepOne/de/"><i class="bi bi-globe text-info me-2" aria-hidden="true"></i>Deutsch (German)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/KeepOne/it/"><i class="bi bi-globe text-info me-2" aria-hidden="true"></i>Italiano (Italian)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/KeepOne/pt/"><i class="bi bi-globe text-info me-2" aria-hidden="true"></i>Português (Portuguese)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/KeepOne/nl/"><i class="bi bi-globe text-info me-2" aria-hidden="true"></i>Nederlands (Dutch)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/KeepOne/pl/"><i class="bi bi-globe text-info me-2" aria-hidden="true"></i>Polski (Polish)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/KeepOne/cs/"><i class="bi bi-globe text-info me-2" aria-hidden="true"></i>Čeština (Czech)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/KeepOne/hu/"><i class="bi bi-globe text-info me-2" aria-hidden="true"></i>Magyar (Hungarian)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/KeepOne/da/"><i class="bi bi-globe text-info me-2" aria-hidden="true"></i>Dansk (Danish)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/KeepOne/sv/"><i class="bi bi-globe text-info me-2" aria-hidden="true"></i>Svenska (Swedish)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/KeepOne/nb/"><i class="bi bi-globe text-info me-2" aria-hidden="true"></i>Norsk (Norwegian)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/KeepOne/fi/"><i class="bi bi-globe text-info me-2" aria-hidden="true"></i>Suomi (Finnish)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/KeepOne/ru/"><i class="bi bi-globe text-info me-2" aria-hidden="true"></i>Русский (Russian)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/KeepOne/uk/"><i class="bi bi-globe text-info me-2" aria-hidden="true"></i>Українська (Ukrainian)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/KeepOne/tr/"><i class="bi bi-globe text-info me-2" aria-hidden="true"></i>Türkçe (Turkish)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/KeepOne/ja/"><i class="bi bi-globe text-info me-2" aria-hidden="true"></i>日本語 (Japanese)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/KeepOne/ko/"><i class="bi bi-globe text-info me-2" aria-hidden="true"></i>한국어 (Korean)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/KeepOne/zh/"><i class="bi bi-globe text-info me-2" aria-hidden="true"></i>简体中文 (Simplified Chinese)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/KeepOne/th/"><i class="bi bi-globe text-info me-2" aria-hidden="true"></i>ไทย (Thai)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/KeepOne/ar/"><i class="bi bi-globe text-info me-2" aria-hidden="true"></i>العربية (Arabic)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/KeepOne/he/"><i class="bi bi-globe text-info me-2" aria-hidden="true"></i>עברית (Hebrew)</a></li>
+                </ul>
+              </li>
+              <!-- END KeepOne menu -->
+              <!-- BEGIN Steptell menu -->
+              <li class="dropdown-submenu position-relative">
+                <a class="dropdown-item py-2 d-flex align-items-center justify-content-between" href="/steptell/">
+                  <span><img src="/assets/images/steptell-icon.webp" alt="Steptell Icon" style="width: 20px; height: 20px; border-radius: 5px; object-fit: contain;" class="me-2" decoding="async" width="256" height="256">Steptell Steps Recorder</span>
+                  <span class="badge bg-warning-subtle text-warning border border-warning-subtle rounded-pill ms-2 extra-small submenu-toggle-btn" role="button" title="View 25 Languages">25 Languages <i class="bi bi-chevron-down ms-1" aria-hidden="true"></i></span>
+                </a>
+                <ul class="dropdown-menu dropdown-menu-dark border-secondary shadow-lg scrollable-menu" style="max-height: 360px; overflow-y: auto;">
+                  <li><a class="dropdown-item py-1 small" href="/steptell/"><i class="bi bi-globe text-warning me-2" aria-hidden="true"></i>English</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/steptell/de/"><i class="bi bi-globe text-warning me-2" aria-hidden="true"></i>Deutsch (German)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/steptell/fr/"><i class="bi bi-globe text-warning me-2" aria-hidden="true"></i>Français (French)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/steptell/es/"><i class="bi bi-globe text-warning me-2" aria-hidden="true"></i>Español (Spanish)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/steptell/it/"><i class="bi bi-globe text-warning me-2" aria-hidden="true"></i>Italiano (Italian)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/steptell/pt/"><i class="bi bi-globe text-warning me-2" aria-hidden="true"></i>Português (Brasil)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/steptell/nl/"><i class="bi bi-globe text-warning me-2" aria-hidden="true"></i>Nederlands (Dutch)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/steptell/pl/"><i class="bi bi-globe text-warning me-2" aria-hidden="true"></i>Polski (Polish)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/steptell/cs/"><i class="bi bi-globe text-warning me-2" aria-hidden="true"></i>Čeština (Czech)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/steptell/ro/"><i class="bi bi-globe text-warning me-2" aria-hidden="true"></i>Română (Romanian)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/steptell/da/"><i class="bi bi-globe text-warning me-2" aria-hidden="true"></i>Dansk (Danish)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/steptell/sv/"><i class="bi bi-globe text-warning me-2" aria-hidden="true"></i>Svenska (Swedish)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/steptell/nb/"><i class="bi bi-globe text-warning me-2" aria-hidden="true"></i>Norsk (Norwegian)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/steptell/fi/"><i class="bi bi-globe text-warning me-2" aria-hidden="true"></i>Suomi (Finnish)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/steptell/uk/"><i class="bi bi-globe text-warning me-2" aria-hidden="true"></i>Українська (Ukrainian)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/steptell/tr/"><i class="bi bi-globe text-warning me-2" aria-hidden="true"></i>Türkçe (Turkish)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/steptell/ja/"><i class="bi bi-globe text-warning me-2" aria-hidden="true"></i>日本語 (Japanese)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/steptell/ko/"><i class="bi bi-globe text-warning me-2" aria-hidden="true"></i>한국어 (Korean)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/steptell/zh/"><i class="bi bi-globe text-warning me-2" aria-hidden="true"></i>简体中文 (Simplified Chinese)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/steptell/zh-tw/"><i class="bi bi-globe text-warning me-2" aria-hidden="true"></i>繁體中文 (Traditional Chinese)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/steptell/th/"><i class="bi bi-globe text-warning me-2" aria-hidden="true"></i>ไทย (Thai)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/steptell/vi/"><i class="bi bi-globe text-warning me-2" aria-hidden="true"></i>Tiếng Việt (Vietnamese)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/steptell/id/"><i class="bi bi-globe text-warning me-2" aria-hidden="true"></i>Bahasa Indonesia (Indonesian)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/steptell/ar/"><i class="bi bi-globe text-warning me-2" aria-hidden="true"></i>العربية (Arabic)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/steptell/he/"><i class="bi bi-globe text-warning me-2" aria-hidden="true"></i>עברית (Hebrew)</a></li>
+                </ul>
+              </li>
+              <!-- END Steptell menu -->
+              <!-- BEGIN Sortwise menu -->
+              <li class="dropdown-submenu position-relative">
+                <a class="dropdown-item py-2 d-flex align-items-center justify-content-between" href="/Sortwise/">
+                  <span><img src="/assets/images/sortwise-icon.webp" alt="Sortwise Icon" style="width: 20px; height: 20px; border-radius: 5px; object-fit: contain;" class="me-2" decoding="async" width="256" height="256">Sortwise File Organizer</span>
+                  <span class="badge bg-success-subtle text-success border border-success-subtle rounded-pill ms-2 extra-small submenu-toggle-btn" role="button" title="View 23 Languages">23 Languages <i class="bi bi-chevron-down ms-1" aria-hidden="true"></i></span>
+                </a>
+                <ul class="dropdown-menu dropdown-menu-dark border-secondary shadow-lg scrollable-menu" style="max-height: 360px; overflow-y: auto;">
+                  <li><a class="dropdown-item py-1 small" href="/Sortwise/"><i class="bi bi-globe text-success me-2" aria-hidden="true"></i>English</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/Sortwise/de/"><i class="bi bi-globe text-success me-2" aria-hidden="true"></i>Deutsch (German)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/Sortwise/fr/"><i class="bi bi-globe text-success me-2" aria-hidden="true"></i>Français (French)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/Sortwise/es/"><i class="bi bi-globe text-success me-2" aria-hidden="true"></i>Español (Spanish)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/Sortwise/it/"><i class="bi bi-globe text-success me-2" aria-hidden="true"></i>Italiano (Italian)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/Sortwise/pt/"><i class="bi bi-globe text-success me-2" aria-hidden="true"></i>Português (Brasil)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/Sortwise/nl/"><i class="bi bi-globe text-success me-2" aria-hidden="true"></i>Nederlands (Dutch)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/Sortwise/pl/"><i class="bi bi-globe text-success me-2" aria-hidden="true"></i>Polski (Polish)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/Sortwise/cs/"><i class="bi bi-globe text-success me-2" aria-hidden="true"></i>Čeština (Czech)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/Sortwise/hu/"><i class="bi bi-globe text-success me-2" aria-hidden="true"></i>Magyar (Hungarian)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/Sortwise/da/"><i class="bi bi-globe text-success me-2" aria-hidden="true"></i>Dansk (Danish)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/Sortwise/sv/"><i class="bi bi-globe text-success me-2" aria-hidden="true"></i>Svenska (Swedish)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/Sortwise/nb/"><i class="bi bi-globe text-success me-2" aria-hidden="true"></i>Norsk (Norwegian)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/Sortwise/fi/"><i class="bi bi-globe text-success me-2" aria-hidden="true"></i>Suomi (Finnish)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/Sortwise/ru/"><i class="bi bi-globe text-success me-2" aria-hidden="true"></i>Русский (Russian)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/Sortwise/uk/"><i class="bi bi-globe text-success me-2" aria-hidden="true"></i>Українська (Ukrainian)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/Sortwise/tr/"><i class="bi bi-globe text-success me-2" aria-hidden="true"></i>Türkçe (Turkish)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/Sortwise/ja/"><i class="bi bi-globe text-success me-2" aria-hidden="true"></i>日本語 (Japanese)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/Sortwise/ko/"><i class="bi bi-globe text-success me-2" aria-hidden="true"></i>한국어 (Korean)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/Sortwise/zh/"><i class="bi bi-globe text-success me-2" aria-hidden="true"></i>简体中文 (Simplified Chinese)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/Sortwise/th/"><i class="bi bi-globe text-success me-2" aria-hidden="true"></i>ไทย (Thai)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/Sortwise/ar/"><i class="bi bi-globe text-success me-2" aria-hidden="true"></i>العربية (Arabic)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/Sortwise/he/"><i class="bi bi-globe text-success me-2" aria-hidden="true"></i>עברית (Hebrew)</a></li>
+                </ul>
+              </li>
+              <!-- END Sortwise menu -->
+              <!-- BEGIN PubMaker menu -->
+              <li class="dropdown-submenu position-relative">
+                <a class="dropdown-item py-2 d-flex align-items-center justify-content-between" href="/pubmaker/">
+                  <span><img src="/assets/images/pubmaker-icon.webp" alt="PubMaker Icon" style="width: 20px; height: 20px; border-radius: 5px; object-fit: contain;" class="me-2" decoding="async" width="256" height="256">PubMaker Pub File Editor</span>
+                  <span class="badge bg-info-subtle text-info border border-info-subtle rounded-pill ms-2 extra-small submenu-toggle-btn" role="button" title="View 25 Languages">25 Languages <i class="bi bi-chevron-down ms-1" aria-hidden="true"></i></span>
+                </a>
+                <ul class="dropdown-menu dropdown-menu-dark border-secondary shadow-lg scrollable-menu" style="max-height: 360px; overflow-y: auto;">
+                  <li><a class="dropdown-item py-1 small" href="/pubmaker/"><i class="bi bi-globe text-info me-2" aria-hidden="true"></i>English</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/pubmaker/de/"><i class="bi bi-globe text-info me-2" aria-hidden="true"></i>Deutsch (German)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/pubmaker/fr/"><i class="bi bi-globe text-info me-2" aria-hidden="true"></i>Français (French)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/pubmaker/es/"><i class="bi bi-globe text-info me-2" aria-hidden="true"></i>Español (Spanish)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/pubmaker/it/"><i class="bi bi-globe text-info me-2" aria-hidden="true"></i>Italiano (Italian)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/pubmaker/pt/"><i class="bi bi-globe text-info me-2" aria-hidden="true"></i>Português (Brasil)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/pubmaker/nl/"><i class="bi bi-globe text-info me-2" aria-hidden="true"></i>Nederlands (Dutch)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/pubmaker/pl/"><i class="bi bi-globe text-info me-2" aria-hidden="true"></i>Polski (Polish)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/pubmaker/cs/"><i class="bi bi-globe text-info me-2" aria-hidden="true"></i>Čeština (Czech)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/pubmaker/ro/"><i class="bi bi-globe text-info me-2" aria-hidden="true"></i>Română (Romanian)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/pubmaker/da/"><i class="bi bi-globe text-info me-2" aria-hidden="true"></i>Dansk (Danish)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/pubmaker/sv/"><i class="bi bi-globe text-info me-2" aria-hidden="true"></i>Svenska (Swedish)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/pubmaker/nb/"><i class="bi bi-globe text-info me-2" aria-hidden="true"></i>Norsk (Norwegian)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/pubmaker/fi/"><i class="bi bi-globe text-info me-2" aria-hidden="true"></i>Suomi (Finnish)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/pubmaker/uk/"><i class="bi bi-globe text-info me-2" aria-hidden="true"></i>Українська (Ukrainian)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/pubmaker/tr/"><i class="bi bi-globe text-info me-2" aria-hidden="true"></i>Türkçe (Turkish)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/pubmaker/ja/"><i class="bi bi-globe text-info me-2" aria-hidden="true"></i>日本語 (Japanese)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/pubmaker/ko/"><i class="bi bi-globe text-info me-2" aria-hidden="true"></i>한국어 (Korean)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/pubmaker/zh/"><i class="bi bi-globe text-info me-2" aria-hidden="true"></i>简体中文 (Simplified Chinese)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/pubmaker/zh-tw/"><i class="bi bi-globe text-info me-2" aria-hidden="true"></i>繁體中文 (Traditional Chinese)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/pubmaker/id/"><i class="bi bi-globe text-info me-2" aria-hidden="true"></i>Bahasa Indonesia (Indonesian)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/pubmaker/vi/"><i class="bi bi-globe text-info me-2" aria-hidden="true"></i>Tiếng Việt (Vietnamese)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/pubmaker/th/"><i class="bi bi-globe text-info me-2" aria-hidden="true"></i>ไทย (Thai)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/pubmaker/ar/"><i class="bi bi-globe text-info me-2" aria-hidden="true"></i>العربية (Arabic)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/pubmaker/he/"><i class="bi bi-globe text-info me-2" aria-hidden="true"></i>עברית (Hebrew)</a></li>
+                </ul>
+              </li>
+              <!-- END PubMaker menu -->
+              <!-- BEGIN AES Vault menu -->
+              <li class="dropdown-submenu position-relative">
+                <a class="dropdown-item py-2 d-flex align-items-center justify-content-between" href="/aes-vault/">
+                  <span><img src="/assets/images/aes-vault-icon.webp" alt="AES Vault Icon" style="width: 20px; height: 20px; border-radius: 5px; object-fit: contain;" class="me-2" decoding="async" width="256" height="256">AES Vault Encryption</span>
+                  <span class="badge bg-warning-subtle text-warning border border-warning-subtle rounded-pill ms-2 extra-small submenu-toggle-btn" role="button" title="View 25 Languages">25 Languages <i class="bi bi-chevron-down ms-1" aria-hidden="true"></i></span>
+                </a>
+                <ul class="dropdown-menu dropdown-menu-dark border-secondary shadow-lg scrollable-menu" style="max-height: 360px; overflow-y: auto;">
+                  <li><a class="dropdown-item py-1 small" href="/aes-vault/"><i class="bi bi-globe text-warning me-2" aria-hidden="true"></i>English</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/aes-vault/de/"><i class="bi bi-globe text-warning me-2" aria-hidden="true"></i>Deutsch (German)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/aes-vault/fr/"><i class="bi bi-globe text-warning me-2" aria-hidden="true"></i>Français (French)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/aes-vault/es/"><i class="bi bi-globe text-warning me-2" aria-hidden="true"></i>Español (Spanish)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/aes-vault/it/"><i class="bi bi-globe text-warning me-2" aria-hidden="true"></i>Italiano (Italian)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/aes-vault/pt/"><i class="bi bi-globe text-warning me-2" aria-hidden="true"></i>Português (Brasil)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/aes-vault/nl/"><i class="bi bi-globe text-warning me-2" aria-hidden="true"></i>Nederlands (Dutch)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/aes-vault/pl/"><i class="bi bi-globe text-warning me-2" aria-hidden="true"></i>Polski (Polish)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/aes-vault/cs/"><i class="bi bi-globe text-warning me-2" aria-hidden="true"></i>Čeština (Czech)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/aes-vault/ro/"><i class="bi bi-globe text-warning me-2" aria-hidden="true"></i>Română (Romanian)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/aes-vault/hu/"><i class="bi bi-globe text-warning me-2" aria-hidden="true"></i>Magyar (Hungarian)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/aes-vault/sv/"><i class="bi bi-globe text-warning me-2" aria-hidden="true"></i>Svenska (Swedish)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/aes-vault/ru/"><i class="bi bi-globe text-warning me-2" aria-hidden="true"></i>Русский (Russian)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/aes-vault/uk/"><i class="bi bi-globe text-warning me-2" aria-hidden="true"></i>Українська (Ukrainian)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/aes-vault/tr/"><i class="bi bi-globe text-warning me-2" aria-hidden="true"></i>Türkçe (Turkish)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/aes-vault/ja/"><i class="bi bi-globe text-warning me-2" aria-hidden="true"></i>日本語 (Japanese)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/aes-vault/ko/"><i class="bi bi-globe text-warning me-2" aria-hidden="true"></i>한국어 (Korean)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/aes-vault/zh/"><i class="bi bi-globe text-warning me-2" aria-hidden="true"></i>简体中文 (Simplified Chinese)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/aes-vault/zh-tw/"><i class="bi bi-globe text-warning me-2" aria-hidden="true"></i>繁體中文 (Traditional Chinese)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/aes-vault/id/"><i class="bi bi-globe text-warning me-2" aria-hidden="true"></i>Bahasa Indonesia (Indonesian)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/aes-vault/vi/"><i class="bi bi-globe text-warning me-2" aria-hidden="true"></i>Tiếng Việt (Vietnamese)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/aes-vault/th/"><i class="bi bi-globe text-warning me-2" aria-hidden="true"></i>ไทย (Thai)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/aes-vault/hi/"><i class="bi bi-globe text-warning me-2" aria-hidden="true"></i>हिन्दी (Hindi)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/aes-vault/ar/"><i class="bi bi-globe text-warning me-2" aria-hidden="true"></i>العربية (Arabic)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/aes-vault/he/"><i class="bi bi-globe text-warning me-2" aria-hidden="true"></i>עברית (Hebrew)</a></li>
+                </ul>
+              </li>
+              <!-- END AES Vault menu -->
+              <!-- BEGIN Blockzen menu -->
+              <li class="dropdown-submenu position-relative">
+                <a class="dropdown-item py-2 d-flex align-items-center justify-content-between" href="/blockzen/">
+                  <span><img src="/assets/images/blockzen-icon.webp" alt="Blockzen Icon" style="width: 20px; height: 20px; border-radius: 5px; object-fit: contain;" class="me-2" decoding="async" width="256" height="256">Blockzen Block Puzzle</span>
+                  <span class="badge bg-info-subtle text-info border border-info-subtle rounded-pill ms-2 extra-small submenu-toggle-btn" role="button" title="View 25 Languages">25 Languages <i class="bi bi-chevron-down ms-1" aria-hidden="true"></i></span>
+                </a>
+                <ul class="dropdown-menu dropdown-menu-dark border-secondary shadow-lg scrollable-menu" style="max-height: 360px; overflow-y: auto;">
+                  <li><a class="dropdown-item py-1 small" href="/blockzen/"><i class="bi bi-globe text-info me-2" aria-hidden="true"></i>English</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/blockzen/de/"><i class="bi bi-globe text-info me-2" aria-hidden="true"></i>Deutsch (German)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/blockzen/fr/"><i class="bi bi-globe text-info me-2" aria-hidden="true"></i>Français (French)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/blockzen/es/"><i class="bi bi-globe text-info me-2" aria-hidden="true"></i>Español (Spanish)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/blockzen/it/"><i class="bi bi-globe text-info me-2" aria-hidden="true"></i>Italiano (Italian)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/blockzen/pt/"><i class="bi bi-globe text-info me-2" aria-hidden="true"></i>Português (Brasil)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/blockzen/nl/"><i class="bi bi-globe text-info me-2" aria-hidden="true"></i>Nederlands (Dutch)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/blockzen/pl/"><i class="bi bi-globe text-info me-2" aria-hidden="true"></i>Polski (Polish)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/blockzen/cs/"><i class="bi bi-globe text-info me-2" aria-hidden="true"></i>Čeština (Czech)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/blockzen/ro/"><i class="bi bi-globe text-info me-2" aria-hidden="true"></i>Română (Romanian)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/blockzen/sv/"><i class="bi bi-globe text-info me-2" aria-hidden="true"></i>Svenska (Swedish)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/blockzen/uk/"><i class="bi bi-globe text-info me-2" aria-hidden="true"></i>Українська (Ukrainian)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/blockzen/tr/"><i class="bi bi-globe text-info me-2" aria-hidden="true"></i>Türkçe (Turkish)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/blockzen/ja/"><i class="bi bi-globe text-info me-2" aria-hidden="true"></i>日本語 (Japanese)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/blockzen/ko/"><i class="bi bi-globe text-info me-2" aria-hidden="true"></i>한국어 (Korean)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/blockzen/zh/"><i class="bi bi-globe text-info me-2" aria-hidden="true"></i>简体中文 (Simplified Chinese)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/blockzen/zh-tw/"><i class="bi bi-globe text-info me-2" aria-hidden="true"></i>繁體中文 (Traditional Chinese)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/blockzen/id/"><i class="bi bi-globe text-info me-2" aria-hidden="true"></i>Bahasa Indonesia (Indonesian)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/blockzen/ms/"><i class="bi bi-globe text-info me-2" aria-hidden="true"></i>Bahasa Melayu (Malay)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/blockzen/fil/"><i class="bi bi-globe text-info me-2" aria-hidden="true"></i>Filipino</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/blockzen/vi/"><i class="bi bi-globe text-info me-2" aria-hidden="true"></i>Tiếng Việt (Vietnamese)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/blockzen/th/"><i class="bi bi-globe text-info me-2" aria-hidden="true"></i>ไทย (Thai)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/blockzen/hi/"><i class="bi bi-globe text-info me-2" aria-hidden="true"></i>हिन्दी (Hindi)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/blockzen/ar/"><i class="bi bi-globe text-info me-2" aria-hidden="true"></i>العربية (Arabic)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/blockzen/he/"><i class="bi bi-globe text-info me-2" aria-hidden="true"></i>עברית (Hebrew)</a></li>
+                </ul>
+              </li>
+              <!-- END Blockzen menu -->
+              <!-- BEGIN Mortgage menu -->
+              <li class="dropdown-submenu position-relative">
+                <a class="dropdown-item py-2 d-flex align-items-center justify-content-between" href="/mortgage-loan-emi-pro/">
+                  <span><img src="/assets/images/mortgage-emi-icon.webp" alt="Mortgage Loan EMI Pro Insights Icon" style="width: 20px; height: 20px; border-radius: 5px; object-fit: cover;" class="me-2" decoding="async" width="256" height="256">Mortgage EMI Pro</span>
+                  <span class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill ms-2 extra-small submenu-toggle-btn" role="button" title="View 23 Languages">23 Languages <i class="bi bi-chevron-down ms-1" aria-hidden="true"></i></span>
+                </a>
+                <ul class="dropdown-menu dropdown-menu-dark border-secondary shadow-lg scrollable-menu" style="max-height: 360px; overflow-y: auto;">
+                  <li><a class="dropdown-item py-1 small" href="/mortgage-loan-emi-pro/"><i class="bi bi-globe text-primary me-2" aria-hidden="true"></i>English</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/mortgage-loan-emi-pro/hi/"><i class="bi bi-globe text-primary me-2" aria-hidden="true"></i>हिन्दी (Hindi)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/mortgage-loan-emi-pro/de/"><i class="bi bi-globe text-primary me-2" aria-hidden="true"></i>Deutsch (German)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/mortgage-loan-emi-pro/fr/"><i class="bi bi-globe text-primary me-2" aria-hidden="true"></i>Français (French)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/mortgage-loan-emi-pro/es/"><i class="bi bi-globe text-primary me-2" aria-hidden="true"></i>Español (Spanish)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/mortgage-loan-emi-pro/it/"><i class="bi bi-globe text-primary me-2" aria-hidden="true"></i>Italiano (Italian)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/mortgage-loan-emi-pro/pt/"><i class="bi bi-globe text-primary me-2" aria-hidden="true"></i>Português (Brasil)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/mortgage-loan-emi-pro/nl/"><i class="bi bi-globe text-primary me-2" aria-hidden="true"></i>Nederlands (Dutch)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/mortgage-loan-emi-pro/pl/"><i class="bi bi-globe text-primary me-2" aria-hidden="true"></i>Polski (Polish)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/mortgage-loan-emi-pro/cs/"><i class="bi bi-globe text-primary me-2" aria-hidden="true"></i>Čeština (Czech)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/mortgage-loan-emi-pro/da/"><i class="bi bi-globe text-primary me-2" aria-hidden="true"></i>Dansk (Danish)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/mortgage-loan-emi-pro/sv/"><i class="bi bi-globe text-primary me-2" aria-hidden="true"></i>Svenska (Swedish)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/mortgage-loan-emi-pro/nb/"><i class="bi bi-globe text-primary me-2" aria-hidden="true"></i>Norsk (Norwegian)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/mortgage-loan-emi-pro/ru/"><i class="bi bi-globe text-primary me-2" aria-hidden="true"></i>Русский (Russian)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/mortgage-loan-emi-pro/tr/"><i class="bi bi-globe text-primary me-2" aria-hidden="true"></i>Türkçe (Turkish)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/mortgage-loan-emi-pro/ja/"><i class="bi bi-globe text-primary me-2" aria-hidden="true"></i>日本語 (Japanese)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/mortgage-loan-emi-pro/ko/"><i class="bi bi-globe text-primary me-2" aria-hidden="true"></i>한국어 (Korean)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/mortgage-loan-emi-pro/zh/"><i class="bi bi-globe text-primary me-2" aria-hidden="true"></i>简体中文 (Simplified Chinese)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/mortgage-loan-emi-pro/zh-tw/"><i class="bi bi-globe text-primary me-2" aria-hidden="true"></i>繁體中文 (Traditional Chinese)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/mortgage-loan-emi-pro/th/"><i class="bi bi-globe text-primary me-2" aria-hidden="true"></i>ไทย (Thai)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/mortgage-loan-emi-pro/vi/"><i class="bi bi-globe text-primary me-2" aria-hidden="true"></i>Tiếng Việt (Vietnamese)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/mortgage-loan-emi-pro/id/"><i class="bi bi-globe text-primary me-2" aria-hidden="true"></i>Bahasa Indonesia (Indonesian)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/mortgage-loan-emi-pro/ar/"><i class="bi bi-globe text-primary me-2" aria-hidden="true"></i>العربية (Arabic)</a></li>
+                </ul>
+              </li>
+              <!-- END Mortgage menu -->
+              <li class="dropdown-submenu position-relative">
+                <a class="dropdown-item py-2 d-flex align-items-center justify-content-between" href="/plantell/">
+                  <span><img src="/assets/images/plantell-icon.webp" alt="PlanTell Icon" style="width: 20px; height: 20px; border-radius: 5px; object-fit: contain;" class="me-2" decoding="async" width="256" height="256">PlanTell MPP Viewer</span>
+                  <span class="badge bg-warning-subtle text-warning border border-warning-subtle rounded-pill ms-2 extra-small submenu-toggle-btn" role="button" title="View 25 Languages">25 Languages <i class="bi bi-chevron-down ms-1" aria-hidden="true"></i></span>
+                </a>
+                <ul class="dropdown-menu dropdown-menu-dark border-secondary shadow-lg scrollable-menu" style="max-height: 360px; overflow-y: auto;">
+                  <li><a class="dropdown-item py-1 small" href="/plantell/"><i class="bi bi-globe text-primary me-2" aria-hidden="true"></i>English</a></li><li><a class="dropdown-item py-1 small" href="/plantell/de/"><i class="bi bi-globe text-primary me-2" aria-hidden="true"></i>Deutsch (German)</a></li><li><a class="dropdown-item py-1 small" href="/plantell/fr/"><i class="bi bi-globe text-primary me-2" aria-hidden="true"></i>Français (French)</a></li><li><a class="dropdown-item py-1 small" href="/plantell/es/"><i class="bi bi-globe text-primary me-2" aria-hidden="true"></i>Español (Spanish)</a></li><li><a class="dropdown-item py-1 small" href="/plantell/it/"><i class="bi bi-globe text-primary me-2" aria-hidden="true"></i>Italiano (Italian)</a></li><li><a class="dropdown-item py-1 small" href="/plantell/pt/"><i class="bi bi-globe text-primary me-2" aria-hidden="true"></i>Português (Brasil)</a></li><li><a class="dropdown-item py-1 small" href="/plantell/nl/"><i class="bi bi-globe text-primary me-2" aria-hidden="true"></i>Nederlands (Dutch)</a></li><li><a class="dropdown-item py-1 small" href="/plantell/pl/"><i class="bi bi-globe text-primary me-2" aria-hidden="true"></i>Polski (Polish)</a></li><li><a class="dropdown-item py-1 small" href="/plantell/cs/"><i class="bi bi-globe text-primary me-2" aria-hidden="true"></i>Čeština (Czech)</a></li><li><a class="dropdown-item py-1 small" href="/plantell/sv/"><i class="bi bi-globe text-primary me-2" aria-hidden="true"></i>Svenska (Swedish)</a></li><li><a class="dropdown-item py-1 small" href="/plantell/da/"><i class="bi bi-globe text-primary me-2" aria-hidden="true"></i>Dansk (Danish)</a></li><li><a class="dropdown-item py-1 small" href="/plantell/nb/"><i class="bi bi-globe text-primary me-2" aria-hidden="true"></i>Norsk bokmål (Norwegian)</a></li><li><a class="dropdown-item py-1 small" href="/plantell/fi/"><i class="bi bi-globe text-primary me-2" aria-hidden="true"></i>Suomi (Finnish)</a></li><li><a class="dropdown-item py-1 small" href="/plantell/tr/"><i class="bi bi-globe text-primary me-2" aria-hidden="true"></i>Türkçe (Turkish)</a></li><li><a class="dropdown-item py-1 small active fw-bold" href="/plantell/ja/" aria-current="true"><i class="bi bi-globe me-2" aria-hidden="true"></i>日本語 (Japanese)</a></li><li><a class="dropdown-item py-1 small" href="/plantell/ko/"><i class="bi bi-globe text-primary me-2" aria-hidden="true"></i>한국어 (Korean)</a></li><li><a class="dropdown-item py-1 small" href="/plantell/zh/"><i class="bi bi-globe text-primary me-2" aria-hidden="true"></i>简体中文 (Simplified Chinese)</a></li><li><a class="dropdown-item py-1 small" href="/plantell/zh-tw/"><i class="bi bi-globe text-primary me-2" aria-hidden="true"></i>繁體中文 (Traditional Chinese)</a></li><li><a class="dropdown-item py-1 small" href="/plantell/id/"><i class="bi bi-globe text-primary me-2" aria-hidden="true"></i>Bahasa Indonesia (Indonesian)</a></li><li><a class="dropdown-item py-1 small" href="/plantell/ms/"><i class="bi bi-globe text-primary me-2" aria-hidden="true"></i>Bahasa Melayu (Malay)</a></li><li><a class="dropdown-item py-1 small" href="/plantell/vi/"><i class="bi bi-globe text-primary me-2" aria-hidden="true"></i>Tiếng Việt (Vietnamese)</a></li><li><a class="dropdown-item py-1 small" href="/plantell/th/"><i class="bi bi-globe text-primary me-2" aria-hidden="true"></i>ไทย (Thai)</a></li><li><a class="dropdown-item py-1 small" href="/plantell/hi/"><i class="bi bi-globe text-primary me-2" aria-hidden="true"></i>हिन्दी (Hindi)</a></li><li><a class="dropdown-item py-1 small" href="/plantell/ar/"><i class="bi bi-globe text-primary me-2" aria-hidden="true"></i>العربية (Arabic)</a></li><li><a class="dropdown-item py-1 small" href="/plantell/he/"><i class="bi bi-globe text-primary me-2" aria-hidden="true"></i>עברית (Hebrew)</a></li>
+                </ul>
+              </li>
+              <li><a class="dropdown-item py-2" href="/nudge/"><img src="/assets/images/nudge-icon.webp" alt="Nudge Icon" style="width: 20px; height: 20px; border-radius: 5px; object-fit: cover;" class="me-2" decoding="async" width="512" height="512">Nudge Offline Journal</a></li>
+              <li><a class="dropdown-item py-2" href="/stow/"><img src="/assets/images/stow-icon.webp" alt="Stow Icon" style="width: 20px; height: 20px; border-radius: 5px; object-fit: cover;" class="me-2" decoding="async" width="512" height="512">Stow Photo &amp; File Organizer</a></li>
+              <li><a class="dropdown-item py-2" href="/glowcompare-windows/"><i class="bi bi-microsoft text-primary me-2" aria-hidden="true"></i>GlowCompare for Windows</a></li>
+              <li><a class="dropdown-item py-2" href="/glowcompare/"><i class="bi bi-google-play text-danger me-2" aria-hidden="true"></i>GlowCompare for Android</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item py-2" href="/slouch-guard/"><i class="bi bi-person-workspace text-info me-2" aria-hidden="true"></i>Slouch Guard</a></li>
+              <li><a class="dropdown-item py-2" href="/notelock/"><i class="bi bi-shield-lock text-warning me-2" aria-hidden="true"></i>Notelock Secure Notes</a></li>
+              <li><a class="dropdown-item py-2" href="/milk-monthly-expense-calendar/"><i class="bi bi-calendar2-check text-success me-2" aria-hidden="true"></i>Milk Monthly Expense Calendar</a></li>
+            </ul>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link nav-link-custom" href="/about.html">About Us</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link nav-link-custom" href="/contact.html">Contact Us</a>
+          </li>
+
+          <!-- Language Selector - PlanTell only -->
+          <li class="nav-item dropdown ms-lg-2 mt-2 mt-lg-0">
+            <button class="btn btn-outline-primary dropdown-toggle fw-semibold px-3 py-2 rounded-3 shadow d-flex align-items-center gap-2" type="button" id="langSelector" data-bs-toggle="dropdown" aria-expanded="false">
+              <i class="bi bi-translate fs-5" aria-hidden="true"></i> <span>日本語 (Japanese)</span>
+            </button>
+            <ul class="dropdown-menu dropdown-menu-dark dropdown-menu-end border-secondary shadow-lg mt-2 scrollable-menu" style="max-height: 380px; overflow-y: auto;" aria-labelledby="langSelector">
+              <li><a class="dropdown-item py-1 small" href="/plantell/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>English</a></li><li><a class="dropdown-item py-1 small" href="/plantell/de/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>Deutsch (German)</a></li><li><a class="dropdown-item py-1 small" href="/plantell/fr/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>Français (French)</a></li><li><a class="dropdown-item py-1 small" href="/plantell/es/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>Español (Spanish)</a></li><li><a class="dropdown-item py-1 small" href="/plantell/it/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>Italiano (Italian)</a></li><li><a class="dropdown-item py-1 small" href="/plantell/pt/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>Português (Brasil)</a></li><li><a class="dropdown-item py-1 small" href="/plantell/nl/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>Nederlands (Dutch)</a></li><li><a class="dropdown-item py-1 small" href="/plantell/pl/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>Polski (Polish)</a></li><li><a class="dropdown-item py-1 small" href="/plantell/cs/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>Čeština (Czech)</a></li><li><a class="dropdown-item py-1 small" href="/plantell/sv/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>Svenska (Swedish)</a></li><li><a class="dropdown-item py-1 small" href="/plantell/da/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>Dansk (Danish)</a></li><li><a class="dropdown-item py-1 small" href="/plantell/nb/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>Norsk bokmål (Norwegian)</a></li><li><a class="dropdown-item py-1 small" href="/plantell/fi/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>Suomi (Finnish)</a></li><li><a class="dropdown-item py-1 small" href="/plantell/tr/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>Türkçe (Turkish)</a></li><li><a class="dropdown-item py-1 small active fw-bold" href="/plantell/ja/" aria-current="true"><i class="bi bi-translate me-2" aria-hidden="true"></i>日本語 (Japanese)</a></li><li><a class="dropdown-item py-1 small" href="/plantell/ko/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>한국어 (Korean)</a></li><li><a class="dropdown-item py-1 small" href="/plantell/zh/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>简体中文 (Simplified Chinese)</a></li><li><a class="dropdown-item py-1 small" href="/plantell/zh-tw/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>繁體中文 (Traditional Chinese)</a></li><li><a class="dropdown-item py-1 small" href="/plantell/id/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>Bahasa Indonesia (Indonesian)</a></li><li><a class="dropdown-item py-1 small" href="/plantell/ms/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>Bahasa Melayu (Malay)</a></li><li><a class="dropdown-item py-1 small" href="/plantell/vi/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>Tiếng Việt (Vietnamese)</a></li><li><a class="dropdown-item py-1 small" href="/plantell/th/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>ไทย (Thai)</a></li><li><a class="dropdown-item py-1 small" href="/plantell/hi/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>हिन्दी (Hindi)</a></li><li><a class="dropdown-item py-1 small" href="/plantell/ar/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>العربية (Arabic)</a></li><li><a class="dropdown-item py-1 small" href="/plantell/he/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>עברית (Hebrew)</a></li>
+            </ul>
+          </li>
+
+          <!-- Microsoft Store CTA -->
+          <li class="nav-item ms-lg-2 mt-3 mt-lg-0">
+            <a href="https://apps.microsoft.com/detail/9NMB4ND1JF0J?ocid=dhinovatech_plantell&amp;cid=FromDhinoWebsite" target="_blank" rel="noopener" class="btn btn-primary fw-bold px-3 py-2 rounded-3 shadow d-flex align-items-center gap-2">
+              <i class="bi bi-microsoft fs-5" aria-hidden="true"></i> 無料で入手
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+<main id="main">
+
+  <section class="hero-section position-relative overflow-hidden">
+    <div class="container">
+      <div class="row align-items-center gy-5">
+        <div class="col-lg-6">
+          <div class="d-flex align-items-center gap-3 mb-4">
+            <span class="av-hero-icon">
+              <img src="/assets/images/plantell-icon.webp" alt="" decoding="async" width="256" height="256">
+            </span>
+            <span>
+              <span class="d-block av-hero-kind">MPP Viewer - MPP ビューアー, MPP ファイル, ガントチャート, 工程表</span>
+              <span class="d-block small text-secondary">
+                <i class="bi bi-microsoft me-1" aria-hidden="true"></i>Microsoft Store &middot; Windows 10 &amp; 11
+              </span>
+            </span>
+          </div>
+
+          <h1 class="hero-title mb-3"><span class="d-block">PlanTell</span> <span class="d-block av-hero-tagline">MPP ファイルを開く。 すべての機能が無料。</span></h1>
+          <p class="lead text-secondary mb-4 pe-lg-4 fs-5">MPP ファイルを無料で開き、すべての機能が使えます。ガントチャート、クリティカルパス、ネットワーク図、カレンダー、S カーブ。版の比較、工程表のチェック、印刷、PDF・Excel での保存。Primavera P6 XER にも対応。アカウント不要、オフラインで動作。</p>
+
+          <div class="d-flex flex-wrap gap-3 align-items-center">
+            <a href="https://apps.microsoft.com/detail/9NMB4ND1JF0J?ocid=dhinovatech_plantell&amp;cid=FromDhinoWebsite" target="_blank" rel="noopener" class="btn btn-store btn-store-ms shadow-lg">
+              <i class="bi bi-microsoft" aria-hidden="true"></i>
+              <span class="btn-store-copy">
+                <span class="btn-store-pre">入手先</span>
+                <span class="btn-store-name">Microsoft Store</span>
+              </span>
+            </a>
+            <a href="#screenshots" class="btn btn-dhin-outline btn-lg rounded-pill px-4">
+              <i class="bi bi-images me-2" aria-hidden="true"></i> スクリーンショット
+            </a>
+          </div>
+          <p class="av-price mt-3 mb-0"><a class="av-price-tag" href="#pricing"><i class="bi bi-gift-fill me-1" aria-hidden="true"></i>すべての機能が無料</a><span>すべてのビュー、印刷、出力 · 期間の制限なし</span></p>
+
+          <div class="av-badge-row pt-4 mt-2">
+            <span class="badge bg-dark border border-secondary text-white-50 px-3 py-2 rounded-pill"><i class="bi bi-bar-chart-steps text-warning me-1" aria-hidden="true"></i> ガントチャート、クリティカルパス、S カーブ</span>
+            <span class="badge bg-dark border border-secondary text-white-50 px-3 py-2 rounded-pill"><i class="bi bi-file-earmark-pdf text-info me-1" aria-hidden="true"></i> 印刷、PDF・Excel で保存</span>
+            <span class="badge bg-dark border border-secondary text-white-50 px-3 py-2 rounded-pill"><i class="bi bi-file-earmark-spreadsheet text-success me-1" aria-hidden="true"></i> Primavera XER など 20 以上の形式</span>
+          </div>
+        </div>
+
+        <div class="col-lg-6">
+          <div class="position-relative">
+            <div class="position-absolute top-50 start-50 translate-middle w-100 h-100 rounded-circle bg-primary opacity-25 blur-3xl glow-aura-blue" aria-hidden="true"></div>
+            <div class="av-window position-relative">
+              <img src="/assets/images/plantell/ja/mpp-viewer-open-mpp-files-free.webp" alt="MPP ファイルを無料で開けて、すべての機能が使えます" decoding="async" fetchpriority="high" width="1200" height="675">
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- At a glance -->
+  <section class="py-5 border-top border-secondary-subtle" id="at-a-glance">
+    <div class="container py-3">
+      <div class="row justify-content-center">
+        <div class="col-lg-10">
+          <h2 class="h3 text-white fw-bold mb-3"><i class="bi bi-info-circle text-primary me-2" aria-hidden="true"></i>PlanTell の概要</h2>
+          <p class="av-glance-def mb-4">MPP ファイルを無料で開き、すべての機能が使えます。PlanTell は Windows 用の MPP ビューアーです。ガントチャート、クリティカルパス、ネットワーク図、カレンダー、タイムライン、リソース配分、S カーブを表示。版の比較、工程表の品質チェック、印刷、PDF や Excel での保存ができます。Primavera P6 XER をはじめ 20 以上の工程表形式も開けます。アカウント不要、広告なし、計画データが PC の外に出ることはありません。</p>
+          <dl class="av-facts card card-glass border border-secondary-subtle overflow-hidden">
+            <div class="av-fact"><dt>概要</dt><dd>Windows 10 / 11 用の MPP ビューアー、工程表ビューアー</dd></div>
+            <div class="av-fact"><dt>開けるファイル</dt><dd>Project 98 から最新版までの MPP、MPT、MPX、Project XML、Primavera P6 の XER と PMXML など 20 種類以上</dd></div>
+            <div class="av-fact"><dt>ビュー</dt><dd>クリティカル パス付きガントチャート、進捗管理ガント、ネットワーク図、カレンダー、タイムライン、リソース使用状況、S カーブ</dd></div>
+            <div class="av-fact"><dt>チェック</dt><dd>ワンクリックの先行フィルター、計画のサマリー、14 項目の工程表チェック、基準計画との差異、版の比較</dd></div>
+            <div class="av-fact"><dt>出力</dt><dd>A4 から A0 まで印刷、PDF・Excel・PowerPoint・画像・HTML・カレンダー・Project XML・XER で保存</dd></div>
+            <div class="av-fact"><dt>価格</dt><dd>すべての機能が無料で期間の制限なし。任意のデイ パスまたは永久版で小さな一行を消せます</dd></div>
+            <div class="av-fact"><dt>プライバシー</dt><dd>オフラインで動作。アカウント、サインイン、広告、追跡なし。工程表が PC の外に出ることはありません</dd></div>
+            <div class="av-fact"><dt>動作環境</dt><dd>Windows 10 (バージョン 1809 以降) と Windows 11、25 言語</dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Open an MPP file in three steps -->
+  <section class="py-5 bg-dark border-top border-bottom border-secondary-subtle" id="open-mpp-file">
+    <div class="container py-4">
+      <div class="text-center mx-auto mb-5 av-narrow">
+        <span class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill px-3 py-2 fw-semibold mb-2"><i class="bi bi-folder2-open me-1" aria-hidden="true"></i> 使い方</span>
+        <h2 class="display-5 fw-bold text-white">Microsoft Project なしで MPP ファイルを開く方法</h2>
+        <p class="text-secondary fs-5 mb-0">3 ステップ、1 分以内、登録は不要です。</p>
+      </div>
+      <div class="card card-glass av-notice p-4 mb-5 mx-auto av-narrow">
+        <h3 class="h6 fw-bold av-notice-head mb-2"><i class="bi bi-info-circle me-2" aria-hidden="true"></i>.mpp ファイルが開きにくい理由</h3>
+        <p class="text-light mb-0">.mpp は有料ソフトの Microsoft Project 独自の形式です。Windows には標準のビューアーがなく、Excel や Word でも読めません。Project for the web は新しい計画として取り込むことしかできず、リソースは失われます。オンライン ビューアーはファイルのアップロードが必要です。PlanTell なら PC 上で直接、無料で開けます。</p>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="card card-glass h-100 p-4">
+            <div class="d-flex align-items-center gap-3 mb-2">
+              <div class="av-step">1</div>
+              <h3 class="h6 text-white fw-bold mb-0">PlanTell をインストール</h3>
+            </div>
+            <p class="text-secondary small mb-0">Microsoft Store から無料で入手できます。アカウントもサインインも試用期間もなく、最初からすべての機能が使えます。</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card card-glass h-100 p-4">
+            <div class="d-flex align-items-center gap-3 mb-2">
+              <div class="av-step">2</div>
+              <h3 class="h6 text-white fw-bold mb-0">.mpp ファイルを開く</h3>
+            </div>
+            <p class="text-secondary small mb-0">ファイルをダブルクリックするか、PlanTell にドラッグするか、[開く] を選びます。MPP、MPX、Project XML、Primavera XER も同じように開けます。</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card card-glass h-100 p-4">
+            <div class="d-flex align-items-center gap-3 mb-2">
+              <div class="av-step">3</div>
+              <h3 class="h6 text-white fw-bold mb-0">見る、絞り込む、印刷する</h3>
+            </div>
+            <p class="text-secondary small mb-0">ガントチャートとクリティカル パスを確認し、[次の 2 週間] や [遅延] で絞り込み、印刷や PDF・Excel 保存ができます。</p>
+          </div>
+        </div>
+      </div>
+      <div class="av-cta-strip d-flex flex-column flex-md-row align-items-center justify-content-center gap-3 mt-5">
+        <a href="https://apps.microsoft.com/detail/9NMB4ND1JF0J?ocid=dhinovatech_plantell&amp;cid=FromDhinoWebsite" target="_blank" rel="noopener" class="btn btn-store btn-store-ms shadow-lg">
+              <i class="bi bi-microsoft" aria-hidden="true"></i>
+              <span class="btn-store-copy">
+                <span class="btn-store-pre">入手先</span>
+                <span class="btn-store-name">Microsoft Store</span>
+              </span>
+            </a>
+        <p class="av-price mb-0"><a class="av-price-tag" href="#pricing"><i class="bi bi-gift-fill me-1" aria-hidden="true"></i>すべての機能が無料</a><span>すべてのビュー、印刷、出力 · 期間の制限なし</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Overview -->
+  <section class="py-5" id="overview">
+    <div class="container py-4">
+      <div class="text-center mx-auto mb-5 av-narrow">
+        <span class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill px-3 py-2 fw-semibold mb-2"><i class="bi bi-grid-3x3-gap me-1" aria-hidden="true"></i> PlanTell</span>
+        <h2 class="display-5 fw-bold text-white">工程表を読むために必要なすべて</h2>
+        
+      </div>
+      <div class="row g-4 justify-content-center">
+        <div class="col-xl-3 col-lg-4 col-md-6">
+          <div class="card card-glass h-100 p-4 pillar-card border border-secondary-subtle">
+            <div class="d-flex align-items-center gap-3 mb-2">
+              <span class="av-icon-box av-icon-box-sm"><i class="bi bi-file-earmark-text" aria-hidden="true"></i></span>
+              <h3 class="h6 text-white fw-bold mb-0">20 以上のファイル形式</h3>
+            </div>
+            <p class="text-secondary small mb-0">MPP、MPX、Project XML、Primavera XER</p>
+          </div>
+        </div>
+        <div class="col-xl-3 col-lg-4 col-md-6">
+          <div class="card card-glass h-100 p-4 pillar-card border border-secondary-subtle">
+            <div class="d-flex align-items-center gap-3 mb-2">
+              <span class="av-icon-box av-icon-box-sm"><i class="bi bi-bar-chart-steps" aria-hidden="true"></i></span>
+              <h3 class="h6 text-white fw-bold mb-0">すべてのビュー</h3>
+            </div>
+            <p class="text-secondary small mb-0">ガント、ネットワーク、カレンダー、タイムライン</p>
+          </div>
+        </div>
+        <div class="col-xl-3 col-lg-4 col-md-6">
+          <div class="card card-glass h-100 p-4 pillar-card border border-secondary-subtle">
+            <div class="d-flex align-items-center gap-3 mb-2">
+              <span class="av-icon-box av-icon-box-sm"><i class="bi bi-funnel" aria-hidden="true"></i></span>
+              <h3 class="h6 text-white fw-bold mb-0">ワンクリック フィルター</h3>
+            </div>
+            <p class="text-secondary small mb-0">今週、2 週間、遅延、クリティカル</p>
+          </div>
+        </div>
+        <div class="col-xl-3 col-lg-4 col-md-6">
+          <div class="card card-glass h-100 p-4 pillar-card border border-secondary-subtle">
+            <div class="d-flex align-items-center gap-3 mb-2">
+              <span class="av-icon-box av-icon-box-sm"><i class="bi bi-arrow-left-right" aria-hidden="true"></i></span>
+              <h3 class="h6 text-white fw-bold mb-0">変更点</h3>
+            </div>
+            <p class="text-secondary small mb-0">計画の 2 つの版を比較</p>
+          </div>
+        </div>
+        <div class="col-xl-3 col-lg-4 col-md-6">
+          <div class="card card-glass h-100 p-4 pillar-card border border-secondary-subtle">
+            <div class="d-flex align-items-center gap-3 mb-2">
+              <span class="av-icon-box av-icon-box-sm"><i class="bi bi-heart-pulse" aria-hidden="true"></i></span>
+              <h3 class="h6 text-white fw-bold mb-0">工程表チェック</h3>
+            </div>
+            <p class="text-secondary small mb-0">14 項目、差異、S カーブ</p>
+          </div>
+        </div>
+        <div class="col-xl-3 col-lg-4 col-md-6">
+          <div class="card card-glass h-100 p-4 pillar-card border border-secondary-subtle">
+            <div class="d-flex align-items-center gap-3 mb-2">
+              <span class="av-icon-box av-icon-box-sm"><i class="bi bi-printer" aria-hidden="true"></i></span>
+              <h3 class="h6 text-white fw-bold mb-0">印刷と PDF</h3>
+            </div>
+            <p class="text-secondary small mb-0">A4 から A0、Excel、PowerPoint、画像</p>
+          </div>
+        </div>
+        <div class="col-xl-3 col-lg-4 col-md-6">
+          <div class="card card-glass h-100 p-4 pillar-card border border-secondary-subtle">
+            <div class="d-flex align-items-center gap-3 mb-2">
+              <span class="av-icon-box av-icon-box-sm"><i class="bi bi-pencil-square" aria-hidden="true"></i></span>
+              <h3 class="h6 text-white fw-bold mb-0">進捗の更新</h3>
+            </div>
+            <p class="text-secondary small mb-0">新しい XML ファイルに保存</p>
+          </div>
+        </div>
+        <div class="col-xl-3 col-lg-4 col-md-6">
+          <div class="card card-glass h-100 p-4 pillar-card border border-secondary-subtle">
+            <div class="d-flex align-items-center gap-3 mb-2">
+              <span class="av-icon-box av-icon-box-sm"><i class="bi bi-shield-lock" aria-hidden="true"></i></span>
+              <h3 class="h6 text-white fw-bold mb-0">プライベート・オフライン</h3>
+            </div>
+            <p class="text-secondary small mb-0">アカウント不要、計画は PC の中だけ</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Screenshots -->
+  <section class="py-5 bg-dark border-top border-bottom border-secondary-subtle" id="screenshots">
+    <div class="container py-4">
+      <div class="text-center mx-auto mb-5 av-narrow">
+        <span class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill px-3 py-2 fw-semibold mb-2"><i class="bi bi-images me-1" aria-hidden="true"></i> スクリーンショット</span>
+        <h2 class="display-5 fw-bold text-white">PlanTell の画面</h2>
+        
+      </div>
+      <div class="row g-4 justify-content-center">
+        <div class="col-md-6">
+          <figure class="card card-glass av-shot h-100">
+            <img src="/assets/images/plantell/ja/compare-project-versions-what-changed.webp" alt="前の版から何が動いたかを確認" loading="lazy" decoding="async" width="1200" height="675">
+            <figcaption>
+              <div class="av-shot-kicker"><i class="bi bi-arrow-left-right me-1" aria-hidden="true"></i>変更点</div>
+              <h3 class="av-shot-title">前の版から何が動いたかを確認</h3>
+              <ul><li><i class="bi bi-check2" aria-hidden="true"></i><span>前回開いた後に計画が変わると通知</span></li><li><i class="bi bi-check2" aria-hidden="true"></i><span>変更されたタスクを強調し、変更一覧も表示</span></li><li><i class="bi bi-check2" aria-hidden="true"></i><span>比較結果を Excel や PDF に出力</span></li></ul>
+            </figcaption>
+          </figure>
+        </div>
+        <div class="col-md-6">
+          <figure class="card card-glass av-shot h-100">
+            <img src="/assets/images/plantell/ja/critical-path-two-week-lookahead.webp" alt="クリティカルパスと直近の工程をワンクリックで" loading="lazy" decoding="async" width="1200" height="675">
+            <figcaption>
+              <div class="av-shot-kicker"><i class="bi bi-lightning-charge me-1" aria-hidden="true"></i>クリティカルパス</div>
+              <h3 class="av-shot-title">クリティカルパスと直近の工程をワンクリックで</h3>
+              <ul><li><i class="bi bi-check2" aria-hidden="true"></i><span>クリティカルなタスクはガントチャートで赤表示</span></li><li><i class="bi bi-check2" aria-hidden="true"></i><span>今週、2 週間・6 週間、遅延、マイルストーン</span></li><li><i class="bi bi-check2" aria-hidden="true"></i><span>終了日、達成率、基準計画からの遅れ</span></li></ul>
+            </figcaption>
+          </figure>
+        </div>
+        <div class="col-md-6">
+          <figure class="card card-glass av-shot h-100">
+            <img src="/assets/images/plantell/ja/schedule-health-check.webp" alt="14 項目の工程表チェック" loading="lazy" decoding="async" width="1200" height="675">
+            <figcaption>
+              <div class="av-shot-kicker"><i class="bi bi-heart-pulse me-1" aria-hidden="true"></i>工程表チェック</div>
+              <h3 class="av-shot-title">14 項目の工程表チェック</h3>
+              <ul><li><i class="bi bi-check2" aria-hidden="true"></i><span>論理・リード・ラグ、制約と余裕日数</span></li><li><i class="bi bi-check2" aria-hidden="true"></i><span>クリックで該当するタスクを表示</span></li><li><i class="bi bi-check2" aria-hidden="true"></i><span>未達タスクと実行指数 (BEI)</span></li></ul>
+            </figcaption>
+          </figure>
+        </div>
+        <div class="col-md-6">
+          <figure class="card card-glass av-shot h-100">
+            <img src="/assets/images/plantell/ja/gantt-chart-timeline-network-diagram.webp" alt="タイムライン、ネットワーク図、カレンダー、ガント" loading="lazy" decoding="async" width="1200" height="675">
+            <figcaption>
+              <div class="av-shot-kicker"><i class="bi bi-diagram-3 me-1" aria-hidden="true"></i>すべてのビュー</div>
+              <h3 class="av-shot-title">タイムライン、ネットワーク図、カレンダー、ガント</h3>
+              <ul><li><i class="bi bi-check2" aria-hidden="true"></i><span>計画担当者になじみのあるビュー</span></li><li><i class="bi bi-check2" aria-hidden="true"></i><span>日から年まで、またはプロジェクト全体を表示</span></li><li><i class="bi bi-check2" aria-hidden="true"></i><span>メモ、リンク、リソース、ユーザー設定フィールド</span></li></ul>
+            </figcaption>
+          </figure>
+        </div>
+        <div class="col-md-6">
+          <figure class="card card-glass av-shot h-100">
+            <img src="/assets/images/plantell/ja/resource-graph-s-curve.webp" alt="リソースグラフと S カーブ" loading="lazy" decoding="async" width="1200" height="675">
+            <figcaption>
+              <div class="av-shot-kicker"><i class="bi bi-graph-up me-1" aria-hidden="true"></i>リソース</div>
+              <h3 class="av-shot-title">リソースグラフと S カーブ</h3>
+              <ul><li><i class="bi bi-check2" aria-hidden="true"></i><span>誰がいつ作業するかを週ごとに</span></li><li><i class="bi bi-check2" aria-hidden="true"></i><span>計画と実績の進捗を S カーブで</span></li><li><i class="bi bi-check2" aria-hidden="true"></i><span>リソース配分、タスク配分、チーム プランナー</span></li></ul>
+            </figcaption>
+          </figure>
+        </div>
+        <div class="col-md-6">
+          <figure class="card card-glass av-shot h-100">
+            <img src="/assets/images/plantell/ja/primavera-p6-xer-viewer.webp" alt="Primavera XER など 20 以上の形式" loading="lazy" decoding="async" width="1200" height="675">
+            <figcaption>
+              <div class="av-shot-kicker"><i class="bi bi-file-earmark-spreadsheet me-1" aria-hidden="true"></i>PRIMAVERA P6</div>
+              <h3 class="av-shot-title">Primavera XER など 20 以上の形式</h3>
+              <ul><li><i class="bi bi-check2" aria-hidden="true"></i><span>Primavera P6 の XER・PMXML ファイル</span></li><li><i class="bi bi-check2" aria-hidden="true"></i><span>Asta Powerproject、Phoenix、GanttProject、ProjectLibre</span></li><li><i class="bi bi-check2" aria-hidden="true"></i><span>Project 98 から最新版までの MPP ファイル</span></li></ul>
+            </figcaption>
+          </figure>
+        </div>
+        <div class="col-md-6">
+          <figure class="card card-glass av-shot h-100">
+            <img src="/assets/images/plantell/ja/update-progress-project-xml.webp" alt="進捗を入力して送り返す" loading="lazy" decoding="async" width="1200" height="675">
+            <figcaption>
+              <div class="av-shot-kicker"><i class="bi bi-pencil-square me-1" aria-hidden="true"></i>進捗の更新</div>
+              <h3 class="av-shot-title">進捗を入力して送り返す</h3>
+              <ul><li><i class="bi bi-check2" aria-hidden="true"></i><span>達成率、実績日、残存期間</span></li><li><i class="bi bi-check2" aria-hidden="true"></i><span>新しい Project XML ファイルに保存</span></li><li><i class="bi bi-check2" aria-hidden="true"></i><span>元のファイルは決して変更されません</span></li></ul>
+            </figcaption>
+          </figure>
+        </div>
+        <div class="col-md-6">
+          <figure class="card card-glass av-shot h-100">
+            <img src="/assets/images/plantell/ja/print-mpp-to-pdf-a4-a0.webp" alt="プロ品質で印刷、または PDF で保存" loading="lazy" decoding="async" width="1200" height="675">
+            <figcaption>
+              <div class="av-shot-kicker"><i class="bi bi-printer me-1" aria-hidden="true"></i>印刷と PDF</div>
+              <h3 class="av-shot-title">プロ品質で印刷、または PDF で保存</h3>
+              <ul><li><i class="bi bi-check2" aria-hidden="true"></i><span>本物のプレビュー、A4 から A0、ページに合わせる</span></li><li><i class="bi bi-check2" aria-hidden="true"></i><span>壁掛け工程表と現場用テンプレート</span></li><li><i class="bi bi-check2" aria-hidden="true"></i><span>PDF、Excel、PowerPoint、画像に出力</span></li></ul>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+      <div class="av-cta-strip d-flex flex-column flex-md-row align-items-center justify-content-center gap-3 mt-5">
+        <a href="https://apps.microsoft.com/detail/9NMB4ND1JF0J?ocid=dhinovatech_plantell&amp;cid=FromDhinoWebsite" target="_blank" rel="noopener" class="btn btn-store btn-store-ms shadow-lg">
+              <i class="bi bi-microsoft" aria-hidden="true"></i>
+              <span class="btn-store-copy">
+                <span class="btn-store-pre">入手先</span>
+                <span class="btn-store-name">Microsoft Store</span>
+              </span>
+            </a>
+        <p class="av-price mb-0"><a class="av-price-tag" href="#pricing"><i class="bi bi-gift-fill me-1" aria-hidden="true"></i>すべての機能が無料</a><span>すべてのビュー、印刷、出力 · 期間の制限なし</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section class="py-5" id="pricing">
+    <div class="container py-4">
+      <div class="text-center mx-auto mb-5 av-narrow">
+        <span class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill px-3 py-2 fw-semibold mb-2"><i class="bi bi-gift me-1" aria-hidden="true"></i> 料金</span>
+        <h2 class="display-5 fw-bold text-white">すべての機能が無料、期間の制限なし</h2>
+        <p class="text-secondary fs-5 mb-0">試用期間もサブスクリプションもありません。出力の小さな一行を消したいときだけお支払いください。</p>
+      </div>
+      <div class="row justify-content-center g-4">
+        <div class="col-md-6 col-lg-5">
+          <div class="card card-glass h-100 p-4 p-lg-5 av-plan av-plan-main">
+            <h3 class="h5 text-white fw-bold mb-1">PlanTell</h3>
+            <p class="av-plan-price mb-3">無料</p>
+            <div class="av-quota mb-4">
+              <span class="av-quota-num"><i class="bi bi-infinity" aria-hidden="true"></i></span>
+              <span class="av-quota-label">すべてのビュー、フィルター、レポート、印刷、出力</span>
+            </div>
+            <ul class="list-unstyled av-check-list mb-4">
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>MPP、Primavera XER など 20 種類以上の工程表形式を開く</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>ガント、ネットワーク図、カレンダー、タイムライン、リソース ビュー</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>先行フィルター、工程表チェック、S カーブ、版の比較</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>A4 から A0 まで印刷、PDF・Excel・PowerPoint などで保存</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>出力には小さな一行「Created with PlanTell from dhinovatech.com」が入ります</span></li>
+            </ul>
+            <div class="mt-auto"><a href="https://apps.microsoft.com/detail/9NMB4ND1JF0J?ocid=dhinovatech_plantell&amp;cid=FromDhinoWebsite" target="_blank" rel="noopener" class="btn btn-store btn-store-ms shadow-lg">
+              <i class="bi bi-microsoft" aria-hidden="true"></i>
+              <span class="btn-store-copy">
+                <span class="btn-store-pre">入手先</span>
+                <span class="btn-store-name">Microsoft Store</span>
+              </span>
+            </a></div>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-5">
+          <div class="card card-glass h-100 p-4 p-lg-5 av-plan">
+            <h3 class="h5 text-white fw-bold mb-1">デイ パスまたは永久版</h3>
+            <p class="av-plan-price av-plan-price-sm mb-3">任意、Microsoft Store で購入</p>
+            <div class="av-quota av-quota-full mb-4">
+              <span class="av-quota-num"><i class="bi bi-stars" aria-hidden="true"></i></span>
+              <span class="av-quota-label">出力から PlanTell の一行を消します</span>
+            </div>
+            <ul class="list-unstyled av-check-list mb-0">
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>デイ パス: 24 時間、一行なしで印刷・出力</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>永久版: ずっと一行なしで印刷・出力</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>買い切りで、サブスクリプションも当社のアカウントも不要</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>ほかは何も変わりません。機能はすべて最初から無料です</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="card card-glass av-notice p-4 mt-4 mx-auto av-narrow">
+        <h3 class="av-detail-head mb-2"><i class="bi bi-gift me-2" aria-hidden="true"></i>すべての機能が無料</h3>
+        <p class="text-light mb-0">すべてのビュー、フィルター、レポート、比較、工程表チェック、印刷、各種出力は無料で、期間の制限もありません。印刷・出力したファイルには小さな一行「Created with PlanTell from dhinovatech.com」が入ります。任意のデイ パス (24 時間) または永久版で、この一行を消せます。それ以外は何も変わりません。</p>
+      </div>
+      <p class="text-secondary small text-center mx-auto mt-4 mb-0 av-narrow">価格は市場ごとに設定され、購入前に Microsoft Store に表示されます。アドオンがなくてもすべての機能をずっと使えます。出力に小さな一行が残るだけです。</p>
+    </div>
+  </section>
+
+  <!-- Comparison -->
+  <section class="py-5 bg-dark border-top border-bottom border-secondary-subtle" id="compare">
+    <div class="container py-4">
+      <div class="text-center mx-auto mb-5 av-narrow">
+        <span class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill px-3 py-2 fw-semibold mb-2"><i class="bi bi-arrow-left-right me-1" aria-hidden="true"></i> 比較</span>
+        <h2 class="display-5 fw-bold text-white">PlanTell と Microsoft Project、オンライン MPP ビューアーの比較</h2>
+        <p class="text-secondary fs-5 mb-0">Windows で .mpp ファイルを開く一般的な方法を並べました。</p>
+      </div>
+      <div class="card card-glass p-2 p-md-3 border border-secondary-subtle shadow-lg">
+        <div class="table-responsive">
+          <table class="table table-dark table-borderless mb-0 peer-table">
+            <thead>
+              <tr class="border-bottom border-secondary">
+                <th scope="col">必要なこと</th>
+                <th scope="col" class="av-col">PlanTell</th>
+                <th scope="col">Microsoft Project デスクトップ版</th>
+                <th scope="col">Project for the web / Planner</th>
+                <th scope="col">オンライン MPP ビューアー</th>
+              </tr>
+            </thead>
+            <tbody>
+                <tr>
+                  <th scope="row" class="text-white">.mpp ファイルを開く</th>
+                  <td class="av-col"><span class="peer-cell"><i class="bi bi-check-circle-fill peer-y" aria-hidden="true"></i><span class="text-white fw-semibold">はい、Project 98 から最新版まで</span></span></td>
+                  <td><span class="peer-cell"><i class="bi bi-check-circle-fill peer-y" aria-hidden="true"></i><span class="text-secondary">はい、形式の本家アプリ</span></span></td>
+                  <td><span class="peer-cell"><i class="bi bi-dash-circle-fill peer-p" aria-hidden="true"></i><span class="text-secondary">新しい計画としてコピーを取り込むだけ。リソースは失われる</span></span></td>
+                  <td><span class="peer-cell"><i class="bi bi-check-circle-fill peer-y" aria-hidden="true"></i><span class="text-secondary">はい、アップロード後</span></span></td>
+                </tr>
+                <tr>
+                  <th scope="row" class="text-white">費用</th>
+                  <td class="av-col"><span class="peer-cell"><i class="bi bi-check-circle-fill peer-y" aria-hidden="true"></i><span class="text-white fw-semibold">無料。任意のアドオンで出力の一行を削除</span></span></td>
+                  <td><span class="peer-cell"><i class="bi bi-x-circle-fill peer-n" aria-hidden="true"></i><span class="text-secondary">有料ライセンスまたはサブスクリプション</span></span></td>
+                  <td><span class="peer-cell"><i class="bi bi-dash-circle-fill peer-p" aria-hidden="true"></i><span class="text-secondary">Microsoft 365 のプラン ライセンスが必要</span></span></td>
+                  <td><span class="peer-cell"><i class="bi bi-dash-circle-fill peer-p" aria-hidden="true"></i><span class="text-secondary">制限付きで無料、またはサブスクリプションが多い</span></span></td>
+                </tr>
+                <tr>
+                  <th scope="row" class="text-white">工程表が PC に残る</th>
+                  <td class="av-col"><span class="peer-cell"><i class="bi bi-check-circle-fill peer-y" aria-hidden="true"></i><span class="text-white fw-semibold">はい、アップロードしない</span></span></td>
+                  <td><span class="peer-cell"><i class="bi bi-check-circle-fill peer-y" aria-hidden="true"></i><span class="text-secondary">はい</span></span></td>
+                  <td><span class="peer-cell"><i class="bi bi-x-circle-fill peer-n" aria-hidden="true"></i><span class="text-secondary">いいえ、クラウドに保存</span></span></td>
+                  <td><span class="peer-cell"><i class="bi bi-x-circle-fill peer-n" aria-hidden="true"></i><span class="text-secondary">いいえ、相手のサーバーにアップロード</span></span></td>
+                </tr>
+                <tr>
+                  <th scope="row" class="text-white">オフラインで使える</th>
+                  <td class="av-col"><span class="peer-cell"><i class="bi bi-check-circle-fill peer-y" aria-hidden="true"></i><span class="text-white fw-semibold">はい</span></span></td>
+                  <td><span class="peer-cell"><i class="bi bi-check-circle-fill peer-y" aria-hidden="true"></i><span class="text-secondary">はい</span></span></td>
+                  <td><span class="peer-cell"><i class="bi bi-x-circle-fill peer-n" aria-hidden="true"></i><span class="text-secondary">いいえ</span></span></td>
+                  <td><span class="peer-cell"><i class="bi bi-x-circle-fill peer-n" aria-hidden="true"></i><span class="text-secondary">いいえ</span></span></td>
+                </tr>
+                <tr>
+                  <th scope="row" class="text-white">印刷と PDF 保存</th>
+                  <td class="av-col"><span class="peer-cell"><i class="bi bi-check-circle-fill peer-y" aria-hidden="true"></i><span class="text-white fw-semibold">A4〜A0、壁貼り用、PDF、Excel、PowerPoint</span></span></td>
+                  <td><span class="peer-cell"><i class="bi bi-check-circle-fill peer-y" aria-hidden="true"></i><span class="text-secondary">はい</span></span></td>
+                  <td><span class="peer-cell"><i class="bi bi-dash-circle-fill peer-p" aria-hidden="true"></i><span class="text-secondary">限定的</span></span></td>
+                  <td><span class="peer-cell"><i class="bi bi-dash-circle-fill peer-p" aria-hidden="true"></i><span class="text-secondary">サービスによる</span></span></td>
+                </tr>
+                <tr>
+                  <th scope="row" class="text-white">ワンクリックの先行表示と工程表チェック</th>
+                  <td class="av-col"><span class="peer-cell"><i class="bi bi-check-circle-fill peer-y" aria-hidden="true"></i><span class="text-white fw-semibold">今週、次の 2 週・6 週、遅延、クリティカル。14 項目チェック</span></span></td>
+                  <td><span class="peer-cell"><i class="bi bi-x-circle-fill peer-n" aria-hidden="true"></i><span class="text-secondary">フィルターやレポートを自作</span></span></td>
+                  <td><span class="peer-cell"><i class="bi bi-x-circle-fill peer-n" aria-hidden="true"></i><span class="text-secondary">いいえ</span></span></td>
+                  <td><span class="peer-cell"><i class="bi bi-x-circle-fill peer-n" aria-hidden="true"></i><span class="text-secondary">いいえ</span></span></td>
+                </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <p class="text-secondary small text-center mx-auto mt-4 mb-2 av-narrow">工程表を毎日作成・編集するなら Microsoft Project が適しています。送られてきた工程表を開いて読み、確認し、印刷して共有したいなら、PlanTell が無料で応え、ファイルは PC に残ります。</p>
+      <p class="text-secondary small text-center mt-2 mb-0">Microsoft Project は Microsoft グループの商標、Primavera は Oracle の商標です。PlanTell は独立したアプリで、いずれとも提携していません。</p>
+    </div>
+  </section>
+
+  <!-- Who uses it -->
+  <section class="py-5" id="use-cases">
+    <div class="container py-4">
+      <div class="text-center mx-auto mb-5 av-narrow">
+        <span class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill px-3 py-2 fw-semibold mb-2"><i class="bi bi-people me-1" aria-hidden="true"></i> 利用者</span>
+        <h2 class="display-5 fw-bold text-white">工程表を受け取るすべての人に</h2>
+        <p class="text-secondary fs-5 mb-0">MPP ファイルを受け取ったのに、作成したソフトがない。そんなときも PlanTell なら数秒で開き、計画担当者になじみのある列、バー、ビューで表示します。現場監督、協力会社、発注者、コンサルタントなど、工程表を確認するすべての人に。</p>
+      </div>
+      <div class="row g-4">
+        <div class="col-lg-4 col-md-6">
+          <div class="card card-glass h-100 p-4 pillar-card border border-secondary-subtle">
+            <span class="av-icon-box mb-3"><i class="bi bi-cone-striped" aria-hidden="true"></i></span>
+            <h3 class="h6 text-white fw-bold mb-2">現場監督・職長</h3>
+            <p class="text-secondary small mb-0">元請けの工程表を現場で開き、次の 2 週間に絞り込み、朝礼用の週間工程を印刷できます。</p>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-6">
+          <div class="card card-glass h-100 p-4 pillar-card border border-secondary-subtle">
+            <span class="av-icon-box mb-3"><i class="bi bi-building" aria-hidden="true"></i></span>
+            <h3 class="h6 text-white fw-bold mb-2">発注者・施主</h3>
+            <p class="text-secondary small mb-0">開いた瞬間に完了予定日、進捗率、基準計画からの遅れ日数がわかります。Project を買う必要はありません。</p>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-6">
+          <div class="card card-glass h-100 p-4 pillar-card border border-secondary-subtle">
+            <span class="av-icon-box mb-3"><i class="bi bi-briefcase" aria-hidden="true"></i></span>
+            <h3 class="h6 text-white fw-bold mb-2">協力会社・サプライヤー</h3>
+            <p class="text-secondary small mb-0">大きな MPP や XER の工程表から自社の作業、日付、マイルストーンを見つけ、進捗を Project XML で返せます。</p>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-6">
+          <div class="card card-glass h-100 p-4 pillar-card border border-secondary-subtle">
+            <span class="av-icon-box mb-3"><i class="bi bi-clipboard-check" aria-hidden="true"></i></span>
+            <h3 class="h6 text-white fw-bold mb-2">工程管理者・レビュー担当</h3>
+            <p class="text-secondary small mb-0">14 項目の工程表チェックを行い、2 つの版を比較し、レビュー コメントをレポートにまとめます。</p>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-6">
+          <div class="card card-glass h-100 p-4 pillar-card border border-secondary-subtle">
+            <span class="av-icon-box mb-3"><i class="bi bi-mortarboard" aria-hidden="true"></i></span>
+            <h3 class="h6 text-white fw-bold mb-2">学生・教員</h3>
+            <p class="text-secondary small mb-0">授業や課題の MPP ファイルを、どの Windows PC でも無料で、Project のライセンスなしに開けます。</p>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-6">
+          <div class="card card-glass h-100 p-4 pillar-card border border-secondary-subtle">
+            <span class="av-icon-box mb-3"><i class="bi bi-people" aria-hidden="true"></i></span>
+            <h3 class="h6 text-white fw-bold mb-2">Primavera P6 を使うチーム</h3>
+            <p class="text-secondary small mb-0">XER や PMXML をなじみのあるガント表示で読み、同僚向けに Project XML で保存できます。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- In detail -->
+  <section class="py-5 bg-dark border-top border-bottom border-secondary-subtle" id="details">
+    <div class="container py-4">
+      <div class="text-center mx-auto mb-5 av-narrow">
+        <span class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill px-3 py-2 fw-semibold mb-2"><i class="bi bi-list-columns-reverse me-1" aria-hidden="true"></i> 詳細</span>
+        <h2 class="display-5 fw-bold text-white">工程管理者が求めるものすべて</h2>
+        <p class="text-secondary fs-5 mb-0">作成元のソフトと同じ列、バー、ビューで表示します。</p>
+      </div>
+      <div class="row g-4">
+        <div class="col-lg-6">
+          <div class="card card-glass h-100 p-4 invariant-card">
+            <div class="d-flex align-items-center gap-3 mb-3">
+              <span class="av-icon-box av-icon-box-sm"><i class="bi bi-folder2-open" aria-hidden="true"></i></span>
+              <h3 class="av-detail-head mb-0">ほとんどの工程表を開ける</h3>
+            </div>
+            <ul class="list-unstyled av-check-list mb-0">
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Project 98 から最新版までの MPP ファイル、MPT、MPX、Project XML</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Primavera P6 の XER と PMXML、Primavera P3、SureTrak</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Asta Powerproject、Phoenix Project Manager、GanttProject、ProjectLibre、Planner、Merlin など</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>元のファイルは決して変更されません</span></li>
+            </ul>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="card card-glass h-100 p-4 invariant-card">
+            <div class="d-flex align-items-center gap-3 mb-3">
+              <span class="av-icon-box av-icon-box-sm"><i class="bi bi-bar-chart-steps" aria-hidden="true"></i></span>
+              <h3 class="av-detail-head mb-0">見たい形で計画を表示</h3>
+            </div>
+            <ul class="list-unstyled av-check-list mb-0">
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>クリティカルパスを赤で示すガントチャート、進捗管理ガント、詳細ガント</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>ネットワーク図、カレンダー、タイムライン、タスク シート、チーム プランナー</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>リソース シート、リソース配分、タスク配分、リソース グラフ</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>メモ、ハイパーリンク、ユーザー設定フィールド、基準計画</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>ライト・ダーク テーマ、25 言語</span></li>
+            </ul>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="card card-glass h-100 p-4 invariant-card">
+            <div class="d-flex align-items-center gap-3 mb-3">
+              <span class="av-icon-box av-icon-box-sm"><i class="bi bi-funnel" aria-hidden="true"></i></span>
+              <h3 class="av-detail-head mb-0">大事な情報をすぐに</h3>
+            </div>
+            <ul class="list-unstyled av-check-list mb-0">
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>ワンクリック フィルター: 今週、今後 2 週間・6 週間、遅延、クリティカル、マイルストーン</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>開いたときの概要: 終了日、達成率、基準計画からの遅れ、次のマイルストーン</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>検索、グループ化、並べ替え、アウトライン レベル、独自のフィルター</span></li>
+            </ul>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="card card-glass h-100 p-4 invariant-card">
+            <div class="d-flex align-items-center gap-3 mb-3">
+              <span class="av-icon-box av-icon-box-sm"><i class="bi bi-clipboard-check" aria-hidden="true"></i></span>
+              <h3 class="av-detail-head mb-0">計画担当者のようにチェック</h3>
+            </div>
+            <ul class="list-unstyled av-check-list mb-0">
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>14 項目の工程表チェック (論理、リード、ラグ、制約、余裕日数、未達タスク、CPLI、BEI)</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>基準計画との差異、計画と実績の S カーブ、出来高</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>変更点: 2 つの版を比較し、追加・削除・移動したタスクを確認</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>タスクへのレビュー コメントとレビュー レポート</span></li>
+            </ul>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="card card-glass h-100 p-4 invariant-card">
+            <div class="d-flex align-items-center gap-3 mb-3">
+              <span class="av-icon-box av-icon-box-sm"><i class="bi bi-printer" aria-hidden="true"></i></span>
+              <h3 class="av-detail-head mb-0">印刷と出力</h3>
+            </div>
+            <ul class="list-unstyled av-check-list mb-0">
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>本物の印刷プレビュー、A4 から A0、Letter から Arch E、ページに合わせる、壁掛け工程表</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>PDF、Excel、CSV、PowerPoint、PNG、SVG、HTML、カレンダーで保存</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Project XML、XER、PMXML、MPX で保存して計画を共有</span></li>
+            </ul>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="card card-glass h-100 p-4 invariant-card">
+            <div class="d-flex align-items-center gap-3 mb-3">
+              <span class="av-icon-box av-icon-box-sm"><i class="bi bi-pencil-square" aria-hidden="true"></i></span>
+              <h3 class="av-detail-head mb-0">進捗の更新</h3>
+            </div>
+            <p class="text-secondary small mb-0">達成率、実績日、残存期間を入力し、新しい Project XML ファイルとして送れます。元の MPP ファイルには手を加えません。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Private by design -->
+  <section class="py-5" id="privacy">
+    <div class="container py-4">
+      <div class="text-center mx-auto mb-5 av-narrow">
+        <span class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill px-3 py-2 fw-semibold mb-2"><i class="bi bi-incognito me-1" aria-hidden="true"></i> プライバシー重視</span>
+        <h2 class="display-5 fw-bold text-white">工程表は PC から出ません</h2>
+        
+      </div>
+      <div class="card card-glass p-4 p-md-5 invariant-card">
+        <p class="text-white mb-4">PlanTell はオフラインで動作します。アカウントもサインインも広告も追跡もありません。インターネットを使うのは Store のライセンス確認だけです。</p>
+        <ul class="list-unstyled av-check-list mb-4">
+          <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>ファイルは PC 上で開いて読むだけで、アップロードしません</span></li>
+          <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>アカウント、サインイン、広告、追跡はありません</span></li>
+          <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>元のファイルは変更されず、更新は新しいファイルとして保存されます</span></li>
+          <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>インターネットを使うのは Microsoft Store のライセンス確認だけです</span></li>
+        </ul>
+        <a class="small" href="/plantell/privacy.html"><i class="bi bi-shield-check me-1" aria-hidden="true"></i>PlanTell プライバシー ポリシー</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Every feature -->
+  <section class="py-5 bg-dark border-top border-bottom border-secondary-subtle" id="features">
+    <div class="container py-4">
+      <div class="card card-glass p-4 p-md-5 border border-primary border-opacity-25">
+        <h2 class="h4 text-white fw-bold mb-4"><i class="bi bi-list-check text-primary me-2" aria-hidden="true"></i>機能一覧</h2>
+        <div class="row g-3">
+          <div class="col-md-6">
+            <ul class="list-unstyled av-check-list mb-0">
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Project 98 から最新版までの MPP ファイル、MPT、MPX、Project XML を開く</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Primavera P6 XER・PMXML、Asta Powerproject、GanttProject、ProjectLibre などを開く</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>すべての機能が無料: ビュー、フィルター、レポート、印刷、出力</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>クリティカルパスと基準計画付きのガントチャート</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>ネットワーク図、カレンダー、タイムライン、チーム プランナー</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>リソース配分、タスク配分、リソース グラフ</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>ワンクリック フィルター: 今週、2 週間・6 週間、遅延、クリティカル、マイルストーン</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>開いたときの概要: 終了日、達成率、基準計画からの遅れ</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>14 項目の工程表チェック</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>S カーブ、基準計画との差異、出来高</span></li>
+            </ul>
+          </div>
+          <div class="col-md-6">
+            <ul class="list-unstyled av-check-list mb-0">
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>2 つの版を比較: 追加、削除、移動</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>A4 から A0 までの印刷プレビュー、ページに合わせる、壁掛け工程表</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>PDF、Excel、PowerPoint、画像、HTML、カレンダーで保存</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Project XML、Primavera XER、PMXML、MPX で保存</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>進捗を入力し、新しい Project XML ファイルで送信</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>タスクへのレビュー コメントとレビュー レポート</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>元のファイルは決して変更されません</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>オフライン: アカウント不要、広告なし、追跡なし</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>ライト・ダーク テーマ、25 言語</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="py-5" id="faq">
+    <div class="container py-4">
+      <div class="text-center mx-auto mb-5 av-narrow">
+        <span class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill px-3 py-2 fw-semibold mb-2"><i class="bi bi-question-circle me-1" aria-hidden="true"></i> FAQ</span>
+        <h2 class="display-5 fw-bold text-white">よくある質問</h2>
+        
+      </div>
+      <div class="row justify-content-center">
+        <div class="col-lg-9">
+          <div class="accordion accordion-flush" id="faqAccordion">
+            <div class="accordion-item bg-transparent border-bottom border-secondary">
+              <h3 class="accordion-header" id="faq1Heading">
+                <button class="accordion-button bg-transparent text-white fw-semibold py-4" type="button" data-bs-toggle="collapse" data-bs-target="#faq1" aria-expanded="true" aria-controls="faq1">
+                  Microsoft Project なしで MPP ファイルを開くには?
+                </button>
+              </h3>
+              <div id="faq1" class="accordion-collapse collapse show" aria-labelledby="faq1Heading" data-bs-parent="#faqAccordion">
+                <div class="accordion-body text-secondary small pb-4">
+                  Microsoft Store から PlanTell を無料でインストールし、.mpp ファイルをダブルクリックするか PlanTell にドラッグします。ガントチャート、クリティカル パス、すべてのタスク、リソース、メモ付きで開きます。Project のライセンス、アカウント、アップロードは不要です。
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item bg-transparent border-bottom border-secondary">
+              <h3 class="accordion-header" id="faq2Heading">
+                <button class="accordion-button collapsed bg-transparent text-white fw-semibold py-4" type="button" data-bs-toggle="collapse" data-bs-target="#faq2" aria-expanded="false" aria-controls="faq2">
+                  PlanTell は本当に無料ですか?
+                </button>
+              </h3>
+              <div id="faq2" class="accordion-collapse collapse" aria-labelledby="faq2Heading" data-bs-parent="#faqAccordion">
+                <div class="accordion-body text-secondary small pb-4">
+                  はい。すべてのビュー、フィルター、レポート、印刷、出力が無料で、期間の制限もありません。印刷・出力したファイルには小さな一行「Created with PlanTell from dhinovatech.com」が入ります。任意のデイ パス (24 時間) または永久版で消せます。ほかは何も変わりません。
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item bg-transparent border-bottom border-secondary">
+              <h3 class="accordion-header" id="faq3Heading">
+                <button class="accordion-button collapsed bg-transparent text-white fw-semibold py-4" type="button" data-bs-toggle="collapse" data-bs-target="#faq3" aria-expanded="false" aria-controls="faq3">
+                  どのバージョンの Microsoft Project のファイルを開けますか?
+                </button>
+              </h3>
+              <div id="faq3" class="accordion-collapse collapse" aria-labelledby="faq3Heading" data-bs-parent="#faqAccordion">
+                <div class="accordion-body text-secondary small pb-4">
+                  Project 98 から最新の Microsoft 365 版までの MPP ファイルに加え、MPT テンプレート、MPX、Project XML ファイルを開けます。
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item bg-transparent border-bottom border-secondary">
+              <h3 class="accordion-header" id="faq4Heading">
+                <button class="accordion-button collapsed bg-transparent text-white fw-semibold py-4" type="button" data-bs-toggle="collapse" data-bs-target="#faq4" aria-expanded="false" aria-controls="faq4">
+                  Primavera P6 の XER ファイルも開けますか?
+                </button>
+              </h3>
+              <div id="faq4" class="accordion-collapse collapse" aria-labelledby="faq4Heading" data-bs-parent="#faqAccordion">
+                <div class="accordion-body text-secondary small pb-4">
+                  はい。Primavera P6 の XER と PMXML、Primavera P3、SureTrak、Asta Powerproject、Phoenix Project Manager、GanttProject、ProjectLibre、Planner、Merlin など 20 種類以上の工程表形式を開けます。
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item bg-transparent border-bottom border-secondary">
+              <h3 class="accordion-header" id="faq5Heading">
+                <button class="accordion-button collapsed bg-transparent text-white fw-semibold py-4" type="button" data-bs-toggle="collapse" data-bs-target="#faq5" aria-expanded="false" aria-controls="faq5">
+                  MPP ファイルを PDF や Excel に変換するには?
+                </button>
+              </h3>
+              <div id="faq5" class="accordion-collapse collapse" aria-labelledby="faq5Heading" data-bs-parent="#faqAccordion">
+                <div class="accordion-body text-secondary small pb-4">
+                  ファイルを開き、ビューとフィルターを選び、[印刷] で A4〜A0 の本物のプレビューを見て PDF に保存するか、[エクスポート] で Excel、CSV、PowerPoint、PNG、SVG、HTML、カレンダー形式で保存します。
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item bg-transparent border-bottom border-secondary">
+              <h3 class="accordion-header" id="faq6Heading">
+                <button class="accordion-button collapsed bg-transparent text-white fw-semibold py-4" type="button" data-bs-toggle="collapse" data-bs-target="#faq6" aria-expanded="false" aria-controls="faq6">
+                  PlanTell で MPP ファイルを編集できますか?
+                </button>
+              </h3>
+              <div id="faq6" class="accordion-collapse collapse" aria-labelledby="faq6Heading" data-bs-parent="#faqAccordion">
+                <div class="accordion-body text-secondary small pb-4">
+                  PlanTell は主にビューアーです。進捗 (進捗率、実績日、残作業) の入力や、期間・開始日の軽い変更ができ、Microsoft Project で開ける新しい Project XML ファイルとして保存します。元の .mpp ファイルは変更されません。
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item bg-transparent border-bottom border-secondary">
+              <h3 class="accordion-header" id="faq7Heading">
+                <button class="accordion-button collapsed bg-transparent text-white fw-semibold py-4" type="button" data-bs-toggle="collapse" data-bs-target="#faq7" aria-expanded="false" aria-controls="faq7">
+                  クリティカル パスは表示されますか?
+                </button>
+              </h3>
+              <div id="faq7" class="accordion-collapse collapse" aria-labelledby="faq7Heading" data-bs-parent="#faqAccordion">
+                <div class="accordion-body text-secondary small pb-4">
+                  はい。クリティカル タスクはガントチャートで赤く表示され、ワンクリックでクリティカル、遅延、マイルストーン、今週、次の 2 週・6 週に絞り込めます。
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item bg-transparent border-bottom border-secondary">
+              <h3 class="accordion-header" id="faq8Heading">
+                <button class="accordion-button collapsed bg-transparent text-white fw-semibold py-4" type="button" data-bs-toggle="collapse" data-bs-target="#faq8" aria-expanded="false" aria-controls="faq8">
+                  工程表の 2 つの版で何が変わったかわかりますか?
+                </button>
+              </h3>
+              <div id="faq8" class="accordion-collapse collapse" aria-labelledby="faq8Heading" data-bs-parent="#faqAccordion">
+                <div class="accordion-body text-secondary small pb-4">
+                  はい。新しい版を開くと、前回から計画が変わったことを PlanTell が知らせます。任意の 2 ファイルの比較もでき、追加・削除・移動したタスクが一覧で強調表示され、Excel や PDF に出力できます。
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item bg-transparent border-bottom border-secondary">
+              <h3 class="accordion-header" id="faq9Heading">
+                <button class="accordion-button collapsed bg-transparent text-white fw-semibold py-4" type="button" data-bs-toggle="collapse" data-bs-target="#faq9" aria-expanded="false" aria-controls="faq9">
+                  プロジェクト ファイルはどこかにアップロードされますか?
+                </button>
+              </h3>
+              <div id="faq9" class="accordion-collapse collapse" aria-labelledby="faq9Heading" data-bs-parent="#faqAccordion">
+                <div class="accordion-body text-secondary small pb-4">
+                  いいえ。PlanTell はオフラインで動作し、PC 上でファイルを読みます。アカウント、広告、追跡はありません。インターネットはアドオンの所有を Microsoft Store が確認するときだけ使います。
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item bg-transparent border-bottom border-secondary">
+              <h3 class="accordion-header" id="faq10Heading">
+                <button class="accordion-button collapsed bg-transparent text-white fw-semibold py-4" type="button" data-bs-toggle="collapse" data-bs-target="#faq10" aria-expanded="false" aria-controls="faq10">
+                  Windows 11 用の MPP ビューアーはありますか?
+                </button>
+              </h3>
+              <div id="faq10" class="accordion-collapse collapse" aria-labelledby="faq10Heading" data-bs-parent="#faqAccordion">
+                <div class="accordion-body text-secondary small pb-4">
+                  はい。PlanTell は Windows 11 と Windows 10 (バージョン 1809 以降) で動作し、Microsoft Store からインストールするので自動で更新されます。
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item bg-transparent border-bottom border-secondary">
+              <h3 class="accordion-header" id="faq11Heading">
+                <button class="accordion-button collapsed bg-transparent text-white fw-semibold py-4" type="button" data-bs-toggle="collapse" data-bs-target="#faq11" aria-expanded="false" aria-controls="faq11">
+                  14 項目の工程表チェックとは?
+                </button>
+              </h3>
+              <div id="faq11" class="accordion-collapse collapse" aria-labelledby="faq11Heading" data-bs-parent="#faqAccordion">
+                <div class="accordion-body text-secondary small pb-4">
+                  工程管理者が工程表を評価するためのチェックです。ロジック、リード、ラグ、制約、余裕日数、未達タスク、CPLI、BEI を確認し、不合格の項目をクリックすると該当タスクが表示されます。
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item bg-transparent border-bottom border-secondary">
+              <h3 class="accordion-header" id="faq12Heading">
+                <button class="accordion-button collapsed bg-transparent text-white fw-semibold py-4" type="button" data-bs-toggle="collapse" data-bs-target="#faq12" aria-expanded="false" aria-controls="faq12">
+                  対応言語は?
+                </button>
+              </h3>
+              <div id="faq12" class="accordion-collapse collapse" aria-labelledby="faq12Heading" data-bs-parent="#faqAccordion">
+                <div class="accordion-body text-secondary small pb-4">
+                  日本語、英語、ドイツ語、フランス語、スペイン語、イタリア語、ポルトガル語、オランダ語、ポーランド語、チェコ語、スウェーデン語、デンマーク語、ノルウェー語、フィンランド語、トルコ語、韓国語、中国語 (簡体字・繁体字)、インドネシア語、マレー語、ベトナム語、タイ語、ヒンディー語、アラビア語、ヘブライ語の 25 言語です。どの文字の工程表も正しく表示されます。
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Final CTA -->
+  <section class="py-5">
+    <div class="container py-4">
+      <div class="card card-glass p-5 text-center border-0 position-relative overflow-hidden" style="background: linear-gradient(135deg, rgba(42, 92, 222,0.32) 0%, rgba(255, 200, 61,0.08) 100%);">
+        <div class="av-narrow mx-auto position-relative" style="z-index: 2;">
+          <div class="mx-auto mb-3" style="width: 90px; height: 90px;">
+            <img src="/assets/images/plantell-icon.webp" alt="PlanTell Icon" class="w-100 h-100 object-fit-contain" loading="lazy" decoding="async" width="256" height="256">
+          </div>
+          <h2 class="display-6 fw-bold text-white mb-3">MPP ファイルを開く。 すべての機能が無料。</h2>
+          <p class="text-secondary fs-5 mb-4">.mpp や XER ファイルを数秒で開き、工程管理者が見慣れた形で確認し、印刷・共有できます。無料、オフライン、プライベート。</p>
+          <div class="d-flex justify-content-center">
+            <a href="https://apps.microsoft.com/detail/9NMB4ND1JF0J?ocid=dhinovatech_plantell&amp;cid=FromDhinoWebsite" target="_blank" rel="noopener" class="btn btn-store btn-store-ms shadow-lg">
+              <i class="bi bi-microsoft" aria-hidden="true"></i>
+              <span class="btn-store-copy">
+                <span class="btn-store-pre">入手先</span>
+                <span class="btn-store-name">Microsoft Store</span>
+              </span>
+            </a>
+          </div>
+          <p class="av-price mt-3 mb-0 justify-content-center"><a class="av-price-tag" href="#pricing"><i class="bi bi-gift-fill me-1" aria-hidden="true"></i>すべての機能が無料</a><span>すべてのビュー、印刷、出力 · 期間の制限なし</span></p>
+          <p class="small mt-4 mb-0"><a href="/plantell/privacy.html"><i class="bi bi-shield-check me-1" aria-hidden="true"></i>PlanTell プライバシー ポリシー</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+  <footer class="footer-dhin">
+    <div class="container">
+      <div class="row gy-4 mb-5">
+        <div class="col-lg-4">
+          <a class="d-flex align-items-center gap-2 mb-3" href="/">
+            <img src="/assets/images/LogoWithText.webp" alt="Dhinovatech Logo" class="brand-logo-with-text-img" loading="lazy" decoding="async" width="512" height="82">
+          </a>
+          <p class="text-secondary small pe-lg-4">
+            Dhinovatech is an independent app studio making privacy-first mobile &amp; desktop apps, available on Google Play and Microsoft Store.
+          </p>
+        </div>
+        <div class="col-lg-2 col-6">
+          <h4 class="h6 text-white fw-bold mb-3">Studio</h4>
+          <ul class="list-unstyled small d-flex flex-column gap-2 mb-0">
+            <li><a href="/" class="footer-link">Home</a></li>
+            <li><a href="/about.html" class="footer-link">About Us</a></li>
+            <li><a href="/contact.html" class="footer-link">Contact Us</a></li>
+            <li><a href="/privacy.html" class="footer-link">Privacy Policy</a></li>
+            <li><a href="/terms.html" class="footer-link">Terms of Service</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-3 col-6">
+          <h4 class="h6 text-white fw-bold mb-3">Our Applications</h4>
+          <ul class="list-unstyled small d-flex flex-column gap-2 mb-0">
+            <li><a href="/smart-photos/" class="footer-link">Smart Photos</a></li>
+            <li><a href="/KeepOne/" class="footer-link">KeepOne Duplicate Finder</a></li>
+            <li><a href="/steptell/" class="footer-link">Steptell Steps Recorder</a></li>
+            <li><a href="/Sortwise/" class="footer-link">Sortwise File Organizer</a></li>
+            <li><a href="/pubmaker/" class="footer-link">PubMaker Pub File Editor</a></li>
+            <li><a href="/plantell/" class="footer-link text-primary fw-semibold">PlanTell MPP Viewer</a></li>
+            <li><a href="/blockzen/" class="footer-link">Blockzen Block Puzzle</a></li>
+            <li><a href="/nudge/" class="footer-link">Nudge Offline Journal &amp; AI</a></li>
+            <li><a href="/stow/" class="footer-link">Stow Photo &amp; File Organizer</a></li>
+            <li><a href="/glowcompare/" class="footer-link">GlowCompare</a></li>
+            <li><a href="/glowcompare-windows/" class="footer-link">GlowCompare for Windows</a></li>
+            <li><a href="/milk-monthly-expense-calendar/" class="footer-link">Milk Calendar</a></li>
+            <li><a href="/slouch-guard/" class="footer-link">Slouch Guard AI</a></li>
+            <li><a href="/notelock/" class="footer-link">Notelock</a></li>
+            <li><a href="/mortgage-loan-emi-pro/" class="footer-link">Mortgage EMI Pro</a></li>
+            <li><a href="/aes-vault/" class="footer-link">AES Vault</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-3">
+          <h4 class="h6 text-white fw-bold mb-3">Support &amp; Legal</h4>
+          <p class="small text-secondary mb-2"><i class="bi bi-envelope-fill me-2 text-primary" aria-hidden="true"></i>support@dhinovatech.com</p>
+          <p class="small text-secondary mb-2"><i class="bi bi-globe me-2 text-primary" aria-hidden="true"></i>www.dhinovatech.com</p>
+          <p class="small mb-0"><a href="/plantell/privacy.html" class="footer-link"><i class="bi bi-shield-check me-2 text-primary" aria-hidden="true"></i>PlanTell Privacy Policy</a></p>
+        </div>
+      </div>
+      <div class="pt-4 border-top border-secondary text-center text-secondary small">
+        <p class="mb-0">&copy; 2026 Dhinovatech. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap 5.3 JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+  <script src="/assets/js/nav.js"></script>
+
+  <!-- BEGIN generated UX block -->
+<div class="install-bar" role="complementary" aria-label="PlanTell">
+  <img src="/assets/images/plantell-icon.png" alt="" width="42" height="42" loading="lazy" decoding="async">
+  <div class="install-bar-text">
+    <div class="install-bar-title">PlanTell</div>
+    <div class="install-bar-sub"><i class="bi bi-microsoft" aria-hidden="true"></i> Microsoft Store</div>
+  </div>
+  <a href="https://apps.microsoft.com/detail/9NMB4ND1JF0J?ocid=dhinovatech_plantell&amp;cid=FromDhinoWebsite" target="_blank" rel="noopener"
+     class="btn btn-dhin-primary btn-sm rounded-pill px-3">インストール</a>
+</div>
+<button type="button" class="to-top" aria-label="トップへ戻る" title="トップへ戻る">
+  <i class="bi bi-arrow-up" aria-hidden="true"></i>
+</button>
+<script src="/assets/js/ux.js"></script>
+<!-- END generated UX block -->
+<!-- BEGIN generated consent banner -->
+<div class="consent-bar" id="consentBar" role="region" aria-label="Cookie の同意" hidden>
+  <p class="consent-bar-text">Google Analytics はこのサイトの利用状況を、Google と Microsoft の広告タグは広告の効果を測定します。どちらもそのために Cookie を使うことがあります（拒否すると停止します）。広告プロファイルの作成には使いません。 <a href="/privacy.html" class="consent-bar-link">プライバシーポリシー</a></p>
+  <div class="consent-bar-actions">
+    <button type="button" class="consent-btn consent-btn-ghost" data-consent="deny">拒否する</button>
+    <button type="button" class="consent-btn consent-btn-solid" data-consent="allow">同意する</button>
+  </div>
+</div>
+<script src="/assets/js/consent.js"></script>
+<!-- END generated consent banner -->
+</body>
+</html>

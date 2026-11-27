@@ -81,6 +81,10 @@ SPEC = {
     # PubMaker's unplated icon, copied from the app package by
     # tools/build-pubmaker-shots.py; largest render is the 90px final CTA.
     "pubmaker-icon.png":                  dict(max_dim=256,  webp=True,  q=90, keep=True),
+    # PlanTell's and Blockzen's icons, copied from the app repos by
+    # tools/build-plantell-shots.py and tools/build-blockzen-shots.py.
+    "plantell-icon.png":                  dict(max_dim=256,  webp=True,  q=90, keep=True),
+    "blockzen-icon.png":                  dict(max_dim=256,  webp=True,  q=90, keep=True),
 
     # hero / preview art. og:image wants >=1200px on the long edge, so the
     # JPEG fallback is not downscaled below that.
@@ -111,6 +115,9 @@ SPEC = {
     "pubmaker-og.png":                    dict(max_dim=1200, webp=False),
     # Drawn by tools/build-aes-vault-shots.py, for the same reason.
     "aes-vault-og.png":                   dict(max_dim=1200, webp=False),
+    # Drawn by tools/build-plantell-shots.py and tools/build-blockzen-shots.py.
+    "plantell-og.png":                    dict(max_dim=1200, webp=False),
+    "blockzen-og.png":                    dict(max_dim=1200, webp=False),
 
     # store screenshots render at roughly 300 CSS px wide
     "glowcompare-screenshot-1.png":       dict(max_dim=592,  webp=True,  q=86, keep=False),

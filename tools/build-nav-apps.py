@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Put Smart Photos, KeepOne, Steptell, Sortwise, PubMaker, AES Vault and Mortgage EMI Pro, each with its
+Put Smart Photos, KeepOne, Steptell, Sortwise, PubMaker, AES Vault, PlanTell, Blockzen and Mortgage EMI Pro, each with its
 language submenu, at the top of the "Our Apps" menu on every page.
 
 The navbar is written separately by each generator and by hand on the older
@@ -21,6 +21,9 @@ its /pubmaker/ tree writes its own entry (the hand-written
 /pubmaker/privacy.html has none). AES Vault follows PubMaker, from
 tools/build-aes-vault.py, and replaces the plain link the older navbars and
 other generators' templates carry; its /aes-vault/ tree writes its own entry.
+PlanTell and Blockzen follow AES Vault, from tools/build-plantell.py and
+tools/build-blockzen.py; their trees write their own entries (the
+hand-written privacy pages have no "Our Apps" menu).
 Mortgage EMI Pro comes last, from
 tools/build-mortgage.py, and replaces
 the plain link the older navbars carry; its tree writes its own entry too.
@@ -59,6 +62,8 @@ SW = _module("build_sortwise", "build-sortwise.py")
 MO = _module("build_mortgage", "build-mortgage.py")
 PM = _module("build_pubmaker", "build-pubmaker.py")
 AV = _module("build_aes_vault", "build-aes-vault.py")
+PT = _module("build_plantell", "build-plantell.py")
+BZ = _module("build_blockzen", "build-blockzen.py")
 
 BEGIN = "<!-- BEGIN Smart Photos menu -->"
 END = "<!-- END Smart Photos menu -->"
@@ -72,6 +77,10 @@ PM_BEGIN = "<!-- BEGIN PubMaker menu -->"
 PM_END = "<!-- END PubMaker menu -->"
 AV_BEGIN = "<!-- BEGIN AES Vault menu -->"
 AV_END = "<!-- END AES Vault menu -->"
+PT_BEGIN = "<!-- BEGIN PlanTell menu -->"
+PT_END = "<!-- END PlanTell menu -->"
+BZ_BEGIN = "<!-- BEGIN Blockzen menu -->"
+BZ_END = "<!-- END Blockzen menu -->"
 MO_BEGIN = "<!-- BEGIN Mortgage menu -->"
 MO_END = "<!-- END Mortgage menu -->"
 
@@ -82,6 +91,8 @@ ST_BLOCK = re.compile(r'\n?[ \t]*' + re.escape(ST_BEGIN) + r'.*?' + re.escape(ST
 SW_BLOCK = re.compile(r'\n?[ \t]*' + re.escape(SW_BEGIN) + r'.*?' + re.escape(SW_END), re.S)
 PM_BLOCK = re.compile(r'\n?[ \t]*' + re.escape(PM_BEGIN) + r'.*?' + re.escape(PM_END), re.S)
 AV_BLOCK = re.compile(r'\n?[ \t]*' + re.escape(AV_BEGIN) + r'.*?' + re.escape(AV_END), re.S)
+PT_BLOCK = re.compile(r'\n?[ \t]*' + re.escape(PT_BEGIN) + r'.*?' + re.escape(PT_END), re.S)
+BZ_BLOCK = re.compile(r'\n?[ \t]*' + re.escape(BZ_BEGIN) + r'.*?' + re.escape(BZ_END), re.S)
 MO_BLOCK = re.compile(r'\n?[ \t]*' + re.escape(MO_BEGIN) + r'.*?' + re.escape(MO_END), re.S)
 # The plain one-line entry earlier versions of this script inserted.
 LEGACY = re.compile(r'\n?[ \t]*<li><a class="dropdown-item py-2" href="/smart-photos/">.*?</a></li>')
@@ -217,6 +228,38 @@ def aes_vault_entry():
               %s""" % (AV_BEGIN, len(langs), len(langs), items, AV_END)
 
 
+def _tree_entry(mod, begin, end, href, icon, alt, label, colour):
+    langs = mod.built_langs()
+    items = "\n".join(
+        '                  <li><a class="dropdown-item py-1 small" href="%s">'
+        '<i class="bi bi-globe text-%s me-2" aria-hidden="true"></i>%s</a></li>'
+        % (mod.url_for(code), colour, html.escape(label_))
+        for code, label_, _d, _hl, _og in langs)
+    return """
+              %s
+              <li class="dropdown-submenu position-relative">
+                <a class="dropdown-item py-2 d-flex align-items-center justify-content-between" href="%s">
+                  <span><img src="%s" alt="%s" style="width: 20px; height: 20px; border-radius: 5px; object-fit: contain;" class="me-2" decoding="async" width="256" height="256">%s</span>
+                  <span class="badge bg-%s-subtle text-%s border border-%s-subtle rounded-pill ms-2 extra-small submenu-toggle-btn" role="button" title="View %d Languages">%d Languages <i class="bi bi-chevron-down ms-1" aria-hidden="true"></i></span>
+                </a>
+                <ul class="dropdown-menu dropdown-menu-dark border-secondary shadow-lg scrollable-menu" style="max-height: 360px; overflow-y: auto;">
+%s
+                </ul>
+              </li>
+              %s""" % (begin, href, icon, alt, label, colour, colour, colour,
+                       len(langs), len(langs), items, end)
+
+
+def plantell_entry():
+    return _tree_entry(PT, PT_BEGIN, PT_END, "/plantell/", "/assets/images/plantell-icon.webp",
+                       "PlanTell Icon", "PlanTell MPP Viewer", "primary")
+
+
+def blockzen_entry():
+    return _tree_entry(BZ, BZ_BEGIN, BZ_END, "/blockzen/", "/assets/images/blockzen-icon.webp",
+                       "Blockzen Icon", "Blockzen Block Puzzle", "info")
+
+
 def mortgage_entry():
     langs = MO.built_langs()
     items = "\n".join(
@@ -250,6 +293,7 @@ def main():
     sp_entry, ko_entry, st_entry = entry(), keepone_entry(), steptell_entry()
     mo_entry, sw_entry, pm_entry = mortgage_entry(), sortwise_entry(), pubmaker_entry()
     av_entry = aes_vault_entry()
+    pt_entry, bz_entry = plantell_entry(), blockzen_entry()
     changed = 0
     for path in html_files():
         top = os.path.relpath(path, ROOT).replace(os.sep, "/").split("/")[0]
@@ -265,6 +309,8 @@ def main():
         rest = SW_BLOCK.sub("", rest, count=1)
         rest = PM_BLOCK.sub("", rest, count=1)
         rest = AV_BLOCK.sub("", rest, count=1)
+        rest = PT_BLOCK.sub("", rest, count=1)
+        rest = BZ_BLOCK.sub("", rest, count=1)
         rest = MO_BLOCK.sub("", rest, count=1)
         rest = LEGACY.sub("", rest, count=1)
         rest = MO_PLAIN.sub("", rest, count=1)
@@ -277,6 +323,8 @@ def main():
                      ("" if top == "Sortwise" else sw_entry) +
                      ("" if top == "pubmaker" else pm_entry) +
                      ("" if top == "aes-vault" else av_entry) +
+                     ("" if top == "plantell" else pt_entry) +
+                     ("" if top == "blockzen" else bz_entry) +
                      ("" if top == "mortgage-loan-emi-pro" else mo_entry))
         out = head + new_entry + rest
         if out != doc:
@@ -292,7 +340,7 @@ def main():
                         raise
                     time.sleep(0.3)
             changed += 1
-    print("Smart Photos, KeepOne, Steptell, Sortwise, PubMaker, AES Vault and Mortgage menus written on %d pages" % changed)
+    print("Smart Photos, KeepOne, Steptell, Sortwise, PubMaker, AES Vault, PlanTell, Blockzen and Mortgage menus written on %d pages" % changed)
     return 0
 
 

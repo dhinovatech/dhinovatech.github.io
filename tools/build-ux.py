@@ -61,6 +61,10 @@ APPS = {
     store="https://apps.microsoft.com/detail/9NXH5KK1JGTW", kind='ms'),
  'aes-vault': dict(name="AES Vault", icon="/assets/images/aes-vault-icon.png",
     store="https://apps.microsoft.com/detail/9N8XWF00VRNJ", kind='ms'),
+ 'plantell': dict(name="PlanTell", icon="/assets/images/plantell-icon.png",
+    store="https://apps.microsoft.com/detail/9NMB4ND1JF0J", kind='ms'),
+ 'blockzen': dict(name="Blockzen", icon="/assets/images/blockzen-icon.png",
+    store="https://apps.microsoft.com/detail/9MVDR0KHMM89", kind='ms'),
 }
 
 # UI microcopy. Keys: skip link, back-to-top label, install button.
@@ -86,6 +90,7 @@ UI = {
  'id':  ("Lompat ke konten utama", "Kembali ke atas", "Pasang"),
  'jv':  ("Langsung menyang isi utama", "Bali menyang ndhuwur", "Pasang"),
  'tl':  ("Lumaktaw sa pangunahing nilalaman", "Bumalik sa itaas", "I-install"),
+ 'fil': ("Lumaktaw sa pangunahing nilalaman", "Bumalik sa itaas", "I-install"),
  'hi':  ("मुख्य सामग्री पर जाएँ", "ऊपर जाएँ", "इंस्टॉल करें"),
  'bho': ("मुख्य सामग्री पर जाईं", "ऊपर जाईं", "इंस्टॉल करीं"),
  'mr':  ("मुख्य मजकुरावर जा", "वर जा", "इंस्टॉल करा"),

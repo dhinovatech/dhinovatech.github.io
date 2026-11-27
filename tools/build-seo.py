@@ -136,6 +136,18 @@ APPS = {
     icon="/assets/images/aes-vault-icon.png",
     og="/assets/images/aes-vault-og.png", ogw=1200, ogh=630,
     ogalt="AES Vault - file encryption and folder lock for Windows", large=True),
+ 'plantell': dict(
+    name="PlanTell: MPP Viewer", os="Windows", cat="BusinessApplication",
+    store="https://apps.microsoft.com/detail/9NMB4ND1JF0J",
+    icon="/assets/images/plantell-icon.png",
+    og="/assets/images/plantell-og.png", ogw=1200, ogh=630,
+    ogalt="PlanTell - free MPP viewer for Windows", large=True),
+ 'blockzen': dict(
+    name="Blockzen: Classic 8x8 Block Puzzle", os="Windows", cat="GameApplication",
+    store="https://apps.microsoft.com/detail/9MVDR0KHMM89",
+    icon="/assets/images/blockzen-icon.png",
+    og="/assets/images/blockzen-og.png", ogw=1200, ogh=630,
+    ogalt="Blockzen - free block puzzle game for Windows, no ads", large=True),
 }
 
 # Every app the home page shows, for its ItemList. GlowCompare for Windows

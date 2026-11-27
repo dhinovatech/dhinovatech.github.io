@@ -33,6 +33,8 @@ APP_ORDER = [
     ("/steptell/",                        "Steptell Steps Recorder"),
     ("/Sortwise/",                        "Sortwise File Organizer"),
     ("/pubmaker/",                        "PubMaker Pub File Editor"),
+    ("/plantell/",                        "PlanTell MPP Viewer"),
+    ("/blockzen/",                        "Blockzen Block Puzzle"),
     ("/nudge/",                           "Nudge Offline Journal & AI"),
     ("/stow/",                            "Stow Photo & File Organizer"),
     ("/glowcompare/",                     "GlowCompare"),
