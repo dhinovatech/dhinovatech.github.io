@@ -65,6 +65,8 @@ APPS = {
     store="https://apps.microsoft.com/detail/9NMB4ND1JF0J", kind='ms'),
  'blockzen': dict(name="Blockzen", icon="/assets/images/blockzen-icon.png",
     store="https://apps.microsoft.com/detail/9MVDR0KHMM89", kind='ms'),
+ 'crownwise': dict(name="Crownwise", icon="/assets/images/crownwise-icon.png",
+    store="https://apps.microsoft.com/detail/9P8JFJRPF7WK", kind='ms'),
 }
 
 # UI microcopy. Keys: skip link, back-to-top label, install button.

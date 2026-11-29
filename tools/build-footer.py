@@ -35,6 +35,7 @@ APP_ORDER = [
     ("/pubmaker/",                        "PubMaker Pub File Editor"),
     ("/plantell/",                        "PlanTell MPP Viewer"),
     ("/blockzen/",                        "Blockzen Block Puzzle"),
+    ("/crownwise/",                       "Crownwise Queens Puzzle"),
     ("/nudge/",                           "Nudge Offline Journal & AI"),
     ("/stow/",                            "Stow Photo & File Organizer"),
     ("/glowcompare/",                     "GlowCompare"),

@@ -1,0 +1,1695 @@
+<!DOCTYPE html>
+<html lang="zh-Hans" dir="ltr" data-bs-theme="dark">
+<head>
+  <!-- BEGIN generated analytics + consent block -->
+  <!-- Google tag (gtag.js), gated by Consent Mode v2. -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-T0S5ZW1QGM"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+
+    /* Which version of the consent notice this page is showing.
+       assets/js/consent.js draws the banner again when a reader's stored
+       answer was given against an older one, and the block further down
+       refuses to read an older acceptance as consent to advertising. It is
+       declared here rather than in consent.js because the head block needs it
+       before consent.js has loaded, and one value beats two that can drift. */
+    window.DHIN_NOTICE = '2026-09-09b';
+
+    /* Two defaults. Order between them does not matter: Consent Mode applies
+       the most specific region match, and the call without a region key is the
+       catch-all for everyone the first one does not name.
+
+       Google resolves which one applies on its own side, from the request.
+       Nothing here reads, derives or stores a location, and the page itself
+       never learns where the reader is - which is why the banner below is
+       drawn for everyone rather than being hidden by region.
+
+       EEA/UK/CH: everything denied until the reader accepts. This runs before
+       gtag.js has loaded, so there is no window in which anything is granted
+       by default, and it holds even if the banner script never runs at all.
+       wait_for_update gives a returning reader's stored answer time to land
+       before the first hit is sent. */
+    gtag('consent', 'default', {
+      'ad_storage': 'denied',
+      'ad_user_data': 'denied',
+      'ad_personalization': 'denied',
+      'analytics_storage': 'denied',
+      'functionality_storage': 'granted',
+      'security_storage': 'granted',
+      'region': [
+        'AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR',
+        'DE', 'GR', 'HU', 'IE', 'IT', 'LV', 'LT', 'LU', 'MT', 'NL',
+        'PL', 'PT', 'RO', 'SK', 'SI', 'ES', 'SE', 'IS', 'LI', 'NO',
+        'GB', 'CH'
+      ],
+      'wait_for_update': 500
+    });
+    /* Everywhere else the notice is an opt-out rather than a gate, and that
+       now covers ad measurement as well as analytics. Section 2 of
+       /privacy.html says so in as many words.
+
+       ad_personalization stays denied in every region, accepted or not. It is
+       the one that builds remarketing audiences and personalises ads, and
+       none of the campaigns need it: what they need is to know whether a
+       click became a visit to a store listing, which is ad_storage and
+       ad_user_data. Denying the third costs nothing and is the difference
+       between measuring an ad and profiling a reader. */
+    gtag('consent', 'default', {
+      'ad_storage': 'granted',
+      'ad_user_data': 'granted',
+      'ad_personalization': 'denied',
+      'analytics_storage': 'granted',
+      'functionality_storage': 'granted',
+      'security_storage': 'granted'
+    });
+    /* A stored answer overrides the default in either direction. 'denied' has
+       to be re-applied and not just skipped: a reader outside the EEA who
+       declined would otherwise be granted again by the catch-all on their
+       next visit.
+
+       An acceptance only reaches advertising if it was given against the
+       notice currently on the page. Readers who accepted the previous one
+       agreed to analytics at a time when the notice promised no advertising
+       cookie was set; treating that as agreement to advertising would be
+       helping ourselves to consent that was never given. They keep analytics
+       and are asked again. A refusal carries in full either way - nobody who
+       declined meant "except for ads". */
+    (function () {
+      try {
+        var answered = localStorage.getItem('dhin-consent');
+        if (answered !== 'granted' && answered !== 'denied') return;
+        var update = {'analytics_storage': answered};
+        if (answered === 'denied') {
+          update.ad_storage = 'denied';
+          update.ad_user_data = 'denied';
+        } else if (localStorage.getItem('dhin-consent-notice') === window.DHIN_NOTICE) {
+          update.ad_storage = 'granted';
+          update.ad_user_data = 'granted';
+        }
+        gtag('consent', 'update', update);
+      } catch (e) { /* storage blocked - the defaults above stand */ }
+    })();
+    gtag('js', new Date());
+    gtag('config', 'G-T0S5ZW1QGM');
+    gtag('config', 'AW-18122344867');
+  </script>
+  <!-- Microsoft Advertising UET. -->
+  <script>
+    /* UET reads window.uetq as it initialises, so the default is queued
+       before the tag is inserted, exactly as the gtag defaults above are
+       armed before gtag.js loads.
+
+       Denied here for everyone, in every region, which is stricter than the
+       Google side above - not by preference but because UET has no region
+       parameter. Google resolves the reader's region on its own side, so a
+       default can be scoped to the EEA; Microsoft's consent call takes
+       ad_storage and nothing else, and this site deliberately never works out
+       where anyone is. Denying by default everywhere and granting on
+       acceptance is the only version of that which is correct in the EEA, so
+       it is the version everyone gets.
+
+       Microsoft's own guidance is that the tag must load before the reader
+       answers, with the default denied, and be updated to granted once they
+       accept - which is what the block below does on a return visit and
+       consent.js does on the click itself. */
+    window.uetq = window.uetq || [];
+    window.uetq.push('consent', 'default', {'ad_storage': 'denied'});
+    (function () {
+      try {
+        if (localStorage.getItem('dhin-consent') === 'granted' &&
+            localStorage.getItem('dhin-consent-notice') === window.DHIN_NOTICE) {
+          window.uetq.push('consent', 'update', {'ad_storage': 'granted'});
+        }
+      } catch (e) { /* storage blocked - denied stands */ }
+    })();
+  </script>
+  <script>(function(w, d, t, u, o) {w[u] = w[u] || [], o.ts = (new Date).getTime();var n = d.createElement(t);n.src = "https://bat.bing.net/bat.js?ti=" + o.ti + ("uetq" != u ? "&q=" + u : ""),n.async = 1, n.onload = n.onreadystatechange = function() {var s = this.readyState;s && "loaded" !== s && "complete" !== s ||(o.q = w[u], w[u] = new UET(o), w[u].push("pageLoad"),n.onload = n.onreadystatechange = null)};var i = d.getElementsByTagName(t)[0];i.parentNode.insertBefore(n, i);})(window, document, "script", "uetq", {ti:"97267869",enableAutoSpaTracking: true});</script>
+  <!-- END generated analytics + consent block -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Crownwise：免费 Windows 皇后谜题游戏 – 每日逻辑益智游戏，无广告</title>
+  <meta name="description" content="适用于 Windows 11 和 10 的皇冠版皇后谜题（Queens Puzzle）：每行、每列、每个彩色区域各放一顶皇冠。每天一道新的每日谜题、无限谜题，以及会讲解原因的提示。免费，无广告。">
+
+  <!-- Bootstrap 5.3 CDN & Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="/assets/css/custom.css">
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="apple-touch-icon" href="/favicon.png">
+
+  <style>
+    :root {
+      --dhin-accent-blue: #ffc83d;
+      --dhin-border-glow: rgba(255, 200, 61, 0.32);
+      --dhin-shadow-glow: 0 0 25px rgba(255, 200, 61, 0.16);
+      --dhin-gradient-primary: linear-gradient(135deg, #ffc83d 0%, #6a35e0 100%);
+      --av-gold: #ffc83d;
+      --av-sky: #7fe3cf;
+      --av-ink: #14142a;
+    }
+    :root, [data-bs-theme="dark"] {
+      --bs-primary-rgb: 255, 200, 61;
+      --bs-primary-bg-subtle: rgba(255, 200, 61, 0.12);
+      --bs-primary-border-subtle: rgba(255, 200, 61, 0.32);
+      --bs-primary-text-emphasis: #ffe08f;
+    }
+    .text-gradient {
+      background: linear-gradient(135deg, #fff1c4 0%, #ffc83d 55%, #7fe3cf 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .btn-dhin-primary { box-shadow: 0 4px 15px rgba(255, 200, 61, 0.24); }
+    .btn-dhin-primary:hover { box-shadow: 0 8px 25px rgba(255, 200, 61, 0.38); }
+    .btn-dhin-outline:hover { background: rgba(255, 200, 61, 0.1); }
+    .hero-section {
+      padding: 56px 0 64px;
+      background: radial-gradient(circle at 22% 18%, rgba(106, 53, 224, 0.42) 0%, rgba(8, 12, 20, 0) 62%);
+    }
+    @media (max-width: 991.98px) { .hero-section { padding: 32px 0 48px; } }
+    .hero-title { overflow-wrap: anywhere; }
+
+    .glow-aura-blue { box-shadow: 0 0 45px rgba(106, 53, 224, 0.5); }
+    .av-icon-box {
+      width: 52px; height: 52px; border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem; flex-shrink: 0;
+      background: linear-gradient(135deg, rgba(255, 200, 61,0.16), rgba(106, 53, 224,0.18));
+      color: var(--av-gold); border: 1px solid rgba(255, 200, 61,0.3);
+    }
+    .av-icon-box-sm { width: 38px; height: 38px; font-size: 1.1rem; border-radius: 10px; }
+    .av-badge-row { display: flex; flex-wrap: wrap; gap: .5rem; }
+    .av-step {
+      width: 42px; height: 42px; border-radius: 50%; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 1.1rem;
+      background: rgba(255, 200, 61,0.16); color: var(--av-gold);
+      border: 1px solid rgba(255, 200, 61,0.4);
+    }
+
+    .av-hero-icon { width: 60px; height: 60px; flex-shrink: 0; }
+    .av-hero-icon img { width: 100%; height: 100%; object-fit: contain; display: block; }
+    .av-hero-kind { font-weight: 600; color: #e2e8f0; font-size: .95rem; line-height: 1.3; }
+    .av-hero-tagline {
+      font-size: clamp(1.15rem, 1rem + 0.8vw, 1.6rem); font-weight: 500;
+      line-height: 1.35; letter-spacing: 0; color: #ffe08f; margin-top: .6rem;
+    }
+    .av-cta-strip .av-price { margin: 0; }
+    .av-price {
+      display: flex; align-items: center; gap: .5rem; flex-wrap: wrap;
+      font-size: .92rem; color: #cbd5e1;
+    }
+    .av-price-tag {
+      background: var(--av-gold); color: var(--av-ink);
+      border-radius: 20px; padding: 3px 14px; font-size: .95rem; font-weight: 800;
+      white-space: nowrap; text-decoration: none;
+      box-shadow: 0 0 18px rgba(255, 200, 61, .3);
+    }
+    .av-price-tag:hover { color: var(--av-ink); background: #ffd978; }
+    .av-window {
+      border-radius: 14px; overflow: hidden; background: #6a35e0;
+      border: 1px solid rgba(255,255,255,.12);
+      box-shadow: 0 30px 70px -25px rgba(0,0,0,.9);
+    }
+    .av-window img { display: block; width: 100%; height: auto; }
+
+    .av-narrow { max-width: 760px; }
+    .av-level-size { font-size: 1.35rem; font-weight: 800; color: var(--av-gold); line-height: 1.2; }
+    [dir="rtl"] .av-level-size { text-align: right; }
+
+    .av-glance-def { font-size: 1.1rem; color: #e2e8f0; line-height: 1.6; }
+    .av-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0; margin: 0; }
+    .av-fact { padding: 1rem 1.1rem; border-top: 1px solid rgba(255,255,255,.08); }
+    .av-fact dt { font-size: .75rem; text-transform: uppercase; letter-spacing: .06em; color: var(--av-gold); font-weight: 700; margin-bottom: .3rem; }
+    .av-fact dd { margin: 0; font-size: .92rem; color: #cbd5e1; }
+
+    .av-notice { background: rgba(127, 227, 207, .07); border: 1px solid rgba(127, 227, 207, .3) !important; }
+    .av-notice-head { color: var(--av-sky); }
+    .av-warn { background: rgba(255, 200, 61, .07); border: 1px solid rgba(255, 200, 61, .32) !important; }
+
+    .av-shot { overflow: hidden; margin: 0; }
+    .av-shot img { display: block; width: 100%; height: auto; border-bottom: 1px solid rgba(255,255,255,.07); }
+    .av-shot figcaption { padding: 1rem 1.1rem 1.1rem; }
+    .av-shot-kicker { font-size: .72rem; letter-spacing: .08em; font-weight: 700; color: var(--av-gold); text-transform: uppercase; }
+    .av-shot-title { font-size: 1.02rem; font-weight: 700; color: #fff; margin: .25rem 0 .6rem; }
+    .av-shot ul { margin: 0; padding: 0; list-style: none; }
+    .av-shot li { font-size: .86rem; color: #cbd5e1; display: flex; gap: .5rem; margin-bottom: .25rem; }
+    .av-shot li i { color: var(--av-gold); flex-shrink: 0; }
+
+    .invariant-card { border-left: 3px solid var(--av-gold) !important; transition: transform .2s ease, box-shadow .2s ease; }
+    [dir="rtl"] .invariant-card { border-left: 0 !important; border-right: 3px solid var(--av-gold) !important; }
+    .invariant-card:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(255, 200, 61, 0.1); }
+    .pillar-card { transition: transform .2s ease, border-color .2s ease; }
+    .pillar-card:hover { transform: translateY(-3px); border-color: rgba(255, 200, 61, 0.4) !important; }
+    .av-check-list li { display: flex; gap: .6rem; margin-bottom: .6rem; font-size: .9rem; color: #cbd5e1; }
+    .av-check-list li i { color: var(--av-gold); flex-shrink: 0; margin-top: .1rem; }
+    .av-detail-head { font-size: .78rem; letter-spacing: .07em; font-weight: 700; color: var(--av-sky); text-transform: uppercase; }
+
+    .peer-table { font-size: .9rem; border-collapse: separate; border-spacing: 0; }
+    .peer-table th, .peer-table td { padding: .8rem .85rem; border-bottom: 1px solid rgba(255,255,255,.07); vertical-align: top; min-width: 150px; }
+    .peer-table thead th { background: rgba(17, 24, 39, .95); color: #94a3b8; font-weight: 600; }
+    .peer-table th.av-col, .peer-table td.av-col { background: rgba(255, 200, 61, .07); border-left: 1px solid rgba(255, 200, 61,.25); border-right: 1px solid rgba(255, 200, 61,.25); }
+    .peer-table thead th.av-col { color: var(--av-gold); border-top: 2px solid var(--av-gold); }
+    .peer-table tbody th { min-width: 170px; font-weight: 600; }
+    .peer-cell { display: flex; gap: .45rem; align-items: flex-start; }
+    .peer-cell i { flex-shrink: 0; margin-top: .15rem; }
+    .peer-y { color: #34d399; }
+    .peer-p { color: var(--av-gold); }
+    .peer-n { color: #f87171; }
+
+    .av-plan { display: flex; flex-direction: column; border: 1px solid rgba(255,255,255,.1) !important; }
+    .av-plan-main { border: 2px solid var(--av-gold) !important; box-shadow: 0 0 40px rgba(255, 200, 61, .14); }
+    .av-plan-price { font-size: 2.6rem; font-weight: 800; line-height: 1.1; color: var(--av-gold); }
+    .av-plan-price-sm { font-size: 1.15rem; font-weight: 600; color: #e2e8f0; line-height: 1.4; min-height: 2.6rem; display: flex; align-items: center; }
+    .av-quota {
+      display: flex; align-items: center; gap: .9rem;
+      padding: .9rem 1.1rem; border-radius: 14px;
+      background: rgba(255, 200, 61, .1); border: 1px solid rgba(255, 200, 61, .38);
+    }
+    .av-quota-num { font-size: 2.2rem; font-weight: 800; line-height: 1; color: var(--av-gold); flex-shrink: 0; }
+    .av-quota-label { font-weight: 700; color: #fff; line-height: 1.3; }
+    .av-quota-full { background: rgba(127, 227, 207, .1); border-color: rgba(127, 227, 207, .38); }
+    .av-quota-full .av-quota-num { color: var(--av-sky); }
+
+    .accordion-button:not(.collapsed) { background: rgba(255, 200, 61, 0.08); color: var(--av-gold); box-shadow: none; }
+    .accordion-button:focus { box-shadow: 0 0 0 0.2rem rgba(255, 200, 61, 0.25); }
+    .accordion-button::after { filter: invert(1) grayscale(100%) brightness(200%); }
+    [dir="rtl"] .accordion-button::after { margin-left: 0; margin-right: auto; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .invariant-card, .pillar-card { transition: none; }
+    }
+  </style>
+
+  <!-- BEGIN SEO block (canonical/hreflang/social/schema) -->
+  <link rel="canonical" href="https://www.dhinovatech.com/crownwise/zh/">
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+  <link rel="alternate" hreflang="x-default" href="https://www.dhinovatech.com/crownwise/">
+  <link rel="alternate" hreflang="en" href="https://www.dhinovatech.com/crownwise/">
+  <link rel="alternate" hreflang="de" href="https://www.dhinovatech.com/crownwise/de/">
+  <link rel="alternate" hreflang="fr" href="https://www.dhinovatech.com/crownwise/fr/">
+  <link rel="alternate" hreflang="es" href="https://www.dhinovatech.com/crownwise/es/">
+  <link rel="alternate" hreflang="it" href="https://www.dhinovatech.com/crownwise/it/">
+  <link rel="alternate" hreflang="pt-BR" href="https://www.dhinovatech.com/crownwise/pt/">
+  <link rel="alternate" hreflang="nl" href="https://www.dhinovatech.com/crownwise/nl/">
+  <link rel="alternate" hreflang="pl" href="https://www.dhinovatech.com/crownwise/pl/">
+  <link rel="alternate" hreflang="cs" href="https://www.dhinovatech.com/crownwise/cs/">
+  <link rel="alternate" hreflang="ro" href="https://www.dhinovatech.com/crownwise/ro/">
+  <link rel="alternate" hreflang="sv" href="https://www.dhinovatech.com/crownwise/sv/">
+  <link rel="alternate" hreflang="uk" href="https://www.dhinovatech.com/crownwise/uk/">
+  <link rel="alternate" hreflang="tr" href="https://www.dhinovatech.com/crownwise/tr/">
+  <link rel="alternate" hreflang="ja" href="https://www.dhinovatech.com/crownwise/ja/">
+  <link rel="alternate" hreflang="ko" href="https://www.dhinovatech.com/crownwise/ko/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://www.dhinovatech.com/crownwise/zh/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://www.dhinovatech.com/crownwise/zh-tw/">
+  <link rel="alternate" hreflang="id" href="https://www.dhinovatech.com/crownwise/id/">
+  <link rel="alternate" hreflang="ms" href="https://www.dhinovatech.com/crownwise/ms/">
+  <link rel="alternate" hreflang="fil" href="https://www.dhinovatech.com/crownwise/fil/">
+  <link rel="alternate" hreflang="vi" href="https://www.dhinovatech.com/crownwise/vi/">
+  <link rel="alternate" hreflang="th" href="https://www.dhinovatech.com/crownwise/th/">
+  <link rel="alternate" hreflang="hi" href="https://www.dhinovatech.com/crownwise/hi/">
+  <link rel="alternate" hreflang="ar" href="https://www.dhinovatech.com/crownwise/ar/">
+  <link rel="alternate" hreflang="he" href="https://www.dhinovatech.com/crownwise/he/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Dhinovatech">
+  <meta property="og:title" content="Crownwise：免费 Windows 皇后谜题游戏 – 每日逻辑益智游戏，无广告">
+  <meta property="og:description" content="适用于 Windows 11 和 10 的皇冠版皇后谜题（Queens Puzzle）：每行、每列、每个彩色区域各放一顶皇冠。每天一道新的每日谜题、无限谜题，以及会讲解原因的提示。免费，无广告。">
+  <meta property="og:url" content="https://www.dhinovatech.com/crownwise/zh/">
+  <meta property="og:image" content="https://www.dhinovatech.com/assets/images/crownwise-og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Crownwise - queens puzzle and daily logic game for Windows: place one crown in every row, column and region. Free to play, no ads">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="de_DE">
+  <meta property="og:locale:alternate" content="fr_FR">
+  <meta property="og:locale:alternate" content="es_ES">
+  <meta property="og:locale:alternate" content="it_IT">
+  <meta property="og:locale:alternate" content="pt_BR">
+  <meta property="og:locale:alternate" content="nl_NL">
+  <meta property="og:locale:alternate" content="pl_PL">
+  <meta property="og:locale:alternate" content="cs_CZ">
+  <meta property="og:locale:alternate" content="ro_RO">
+  <meta property="og:locale:alternate" content="sv_SE">
+  <meta property="og:locale:alternate" content="uk_UA">
+  <meta property="og:locale:alternate" content="tr_TR">
+  <meta property="og:locale:alternate" content="ja_JP">
+  <meta property="og:locale:alternate" content="ko_KR">
+  <meta property="og:locale:alternate" content="zh_TW">
+  <meta property="og:locale:alternate" content="id_ID">
+  <meta property="og:locale:alternate" content="ms_MY">
+  <meta property="og:locale:alternate" content="fil_PH">
+  <meta property="og:locale:alternate" content="vi_VN">
+  <meta property="og:locale:alternate" content="th_TH">
+  <meta property="og:locale:alternate" content="hi_IN">
+  <meta property="og:locale:alternate" content="ar_AR">
+  <meta property="og:locale:alternate" content="he_IL">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Crownwise：免费 Windows 皇后谜题游戏 – 每日逻辑益智游戏，无广告">
+  <meta name="twitter:description" content="适用于 Windows 11 和 10 的皇冠版皇后谜题（Queens Puzzle）：每行、每列、每个彩色区域各放一顶皇冠。每天一道新的每日谜题、无限谜题，以及会讲解原因的提示。免费，无广告。">
+  <meta name="twitter:image" content="https://www.dhinovatech.com/assets/images/crownwise-og.png">
+  <meta name="twitter:image:alt" content="Crownwise - queens puzzle and daily logic game for Windows: place one crown in every row, column and region. Free to play, no ads">
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://www.dhinovatech.com/#organization","name":"Dhinovatech","url":"https://www.dhinovatech.com/"},{"@type":"SoftwareApplication","@id":"https://www.dhinovatech.com/crownwise/#software","name":"Crownwise","alternateName":"Crownwise: Queens Puzzle - 皇后谜题 · 逻辑益智游戏","operatingSystem":"Windows 10, Windows 11","applicationCategory":"GameApplication","applicationSubCategory":"Logic puzzle game (queens puzzle)","genre":"Puzzle","gamePlatform":"Windows","description":"适用于 Windows 11 和 10 的皇冠版皇后谜题（Queens Puzzle）：每行、每列、每个彩色区域各放一顶皇冠。每天一道新的每日谜题、无限谜题，以及会讲解原因的提示。免费，无广告。","abstract":"Crownwise 是一款用皇冠来玩的皇后逻辑谜题。在由彩色区域组成的棋盘上，让每一行、每一列和每个区域都恰好有一顶皇冠，并且任意两顶皇冠都不能相邻，斜角也不行。一分钟就能学会，却能玩上很久：每道谜题只有一个解，而且总能靠逻辑推出来。每天早上都有一道新的每日谜题等着你，想再来一局时，无限谜题随时奉上。","url":"https://www.dhinovatech.com/crownwise/zh/","inLanguage":["en","de","fr","es","it","pt-BR","nl","pl","cs","ro","sv","uk","tr","ja","ko","zh-Hans","zh-Hant","id","ms","fil","vi","th","hi","ar","he"],"image":"https://www.dhinovatech.com/assets/images/crownwise-icon.png","downloadUrl":"https://apps.microsoft.com/detail/9P8JFJRPF7WK","installUrl":"https://apps.microsoft.com/detail/9P8JFJRPF7WK","softwareVersion":"1","featureList":["用皇冠玩的皇后逻辑谜题：每行、每列、每个区域一顶，互不相邻","每天所有人同一道新的每日谜题，附奖牌和连胜","会指出、讲解并落子的提示（每天 3 次免费）","六节教程，教会每一种技巧","谜题代码：分享代码，好友玩同一道谜题","30 项成就、最佳时间和奖牌","简单和中等谜题无限畅玩","Crownwise 没有帐户、广告或遥测。你的进度保存在这台电脑上。","Pro: 无限困难和专家谜题，9×9 至 12×12","Pro: 双皇冠玩法","Pro: 无限提示","Pro: 所有往期每日谜题及奖牌","Pro: 全部 12 个主题","Pro: 完整统计面板和 CSV 导出"],"keywords":"queens game, 皇后, 逻辑游戏, 逻辑谜题, 益智游戏, 烧脑, crown puzzle","offers":{"@type":"Offer","price":"0","priceCurrency":"USD","description":"免费畅玩 · 无广告","availability":"https://schema.org/InStock","url":"https://apps.microsoft.com/detail/9P8JFJRPF7WK"},"screenshot":["https://www.dhinovatech.com/assets/images/crownwise/zh/crownwise-queens-puzzle-game.webp","https://www.dhinovatech.com/assets/images/crownwise/zh/queens-puzzle-how-to-play.webp","https://www.dhinovatech.com/assets/images/crownwise/zh/daily-queens-puzzle.webp","https://www.dhinovatech.com/assets/images/crownwise/zh/queens-puzzle-hints.webp","https://www.dhinovatech.com/assets/images/crownwise/zh/queens-puzzle-tutorial.webp","https://www.dhinovatech.com/assets/images/crownwise/zh/unlimited-queens-puzzles.webp","https://www.dhinovatech.com/assets/images/crownwise/zh/two-crowns-queens-puzzle.webp","https://www.dhinovatech.com/assets/images/crownwise/zh/queens-puzzle-themes.webp","https://www.dhinovatech.com/assets/images/crownwise/zh/queens-puzzle-stats-achievements.webp"],"publisher":{"@id":"https://www.dhinovatech.com/#organization"},"author":{"@id":"https://www.dhinovatech.com/#organization"}},{"@type":"WebPage","@id":"https://www.dhinovatech.com/crownwise/zh/#webpage","url":"https://www.dhinovatech.com/crownwise/zh/","name":"Crownwise：免费 Windows 皇后谜题游戏 – 每日逻辑益智游戏，无广告","description":"适用于 Windows 11 和 10 的皇冠版皇后谜题（Queens Puzzle）：每行、每列、每个彩色区域各放一顶皇冠。每天一道新的每日谜题、无限谜题，以及会讲解原因的提示。免费，无广告。","inLanguage":"zh-Hans","dateModified":"2026-11-29","about":{"@id":"https://www.dhinovatech.com/crownwise/#software"},"mainEntity":{"@id":"https://www.dhinovatech.com/crownwise/#software"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.dhinovatech.com/"},{"@type":"ListItem","position":2,"name":"Crownwise","item":"https://www.dhinovatech.com/crownwise/"},{"@type":"ListItem","position":3,"name":"Crownwise (zh)","item":"https://www.dhinovatech.com/crownwise/zh/"}]},{"@type":"HowTo","@id":"https://www.dhinovatech.com/crownwise/zh/#how-to","name":"四条规则，各放一顶皇冠。","inLanguage":"zh-Hans","step":[{"@type":"HowToStep","position":1,"text":"每一行恰好放一顶皇冠。"},{"@type":"HowToStep","position":2,"text":"每一列恰好放一顶皇冠。"},{"@type":"HowToStep","position":3,"text":"每个彩色区域恰好放一顶皇冠。"},{"@type":"HowToStep","position":4,"text":"任意两顶皇冠都不能相邻，斜角相碰也不行。"}]},{"@type":"FAQPage","@id":"https://www.dhinovatech.com/crownwise/zh/#faq","inLanguage":"zh-Hans","mainEntity":[{"@type":"Question","name":"什么是皇后谜题（Queens Puzzle）？","acceptedAnswer":{"@type":"Answer","text":"一种在被划分为彩色区域的方格棋盘上进行的逻辑谜题。你要在每一行、每一列和每个区域各放一个皇后（在 Crownwise 中是皇冠），任意两个都不能相邻，斜向也不行。它源自经典的八皇后问题，加入区域后每个棋盘都只有唯一解。"}},{"@type":"Question","name":"Crownwise 怎么玩？","acceptedAnswer":{"@type":"Answer","text":"点击或轻触格子一次放 X（这里没有皇冠），两次放皇冠，三次清空。拖过多个格子可一次标记多个 X。每行、每列、每个彩色区域都有一顶皇冠且互不相邻，谜题就解开了。"}},{"@type":"Question","name":"Crownwise 免费吗？","acceptedAnswer":{"@type":"Answer","text":"免费。每日谜题、5×5 到 8×8 的无限简单和中等谜题、每天 3 次提示、教程和 30 项成就都免费且无广告。Crownwise Pro 是可选的一次性购买，增加困难、专家和双皇冠谜题、无限提示、所有往期每日谜题、全部 12 个主题和完整统计。"}},{"@type":"Question","name":"Crownwise 有广告吗？","acceptedAnswer":{"@type":"Answer","text":"没有。Crownwise 的任何地方都没有广告，免费版和 Pro 都没有：谜题之间没有视频，没有横幅，也不用看广告换提示。"}},{"@type":"Question","name":"什么是每日谜题？","acceptedAnswer":{"@type":"Answer","text":"每天一道新谜题，所有人都一样。周一简单（6×6），周日最难（9×9）。快速解开可获得金、银或铜牌并延续连胜；每周错过一天可以被原谅。昨天的谜题可免费补玩，Pro 可玩所有往期谜题。"}},{"@type":"Question","name":"如何不靠猜测解开皇后谜题？","acceptedAnswer":{"@type":"Answer","text":"先从只剩一个空位的行、列或区域入手。每放一顶皇冠，就排除它所在的行、列、区域及周围 8 格。如果某个区域只能放进一行或一列，就排除该线上其余的格子。6 节教程会教你这些技巧，直到简短的“如果……会怎样”推理。"}},{"@type":"Question","name":"每道谜题都只有一个解吗？","acceptedAnswer":{"@type":"Answer","text":"是的。每道 Crownwise 谜题都经过验证，只有一个仅凭逻辑就能到达的解，而且每个难度都写明所需的技巧。你永远不需要猜。"}},{"@type":"Question","name":"可以离线玩吗？","acceptedAnswer":{"@type":"Answer","text":"可以。每日谜题内置在游戏中，所以包括每日谜题在内都能完全离线游玩。无需账号和登录；进度保存在你的电脑上。"}},{"@type":"Question","name":"提示怎么用？","acceptedAnswer":{"@type":"Answer","text":"提示先高亮该看的地方，再解释推理过程，然后替你放下这一步。在此之前，它会先指出放错的皇冠或 X。免费版每天 3 次提示，Pro 无限。撤销、重做和自动标 X 始终无限。"}},{"@type":"Question","name":"Crownwise Pro 包含什么？","acceptedAnswer":{"@type":"Answer","text":"9×9 到 12×12 的无限困难和专家谜题、双皇冠玩法、无限提示、含奖牌的所有往期每日谜题、全部 12 个主题，以及可导出 CSV 的完整统计面板。一次购买，无订阅。"}},{"@type":"Question","name":"能和朋友玩同一道谜题吗？","acceptedAnswer":{"@type":"Answer","text":"能。每道谜题都有一个短代码，例如 CW-8K3P-Q7。复制并发给朋友；朋友在 Crownwise 中输入后就会得到完全相同的谜题。每日谜题本来就是所有人都一样的。"}},{"@type":"Question","name":"Crownwise 支持哪些 Windows 版本？","acceptedAnswer":{"@type":"Answer","text":"Windows 11 和 Windows 10（1809 及以上版本），可用鼠标、触屏或键盘游玩。通过 Microsoft Store 安装，自动更新，支持 25 种语言。"}}]}]}
+  </script>
+  <!-- END SEO block -->
+  <!-- BEGIN resource hints -->
+  <link rel="preload" as="image" href="/assets/images/crownwise/zh/crownwise-queens-puzzle-game.webp" fetchpriority="high">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
+  <link rel="preconnect" href="https://www.googletagmanager.com">
+  <link rel="dns-prefetch" href="https://www.googletagmanager.com">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="theme-color" content="#080c14">
+  <meta name="color-scheme" content="dark light">
+  <!-- END resource hints -->
+</head>
+<body>
+<a class="skip-link" href="#main">跳到主要内容</a>
+<!-- Navigation Bar (independent Crownwise tree) -->
+  <nav class="navbar navbar-expand-lg navbar-dhin sticky-top py-3">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="/">
+        <img src="/assets/images/LogoWithText.webp" alt="Dhinovatech" class="brand-logo-with-text-img" decoding="async" width="512" height="82">
+      </a>
+      <button class="navbar-toggler border-0 text-white" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <i class="bi bi-list fs-2" aria-hidden="true"></i>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto align-items-lg-center">
+          <li class="nav-item">
+            <a class="nav-link nav-link-custom" href="/">Home</a>
+          </li>
+
+          <!-- Our Apps - Crownwise owns its own language tree; build-nav-apps.py
+               adds the other generated apps above it -->
+          <li class="nav-item dropdown">
+            <a class="nav-link nav-link-custom dropdown-toggle active" href="#" id="appsDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              Our Apps
+            </a>
+            <ul class="dropdown-menu dropdown-menu-dark border-secondary shadow-lg mt-2" aria-labelledby="appsDropdown">
+              <!-- BEGIN Smart Photos menu -->
+              <li class="dropdown-submenu position-relative">
+                <a class="dropdown-item py-2 d-flex align-items-center justify-content-between" href="/smart-photos/">
+                  <span><img src="/assets/images/smart-photos-icon.webp" alt="Smart Photos Icon" style="width: 20px; height: 20px; border-radius: 5px; object-fit: contain;" class="me-2" decoding="async" width="256" height="256">Smart Photos</span>
+                  <span class="badge bg-success-subtle text-success border border-success-subtle rounded-pill ms-2 extra-small submenu-toggle-btn" role="button" title="View 25 Languages">25 Languages <i class="bi bi-chevron-down ms-1" aria-hidden="true"></i></span>
+                </a>
+                <ul class="dropdown-menu dropdown-menu-dark border-secondary shadow-lg scrollable-menu" style="max-height: 360px; overflow-y: auto;">
+                  <li><a class="dropdown-item py-1 small" href="/smart-photos/"><i class="bi bi-globe text-success me-2" aria-hidden="true"></i>English</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/smart-photos/es/"><i class="bi bi-globe text-success me-2" aria-hidden="true"></i>Español (Spanish)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/smart-photos/fr/"><i class="bi bi-globe text-success me-2" aria-hidden="true"></i>Français (French)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/smart-photos/de/"><i class="bi bi-globe text-success me-2" aria-hidden="true"></i>Deutsch (German)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/smart-photos/it/"><i class="bi bi-globe text-success me-2" aria-hidden="true"></i>Italiano (Italian)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/smart-photos/pt/"><i class="bi bi-globe text-success me-2" aria-hidden="true"></i>Português (Portuguese)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/smart-photos/nl/"><i class="bi bi-globe text-success me-2" aria-hidden="true"></i>Nederlands (Dutch)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/smart-photos/pl/"><i class="bi bi-globe text-success me-2" aria-hidden="true"></i>Polski (Polish)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/smart-photos/cs/"><i class="bi bi-globe text-success me-2" aria-hidden="true"></i>Čeština (Czech)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/smart-photos/da/"><i class="bi bi-globe text-success me-2" aria-hidden="true"></i>Dansk (Danish)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/smart-photos/sv/"><i class="bi bi-globe text-success me-2" aria-hidden="true"></i>Svenska (Swedish)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/smart-photos/nb/"><i class="bi bi-globe text-success me-2" aria-hidden="true"></i>Norsk (Norwegian)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/smart-photos/fi/"><i class="bi bi-globe text-success me-2" aria-hidden="true"></i>Suomi (Finnish)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/smart-photos/tr/"><i class="bi bi-globe text-success me-2" aria-hidden="true"></i>Türkçe (Turkish)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/smart-photos/ja/"><i class="bi bi-globe text-success me-2" aria-hidden="true"></i>日本語 (Japanese)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/smart-photos/ko/"><i class="bi bi-globe text-success me-2" aria-hidden="true"></i>한국어 (Korean)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/smart-photos/zh/"><i class="bi bi-globe text-success me-2" aria-hidden="true"></i>简体中文 (Simplified Chinese)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/smart-photos/zh-tw/"><i class="bi bi-globe text-success me-2" aria-hidden="true"></i>繁體中文 (Traditional Chinese)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/smart-photos/th/"><i class="bi bi-globe text-success me-2" aria-hidden="true"></i>ไทย (Thai)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/smart-photos/vi/"><i class="bi bi-globe text-success me-2" aria-hidden="true"></i>Tiếng Việt (Vietnamese)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/smart-photos/id/"><i class="bi bi-globe text-success me-2" aria-hidden="true"></i>Bahasa Indonesia (Indonesian)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/smart-photos/hi/"><i class="bi bi-globe text-success me-2" aria-hidden="true"></i>हिन्दी (Hindi)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/smart-photos/ta/"><i class="bi bi-globe text-success me-2" aria-hidden="true"></i>தமிழ் (Tamil)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/smart-photos/ar/"><i class="bi bi-globe text-success me-2" aria-hidden="true"></i>العربية (Arabic)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/smart-photos/he/"><i class="bi bi-globe text-success me-2" aria-hidden="true"></i>עברית (Hebrew)</a></li>
+                </ul>
+              </li>
+              <!-- END Smart Photos menu -->
+              <!-- BEGIN KeepOne menu -->
+              <li class="dropdown-submenu position-relative">
+                <a class="dropdown-item py-2 d-flex align-items-center justify-content-between" href="/KeepOne/">
+                  <span><img src="/assets/images/keepone-icon.webp" alt="KeepOne Icon" style="width: 20px; height: 20px; border-radius: 5px; object-fit: cover;" class="me-2" decoding="async" width="256" height="256">KeepOne Duplicate Finder</span>
+                  <span class="badge bg-info-subtle text-info border border-info-subtle rounded-pill ms-2 extra-small submenu-toggle-btn" role="button" title="View 23 Languages">23 Languages <i class="bi bi-chevron-down ms-1" aria-hidden="true"></i></span>
+                </a>
+                <ul class="dropdown-menu dropdown-menu-dark border-secondary shadow-lg scrollable-menu" style="max-height: 360px; overflow-y: auto;">
+                  <li><a class="dropdown-item py-1 small" href="/KeepOne/"><i class="bi bi-globe text-info me-2" aria-hidden="true"></i>English</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/KeepOne/es/"><i class="bi bi-globe text-info me-2" aria-hidden="true"></i>Español (Spanish)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/KeepOne/fr/"><i class="bi bi-globe text-info me-2" aria-hidden="true"></i>Français (French)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/KeepOne/de/"><i class="bi bi-globe text-info me-2" aria-hidden="true"></i>Deutsch (German)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/KeepOne/it/"><i class="bi bi-globe text-info me-2" aria-hidden="true"></i>Italiano (Italian)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/KeepOne/pt/"><i class="bi bi-globe text-info me-2" aria-hidden="true"></i>Português (Portuguese)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/KeepOne/nl/"><i class="bi bi-globe text-info me-2" aria-hidden="true"></i>Nederlands (Dutch)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/KeepOne/pl/"><i class="bi bi-globe text-info me-2" aria-hidden="true"></i>Polski (Polish)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/KeepOne/cs/"><i class="bi bi-globe text-info me-2" aria-hidden="true"></i>Čeština (Czech)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/KeepOne/hu/"><i class="bi bi-globe text-info me-2" aria-hidden="true"></i>Magyar (Hungarian)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/KeepOne/da/"><i class="bi bi-globe text-info me-2" aria-hidden="true"></i>Dansk (Danish)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/KeepOne/sv/"><i class="bi bi-globe text-info me-2" aria-hidden="true"></i>Svenska (Swedish)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/KeepOne/nb/"><i class="bi bi-globe text-info me-2" aria-hidden="true"></i>Norsk (Norwegian)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/KeepOne/fi/"><i class="bi bi-globe text-info me-2" aria-hidden="true"></i>Suomi (Finnish)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/KeepOne/ru/"><i class="bi bi-globe text-info me-2" aria-hidden="true"></i>Русский (Russian)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/KeepOne/uk/"><i class="bi bi-globe text-info me-2" aria-hidden="true"></i>Українська (Ukrainian)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/KeepOne/tr/"><i class="bi bi-globe text-info me-2" aria-hidden="true"></i>Türkçe (Turkish)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/KeepOne/ja/"><i class="bi bi-globe text-info me-2" aria-hidden="true"></i>日本語 (Japanese)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/KeepOne/ko/"><i class="bi bi-globe text-info me-2" aria-hidden="true"></i>한국어 (Korean)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/KeepOne/zh/"><i class="bi bi-globe text-info me-2" aria-hidden="true"></i>简体中文 (Simplified Chinese)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/KeepOne/th/"><i class="bi bi-globe text-info me-2" aria-hidden="true"></i>ไทย (Thai)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/KeepOne/ar/"><i class="bi bi-globe text-info me-2" aria-hidden="true"></i>العربية (Arabic)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/KeepOne/he/"><i class="bi bi-globe text-info me-2" aria-hidden="true"></i>עברית (Hebrew)</a></li>
+                </ul>
+              </li>
+              <!-- END KeepOne menu -->
+              <!-- BEGIN Steptell menu -->
+              <li class="dropdown-submenu position-relative">
+                <a class="dropdown-item py-2 d-flex align-items-center justify-content-between" href="/steptell/">
+                  <span><img src="/assets/images/steptell-icon.webp" alt="Steptell Icon" style="width: 20px; height: 20px; border-radius: 5px; object-fit: contain;" class="me-2" decoding="async" width="256" height="256">Steptell Steps Recorder</span>
+                  <span class="badge bg-warning-subtle text-warning border border-warning-subtle rounded-pill ms-2 extra-small submenu-toggle-btn" role="button" title="View 25 Languages">25 Languages <i class="bi bi-chevron-down ms-1" aria-hidden="true"></i></span>
+                </a>
+                <ul class="dropdown-menu dropdown-menu-dark border-secondary shadow-lg scrollable-menu" style="max-height: 360px; overflow-y: auto;">
+                  <li><a class="dropdown-item py-1 small" href="/steptell/"><i class="bi bi-globe text-warning me-2" aria-hidden="true"></i>English</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/steptell/de/"><i class="bi bi-globe text-warning me-2" aria-hidden="true"></i>Deutsch (German)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/steptell/fr/"><i class="bi bi-globe text-warning me-2" aria-hidden="true"></i>Français (French)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/steptell/es/"><i class="bi bi-globe text-warning me-2" aria-hidden="true"></i>Español (Spanish)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/steptell/it/"><i class="bi bi-globe text-warning me-2" aria-hidden="true"></i>Italiano (Italian)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/steptell/pt/"><i class="bi bi-globe text-warning me-2" aria-hidden="true"></i>Português (Brasil)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/steptell/nl/"><i class="bi bi-globe text-warning me-2" aria-hidden="true"></i>Nederlands (Dutch)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/steptell/pl/"><i class="bi bi-globe text-warning me-2" aria-hidden="true"></i>Polski (Polish)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/steptell/cs/"><i class="bi bi-globe text-warning me-2" aria-hidden="true"></i>Čeština (Czech)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/steptell/ro/"><i class="bi bi-globe text-warning me-2" aria-hidden="true"></i>Română (Romanian)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/steptell/da/"><i class="bi bi-globe text-warning me-2" aria-hidden="true"></i>Dansk (Danish)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/steptell/sv/"><i class="bi bi-globe text-warning me-2" aria-hidden="true"></i>Svenska (Swedish)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/steptell/nb/"><i class="bi bi-globe text-warning me-2" aria-hidden="true"></i>Norsk (Norwegian)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/steptell/fi/"><i class="bi bi-globe text-warning me-2" aria-hidden="true"></i>Suomi (Finnish)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/steptell/uk/"><i class="bi bi-globe text-warning me-2" aria-hidden="true"></i>Українська (Ukrainian)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/steptell/tr/"><i class="bi bi-globe text-warning me-2" aria-hidden="true"></i>Türkçe (Turkish)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/steptell/ja/"><i class="bi bi-globe text-warning me-2" aria-hidden="true"></i>日本語 (Japanese)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/steptell/ko/"><i class="bi bi-globe text-warning me-2" aria-hidden="true"></i>한국어 (Korean)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/steptell/zh/"><i class="bi bi-globe text-warning me-2" aria-hidden="true"></i>简体中文 (Simplified Chinese)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/steptell/zh-tw/"><i class="bi bi-globe text-warning me-2" aria-hidden="true"></i>繁體中文 (Traditional Chinese)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/steptell/th/"><i class="bi bi-globe text-warning me-2" aria-hidden="true"></i>ไทย (Thai)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/steptell/vi/"><i class="bi bi-globe text-warning me-2" aria-hidden="true"></i>Tiếng Việt (Vietnamese)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/steptell/id/"><i class="bi bi-globe text-warning me-2" aria-hidden="true"></i>Bahasa Indonesia (Indonesian)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/steptell/ar/"><i class="bi bi-globe text-warning me-2" aria-hidden="true"></i>العربية (Arabic)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/steptell/he/"><i class="bi bi-globe text-warning me-2" aria-hidden="true"></i>עברית (Hebrew)</a></li>
+                </ul>
+              </li>
+              <!-- END Steptell menu -->
+              <!-- BEGIN Sortwise menu -->
+              <li class="dropdown-submenu position-relative">
+                <a class="dropdown-item py-2 d-flex align-items-center justify-content-between" href="/Sortwise/">
+                  <span><img src="/assets/images/sortwise-icon.webp" alt="Sortwise Icon" style="width: 20px; height: 20px; border-radius: 5px; object-fit: contain;" class="me-2" decoding="async" width="256" height="256">Sortwise File Organizer</span>
+                  <span class="badge bg-success-subtle text-success border border-success-subtle rounded-pill ms-2 extra-small submenu-toggle-btn" role="button" title="View 23 Languages">23 Languages <i class="bi bi-chevron-down ms-1" aria-hidden="true"></i></span>
+                </a>
+                <ul class="dropdown-menu dropdown-menu-dark border-secondary shadow-lg scrollable-menu" style="max-height: 360px; overflow-y: auto;">
+                  <li><a class="dropdown-item py-1 small" href="/Sortwise/"><i class="bi bi-globe text-success me-2" aria-hidden="true"></i>English</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/Sortwise/de/"><i class="bi bi-globe text-success me-2" aria-hidden="true"></i>Deutsch (German)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/Sortwise/fr/"><i class="bi bi-globe text-success me-2" aria-hidden="true"></i>Français (French)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/Sortwise/es/"><i class="bi bi-globe text-success me-2" aria-hidden="true"></i>Español (Spanish)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/Sortwise/it/"><i class="bi bi-globe text-success me-2" aria-hidden="true"></i>Italiano (Italian)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/Sortwise/pt/"><i class="bi bi-globe text-success me-2" aria-hidden="true"></i>Português (Brasil)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/Sortwise/nl/"><i class="bi bi-globe text-success me-2" aria-hidden="true"></i>Nederlands (Dutch)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/Sortwise/pl/"><i class="bi bi-globe text-success me-2" aria-hidden="true"></i>Polski (Polish)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/Sortwise/cs/"><i class="bi bi-globe text-success me-2" aria-hidden="true"></i>Čeština (Czech)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/Sortwise/hu/"><i class="bi bi-globe text-success me-2" aria-hidden="true"></i>Magyar (Hungarian)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/Sortwise/da/"><i class="bi bi-globe text-success me-2" aria-hidden="true"></i>Dansk (Danish)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/Sortwise/sv/"><i class="bi bi-globe text-success me-2" aria-hidden="true"></i>Svenska (Swedish)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/Sortwise/nb/"><i class="bi bi-globe text-success me-2" aria-hidden="true"></i>Norsk (Norwegian)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/Sortwise/fi/"><i class="bi bi-globe text-success me-2" aria-hidden="true"></i>Suomi (Finnish)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/Sortwise/ru/"><i class="bi bi-globe text-success me-2" aria-hidden="true"></i>Русский (Russian)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/Sortwise/uk/"><i class="bi bi-globe text-success me-2" aria-hidden="true"></i>Українська (Ukrainian)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/Sortwise/tr/"><i class="bi bi-globe text-success me-2" aria-hidden="true"></i>Türkçe (Turkish)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/Sortwise/ja/"><i class="bi bi-globe text-success me-2" aria-hidden="true"></i>日本語 (Japanese)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/Sortwise/ko/"><i class="bi bi-globe text-success me-2" aria-hidden="true"></i>한국어 (Korean)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/Sortwise/zh/"><i class="bi bi-globe text-success me-2" aria-hidden="true"></i>简体中文 (Simplified Chinese)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/Sortwise/th/"><i class="bi bi-globe text-success me-2" aria-hidden="true"></i>ไทย (Thai)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/Sortwise/ar/"><i class="bi bi-globe text-success me-2" aria-hidden="true"></i>العربية (Arabic)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/Sortwise/he/"><i class="bi bi-globe text-success me-2" aria-hidden="true"></i>עברית (Hebrew)</a></li>
+                </ul>
+              </li>
+              <!-- END Sortwise menu -->
+              <!-- BEGIN PubMaker menu -->
+              <li class="dropdown-submenu position-relative">
+                <a class="dropdown-item py-2 d-flex align-items-center justify-content-between" href="/pubmaker/">
+                  <span><img src="/assets/images/pubmaker-icon.webp" alt="PubMaker Icon" style="width: 20px; height: 20px; border-radius: 5px; object-fit: contain;" class="me-2" decoding="async" width="256" height="256">PubMaker Pub File Editor</span>
+                  <span class="badge bg-info-subtle text-info border border-info-subtle rounded-pill ms-2 extra-small submenu-toggle-btn" role="button" title="View 25 Languages">25 Languages <i class="bi bi-chevron-down ms-1" aria-hidden="true"></i></span>
+                </a>
+                <ul class="dropdown-menu dropdown-menu-dark border-secondary shadow-lg scrollable-menu" style="max-height: 360px; overflow-y: auto;">
+                  <li><a class="dropdown-item py-1 small" href="/pubmaker/"><i class="bi bi-globe text-info me-2" aria-hidden="true"></i>English</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/pubmaker/de/"><i class="bi bi-globe text-info me-2" aria-hidden="true"></i>Deutsch (German)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/pubmaker/fr/"><i class="bi bi-globe text-info me-2" aria-hidden="true"></i>Français (French)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/pubmaker/es/"><i class="bi bi-globe text-info me-2" aria-hidden="true"></i>Español (Spanish)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/pubmaker/it/"><i class="bi bi-globe text-info me-2" aria-hidden="true"></i>Italiano (Italian)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/pubmaker/pt/"><i class="bi bi-globe text-info me-2" aria-hidden="true"></i>Português (Brasil)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/pubmaker/nl/"><i class="bi bi-globe text-info me-2" aria-hidden="true"></i>Nederlands (Dutch)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/pubmaker/pl/"><i class="bi bi-globe text-info me-2" aria-hidden="true"></i>Polski (Polish)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/pubmaker/cs/"><i class="bi bi-globe text-info me-2" aria-hidden="true"></i>Čeština (Czech)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/pubmaker/ro/"><i class="bi bi-globe text-info me-2" aria-hidden="true"></i>Română (Romanian)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/pubmaker/da/"><i class="bi bi-globe text-info me-2" aria-hidden="true"></i>Dansk (Danish)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/pubmaker/sv/"><i class="bi bi-globe text-info me-2" aria-hidden="true"></i>Svenska (Swedish)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/pubmaker/nb/"><i class="bi bi-globe text-info me-2" aria-hidden="true"></i>Norsk (Norwegian)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/pubmaker/fi/"><i class="bi bi-globe text-info me-2" aria-hidden="true"></i>Suomi (Finnish)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/pubmaker/uk/"><i class="bi bi-globe text-info me-2" aria-hidden="true"></i>Українська (Ukrainian)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/pubmaker/tr/"><i class="bi bi-globe text-info me-2" aria-hidden="true"></i>Türkçe (Turkish)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/pubmaker/ja/"><i class="bi bi-globe text-info me-2" aria-hidden="true"></i>日本語 (Japanese)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/pubmaker/ko/"><i class="bi bi-globe text-info me-2" aria-hidden="true"></i>한국어 (Korean)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/pubmaker/zh/"><i class="bi bi-globe text-info me-2" aria-hidden="true"></i>简体中文 (Simplified Chinese)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/pubmaker/zh-tw/"><i class="bi bi-globe text-info me-2" aria-hidden="true"></i>繁體中文 (Traditional Chinese)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/pubmaker/id/"><i class="bi bi-globe text-info me-2" aria-hidden="true"></i>Bahasa Indonesia (Indonesian)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/pubmaker/vi/"><i class="bi bi-globe text-info me-2" aria-hidden="true"></i>Tiếng Việt (Vietnamese)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/pubmaker/th/"><i class="bi bi-globe text-info me-2" aria-hidden="true"></i>ไทย (Thai)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/pubmaker/ar/"><i class="bi bi-globe text-info me-2" aria-hidden="true"></i>العربية (Arabic)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/pubmaker/he/"><i class="bi bi-globe text-info me-2" aria-hidden="true"></i>עברית (Hebrew)</a></li>
+                </ul>
+              </li>
+              <!-- END PubMaker menu -->
+              <!-- BEGIN AES Vault menu -->
+              <li class="dropdown-submenu position-relative">
+                <a class="dropdown-item py-2 d-flex align-items-center justify-content-between" href="/aes-vault/">
+                  <span><img src="/assets/images/aes-vault-icon.webp" alt="AES Vault Icon" style="width: 20px; height: 20px; border-radius: 5px; object-fit: contain;" class="me-2" decoding="async" width="256" height="256">AES Vault Encryption</span>
+                  <span class="badge bg-warning-subtle text-warning border border-warning-subtle rounded-pill ms-2 extra-small submenu-toggle-btn" role="button" title="View 25 Languages">25 Languages <i class="bi bi-chevron-down ms-1" aria-hidden="true"></i></span>
+                </a>
+                <ul class="dropdown-menu dropdown-menu-dark border-secondary shadow-lg scrollable-menu" style="max-height: 360px; overflow-y: auto;">
+                  <li><a class="dropdown-item py-1 small" href="/aes-vault/"><i class="bi bi-globe text-warning me-2" aria-hidden="true"></i>English</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/aes-vault/de/"><i class="bi bi-globe text-warning me-2" aria-hidden="true"></i>Deutsch (German)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/aes-vault/fr/"><i class="bi bi-globe text-warning me-2" aria-hidden="true"></i>Français (French)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/aes-vault/es/"><i class="bi bi-globe text-warning me-2" aria-hidden="true"></i>Español (Spanish)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/aes-vault/it/"><i class="bi bi-globe text-warning me-2" aria-hidden="true"></i>Italiano (Italian)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/aes-vault/pt/"><i class="bi bi-globe text-warning me-2" aria-hidden="true"></i>Português (Brasil)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/aes-vault/nl/"><i class="bi bi-globe text-warning me-2" aria-hidden="true"></i>Nederlands (Dutch)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/aes-vault/pl/"><i class="bi bi-globe text-warning me-2" aria-hidden="true"></i>Polski (Polish)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/aes-vault/cs/"><i class="bi bi-globe text-warning me-2" aria-hidden="true"></i>Čeština (Czech)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/aes-vault/ro/"><i class="bi bi-globe text-warning me-2" aria-hidden="true"></i>Română (Romanian)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/aes-vault/hu/"><i class="bi bi-globe text-warning me-2" aria-hidden="true"></i>Magyar (Hungarian)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/aes-vault/sv/"><i class="bi bi-globe text-warning me-2" aria-hidden="true"></i>Svenska (Swedish)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/aes-vault/ru/"><i class="bi bi-globe text-warning me-2" aria-hidden="true"></i>Русский (Russian)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/aes-vault/uk/"><i class="bi bi-globe text-warning me-2" aria-hidden="true"></i>Українська (Ukrainian)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/aes-vault/tr/"><i class="bi bi-globe text-warning me-2" aria-hidden="true"></i>Türkçe (Turkish)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/aes-vault/ja/"><i class="bi bi-globe text-warning me-2" aria-hidden="true"></i>日本語 (Japanese)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/aes-vault/ko/"><i class="bi bi-globe text-warning me-2" aria-hidden="true"></i>한국어 (Korean)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/aes-vault/zh/"><i class="bi bi-globe text-warning me-2" aria-hidden="true"></i>简体中文 (Simplified Chinese)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/aes-vault/zh-tw/"><i class="bi bi-globe text-warning me-2" aria-hidden="true"></i>繁體中文 (Traditional Chinese)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/aes-vault/id/"><i class="bi bi-globe text-warning me-2" aria-hidden="true"></i>Bahasa Indonesia (Indonesian)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/aes-vault/vi/"><i class="bi bi-globe text-warning me-2" aria-hidden="true"></i>Tiếng Việt (Vietnamese)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/aes-vault/th/"><i class="bi bi-globe text-warning me-2" aria-hidden="true"></i>ไทย (Thai)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/aes-vault/hi/"><i class="bi bi-globe text-warning me-2" aria-hidden="true"></i>हिन्दी (Hindi)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/aes-vault/ar/"><i class="bi bi-globe text-warning me-2" aria-hidden="true"></i>العربية (Arabic)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/aes-vault/he/"><i class="bi bi-globe text-warning me-2" aria-hidden="true"></i>עברית (Hebrew)</a></li>
+                </ul>
+              </li>
+              <!-- END AES Vault menu -->
+              <!-- BEGIN PlanTell menu -->
+              <li class="dropdown-submenu position-relative">
+                <a class="dropdown-item py-2 d-flex align-items-center justify-content-between" href="/plantell/">
+                  <span><img src="/assets/images/plantell-icon.webp" alt="PlanTell Icon" style="width: 20px; height: 20px; border-radius: 5px; object-fit: contain;" class="me-2" decoding="async" width="256" height="256">PlanTell MPP Viewer</span>
+                  <span class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill ms-2 extra-small submenu-toggle-btn" role="button" title="View 25 Languages">25 Languages <i class="bi bi-chevron-down ms-1" aria-hidden="true"></i></span>
+                </a>
+                <ul class="dropdown-menu dropdown-menu-dark border-secondary shadow-lg scrollable-menu" style="max-height: 360px; overflow-y: auto;">
+                  <li><a class="dropdown-item py-1 small" href="/plantell/"><i class="bi bi-globe text-primary me-2" aria-hidden="true"></i>English</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/plantell/de/"><i class="bi bi-globe text-primary me-2" aria-hidden="true"></i>Deutsch (German)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/plantell/fr/"><i class="bi bi-globe text-primary me-2" aria-hidden="true"></i>Français (French)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/plantell/es/"><i class="bi bi-globe text-primary me-2" aria-hidden="true"></i>Español (Spanish)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/plantell/it/"><i class="bi bi-globe text-primary me-2" aria-hidden="true"></i>Italiano (Italian)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/plantell/pt/"><i class="bi bi-globe text-primary me-2" aria-hidden="true"></i>Português (Brasil)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/plantell/nl/"><i class="bi bi-globe text-primary me-2" aria-hidden="true"></i>Nederlands (Dutch)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/plantell/pl/"><i class="bi bi-globe text-primary me-2" aria-hidden="true"></i>Polski (Polish)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/plantell/cs/"><i class="bi bi-globe text-primary me-2" aria-hidden="true"></i>Čeština (Czech)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/plantell/sv/"><i class="bi bi-globe text-primary me-2" aria-hidden="true"></i>Svenska (Swedish)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/plantell/da/"><i class="bi bi-globe text-primary me-2" aria-hidden="true"></i>Dansk (Danish)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/plantell/nb/"><i class="bi bi-globe text-primary me-2" aria-hidden="true"></i>Norsk bokmål (Norwegian)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/plantell/fi/"><i class="bi bi-globe text-primary me-2" aria-hidden="true"></i>Suomi (Finnish)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/plantell/tr/"><i class="bi bi-globe text-primary me-2" aria-hidden="true"></i>Türkçe (Turkish)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/plantell/ja/"><i class="bi bi-globe text-primary me-2" aria-hidden="true"></i>日本語 (Japanese)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/plantell/ko/"><i class="bi bi-globe text-primary me-2" aria-hidden="true"></i>한국어 (Korean)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/plantell/zh/"><i class="bi bi-globe text-primary me-2" aria-hidden="true"></i>简体中文 (Simplified Chinese)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/plantell/zh-tw/"><i class="bi bi-globe text-primary me-2" aria-hidden="true"></i>繁體中文 (Traditional Chinese)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/plantell/id/"><i class="bi bi-globe text-primary me-2" aria-hidden="true"></i>Bahasa Indonesia (Indonesian)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/plantell/ms/"><i class="bi bi-globe text-primary me-2" aria-hidden="true"></i>Bahasa Melayu (Malay)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/plantell/vi/"><i class="bi bi-globe text-primary me-2" aria-hidden="true"></i>Tiếng Việt (Vietnamese)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/plantell/th/"><i class="bi bi-globe text-primary me-2" aria-hidden="true"></i>ไทย (Thai)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/plantell/hi/"><i class="bi bi-globe text-primary me-2" aria-hidden="true"></i>हिन्दी (Hindi)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/plantell/ar/"><i class="bi bi-globe text-primary me-2" aria-hidden="true"></i>العربية (Arabic)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/plantell/he/"><i class="bi bi-globe text-primary me-2" aria-hidden="true"></i>עברית (Hebrew)</a></li>
+                </ul>
+              </li>
+              <!-- END PlanTell menu -->
+              <!-- BEGIN Blockzen menu -->
+              <li class="dropdown-submenu position-relative">
+                <a class="dropdown-item py-2 d-flex align-items-center justify-content-between" href="/blockzen/">
+                  <span><img src="/assets/images/blockzen-icon.webp" alt="Blockzen Icon" style="width: 20px; height: 20px; border-radius: 5px; object-fit: contain;" class="me-2" decoding="async" width="256" height="256">Blockzen Block Puzzle</span>
+                  <span class="badge bg-info-subtle text-info border border-info-subtle rounded-pill ms-2 extra-small submenu-toggle-btn" role="button" title="View 25 Languages">25 Languages <i class="bi bi-chevron-down ms-1" aria-hidden="true"></i></span>
+                </a>
+                <ul class="dropdown-menu dropdown-menu-dark border-secondary shadow-lg scrollable-menu" style="max-height: 360px; overflow-y: auto;">
+                  <li><a class="dropdown-item py-1 small" href="/blockzen/"><i class="bi bi-globe text-info me-2" aria-hidden="true"></i>English</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/blockzen/de/"><i class="bi bi-globe text-info me-2" aria-hidden="true"></i>Deutsch (German)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/blockzen/fr/"><i class="bi bi-globe text-info me-2" aria-hidden="true"></i>Français (French)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/blockzen/es/"><i class="bi bi-globe text-info me-2" aria-hidden="true"></i>Español (Spanish)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/blockzen/it/"><i class="bi bi-globe text-info me-2" aria-hidden="true"></i>Italiano (Italian)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/blockzen/pt/"><i class="bi bi-globe text-info me-2" aria-hidden="true"></i>Português (Brasil)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/blockzen/nl/"><i class="bi bi-globe text-info me-2" aria-hidden="true"></i>Nederlands (Dutch)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/blockzen/pl/"><i class="bi bi-globe text-info me-2" aria-hidden="true"></i>Polski (Polish)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/blockzen/cs/"><i class="bi bi-globe text-info me-2" aria-hidden="true"></i>Čeština (Czech)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/blockzen/ro/"><i class="bi bi-globe text-info me-2" aria-hidden="true"></i>Română (Romanian)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/blockzen/sv/"><i class="bi bi-globe text-info me-2" aria-hidden="true"></i>Svenska (Swedish)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/blockzen/uk/"><i class="bi bi-globe text-info me-2" aria-hidden="true"></i>Українська (Ukrainian)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/blockzen/tr/"><i class="bi bi-globe text-info me-2" aria-hidden="true"></i>Türkçe (Turkish)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/blockzen/ja/"><i class="bi bi-globe text-info me-2" aria-hidden="true"></i>日本語 (Japanese)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/blockzen/ko/"><i class="bi bi-globe text-info me-2" aria-hidden="true"></i>한국어 (Korean)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/blockzen/zh/"><i class="bi bi-globe text-info me-2" aria-hidden="true"></i>简体中文 (Simplified Chinese)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/blockzen/zh-tw/"><i class="bi bi-globe text-info me-2" aria-hidden="true"></i>繁體中文 (Traditional Chinese)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/blockzen/id/"><i class="bi bi-globe text-info me-2" aria-hidden="true"></i>Bahasa Indonesia (Indonesian)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/blockzen/ms/"><i class="bi bi-globe text-info me-2" aria-hidden="true"></i>Bahasa Melayu (Malay)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/blockzen/fil/"><i class="bi bi-globe text-info me-2" aria-hidden="true"></i>Filipino</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/blockzen/vi/"><i class="bi bi-globe text-info me-2" aria-hidden="true"></i>Tiếng Việt (Vietnamese)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/blockzen/th/"><i class="bi bi-globe text-info me-2" aria-hidden="true"></i>ไทย (Thai)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/blockzen/hi/"><i class="bi bi-globe text-info me-2" aria-hidden="true"></i>हिन्दी (Hindi)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/blockzen/ar/"><i class="bi bi-globe text-info me-2" aria-hidden="true"></i>العربية (Arabic)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/blockzen/he/"><i class="bi bi-globe text-info me-2" aria-hidden="true"></i>עברית (Hebrew)</a></li>
+                </ul>
+              </li>
+              <!-- END Blockzen menu -->
+              <!-- BEGIN Mortgage menu -->
+              <li class="dropdown-submenu position-relative">
+                <a class="dropdown-item py-2 d-flex align-items-center justify-content-between" href="/mortgage-loan-emi-pro/">
+                  <span><img src="/assets/images/mortgage-emi-icon.webp" alt="Mortgage Loan EMI Pro Insights Icon" style="width: 20px; height: 20px; border-radius: 5px; object-fit: cover;" class="me-2" decoding="async" width="256" height="256">Mortgage EMI Pro</span>
+                  <span class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill ms-2 extra-small submenu-toggle-btn" role="button" title="View 23 Languages">23 Languages <i class="bi bi-chevron-down ms-1" aria-hidden="true"></i></span>
+                </a>
+                <ul class="dropdown-menu dropdown-menu-dark border-secondary shadow-lg scrollable-menu" style="max-height: 360px; overflow-y: auto;">
+                  <li><a class="dropdown-item py-1 small" href="/mortgage-loan-emi-pro/"><i class="bi bi-globe text-primary me-2" aria-hidden="true"></i>English</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/mortgage-loan-emi-pro/hi/"><i class="bi bi-globe text-primary me-2" aria-hidden="true"></i>हिन्दी (Hindi)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/mortgage-loan-emi-pro/de/"><i class="bi bi-globe text-primary me-2" aria-hidden="true"></i>Deutsch (German)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/mortgage-loan-emi-pro/fr/"><i class="bi bi-globe text-primary me-2" aria-hidden="true"></i>Français (French)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/mortgage-loan-emi-pro/es/"><i class="bi bi-globe text-primary me-2" aria-hidden="true"></i>Español (Spanish)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/mortgage-loan-emi-pro/it/"><i class="bi bi-globe text-primary me-2" aria-hidden="true"></i>Italiano (Italian)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/mortgage-loan-emi-pro/pt/"><i class="bi bi-globe text-primary me-2" aria-hidden="true"></i>Português (Brasil)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/mortgage-loan-emi-pro/nl/"><i class="bi bi-globe text-primary me-2" aria-hidden="true"></i>Nederlands (Dutch)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/mortgage-loan-emi-pro/pl/"><i class="bi bi-globe text-primary me-2" aria-hidden="true"></i>Polski (Polish)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/mortgage-loan-emi-pro/cs/"><i class="bi bi-globe text-primary me-2" aria-hidden="true"></i>Čeština (Czech)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/mortgage-loan-emi-pro/da/"><i class="bi bi-globe text-primary me-2" aria-hidden="true"></i>Dansk (Danish)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/mortgage-loan-emi-pro/sv/"><i class="bi bi-globe text-primary me-2" aria-hidden="true"></i>Svenska (Swedish)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/mortgage-loan-emi-pro/nb/"><i class="bi bi-globe text-primary me-2" aria-hidden="true"></i>Norsk (Norwegian)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/mortgage-loan-emi-pro/ru/"><i class="bi bi-globe text-primary me-2" aria-hidden="true"></i>Русский (Russian)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/mortgage-loan-emi-pro/tr/"><i class="bi bi-globe text-primary me-2" aria-hidden="true"></i>Türkçe (Turkish)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/mortgage-loan-emi-pro/ja/"><i class="bi bi-globe text-primary me-2" aria-hidden="true"></i>日本語 (Japanese)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/mortgage-loan-emi-pro/ko/"><i class="bi bi-globe text-primary me-2" aria-hidden="true"></i>한국어 (Korean)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/mortgage-loan-emi-pro/zh/"><i class="bi bi-globe text-primary me-2" aria-hidden="true"></i>简体中文 (Simplified Chinese)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/mortgage-loan-emi-pro/zh-tw/"><i class="bi bi-globe text-primary me-2" aria-hidden="true"></i>繁體中文 (Traditional Chinese)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/mortgage-loan-emi-pro/th/"><i class="bi bi-globe text-primary me-2" aria-hidden="true"></i>ไทย (Thai)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/mortgage-loan-emi-pro/vi/"><i class="bi bi-globe text-primary me-2" aria-hidden="true"></i>Tiếng Việt (Vietnamese)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/mortgage-loan-emi-pro/id/"><i class="bi bi-globe text-primary me-2" aria-hidden="true"></i>Bahasa Indonesia (Indonesian)</a></li>
+                  <li><a class="dropdown-item py-1 small" href="/mortgage-loan-emi-pro/ar/"><i class="bi bi-globe text-primary me-2" aria-hidden="true"></i>العربية (Arabic)</a></li>
+                </ul>
+              </li>
+              <!-- END Mortgage menu -->
+              <li class="dropdown-submenu position-relative">
+                <a class="dropdown-item py-2 d-flex align-items-center justify-content-between" href="/crownwise/">
+                  <span><img src="/assets/images/crownwise-icon.webp" alt="Crownwise Icon" style="width: 20px; height: 20px; border-radius: 5px; object-fit: contain;" class="me-2" decoding="async" width="256" height="256">Crownwise Queens Puzzle</span>
+                  <span class="badge bg-warning-subtle text-warning border border-warning-subtle rounded-pill ms-2 extra-small submenu-toggle-btn" role="button" title="View 25 Languages">25 Languages <i class="bi bi-chevron-down ms-1" aria-hidden="true"></i></span>
+                </a>
+                <ul class="dropdown-menu dropdown-menu-dark border-secondary shadow-lg scrollable-menu" style="max-height: 360px; overflow-y: auto;">
+                  <li><a class="dropdown-item py-1 small" href="/crownwise/"><i class="bi bi-globe text-primary me-2" aria-hidden="true"></i>English</a></li><li><a class="dropdown-item py-1 small" href="/crownwise/de/"><i class="bi bi-globe text-primary me-2" aria-hidden="true"></i>Deutsch (German)</a></li><li><a class="dropdown-item py-1 small" href="/crownwise/fr/"><i class="bi bi-globe text-primary me-2" aria-hidden="true"></i>Français (French)</a></li><li><a class="dropdown-item py-1 small" href="/crownwise/es/"><i class="bi bi-globe text-primary me-2" aria-hidden="true"></i>Español (Spanish)</a></li><li><a class="dropdown-item py-1 small" href="/crownwise/it/"><i class="bi bi-globe text-primary me-2" aria-hidden="true"></i>Italiano (Italian)</a></li><li><a class="dropdown-item py-1 small" href="/crownwise/pt/"><i class="bi bi-globe text-primary me-2" aria-hidden="true"></i>Português (Brasil)</a></li><li><a class="dropdown-item py-1 small" href="/crownwise/nl/"><i class="bi bi-globe text-primary me-2" aria-hidden="true"></i>Nederlands (Dutch)</a></li><li><a class="dropdown-item py-1 small" href="/crownwise/pl/"><i class="bi bi-globe text-primary me-2" aria-hidden="true"></i>Polski (Polish)</a></li><li><a class="dropdown-item py-1 small" href="/crownwise/cs/"><i class="bi bi-globe text-primary me-2" aria-hidden="true"></i>Čeština (Czech)</a></li><li><a class="dropdown-item py-1 small" href="/crownwise/ro/"><i class="bi bi-globe text-primary me-2" aria-hidden="true"></i>Română (Romanian)</a></li><li><a class="dropdown-item py-1 small" href="/crownwise/sv/"><i class="bi bi-globe text-primary me-2" aria-hidden="true"></i>Svenska (Swedish)</a></li><li><a class="dropdown-item py-1 small" href="/crownwise/uk/"><i class="bi bi-globe text-primary me-2" aria-hidden="true"></i>Українська (Ukrainian)</a></li><li><a class="dropdown-item py-1 small" href="/crownwise/tr/"><i class="bi bi-globe text-primary me-2" aria-hidden="true"></i>Türkçe (Turkish)</a></li><li><a class="dropdown-item py-1 small" href="/crownwise/ja/"><i class="bi bi-globe text-primary me-2" aria-hidden="true"></i>日本語 (Japanese)</a></li><li><a class="dropdown-item py-1 small" href="/crownwise/ko/"><i class="bi bi-globe text-primary me-2" aria-hidden="true"></i>한국어 (Korean)</a></li><li><a class="dropdown-item py-1 small active fw-bold" href="/crownwise/zh/" aria-current="true"><i class="bi bi-globe me-2" aria-hidden="true"></i>简体中文 (Simplified Chinese)</a></li><li><a class="dropdown-item py-1 small" href="/crownwise/zh-tw/"><i class="bi bi-globe text-primary me-2" aria-hidden="true"></i>繁體中文 (Traditional Chinese)</a></li><li><a class="dropdown-item py-1 small" href="/crownwise/id/"><i class="bi bi-globe text-primary me-2" aria-hidden="true"></i>Bahasa Indonesia (Indonesian)</a></li><li><a class="dropdown-item py-1 small" href="/crownwise/ms/"><i class="bi bi-globe text-primary me-2" aria-hidden="true"></i>Bahasa Melayu (Malay)</a></li><li><a class="dropdown-item py-1 small" href="/crownwise/fil/"><i class="bi bi-globe text-primary me-2" aria-hidden="true"></i>Filipino</a></li><li><a class="dropdown-item py-1 small" href="/crownwise/vi/"><i class="bi bi-globe text-primary me-2" aria-hidden="true"></i>Tiếng Việt (Vietnamese)</a></li><li><a class="dropdown-item py-1 small" href="/crownwise/th/"><i class="bi bi-globe text-primary me-2" aria-hidden="true"></i>ไทย (Thai)</a></li><li><a class="dropdown-item py-1 small" href="/crownwise/hi/"><i class="bi bi-globe text-primary me-2" aria-hidden="true"></i>हिन्दी (Hindi)</a></li><li><a class="dropdown-item py-1 small" href="/crownwise/ar/"><i class="bi bi-globe text-primary me-2" aria-hidden="true"></i>العربية (Arabic)</a></li><li><a class="dropdown-item py-1 small" href="/crownwise/he/"><i class="bi bi-globe text-primary me-2" aria-hidden="true"></i>עברית (Hebrew)</a></li>
+                </ul>
+              </li>
+              <li><a class="dropdown-item py-2" href="/nudge/"><img src="/assets/images/nudge-icon.webp" alt="Nudge Icon" style="width: 20px; height: 20px; border-radius: 5px; object-fit: cover;" class="me-2" decoding="async" width="512" height="512">Nudge Offline Journal</a></li>
+              <li><a class="dropdown-item py-2" href="/stow/"><img src="/assets/images/stow-icon.webp" alt="Stow Icon" style="width: 20px; height: 20px; border-radius: 5px; object-fit: cover;" class="me-2" decoding="async" width="512" height="512">Stow Photo &amp; File Organizer</a></li>
+              <li><a class="dropdown-item py-2" href="/glowcompare-windows/"><i class="bi bi-microsoft text-primary me-2" aria-hidden="true"></i>GlowCompare for Windows</a></li>
+              <li><a class="dropdown-item py-2" href="/glowcompare/"><i class="bi bi-google-play text-danger me-2" aria-hidden="true"></i>GlowCompare for Android</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item py-2" href="/slouch-guard/"><i class="bi bi-person-workspace text-info me-2" aria-hidden="true"></i>Slouch Guard</a></li>
+              <li><a class="dropdown-item py-2" href="/notelock/"><i class="bi bi-shield-lock text-warning me-2" aria-hidden="true"></i>Notelock Secure Notes</a></li>
+              <li><a class="dropdown-item py-2" href="/milk-monthly-expense-calendar/"><i class="bi bi-calendar2-check text-success me-2" aria-hidden="true"></i>Milk Monthly Expense Calendar</a></li>
+            </ul>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link nav-link-custom" href="/about.html">About Us</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link nav-link-custom" href="/contact.html">Contact Us</a>
+          </li>
+
+          <!-- Language Selector - Crownwise only -->
+          <li class="nav-item dropdown ms-lg-2 mt-2 mt-lg-0">
+            <button class="btn btn-outline-primary dropdown-toggle fw-semibold px-3 py-2 rounded-3 shadow d-flex align-items-center gap-2" type="button" id="langSelector" data-bs-toggle="dropdown" aria-expanded="false">
+              <i class="bi bi-translate fs-5" aria-hidden="true"></i> <span>简体中文 (Simplified Chinese)</span>
+            </button>
+            <ul class="dropdown-menu dropdown-menu-dark dropdown-menu-end border-secondary shadow-lg mt-2 scrollable-menu" style="max-height: 380px; overflow-y: auto;" aria-labelledby="langSelector">
+              <li><a class="dropdown-item py-1 small" href="/crownwise/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>English</a></li><li><a class="dropdown-item py-1 small" href="/crownwise/de/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>Deutsch (German)</a></li><li><a class="dropdown-item py-1 small" href="/crownwise/fr/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>Français (French)</a></li><li><a class="dropdown-item py-1 small" href="/crownwise/es/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>Español (Spanish)</a></li><li><a class="dropdown-item py-1 small" href="/crownwise/it/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>Italiano (Italian)</a></li><li><a class="dropdown-item py-1 small" href="/crownwise/pt/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>Português (Brasil)</a></li><li><a class="dropdown-item py-1 small" href="/crownwise/nl/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>Nederlands (Dutch)</a></li><li><a class="dropdown-item py-1 small" href="/crownwise/pl/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>Polski (Polish)</a></li><li><a class="dropdown-item py-1 small" href="/crownwise/cs/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>Čeština (Czech)</a></li><li><a class="dropdown-item py-1 small" href="/crownwise/ro/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>Română (Romanian)</a></li><li><a class="dropdown-item py-1 small" href="/crownwise/sv/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>Svenska (Swedish)</a></li><li><a class="dropdown-item py-1 small" href="/crownwise/uk/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>Українська (Ukrainian)</a></li><li><a class="dropdown-item py-1 small" href="/crownwise/tr/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>Türkçe (Turkish)</a></li><li><a class="dropdown-item py-1 small" href="/crownwise/ja/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>日本語 (Japanese)</a></li><li><a class="dropdown-item py-1 small" href="/crownwise/ko/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>한국어 (Korean)</a></li><li><a class="dropdown-item py-1 small active fw-bold" href="/crownwise/zh/" aria-current="true"><i class="bi bi-translate me-2" aria-hidden="true"></i>简体中文 (Simplified Chinese)</a></li><li><a class="dropdown-item py-1 small" href="/crownwise/zh-tw/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>繁體中文 (Traditional Chinese)</a></li><li><a class="dropdown-item py-1 small" href="/crownwise/id/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>Bahasa Indonesia (Indonesian)</a></li><li><a class="dropdown-item py-1 small" href="/crownwise/ms/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>Bahasa Melayu (Malay)</a></li><li><a class="dropdown-item py-1 small" href="/crownwise/fil/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>Filipino</a></li><li><a class="dropdown-item py-1 small" href="/crownwise/vi/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>Tiếng Việt (Vietnamese)</a></li><li><a class="dropdown-item py-1 small" href="/crownwise/th/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>ไทย (Thai)</a></li><li><a class="dropdown-item py-1 small" href="/crownwise/hi/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>हिन्दी (Hindi)</a></li><li><a class="dropdown-item py-1 small" href="/crownwise/ar/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>العربية (Arabic)</a></li><li><a class="dropdown-item py-1 small" href="/crownwise/he/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>עברית (Hebrew)</a></li>
+            </ul>
+          </li>
+
+          <!-- Microsoft Store CTA -->
+          <li class="nav-item ms-lg-2 mt-3 mt-lg-0">
+            <a href="https://apps.microsoft.com/detail/9P8JFJRPF7WK?ocid=dhinovatech_crownwise&amp;cid=FromDhinoWebsite" target="_blank" rel="noopener" class="btn btn-primary fw-bold px-3 py-2 rounded-3 shadow d-flex align-items-center gap-2">
+              <i class="bi bi-microsoft fs-5" aria-hidden="true"></i> 免费畅玩
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+<main id="main">
+
+  <section class="hero-section position-relative overflow-hidden">
+    <div class="container">
+      <div class="row align-items-center gy-5">
+        <div class="col-lg-6">
+          <div class="d-flex align-items-center gap-3 mb-4">
+            <span class="av-hero-icon">
+              <img src="/assets/images/crownwise-icon.webp" alt="" decoding="async" width="256" height="256">
+            </span>
+            <span>
+              <span class="d-block av-hero-kind">Queens Puzzle - 皇后谜题 · 逻辑益智游戏</span>
+              <span class="d-block small text-secondary">
+                <i class="bi bi-microsoft me-1" aria-hidden="true"></i>Microsoft Store &middot; Windows 10 &amp; 11
+              </span>
+            </span>
+          </div>
+
+          <h1 class="hero-title mb-3"><span class="d-block">Crownwise</span> <span class="d-block av-hero-tagline">放好每一顶皇冠， 称霸整个棋盘！</span></h1>
+          <p class="lead text-secondary mb-4 pe-lg-4 fs-5">用皇冠来玩的轻松皇后谜题：在每一行、每一列和每个颜色区域各放一顶皇冠，任意两顶皇冠都不能相邻。每天一道新的每日谜题，无限谜题，还有会讲道理的提示。免费，无广告。</p>
+
+          <div class="d-flex flex-wrap gap-3 align-items-center">
+            <a href="https://apps.microsoft.com/detail/9P8JFJRPF7WK?ocid=dhinovatech_crownwise&amp;cid=FromDhinoWebsite" target="_blank" rel="noopener" class="btn btn-store btn-store-ms shadow-lg">
+              <i class="bi bi-microsoft" aria-hidden="true"></i>
+              <span class="btn-store-copy">
+                <span class="btn-store-pre">获取自</span>
+                <span class="btn-store-name">Microsoft Store</span>
+              </span>
+            </a>
+            <a href="#screenshots" class="btn btn-dhin-outline btn-lg rounded-pill px-4">
+              <i class="bi bi-images me-2" aria-hidden="true"></i> 查看截图
+            </a>
+          </div>
+          <p class="av-price mt-3 mb-0"><a class="av-price-tag" href="#pricing"><i class="bi bi-gift-fill me-1" aria-hidden="true"></i>免费畅玩 · 无广告</a><span>每日谜题和无限谜题 · 永远无广告</span></p>
+
+          <div class="av-badge-row pt-4 mt-2">
+            <span class="badge bg-dark border border-secondary text-white-50 px-3 py-2 rounded-pill"><i class="bi bi-calendar-check text-warning me-1" aria-hidden="true"></i> 每天一道新的每日谜题</span>
+            <span class="badge bg-dark border border-secondary text-white-50 px-3 py-2 rounded-pill"><i class="bi bi-infinity text-info me-1" aria-hidden="true"></i> 简单和中等谜题无限畅玩</span>
+            <span class="badge bg-dark border border-secondary text-white-50 px-3 py-2 rounded-pill"><i class="bi bi-lightbulb text-success me-1" aria-hidden="true"></i> 纯靠逻辑，无需猜测</span>
+          </div>
+        </div>
+
+        <div class="col-lg-6">
+          <div class="position-relative">
+            <div class="position-absolute top-50 start-50 translate-middle w-100 h-100 rounded-circle bg-primary opacity-25 blur-3xl glow-aura-blue" aria-hidden="true"></div>
+            <div class="av-window position-relative">
+              <img src="/assets/images/crownwise/zh/crownwise-queens-puzzle-game.webp" alt="Crownwise：每天都有新每日谜题的免费皇后谜题" decoding="async" fetchpriority="high" width="1200" height="675">
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- At a glance -->
+  <section class="py-5 border-top border-secondary-subtle" id="at-a-glance">
+    <div class="container py-3">
+      <div class="row justify-content-center">
+        <div class="col-lg-10">
+          <h2 class="h3 text-white fw-bold mb-3"><i class="bi bi-info-circle text-primary me-2" aria-hidden="true"></i>Crownwise 一览</h2>
+          <p class="av-glance-def mb-4">Crownwise 是一款用皇冠来玩的皇后逻辑谜题。在由彩色区域组成的棋盘上，让每一行、每一列和每个区域都恰好有一顶皇冠，并且任意两顶皇冠都不能相邻，斜角也不行。一分钟就能学会，却能玩上很久：每道谜题只有一个解，而且总能靠逻辑推出来。每天早上都有一道新的每日谜题等着你，想再来一局时，无限谜题随时奉上。</p>
+          <dl class="av-facts card card-glass border border-secondary-subtle overflow-hidden">
+            <div class="av-fact"><dt>游戏简介</dt><dd>适用于 Windows 10 和 11 的皇冠版皇后逻辑谜题：每行、每列、每个彩色区域各放一顶皇冠，任意两顶皇冠不能相邻</dd></div>
+            <div class="av-fact"><dt>价格</dt><dd>免费畅玩；可选一次性购买 Crownwise Pro，无订阅</dd></div>
+            <div class="av-fact"><dt>广告</dt><dd>没有，永远没有：免费版和 Pro 都没有</dd></div>
+            <div class="av-fact"><dt>谜题</dt><dd>每天一道新的每日谜题，外加无限的简单和中等谜题（5×5 到 8×8）；困难、专家和双皇冠谜题需 Pro</dd></div>
+            <div class="av-fact"><dt>逻辑</dt><dd>每道谜题只有唯一解，全凭逻辑即可解出，绝不需要猜</dd></div>
+            <div class="av-fact"><dt>帮助</dt><dd>无限撤销、自动标 X、红色冲突提示、6 节教程，以及每天 3 次免费提示</dd></div>
+            <div class="av-fact"><dt>隐私</dt><dd>离线可玩。无需账号、无需登录、无跟踪；进度保存在你的电脑上</dd></div>
+            <div class="av-fact"><dt>运行环境</dt><dd>Windows 10（1809 及以上版本）和 Windows 11，鼠标、触屏或键盘，25 种语言</dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How to play -->
+  <section class="py-5 bg-dark border-top border-bottom border-secondary-subtle" id="how-to-play">
+    <div class="container py-4">
+      <div class="text-center mx-auto mb-5 av-narrow">
+        <span class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill px-3 py-2 fw-semibold mb-2"><i class="bi bi-joystick me-1" aria-hidden="true"></i> 玩法</span>
+        <h2 class="display-5 fw-bold text-white">四条规则，各放一顶皇冠。</h2>
+        <p class="text-secondary fs-5 mb-0">整个游戏就是四条规则；乐趣在于找出每顶皇冠必须放在哪里。</p>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-3">
+          <div class="card card-glass h-100 p-4">
+            <div class="av-step mb-3">1</div>
+            <p class="text-light small mb-0">每一行恰好放一顶皇冠。</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <div class="card card-glass h-100 p-4">
+            <div class="av-step mb-3">2</div>
+            <p class="text-light small mb-0">每一列恰好放一顶皇冠。</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <div class="card card-glass h-100 p-4">
+            <div class="av-step mb-3">3</div>
+            <p class="text-light small mb-0">每个彩色区域恰好放一顶皇冠。</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <div class="card card-glass h-100 p-4">
+            <div class="av-step mb-3">4</div>
+            <p class="text-light small mb-0">任意两顶皇冠都不能相邻，斜角相碰也不行。</p>
+          </div>
+        </div>
+      </div>
+      <div class="card card-glass av-notice p-4 mt-5 mx-auto av-narrow">
+        <h3 class="h6 fw-bold av-notice-head mb-2"><i class="bi bi-mouse me-2" aria-hidden="true"></i>玩法</h3>
+        <p class="text-light mb-0">点击或轻点格子一次放 X（这里没有皇冠），两次放皇冠，三次清空。可在设置中改为左键放皇冠、右键放 X。在格子上拖动可一次标记多个 X。</p>
+      </div>
+      <div class="av-cta-strip d-flex flex-column flex-md-row align-items-center justify-content-center gap-3 mt-5">
+        <a href="https://apps.microsoft.com/detail/9P8JFJRPF7WK?ocid=dhinovatech_crownwise&amp;cid=FromDhinoWebsite" target="_blank" rel="noopener" class="btn btn-store btn-store-ms shadow-lg">
+              <i class="bi bi-microsoft" aria-hidden="true"></i>
+              <span class="btn-store-copy">
+                <span class="btn-store-pre">获取自</span>
+                <span class="btn-store-name">Microsoft Store</span>
+              </span>
+            </a>
+        <p class="av-price mb-0"><a class="av-price-tag" href="#pricing"><i class="bi bi-gift-fill me-1" aria-hidden="true"></i>免费畅玩 · 无广告</a><span>每日谜题和无限谜题 · 永远无广告</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Solving techniques -->
+  <section class="py-5" id="how-to-solve">
+    <div class="container py-4">
+      <div class="text-center mx-auto mb-5 av-narrow">
+        <span class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill px-3 py-2 fw-semibold mb-2"><i class="bi bi-mortarboard me-1" aria-hidden="true"></i> 解题方法</span>
+        <h2 class="display-5 fw-bold text-white">不靠猜测解开皇后谜题的方法</h2>
+        <p class="text-secondary fs-5 mb-0">教程传授的六种技巧，从最简单的到“如果……会怎样”的推理。每道 Crownwise 谜题都能用它们解开。</p>
+      </div>
+      <div class="row g-4">
+        <div class="col-lg-4 col-md-6">
+          <div class="card card-glass h-100 p-4 invariant-card">
+            <div class="d-flex align-items-center gap-3 mb-2">
+              <span class="av-icon-box av-icon-box-sm"><i class="bi bi-1-circle" aria-hidden="true"></i></span>
+              <h3 class="h6 text-white fw-bold mb-0">规则</h3>
+            </div>
+            <p class="text-secondary small mb-0">每行、每列、每个颜色区域各放一个皇冠，任意两个皇冠都不能相邻，斜向也不行。</p>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-6">
+          <div class="card card-glass h-100 p-4 invariant-card">
+            <div class="d-flex align-items-center gap-3 mb-2">
+              <span class="av-icon-box av-icon-box-sm"><i class="bi bi-2-circle" aria-hidden="true"></i></span>
+              <h3 class="h6 text-white fw-bold mb-0">最后一个空位</h3>
+            </div>
+            <p class="text-secondary small mb-0">当某行、某列或某区域只剩一个空位时，皇冠就必须放在那里。</p>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-6">
+          <div class="card card-glass h-100 p-4 invariant-card">
+            <div class="d-flex align-items-center gap-3 mb-2">
+              <span class="av-icon-box av-icon-box-sm"><i class="bi bi-3-circle" aria-hidden="true"></i></span>
+              <h3 class="h6 text-white fw-bold mb-0">排除格子</h3>
+            </div>
+            <p class="text-secondary small mb-0">每个皇冠会排除它所在的行、列、区域和周围 8 格。自动 X 会帮你标出来。</p>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-6">
+          <div class="card card-glass h-100 p-4 invariant-card">
+            <div class="d-flex align-items-center gap-3 mb-2">
+              <span class="av-icon-box av-icon-box-sm"><i class="bi bi-4-circle" aria-hidden="true"></i></span>
+              <h3 class="h6 text-white fw-bold mb-0">局限在一条线的区域</h3>
+            </div>
+            <p class="text-secondary small mb-0">当一个区域只能放进一行或一列时，该线的皇冠就在这个区域里：排除该线的其余格子。</p>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-6">
+          <div class="card card-glass h-100 p-4 invariant-card">
+            <div class="d-flex align-items-center gap-3 mb-2">
+              <span class="av-icon-box av-icon-box-sm"><i class="bi bi-5-circle" aria-hidden="true"></i></span>
+              <h3 class="h6 text-white fw-bold mb-0">区域组合</h3>
+            </div>
+            <p class="text-secondary small mb-0">两个只能放进同样两条线的区域，会占用这两条线的皇冠。</p>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-6">
+          <div class="card card-glass h-100 p-4 invariant-card">
+            <div class="d-flex align-items-center gap-3 mb-2">
+              <span class="av-icon-box av-icon-box-sm"><i class="bi bi-6-circle" aria-hidden="true"></i></span>
+              <h3 class="h6 text-white fw-bold mb-0">假如？</h3>
+            </div>
+            <p class="text-secondary small mb-0">如果某格放皇冠会让某个区域完全没有位置，那么这一格不能放皇冠。</p>
+          </div>
+        </div>
+      </div>
+      <p class="text-secondary small text-center mx-auto mt-4 mb-0 av-narrow">六道带引导的小谜题，一次教一种技巧。引导会展示每一步，由你来放置。</p>
+    </div>
+  </section>
+
+  <!-- Overview -->
+  <section class="py-5" id="overview">
+    <div class="container py-4">
+      <div class="text-center mx-auto mb-5 av-narrow">
+        <span class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill px-3 py-2 fw-semibold mb-2"><i class="bi bi-grid-3x3-gap me-1" aria-hidden="true"></i> Crownwise</span>
+        <h2 class="display-5 fw-bold text-white">不花一分钱就能玩到的全部内容</h2>
+        
+      </div>
+      <div class="row g-4 justify-content-center">
+        <div class="col-xl-3 col-lg-4 col-md-6">
+          <div class="card card-glass h-100 p-4 pillar-card border border-secondary-subtle">
+            <div class="d-flex align-items-center gap-3 mb-2">
+              <span class="av-icon-box av-icon-box-sm"><i class="bi bi-calendar-check" aria-hidden="true"></i></span>
+              <h3 class="h6 text-white fw-bold mb-0">每日谜题</h3>
+            </div>
+            <p class="text-secondary small mb-0">每天更新，所有人同一道题</p>
+          </div>
+        </div>
+        <div class="col-xl-3 col-lg-4 col-md-6">
+          <div class="card card-glass h-100 p-4 pillar-card border border-secondary-subtle">
+            <div class="d-flex align-items-center gap-3 mb-2">
+              <span class="av-icon-box av-icon-box-sm"><i class="bi bi-infinity" aria-hidden="true"></i></span>
+              <h3 class="h6 text-white fw-bold mb-0">无限谜题</h3>
+            </div>
+            <p class="text-secondary small mb-0">简单和中等，5×5 到 8×8</p>
+          </div>
+        </div>
+        <div class="col-xl-3 col-lg-4 col-md-6">
+          <div class="card card-glass h-100 p-4 pillar-card border border-secondary-subtle">
+            <div class="d-flex align-items-center gap-3 mb-2">
+              <span class="av-icon-box av-icon-box-sm"><i class="bi bi-lightbulb" aria-hidden="true"></i></span>
+              <h3 class="h6 text-white fw-bold mb-0">每天 3 次提示</h3>
+            </div>
+            <p class="text-secondary small mb-0">先点拨，再讲原因，最后给出一步</p>
+          </div>
+        </div>
+        <div class="col-xl-3 col-lg-4 col-md-6">
+          <div class="card card-glass h-100 p-4 pillar-card border border-secondary-subtle">
+            <div class="d-flex align-items-center gap-3 mb-2">
+              <span class="av-icon-box av-icon-box-sm"><i class="bi bi-mortarboard" aria-hidden="true"></i></span>
+              <h3 class="h6 text-white fw-bold mb-0">6 节教程</h3>
+            </div>
+            <p class="text-secondary small mb-0">每种技巧逐一学习</p>
+          </div>
+        </div>
+        <div class="col-xl-3 col-lg-4 col-md-6">
+          <div class="card card-glass h-100 p-4 pillar-card border border-secondary-subtle">
+            <div class="d-flex align-items-center gap-3 mb-2">
+              <span class="av-icon-box av-icon-box-sm"><i class="bi bi-fire" aria-hidden="true"></i></span>
+              <h3 class="h6 text-white fw-bold mb-0">连胜与奖牌</h3>
+            </div>
+            <p class="text-secondary small mb-0">金银铜牌；漏掉一天也不断</p>
+          </div>
+        </div>
+        <div class="col-xl-3 col-lg-4 col-md-6">
+          <div class="card card-glass h-100 p-4 pillar-card border border-secondary-subtle">
+            <div class="d-flex align-items-center gap-3 mb-2">
+              <span class="av-icon-box av-icon-box-sm"><i class="bi bi-trophy" aria-hidden="true"></i></span>
+              <h3 class="h6 text-white fw-bold mb-0">30 项成就</h3>
+            </div>
+            <p class="text-secondary small mb-0">保存在你的电脑，无需账号</p>
+          </div>
+        </div>
+        <div class="col-xl-3 col-lg-4 col-md-6">
+          <div class="card card-glass h-100 p-4 pillar-card border border-secondary-subtle">
+            <div class="d-flex align-items-center gap-3 mb-2">
+              <span class="av-icon-box av-icon-box-sm"><i class="bi bi-upc" aria-hidden="true"></i></span>
+              <h3 class="h6 text-white fw-bold mb-0">谜题代码</h3>
+            </div>
+            <p class="text-secondary small mb-0">分享代码，好友玩同一道题</p>
+          </div>
+        </div>
+        <div class="col-xl-3 col-lg-4 col-md-6">
+          <div class="card card-glass h-100 p-4 pillar-card border border-secondary-subtle">
+            <div class="d-flex align-items-center gap-3 mb-2">
+              <span class="av-icon-box av-icon-box-sm"><i class="bi bi-slash-circle" aria-hidden="true"></i></span>
+              <h3 class="h6 text-white fw-bold mb-0">永远无广告</h3>
+            </div>
+            <p class="text-secondary small mb-0">无账号、无追踪、可离线</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Screenshots -->
+  <section class="py-5 bg-dark border-top border-bottom border-secondary-subtle" id="screenshots">
+    <div class="container py-4">
+      <div class="text-center mx-auto mb-5 av-narrow">
+        <span class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill px-3 py-2 fw-semibold mb-2"><i class="bi bi-images me-1" aria-hidden="true"></i> 查看截图</span>
+        <h2 class="display-5 fw-bold text-white">Crownwise 游戏画面</h2>
+        
+      </div>
+      <div class="row g-4 justify-content-center">
+        <div class="col-md-6">
+          <figure class="card card-glass av-shot h-100">
+            <img src="/assets/images/crownwise/zh/queens-puzzle-how-to-play.webp" alt="每行、每列、每个区域各一顶皇冠，两顶皇冠永不相邻" loading="lazy" decoding="async" width="1200" height="675">
+            <figcaption>
+              <div class="av-shot-kicker"><i class="bi bi-grid-3x3 me-1" aria-hidden="true"></i>玩法</div>
+              <h3 class="av-shot-title">每行、每列、每个区域各一顶皇冠</h3>
+              <ul><li><i class="bi bi-check2" aria-hidden="true"></i><span>两顶皇冠永不相邻，斜角也不行</span></li><li><i class="bi bi-check2" aria-hidden="true"></i><span>每道谜题只有一个解，靠逻辑即可</span></li><li><i class="bi bi-check2" aria-hidden="true"></i><span>自动 X 会标出皇冠排除的每个格子</span></li></ul>
+            </figcaption>
+          </figure>
+        </div>
+        <div class="col-md-6">
+          <figure class="card card-glass av-shot h-100">
+            <img src="/assets/images/crownwise/zh/daily-queens-puzzle.webp" alt="每日谜题：奖牌与连胜" loading="lazy" decoding="async" width="1200" height="675">
+            <figcaption>
+              <div class="av-shot-kicker"><i class="bi bi-calendar-check me-1" aria-hidden="true"></i>每日谜题</div>
+              <h3 class="av-shot-title">每天一道新谜题，所有人同一道</h3>
+              <ul><li><i class="bi bi-check2" aria-hidden="true"></i><span>周一简单，周日困难</span></li><li><i class="bi bi-check2" aria-hidden="true"></i><span>快速解开赢得金、银或铜牌</span></li><li><i class="bi bi-check2" aria-hidden="true"></i><span>保持连胜：每周漏掉一天也不会中断</span></li></ul>
+            </figcaption>
+          </figure>
+        </div>
+        <div class="col-md-6">
+          <figure class="card card-glass av-shot h-100">
+            <img src="/assets/images/crownwise/zh/queens-puzzle-hints.webp" alt="会指出、讲解并落子的提示" loading="lazy" decoding="async" width="1200" height="675">
+            <figcaption>
+              <div class="av-shot-kicker"><i class="bi bi-lightbulb me-1" aria-hidden="true"></i>智能提示</div>
+              <h3 class="av-shot-title">卡住了？提示会告诉你为什么</h3>
+              <ul><li><i class="bi bi-check2" aria-hidden="true"></i><span>先指出位置，再讲解，最后落子</span></li><li><i class="bi bi-check2" aria-hidden="true"></i><span>无限撤销和重做；违规会变红</span></li><li><i class="bi bi-check2" aria-hidden="true"></i><span>每天 3 次免费提示，Pro 无限次</span></li></ul>
+            </figcaption>
+          </figure>
+        </div>
+        <div class="col-md-6">
+          <figure class="card card-glass av-shot h-100">
+            <img src="/assets/images/crownwise/zh/queens-puzzle-tutorial.webp" alt="教程：六节简短课程" loading="lazy" decoding="async" width="1200" height="675">
+            <figcaption>
+              <div class="av-shot-kicker"><i class="bi bi-mortarboard me-1" aria-hidden="true"></i>教程</div>
+              <h3 class="av-shot-title">六节短课，学会所有技巧</h3>
+              <ul><li><i class="bi bi-check2" aria-hidden="true"></i><span>引导式谜题，一次学一种技巧</span></li><li><i class="bi bi-check2" aria-hidden="true"></i><span>从最后一个空位到“如果”推理</span></li><li><i class="bi bi-check2" aria-hidden="true"></i><span>免费，而且从不需要猜</span></li></ul>
+            </figcaption>
+          </figure>
+        </div>
+        <div class="col-md-6">
+          <figure class="card card-glass av-shot h-100">
+            <img src="/assets/images/crownwise/zh/unlimited-queens-puzzles.webp" alt="从简单到专家的无限谜题（困难和专家需 Pro）" loading="lazy" decoding="async" width="1200" height="675">
+            <figcaption>
+              <div class="av-shot-kicker"><i class="bi bi-infinity me-1" aria-hidden="true"></i>无限谜题</div>
+              <h3 class="av-shot-title">从简单到专家，谜题玩不完</h3>
+              <ul><li><i class="bi bi-check2" aria-hidden="true"></i><span>简单和中等 5×5 到 8×8：免费无限</span></li><li><i class="bi bi-check2" aria-hidden="true"></i><span>困难和专家 9×9 到 12×12，需要 Pro</span></li><li><i class="bi bi-check2" aria-hidden="true"></i><span>每个难度都说明需要哪种逻辑</span></li></ul>
+            </figcaption>
+          </figure>
+        </div>
+        <div class="col-md-6">
+          <figure class="card card-glass av-shot h-100">
+            <img src="/assets/images/crownwise/zh/two-crowns-queens-puzzle.webp" alt="双皇冠谜题（Pro）" loading="lazy" decoding="async" width="1200" height="675">
+            <figcaption>
+              <div class="av-shot-kicker"><i class="bi bi-gem me-1" aria-hidden="true"></i>双皇冠</div>
+              <h3 class="av-shot-title">皇冠翻倍，思考也翻倍</h3>
+              <ul><li><i class="bi bi-check2" aria-hidden="true"></i><span>10×10：每行、每列、每个区域各两顶皇冠</span></li><li><i class="bi bi-check2" aria-hidden="true"></i><span>一顶皇冠太简单时的下一个挑战</span></li></ul>
+            </figcaption>
+          </figure>
+        </div>
+        <div class="col-md-6">
+          <figure class="card card-glass av-shot h-100">
+            <img src="/assets/images/crownwise/zh/queens-puzzle-themes.webp" alt="12 种主题（3 种免费，全部 12 种需 Pro）" loading="lazy" decoding="async" width="1200" height="675">
+            <figcaption>
+              <div class="av-shot-kicker"><i class="bi bi-palette me-1" aria-hidden="true"></i>12 种主题</div>
+              <h3 class="av-shot-title">打造你的专属棋盘</h3>
+              <ul><li><i class="bi bi-check2" aria-hidden="true"></i><span>皇家, 夜晚, 樱花, 海洋, 木纹, 森林…</span></li><li><i class="bi bi-check2" aria-hidden="true"></i><span>皇冠或皇后、区域字母和图案</span></li><li><i class="bi bi-check2" aria-hidden="true"></i><span>浅色、深色和高对比度免费</span></li></ul>
+            </figcaption>
+          </figure>
+        </div>
+        <div class="col-md-6">
+          <figure class="card card-glass av-shot h-100">
+            <img src="/assets/images/crownwise/zh/queens-puzzle-stats-achievements.webp" alt="统计、最佳时间和成就" loading="lazy" decoding="async" width="1200" height="675">
+            <figcaption>
+              <div class="av-shot-kicker"><i class="bi bi-graph-up me-1" aria-hidden="true"></i>你的进度</div>
+              <h3 class="av-shot-title">最佳时间、奖牌和 30 项成就</h3>
+              <ul><li><i class="bi bi-check2" aria-hidden="true"></i><span>最佳时间、连胜和成就免费</span></li><li><i class="bi bi-check2" aria-hidden="true"></i><span>Pro：完整面板、全部日期和 CSV 导出</span></li><li><i class="bi bi-check2" aria-hidden="true"></i><span>无需账号：进度只保存在你的电脑</span></li></ul>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+      <div class="av-cta-strip d-flex flex-column flex-md-row align-items-center justify-content-center gap-3 mt-5">
+        <a href="https://apps.microsoft.com/detail/9P8JFJRPF7WK?ocid=dhinovatech_crownwise&amp;cid=FromDhinoWebsite" target="_blank" rel="noopener" class="btn btn-store btn-store-ms shadow-lg">
+              <i class="bi bi-microsoft" aria-hidden="true"></i>
+              <span class="btn-store-copy">
+                <span class="btn-store-pre">获取自</span>
+                <span class="btn-store-name">Microsoft Store</span>
+              </span>
+            </a>
+        <p class="av-price mb-0"><a class="av-price-tag" href="#pricing"><i class="bi bi-gift-fill me-1" aria-hidden="true"></i>免费畅玩 · 无广告</a><span>每日谜题和无限谜题 · 永远无广告</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Levels -->
+  <section class="py-5" id="levels">
+    <div class="container py-4">
+      <div class="text-center mx-auto mb-5 av-narrow">
+        <span class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill px-3 py-2 fw-semibold mb-2"><i class="bi bi-bar-chart-steps me-1" aria-hidden="true"></i> 难度</span>
+        <h2 class="display-5 fw-bold text-white">从简单到专家，还有双皇冠</h2>
+        <p class="text-secondary fs-5 mb-0">每个难度都写明需要哪种逻辑，难度绝不来自瞎猜。</p>
+      </div>
+      <div class="row g-4 justify-content-center">
+        <div class="col-lg-4 col-md-6">
+          <div class="card card-glass h-100 p-4 pillar-card border border-secondary-subtle">
+            <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
+              <span class="d-flex align-items-center gap-2">
+                <span class="av-icon-box av-icon-box-sm"><i class="bi bi-reception-1" aria-hidden="true"></i></span>
+                <h3 class="h6 text-white fw-bold mb-0">简单</h3>
+              </span>
+              <span class="badge rounded-pill bg-success-subtle text-success border border-success-subtle">免费</span>
+            </div>
+            <p class="av-level-size mb-2" dir="ltr">5×5 – 8×8</p>
+            <p class="text-secondary small mb-0">只需直接推理：某行、某列或某区域只剩一个空位。</p>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-6">
+          <div class="card card-glass h-100 p-4 pillar-card border border-secondary-subtle">
+            <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
+              <span class="d-flex align-items-center gap-2">
+                <span class="av-icon-box av-icon-box-sm"><i class="bi bi-reception-2" aria-hidden="true"></i></span>
+                <h3 class="h6 text-white fw-bold mb-0">中等</h3>
+              </span>
+              <span class="badge rounded-pill bg-success-subtle text-success border border-success-subtle">免费</span>
+            </div>
+            <p class="av-level-size mb-2" dir="ltr">5×5 – 8×8</p>
+            <p class="text-secondary small mb-0">另加：只能放进一行或一列的区域，会让该线的其余格子排除。</p>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-6">
+          <div class="card card-glass h-100 p-4 pillar-card border border-secondary-subtle">
+            <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
+              <span class="d-flex align-items-center gap-2">
+                <span class="av-icon-box av-icon-box-sm"><i class="bi bi-reception-3" aria-hidden="true"></i></span>
+                <h3 class="h6 text-white fw-bold mb-0">困难</h3>
+              </span>
+              <span class="badge rounded-pill text-bg-warning">Pro</span>
+            </div>
+            <p class="av-level-size mb-2" dir="ltr">9×9 – 12×12</p>
+            <p class="text-secondary small mb-0">另加：两三个区域只能放进同样的两三条线。</p>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-6">
+          <div class="card card-glass h-100 p-4 pillar-card border border-secondary-subtle">
+            <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
+              <span class="d-flex align-items-center gap-2">
+                <span class="av-icon-box av-icon-box-sm"><i class="bi bi-reception-4" aria-hidden="true"></i></span>
+                <h3 class="h6 text-white fw-bold mb-0">专家</h3>
+              </span>
+              <span class="badge rounded-pill text-bg-warning">Pro</span>
+            </div>
+            <p class="av-level-size mb-2" dir="ltr">9×9 – 12×12</p>
+            <p class="text-secondary small mb-0">另加：简短的“假如”推理，最多两步。</p>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-6">
+          <div class="card card-glass h-100 p-4 pillar-card border border-secondary-subtle">
+            <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
+              <span class="d-flex align-items-center gap-2">
+                <span class="av-icon-box av-icon-box-sm"><i class="bi bi-gem" aria-hidden="true"></i></span>
+                <h3 class="h6 text-white fw-bold mb-0">双皇冠</h3>
+              </span>
+              <span class="badge rounded-pill text-bg-warning">Pro</span>
+            </div>
+            <p class="av-level-size mb-2" dir="ltr">10×10</p>
+            <p class="text-secondary small mb-0">10×10：每行、每列、每个区域各两个皇冠。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section class="py-5" id="pricing">
+    <div class="container py-4">
+      <div class="text-center mx-auto mb-5 av-narrow">
+        <span class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill px-3 py-2 fw-semibold mb-2"><i class="bi bi-gift me-1" aria-hidden="true"></i> 免费畅玩</span>
+        <h2 class="display-5 fw-bold text-white">每天免费。想要更多就选 Pro。</h2>
+        <p class="text-secondary fs-5 mb-0">两者都没有广告。无订阅。在 Microsoft Store 中可选的一次性购买。</p>
+      </div>
+      <div class="row justify-content-center g-4">
+        <div class="col-md-6 col-lg-5">
+          <div class="card card-glass h-100 p-4 p-lg-5 av-plan av-plan-main">
+            <h3 class="h5 text-white fw-bold mb-1">Crownwise</h3>
+            <p class="av-plan-price mb-3">免费</p>
+            <div class="av-quota mb-4">
+              <span class="av-quota-num"><i class="bi bi-infinity" aria-hidden="true"></i></span>
+              <span class="av-quota-label">每天的每日谜题，以及无限的简单和中等谜题</span>
+            </div>
+            <ul class="list-unstyled av-check-list mb-4">
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>昨天的每日谜题、奖牌和你的连胜</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>每天 3 次提示、无限撤销和自动标 X</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>6 节教程</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>浅色、深色和高对比度主题</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>30 项成就、最佳用时和谜题代码</span></li>
+            </ul>
+            <div class="mt-auto"><a href="https://apps.microsoft.com/detail/9P8JFJRPF7WK?ocid=dhinovatech_crownwise&amp;cid=FromDhinoWebsite" target="_blank" rel="noopener" class="btn btn-store btn-store-ms shadow-lg">
+              <i class="bi bi-microsoft" aria-hidden="true"></i>
+              <span class="btn-store-copy">
+                <span class="btn-store-pre">获取自</span>
+                <span class="btn-store-name">Microsoft Store</span>
+              </span>
+            </a></div>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-5">
+          <div class="card card-glass h-100 p-4 p-lg-5 av-plan">
+            <h3 class="h5 text-white fw-bold mb-1">Crownwise Pro</h3>
+            <p class="av-plan-price av-plan-price-sm mb-3">在 Microsoft Store 一次性购买</p>
+            <div class="av-quota av-quota-full mb-4">
+              <span class="av-quota-num"><i class="bi bi-stars" aria-hidden="true"></i></span>
+              <span class="av-quota-label">所有难度、所有往期每日谜题、无限提示</span>
+            </div>
+            <ul class="list-unstyled av-check-list mb-0">
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>无限的困难和专家谜题，9×9 到 12×12</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>10×10 双皇冠玩法</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>所有往期每日谜题，含奖牌</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>全部 12 个主题，包括皇家、夜晚、樱花、海洋和木纹</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>完整统计面板，可导出 CSV</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="card card-glass av-notice p-4 mt-4 mx-auto av-narrow">
+        <h3 class="av-detail-head mb-2"><i class="bi bi-gift me-2" aria-hidden="true"></i>CROWNWISE PRO（一次购买）</h3>
+        <p class="text-light mb-0">一次购买，永久拥有。无论免费还是 Pro，永远没有广告。</p>
+      </div>
+      <p class="text-secondary small text-center mx-auto mt-4 mb-0 av-narrow">价格按地区设定，购买前会在 Microsoft Store 中显示。Pro 是可选的：免费版的谜题永远玩不完，从不显示广告，也绝不会在你解题时打断你。</p>
+    </div>
+  </section>
+
+  <!-- Why Crownwise -->
+  <section class="py-5 bg-dark border-top border-bottom border-secondary-subtle" id="why-crownwise">
+    <div class="container py-4">
+      <div class="text-center mx-auto mb-5 av-narrow">
+        <span class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill px-3 py-2 fw-semibold mb-2"><i class="bi bi-heart me-1" aria-hidden="true"></i> 为什么选 Crownwise</span>
+        <h2 class="display-5 fw-bold text-white">不用等到明天的皇后谜题</h2>
+        <p class="text-secondary fs-5 mb-0">许多皇后谜题每天只给一盘，或用广告和注册填满空档。Crownwise 给你每日谜题，还有想玩多少就玩多少的新谜题。</p>
+      </div>
+      <div class="row g-4">
+        <div class="col-lg-4 col-md-6">
+          <div class="card card-glass h-100 p-4 pillar-card border border-secondary-subtle">
+            <span class="av-icon-box mb-3"><i class="bi bi-infinity" aria-hidden="true"></i></span>
+            <h3 class="h6 text-white fw-bold mb-2">不用等明天</h3>
+            <p class="text-secondary small mb-0">做完每日谜题继续玩：简单和中等谜题免费无限，而且每道都是新的。</p>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-6">
+          <div class="card card-glass h-100 p-4 pillar-card border border-secondary-subtle">
+            <span class="av-icon-box mb-3"><i class="bi bi-lightbulb" aria-hidden="true"></i></span>
+            <h3 class="h6 text-white fw-bold mb-2">会教你的提示</h3>
+            <p class="text-secondary small mb-0">提示先指出该看哪里，再解释原因，最后才帮你放下这一步。你学到的是技巧，而不只是答案。</p>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-6">
+          <div class="card card-glass h-100 p-4 pillar-card border border-secondary-subtle">
+            <span class="av-icon-box mb-3"><i class="bi bi-check2-square" aria-hidden="true"></i></span>
+            <h3 class="h6 text-white fw-bold mb-2">唯一解，不用猜</h3>
+            <p class="text-secondary small mb-0">每道谜题都经过验证：只有一个解，全凭逻辑即可到达。卡住时，总有一个你能找到的理由。</p>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-6">
+          <div class="card card-glass h-100 p-4 pillar-card border border-secondary-subtle">
+            <span class="av-icon-box mb-3"><i class="bi bi-slash-circle" aria-hidden="true"></i></span>
+            <h3 class="h6 text-white fw-bold mb-2">永远无广告</h3>
+            <p class="text-secondary small mb-0">谜题之间没有视频，棋盘上没有横幅，也不用看广告换提示。免费版和 Pro 都一样。</p>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-6">
+          <div class="card card-glass h-100 p-4 pillar-card border border-secondary-subtle">
+            <span class="av-icon-box mb-3"><i class="bi bi-wifi-off" aria-hidden="true"></i></span>
+            <h3 class="h6 text-white fw-bold mb-2">离线、无需账号</h3>
+            <p class="text-secondary small mb-0">每日谜题内置在游戏中，所以连每日谜题在飞机上也能玩。无需登录、无跟踪；进度留在你的电脑上。</p>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-6">
+          <div class="card card-glass h-100 p-4 pillar-card border border-secondary-subtle">
+            <span class="av-icon-box mb-3"><i class="bi bi-universal-access" aria-hidden="true"></i></span>
+            <h3 class="h6 text-white fw-bold mb-2">人人都能玩</h3>
+            <p class="text-secondary small mb-0">鼠标、触屏或完整键盘。色盲友好配色、区域字母和图案、高对比度、皇冠或皇后棋子，计时器也可以隐藏。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- In detail -->
+  <section class="py-5" id="details">
+    <div class="container py-4">
+      <div class="text-center mx-auto mb-5 av-narrow">
+        <span class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill px-3 py-2 fw-semibold mb-2"><i class="bi bi-controller me-1" aria-hidden="true"></i> 详细介绍</span>
+        <h2 class="display-5 fw-bold text-white">帮助、每日谜题和操作</h2>
+        <p class="text-secondary fs-5 mb-0">轻松地玩，想要的帮助都有，不想要的一样不多。</p>
+      </div>
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <div class="card card-glass h-100 p-4 invariant-card">
+            <div class="d-flex align-items-center gap-3 mb-3">
+              <span class="av-icon-box av-icon-box-sm"><i class="bi bi-life-preserver" aria-hidden="true"></i></span>
+              <h3 class="av-detail-head mb-0">需要时的帮助</h3>
+            </div>
+            <p class="text-secondary small mb-0">撤销和重做不限次数。自动 X 会标出皇冠排除的格子。违反规则的皇冠会变红，悬停即可看到原因。提示会先指出位置，再解释，最后执行下一步。</p>
+          </div>
+        </div>
+        <div class="col-lg-4">
+          <div class="card card-glass h-100 p-4 invariant-card">
+            <div class="d-flex align-items-center gap-3 mb-3">
+              <span class="av-icon-box av-icon-box-sm"><i class="bi bi-calendar-check" aria-hidden="true"></i></span>
+              <h3 class="av-detail-head mb-0">每天一道新的每日谜题</h3>
+            </div>
+            <p class="text-secondary small mb-0">每天一道新谜题，人人相同：周一简单，周日困难。快速完成赢取奖牌，保持连续天数。每周允许漏掉一天。</p>
+          </div>
+        </div>
+        <div class="col-lg-4">
+          <div class="card card-glass h-100 p-4 invariant-card">
+            <div class="d-flex align-items-center gap-3 mb-3">
+              <span class="av-icon-box av-icon-box-sm"><i class="bi bi-keyboard" aria-hidden="true"></i></span>
+              <h3 class="av-detail-head mb-0">键盘、鼠标或触控</h3>
+            </div>
+            <p class="text-secondary small mb-0">方向键移动 · 空格放皇冠 · X 标记 · Enter 切换 · Backspace 清除 · Ctrl+Z 撤销 · Ctrl+Y 重做 · H 提示</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Private by design -->
+  <section class="py-5 bg-dark border-top border-bottom border-secondary-subtle" id="privacy">
+    <div class="container py-4">
+      <div class="text-center mx-auto mb-5 av-narrow">
+        <span class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill px-3 py-2 fw-semibold mb-2"><i class="bi bi-incognito me-1" aria-hidden="true"></i> 无广告、无跟踪</span>
+        <h2 class="display-5 fw-bold text-white">只有你和棋盘</h2>
+        
+      </div>
+      <div class="card card-glass p-4 p-md-5 invariant-card">
+        <p class="text-white mb-4">Crownwise 没有帐户、广告或遥测。你的进度保存在这台电脑上。</p>
+        <ul class="list-unstyled av-check-list mb-4">
+          <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>免费版和 Pro 都没有广告</span></li>
+          <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>无需账号、无需登录、无跟踪</span></li>
+          <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>离线可玩；进度和统计保存在你的电脑上</span></li>
+          <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>只有 Microsoft Store 会检查你是否拥有 Pro</span></li>
+        </ul>
+        <a class="small" href="/crownwise/privacy.html"><i class="bi bi-shield-check me-1" aria-hidden="true"></i>Crownwise 隐私政策</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Every feature -->
+  <section class="py-5" id="features">
+    <div class="container py-4">
+      <div class="card card-glass p-4 p-md-5 border border-primary border-opacity-25">
+        <h2 class="h4 text-white fw-bold mb-4"><i class="bi bi-list-check text-primary me-2" aria-hidden="true"></i>功能列表</h2>
+        <div class="row g-3">
+          <div class="col-md-6">
+            <ul class="list-unstyled av-check-list mb-0">
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>用皇冠玩的皇后逻辑谜题：每行、每列、每个区域一顶，互不相邻</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>每天所有人同一道新的每日谜题，附奖牌和连胜</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>会指出、讲解并落子的提示（每天 3 次免费）</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>六节教程，教会每一种技巧</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>谜题代码：分享代码，好友玩同一道谜题</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>30 项成就、最佳时间和奖牌</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>简单和中等谜题无限畅玩</span></li>
+            </ul>
+          </div>
+          <div class="col-md-6">
+            <ul class="list-unstyled av-check-list mb-0">
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Crownwise 没有帐户、广告或遥测。你的进度保存在这台电脑上。</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Pro: 无限困难和专家谜题，9×9 至 12×12</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Pro: 双皇冠玩法</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Pro: 无限提示</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Pro: 所有往期每日谜题及奖牌</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Pro: 全部 12 个主题</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Pro: 完整统计面板和 CSV 导出</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="py-5" id="faq">
+    <div class="container py-4">
+      <div class="text-center mx-auto mb-5 av-narrow">
+        <span class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill px-3 py-2 fw-semibold mb-2"><i class="bi bi-question-circle me-1" aria-hidden="true"></i> 常见问题</span>
+        <h2 class="display-5 fw-bold text-white">常见问题</h2>
+        
+      </div>
+      <div class="row justify-content-center">
+        <div class="col-lg-9">
+          <div class="accordion accordion-flush" id="faqAccordion">
+            <div class="accordion-item bg-transparent border-bottom border-secondary">
+              <h3 class="accordion-header" id="faq1Heading">
+                <button class="accordion-button bg-transparent text-white fw-semibold py-4" type="button" data-bs-toggle="collapse" data-bs-target="#faq1" aria-expanded="true" aria-controls="faq1">
+                  什么是皇后谜题（Queens Puzzle）？
+                </button>
+              </h3>
+              <div id="faq1" class="accordion-collapse collapse show" aria-labelledby="faq1Heading" data-bs-parent="#faqAccordion">
+                <div class="accordion-body text-secondary small pb-4">
+                  一种在被划分为彩色区域的方格棋盘上进行的逻辑谜题。你要在每一行、每一列和每个区域各放一个皇后（在 Crownwise 中是皇冠），任意两个都不能相邻，斜向也不行。它源自经典的八皇后问题，加入区域后每个棋盘都只有唯一解。
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item bg-transparent border-bottom border-secondary">
+              <h3 class="accordion-header" id="faq2Heading">
+                <button class="accordion-button collapsed bg-transparent text-white fw-semibold py-4" type="button" data-bs-toggle="collapse" data-bs-target="#faq2" aria-expanded="false" aria-controls="faq2">
+                  Crownwise 怎么玩？
+                </button>
+              </h3>
+              <div id="faq2" class="accordion-collapse collapse" aria-labelledby="faq2Heading" data-bs-parent="#faqAccordion">
+                <div class="accordion-body text-secondary small pb-4">
+                  点击或轻触格子一次放 X（这里没有皇冠），两次放皇冠，三次清空。拖过多个格子可一次标记多个 X。每行、每列、每个彩色区域都有一顶皇冠且互不相邻，谜题就解开了。
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item bg-transparent border-bottom border-secondary">
+              <h3 class="accordion-header" id="faq3Heading">
+                <button class="accordion-button collapsed bg-transparent text-white fw-semibold py-4" type="button" data-bs-toggle="collapse" data-bs-target="#faq3" aria-expanded="false" aria-controls="faq3">
+                  Crownwise 免费吗？
+                </button>
+              </h3>
+              <div id="faq3" class="accordion-collapse collapse" aria-labelledby="faq3Heading" data-bs-parent="#faqAccordion">
+                <div class="accordion-body text-secondary small pb-4">
+                  免费。每日谜题、5×5 到 8×8 的无限简单和中等谜题、每天 3 次提示、教程和 30 项成就都免费且无广告。Crownwise Pro 是可选的一次性购买，增加困难、专家和双皇冠谜题、无限提示、所有往期每日谜题、全部 12 个主题和完整统计。
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item bg-transparent border-bottom border-secondary">
+              <h3 class="accordion-header" id="faq4Heading">
+                <button class="accordion-button collapsed bg-transparent text-white fw-semibold py-4" type="button" data-bs-toggle="collapse" data-bs-target="#faq4" aria-expanded="false" aria-controls="faq4">
+                  Crownwise 有广告吗？
+                </button>
+              </h3>
+              <div id="faq4" class="accordion-collapse collapse" aria-labelledby="faq4Heading" data-bs-parent="#faqAccordion">
+                <div class="accordion-body text-secondary small pb-4">
+                  没有。Crownwise 的任何地方都没有广告，免费版和 Pro 都没有：谜题之间没有视频，没有横幅，也不用看广告换提示。
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item bg-transparent border-bottom border-secondary">
+              <h3 class="accordion-header" id="faq5Heading">
+                <button class="accordion-button collapsed bg-transparent text-white fw-semibold py-4" type="button" data-bs-toggle="collapse" data-bs-target="#faq5" aria-expanded="false" aria-controls="faq5">
+                  什么是每日谜题？
+                </button>
+              </h3>
+              <div id="faq5" class="accordion-collapse collapse" aria-labelledby="faq5Heading" data-bs-parent="#faqAccordion">
+                <div class="accordion-body text-secondary small pb-4">
+                  每天一道新谜题，所有人都一样。周一简单（6×6），周日最难（9×9）。快速解开可获得金、银或铜牌并延续连胜；每周错过一天可以被原谅。昨天的谜题可免费补玩，Pro 可玩所有往期谜题。
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item bg-transparent border-bottom border-secondary">
+              <h3 class="accordion-header" id="faq6Heading">
+                <button class="accordion-button collapsed bg-transparent text-white fw-semibold py-4" type="button" data-bs-toggle="collapse" data-bs-target="#faq6" aria-expanded="false" aria-controls="faq6">
+                  如何不靠猜测解开皇后谜题？
+                </button>
+              </h3>
+              <div id="faq6" class="accordion-collapse collapse" aria-labelledby="faq6Heading" data-bs-parent="#faqAccordion">
+                <div class="accordion-body text-secondary small pb-4">
+                  先从只剩一个空位的行、列或区域入手。每放一顶皇冠，就排除它所在的行、列、区域及周围 8 格。如果某个区域只能放进一行或一列，就排除该线上其余的格子。6 节教程会教你这些技巧，直到简短的“如果……会怎样”推理。
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item bg-transparent border-bottom border-secondary">
+              <h3 class="accordion-header" id="faq7Heading">
+                <button class="accordion-button collapsed bg-transparent text-white fw-semibold py-4" type="button" data-bs-toggle="collapse" data-bs-target="#faq7" aria-expanded="false" aria-controls="faq7">
+                  每道谜题都只有一个解吗？
+                </button>
+              </h3>
+              <div id="faq7" class="accordion-collapse collapse" aria-labelledby="faq7Heading" data-bs-parent="#faqAccordion">
+                <div class="accordion-body text-secondary small pb-4">
+                  是的。每道 Crownwise 谜题都经过验证，只有一个仅凭逻辑就能到达的解，而且每个难度都写明所需的技巧。你永远不需要猜。
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item bg-transparent border-bottom border-secondary">
+              <h3 class="accordion-header" id="faq8Heading">
+                <button class="accordion-button collapsed bg-transparent text-white fw-semibold py-4" type="button" data-bs-toggle="collapse" data-bs-target="#faq8" aria-expanded="false" aria-controls="faq8">
+                  可以离线玩吗？
+                </button>
+              </h3>
+              <div id="faq8" class="accordion-collapse collapse" aria-labelledby="faq8Heading" data-bs-parent="#faqAccordion">
+                <div class="accordion-body text-secondary small pb-4">
+                  可以。每日谜题内置在游戏中，所以包括每日谜题在内都能完全离线游玩。无需账号和登录；进度保存在你的电脑上。
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item bg-transparent border-bottom border-secondary">
+              <h3 class="accordion-header" id="faq9Heading">
+                <button class="accordion-button collapsed bg-transparent text-white fw-semibold py-4" type="button" data-bs-toggle="collapse" data-bs-target="#faq9" aria-expanded="false" aria-controls="faq9">
+                  提示怎么用？
+                </button>
+              </h3>
+              <div id="faq9" class="accordion-collapse collapse" aria-labelledby="faq9Heading" data-bs-parent="#faqAccordion">
+                <div class="accordion-body text-secondary small pb-4">
+                  提示先高亮该看的地方，再解释推理过程，然后替你放下这一步。在此之前，它会先指出放错的皇冠或 X。免费版每天 3 次提示，Pro 无限。撤销、重做和自动标 X 始终无限。
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item bg-transparent border-bottom border-secondary">
+              <h3 class="accordion-header" id="faq10Heading">
+                <button class="accordion-button collapsed bg-transparent text-white fw-semibold py-4" type="button" data-bs-toggle="collapse" data-bs-target="#faq10" aria-expanded="false" aria-controls="faq10">
+                  Crownwise Pro 包含什么？
+                </button>
+              </h3>
+              <div id="faq10" class="accordion-collapse collapse" aria-labelledby="faq10Heading" data-bs-parent="#faqAccordion">
+                <div class="accordion-body text-secondary small pb-4">
+                  9×9 到 12×12 的无限困难和专家谜题、双皇冠玩法、无限提示、含奖牌的所有往期每日谜题、全部 12 个主题，以及可导出 CSV 的完整统计面板。一次购买，无订阅。
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item bg-transparent border-bottom border-secondary">
+              <h3 class="accordion-header" id="faq11Heading">
+                <button class="accordion-button collapsed bg-transparent text-white fw-semibold py-4" type="button" data-bs-toggle="collapse" data-bs-target="#faq11" aria-expanded="false" aria-controls="faq11">
+                  能和朋友玩同一道谜题吗？
+                </button>
+              </h3>
+              <div id="faq11" class="accordion-collapse collapse" aria-labelledby="faq11Heading" data-bs-parent="#faqAccordion">
+                <div class="accordion-body text-secondary small pb-4">
+                  能。每道谜题都有一个短代码，例如 CW-8K3P-Q7。复制并发给朋友；朋友在 Crownwise 中输入后就会得到完全相同的谜题。每日谜题本来就是所有人都一样的。
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item bg-transparent border-bottom border-secondary">
+              <h3 class="accordion-header" id="faq12Heading">
+                <button class="accordion-button collapsed bg-transparent text-white fw-semibold py-4" type="button" data-bs-toggle="collapse" data-bs-target="#faq12" aria-expanded="false" aria-controls="faq12">
+                  Crownwise 支持哪些 Windows 版本？
+                </button>
+              </h3>
+              <div id="faq12" class="accordion-collapse collapse" aria-labelledby="faq12Heading" data-bs-parent="#faqAccordion">
+                <div class="accordion-body text-secondary small pb-4">
+                  Windows 11 和 Windows 10（1809 及以上版本），可用鼠标、触屏或键盘游玩。通过 Microsoft Store 安装，自动更新，支持 25 种语言。
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Final CTA -->
+  <section class="py-5">
+    <div class="container py-4">
+      <div class="card card-glass p-5 text-center border-0 position-relative overflow-hidden" style="background: linear-gradient(135deg, rgba(106, 53, 224,0.32) 0%, rgba(255, 200, 61,0.08) 100%);">
+        <div class="av-narrow mx-auto position-relative" style="z-index: 2;">
+          <div class="mx-auto mb-3" style="width: 90px; height: 90px;">
+            <img src="/assets/images/crownwise-icon.webp" alt="Crownwise Icon" class="w-100 h-100 object-fit-contain" loading="lazy" decoding="async" width="256" height="256">
+          </div>
+          <h2 class="display-6 fw-bold text-white mb-3">放好每一顶皇冠， 称霸整个棋盘！</h2>
+          <p class="text-secondary fs-5 mb-4">每行、每列、每个区域各一顶皇冠。每天一道新的每日谜题，谜题无限，永远无广告。</p>
+          <div class="d-flex justify-content-center">
+            <a href="https://apps.microsoft.com/detail/9P8JFJRPF7WK?ocid=dhinovatech_crownwise&amp;cid=FromDhinoWebsite" target="_blank" rel="noopener" class="btn btn-store btn-store-ms shadow-lg">
+              <i class="bi bi-microsoft" aria-hidden="true"></i>
+              <span class="btn-store-copy">
+                <span class="btn-store-pre">获取自</span>
+                <span class="btn-store-name">Microsoft Store</span>
+              </span>
+            </a>
+          </div>
+          <p class="av-price mt-3 mb-0 justify-content-center"><a class="av-price-tag" href="#pricing"><i class="bi bi-gift-fill me-1" aria-hidden="true"></i>免费畅玩 · 无广告</a><span>每日谜题和无限谜题 · 永远无广告</span></p>
+          <p class="small mt-4 mb-0"><a href="/crownwise/privacy.html"><i class="bi bi-shield-check me-1" aria-hidden="true"></i>Crownwise 隐私政策</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+  <footer class="footer-dhin">
+    <div class="container">
+      <div class="row gy-4 mb-5">
+        <div class="col-lg-4">
+          <a class="d-flex align-items-center gap-2 mb-3" href="/">
+            <img src="/assets/images/LogoWithText.webp" alt="Dhinovatech Logo" class="brand-logo-with-text-img" loading="lazy" decoding="async" width="512" height="82">
+          </a>
+          <p class="text-secondary small pe-lg-4">
+            Dhinovatech is an independent app studio making privacy-first mobile &amp; desktop apps, available on Google Play and Microsoft Store.
+          </p>
+        </div>
+        <div class="col-lg-2 col-6">
+          <h4 class="h6 text-white fw-bold mb-3">Studio</h4>
+          <ul class="list-unstyled small d-flex flex-column gap-2 mb-0">
+            <li><a href="/" class="footer-link">Home</a></li>
+            <li><a href="/about.html" class="footer-link">About Us</a></li>
+            <li><a href="/contact.html" class="footer-link">Contact Us</a></li>
+            <li><a href="/privacy.html" class="footer-link">Privacy Policy</a></li>
+            <li><a href="/terms.html" class="footer-link">Terms of Service</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-3 col-6">
+          <h4 class="h6 text-white fw-bold mb-3">Our Applications</h4>
+          <ul class="list-unstyled small d-flex flex-column gap-2 mb-0">
+            <li><a href="/smart-photos/" class="footer-link">Smart Photos</a></li>
+            <li><a href="/KeepOne/" class="footer-link">KeepOne Duplicate Finder</a></li>
+            <li><a href="/steptell/" class="footer-link">Steptell Steps Recorder</a></li>
+            <li><a href="/Sortwise/" class="footer-link">Sortwise File Organizer</a></li>
+            <li><a href="/pubmaker/" class="footer-link">PubMaker Pub File Editor</a></li>
+            <li><a href="/plantell/" class="footer-link">PlanTell MPP Viewer</a></li>
+            <li><a href="/blockzen/" class="footer-link">Blockzen Block Puzzle</a></li>
+            <li><a href="/crownwise/" class="footer-link text-primary fw-semibold">Crownwise Queens Puzzle</a></li>
+            <li><a href="/nudge/" class="footer-link">Nudge Offline Journal &amp; AI</a></li>
+            <li><a href="/stow/" class="footer-link">Stow Photo &amp; File Organizer</a></li>
+            <li><a href="/glowcompare/" class="footer-link">GlowCompare</a></li>
+            <li><a href="/glowcompare-windows/" class="footer-link">GlowCompare for Windows</a></li>
+            <li><a href="/milk-monthly-expense-calendar/" class="footer-link">Milk Calendar</a></li>
+            <li><a href="/slouch-guard/" class="footer-link">Slouch Guard AI</a></li>
+            <li><a href="/notelock/" class="footer-link">Notelock</a></li>
+            <li><a href="/mortgage-loan-emi-pro/" class="footer-link">Mortgage EMI Pro</a></li>
+            <li><a href="/aes-vault/" class="footer-link">AES Vault</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-3">
+          <h4 class="h6 text-white fw-bold mb-3">Support &amp; Legal</h4>
+          <p class="small text-secondary mb-2"><i class="bi bi-envelope-fill me-2 text-primary" aria-hidden="true"></i>support@dhinovatech.com</p>
+          <p class="small text-secondary mb-2"><i class="bi bi-globe me-2 text-primary" aria-hidden="true"></i>www.dhinovatech.com</p>
+          <p class="small mb-0"><a href="/crownwise/privacy.html" class="footer-link"><i class="bi bi-shield-check me-2 text-primary" aria-hidden="true"></i>Crownwise Privacy Policy</a></p>
+        </div>
+      </div>
+      <div class="pt-4 border-top border-secondary text-center text-secondary small">
+        <p class="mb-0">&copy; 2026 Dhinovatech. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap 5.3 JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+  <script src="/assets/js/nav.js"></script>
+
+  <!-- BEGIN generated UX block -->
+<div class="install-bar" role="complementary" aria-label="Crownwise">
+  <img src="/assets/images/crownwise-icon.png" alt="" width="42" height="42" loading="lazy" decoding="async">
+  <div class="install-bar-text">
+    <div class="install-bar-title">Crownwise</div>
+    <div class="install-bar-sub"><i class="bi bi-microsoft" aria-hidden="true"></i> Microsoft Store</div>
+  </div>
+  <a href="https://apps.microsoft.com/detail/9P8JFJRPF7WK?ocid=dhinovatech_crownwise&amp;cid=FromDhinoWebsite" target="_blank" rel="noopener"
+     class="btn btn-dhin-primary btn-sm rounded-pill px-3">安装</a>
+</div>
+<button type="button" class="to-top" aria-label="返回顶部" title="返回顶部">
+  <i class="bi bi-arrow-up" aria-hidden="true"></i>
+</button>
+<script src="/assets/js/ux.js"></script>
+<!-- END generated UX block -->
+<!-- BEGIN generated consent banner -->
+<div class="consent-bar" id="consentBar" role="region" aria-label="Cookie 同意" hidden>
+  <p class="consent-bar-text">Google Analytics 了解本站的使用情况，Google 和 Microsoft 的广告代码衡量广告是否有效。两者可能为此设置 Cookie——拒绝即停止。都不会用来建立广告画像。 <a href="/privacy.html" class="consent-bar-link">隐私政策</a></p>
+  <div class="consent-bar-actions">
+    <button type="button" class="consent-btn consent-btn-ghost" data-consent="deny">拒绝</button>
+    <button type="button" class="consent-btn consent-btn-solid" data-consent="allow">接受</button>
+  </div>
+</div>
+<script src="/assets/js/consent.js"></script>
+<!-- END generated consent banner -->
+</body>
+</html>

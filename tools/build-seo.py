@@ -148,6 +148,12 @@ APPS = {
     icon="/assets/images/blockzen-icon.png",
     og="/assets/images/blockzen-og.png", ogw=1200, ogh=630,
     ogalt="Blockzen - free block puzzle game for Windows, no ads", large=True),
+ 'crownwise': dict(
+    name="Crownwise: Queens Puzzle - Daily Logic Game", os="Windows", cat="GameApplication",
+    store="https://apps.microsoft.com/detail/9P8JFJRPF7WK",
+    icon="/assets/images/crownwise-icon.png",
+    og="/assets/images/crownwise-og.png", ogw=1200, ogh=630,
+    ogalt="Crownwise - free queens puzzle game for Windows, no ads", large=True),
 }
 
 # Every app the home page shows, for its ItemList. GlowCompare for Windows

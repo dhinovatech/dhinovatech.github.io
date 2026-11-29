@@ -361,6 +361,7 @@ FOOTER_APPS = [
     ("/pubmaker/", "PubMaker Pub File Editor"),
     ("/plantell/", "PlanTell MPP Viewer"),
     ("/blockzen/", "Blockzen Block Puzzle"),
+    ("/crownwise/", "Crownwise Queens Puzzle"),
     ("/nudge/", "Nudge Offline Journal &amp; AI"),
     ("/stow/", "Stow Photo &amp; File Organizer"),
     ("/glowcompare/", "GlowCompare"),

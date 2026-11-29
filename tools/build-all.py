@@ -38,11 +38,12 @@ STEPS = [
     ("build-aes-vault.py",           "regenerate the AES Vault file encryption tree"),
     ("build-plantell.py",            "regenerate the PlanTell MPP viewer tree"),
     ("build-blockzen.py",            "regenerate the Blockzen block puzzle tree"),
+    ("build-crownwise.py",           "regenerate the Crownwise queens puzzle tree"),
     ("build-privacy.py",             "regenerate policy pages"),
     # 2. section injectors
     ("build-ai-chat-section.py",     "GlowCompare AI chat section"),
     ("build-footer.py",              "footer app + legal columns"),
-    ("build-nav-apps.py",            "Smart Photos, KeepOne, Steptell, Sortwise, PubMaker, AES Vault, PlanTell, Blockzen, Mortgage in Our Apps"),
+    ("build-nav-apps.py",            "Smart Photos, KeepOne, Steptell, Sortwise, PubMaker, AES Vault, PlanTell, Blockzen, Crownwise, Mortgage in Our Apps"),
     ("build-contact.py",             "contact form (off until an endpoint is set)"),
     # 3. cross-cutting
     ("build-images.py",              "optimise images, rewrite <img>"),

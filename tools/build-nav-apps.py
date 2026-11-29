@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Put Smart Photos, KeepOne, Steptell, Sortwise, PubMaker, AES Vault, PlanTell, Blockzen and Mortgage EMI Pro, each with its
+Put Smart Photos, KeepOne, Steptell, Sortwise, PubMaker, AES Vault, PlanTell, Blockzen, Crownwise and Mortgage EMI Pro, each with its
 language submenu, at the top of the "Our Apps" menu on every page.
 
 The navbar is written separately by each generator and by hand on the older
@@ -21,8 +21,8 @@ its /pubmaker/ tree writes its own entry (the hand-written
 /pubmaker/privacy.html has none). AES Vault follows PubMaker, from
 tools/build-aes-vault.py, and replaces the plain link the older navbars and
 other generators' templates carry; its /aes-vault/ tree writes its own entry.
-PlanTell and Blockzen follow AES Vault, from tools/build-plantell.py and
-tools/build-blockzen.py; their trees write their own entries (the
+PlanTell, Blockzen and Crownwise follow AES Vault, from tools/build-plantell.py,
+tools/build-blockzen.py and tools/build-crownwise.py; their trees write their own entries (the
 hand-written privacy pages have no "Our Apps" menu).
 Mortgage EMI Pro comes last, from
 tools/build-mortgage.py, and replaces
@@ -64,6 +64,7 @@ PM = _module("build_pubmaker", "build-pubmaker.py")
 AV = _module("build_aes_vault", "build-aes-vault.py")
 PT = _module("build_plantell", "build-plantell.py")
 BZ = _module("build_blockzen", "build-blockzen.py")
+CW = _module("build_crownwise", "build-crownwise.py")
 
 BEGIN = "<!-- BEGIN Smart Photos menu -->"
 END = "<!-- END Smart Photos menu -->"
@@ -81,6 +82,8 @@ PT_BEGIN = "<!-- BEGIN PlanTell menu -->"
 PT_END = "<!-- END PlanTell menu -->"
 BZ_BEGIN = "<!-- BEGIN Blockzen menu -->"
 BZ_END = "<!-- END Blockzen menu -->"
+CW_BEGIN = "<!-- BEGIN Crownwise menu -->"
+CW_END = "<!-- END Crownwise menu -->"
 MO_BEGIN = "<!-- BEGIN Mortgage menu -->"
 MO_END = "<!-- END Mortgage menu -->"
 
@@ -93,6 +96,7 @@ PM_BLOCK = re.compile(r'\n?[ \t]*' + re.escape(PM_BEGIN) + r'.*?' + re.escape(PM
 AV_BLOCK = re.compile(r'\n?[ \t]*' + re.escape(AV_BEGIN) + r'.*?' + re.escape(AV_END), re.S)
 PT_BLOCK = re.compile(r'\n?[ \t]*' + re.escape(PT_BEGIN) + r'.*?' + re.escape(PT_END), re.S)
 BZ_BLOCK = re.compile(r'\n?[ \t]*' + re.escape(BZ_BEGIN) + r'.*?' + re.escape(BZ_END), re.S)
+CW_BLOCK = re.compile(r'\n?[ \t]*' + re.escape(CW_BEGIN) + r'.*?' + re.escape(CW_END), re.S)
 MO_BLOCK = re.compile(r'\n?[ \t]*' + re.escape(MO_BEGIN) + r'.*?' + re.escape(MO_END), re.S)
 # The plain one-line entry earlier versions of this script inserted.
 LEGACY = re.compile(r'\n?[ \t]*<li><a class="dropdown-item py-2" href="/smart-photos/">.*?</a></li>')
@@ -260,6 +264,11 @@ def blockzen_entry():
                        "Blockzen Icon", "Blockzen Block Puzzle", "info")
 
 
+def crownwise_entry():
+    return _tree_entry(CW, CW_BEGIN, CW_END, "/crownwise/", "/assets/images/crownwise-icon.webp",
+                       "Crownwise Icon", "Crownwise Queens Puzzle", "warning")
+
+
 def mortgage_entry():
     langs = MO.built_langs()
     items = "\n".join(
@@ -293,7 +302,7 @@ def main():
     sp_entry, ko_entry, st_entry = entry(), keepone_entry(), steptell_entry()
     mo_entry, sw_entry, pm_entry = mortgage_entry(), sortwise_entry(), pubmaker_entry()
     av_entry = aes_vault_entry()
-    pt_entry, bz_entry = plantell_entry(), blockzen_entry()
+    pt_entry, bz_entry, cw_entry = plantell_entry(), blockzen_entry(), crownwise_entry()
     changed = 0
     for path in html_files():
         top = os.path.relpath(path, ROOT).replace(os.sep, "/").split("/")[0]
@@ -311,6 +320,7 @@ def main():
         rest = AV_BLOCK.sub("", rest, count=1)
         rest = PT_BLOCK.sub("", rest, count=1)
         rest = BZ_BLOCK.sub("", rest, count=1)
+        rest = CW_BLOCK.sub("", rest, count=1)
         rest = MO_BLOCK.sub("", rest, count=1)
         rest = LEGACY.sub("", rest, count=1)
         rest = MO_PLAIN.sub("", rest, count=1)
@@ -325,6 +335,7 @@ def main():
                      ("" if top == "aes-vault" else av_entry) +
                      ("" if top == "plantell" else pt_entry) +
                      ("" if top == "blockzen" else bz_entry) +
+                     ("" if top == "crownwise" else cw_entry) +
                      ("" if top == "mortgage-loan-emi-pro" else mo_entry))
         out = head + new_entry + rest
         if out != doc:
@@ -340,7 +351,7 @@ def main():
                         raise
                     time.sleep(0.3)
             changed += 1
-    print("Smart Photos, KeepOne, Steptell, Sortwise, PubMaker, AES Vault, PlanTell, Blockzen and Mortgage menus written on %d pages" % changed)
+    print("Smart Photos, KeepOne, Steptell, Sortwise, PubMaker, AES Vault, PlanTell, Blockzen, Crownwise and Mortgage menus written on %d pages" % changed)
     return 0
 
 

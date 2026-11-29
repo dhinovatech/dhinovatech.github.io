@@ -405,6 +405,7 @@ FOOTER = """  <footer class="footer-dhin">
             <li><a href="/pubmaker/" class="footer-link">PubMaker Pub File Editor</a></li>
             <li><a href="/plantell/" class="footer-link">PlanTell MPP Viewer</a></li>
             <li><a href="/blockzen/" class="footer-link">Blockzen Block Puzzle</a></li>
+            <li><a href="/crownwise/" class="footer-link">Crownwise Queens Puzzle</a></li>
             <li><a href="/nudge/" class="footer-link">Nudge Offline Journal &amp; AI</a></li>
             <li><a href="/stow/" class="footer-link">Stow Photo &amp; File Organizer</a></li>
             <li><a href="/glowcompare/" class="footer-link">GlowCompare</a></li>
