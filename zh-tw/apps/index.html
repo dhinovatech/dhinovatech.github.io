@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" dir="ltr" data-bs-theme="dark">
+<head>
+  <!-- BEGIN generated analytics + consent block -->
+  <!-- Google tag (gtag.js), gated by Consent Mode v2. -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-T0S5ZW1QGM"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+
+    /* Which version of the consent notice this page is showing.
+       assets/js/consent.js draws the banner again when a reader's stored
+       answer was given against an older one, and the block further down
+       refuses to read an older acceptance as consent to advertising. It is
+       declared here rather than in consent.js because the head block needs it
+       before consent.js has loaded, and one value beats two that can drift. */
+    window.DHIN_NOTICE = '2026-09-09b';
+
+    /* Two defaults. Order between them does not matter: Consent Mode applies
+       the most specific region match, and the call without a region key is the
+       catch-all for everyone the first one does not name.
+
+       Google resolves which one applies on its own side, from the request.
+       Nothing here reads, derives or stores a location, and the page itself
+       never learns where the reader is - which is why the banner below is
+       drawn for everyone rather than being hidden by region.
+
+       EEA/UK/CH: everything denied until the reader accepts. This runs before
+       gtag.js has loaded, so there is no window in which anything is granted
+       by default, and it holds even if the banner script never runs at all.
+       wait_for_update gives a returning reader's stored answer time to land
+       before the first hit is sent. */
+    gtag('consent', 'default', {
+      'ad_storage': 'denied',
+      'ad_user_data': 'denied',
+      'ad_personalization': 'denied',
+      'analytics_storage': 'denied',
+      'functionality_storage': 'granted',
+      'security_storage': 'granted',
+      'region': [
+        'AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR',
+        'DE', 'GR', 'HU', 'IE', 'IT', 'LV', 'LT', 'LU', 'MT', 'NL',
+        'PL', 'PT', 'RO', 'SK', 'SI', 'ES', 'SE', 'IS', 'LI', 'NO',
+        'GB', 'CH'
+      ],
+      'wait_for_update': 500
+    });
+    /* Everywhere else the notice is an opt-out rather than a gate, and that
+       now covers ad measurement as well as analytics. Section 2 of
+       /privacy.html says so in as many words.
+
+       ad_personalization stays denied in every region, accepted or not. It is
+       the one that builds remarketing audiences and personalises ads, and
+       none of the campaigns need it: what they need is to know whether a
+       click became a visit to a store listing, which is ad_storage and
+       ad_user_data. Denying the third costs nothing and is the difference
+       between measuring an ad and profiling a reader. */
+    gtag('consent', 'default', {
+      'ad_storage': 'granted',
+      'ad_user_data': 'granted',
+      'ad_personalization': 'denied',
+      'analytics_storage': 'granted',
+      'functionality_storage': 'granted',
+      'security_storage': 'granted'
+    });
+    /* A stored answer overrides the default in either direction. 'denied' has
+       to be re-applied and not just skipped: a reader outside the EEA who
+       declined would otherwise be granted again by the catch-all on their
+       next visit.
+
+       An acceptance only reaches advertising if it was given against the
+       notice currently on the page. Readers who accepted the previous one
+       agreed to analytics at a time when the notice promised no advertising
+       cookie was set; treating that as agreement to advertising would be
+       helping ourselves to consent that was never given. They keep analytics
+       and are asked again. A refusal carries in full either way - nobody who
+       declined meant "except for ads". */
+    (function () {
+      try {
+        var answered = localStorage.getItem('dhin-consent');
+        if (answered !== 'granted' && answered !== 'denied') return;
+        var update = {'analytics_storage': answered};
+        if (answered === 'denied') {
+          update.ad_storage = 'denied';
+          update.ad_user_data = 'denied';
+        } else if (localStorage.getItem('dhin-consent-notice') === window.DHIN_NOTICE) {
+          update.ad_storage = 'granted';
+          update.ad_user_data = 'granted';
+        }
+        gtag('consent', 'update', update);
+      } catch (e) { /* storage blocked - the defaults above stand */ }
+    })();
+    gtag('js', new Date());
+    gtag('config', 'G-T0S5ZW1QGM');
+    gtag('config', 'AW-18122344867');
+  </script>
+  <!-- Microsoft Advertising UET. -->
+  <script>
+    /* UET reads window.uetq as it initialises, so the default is queued
+       before the tag is inserted, exactly as the gtag defaults above are
+       armed before gtag.js loads.
+
+       Denied here for everyone, in every region, which is stricter than the
+       Google side above - not by preference but because UET has no region
+       parameter. Google resolves the reader's region on its own side, so a
+       default can be scoped to the EEA; Microsoft's consent call takes
+       ad_storage and nothing else, and this site deliberately never works out
+       where anyone is. Denying by default everywhere and granting on
+       acceptance is the only version of that which is correct in the EEA, so
+       it is the version everyone gets.
+
+       Microsoft's own guidance is that the tag must load before the reader
+       answers, with the default denied, and be updated to granted once they
+       accept - which is what the block below does on a return visit and
+       consent.js does on the click itself. */
+    window.uetq = window.uetq || [];
+    window.uetq.push('consent', 'default', {'ad_storage': 'denied'});
+    (function () {
+      try {
+        if (localStorage.getItem('dhin-consent') === 'granted' &&
+            localStorage.getItem('dhin-consent-notice') === window.DHIN_NOTICE) {
+          window.uetq.push('consent', 'update', {'ad_storage': 'granted'});
+        }
+      } catch (e) { /* storage blocked - denied stands */ }
+    })();
+  </script>
+  <script>(function(w, d, t, u, o) {w[u] = w[u] || [], o.ts = (new Date).getTime();var n = d.createElement(t);n.src = "https://bat.bing.net/bat.js?ti=" + o.ti + ("uetq" != u ? "&q=" + u : ""),n.async = 1, n.onload = n.onreadystatechange = function() {var s = this.readyState;s && "loaded" !== s && "complete" !== s ||(o.q = w[u], w[u] = new UET(o), w[u].push("pageLoad"),n.onload = n.onreadystatechange = null)};var i = d.getElementsByTagName(t)[0];i.parentNode.insertBefore(n, i);})(window, document, "script", "uetq", {ti:"97267869",enableAutoSpaTracking: true});</script>
+  <!-- END generated analytics + consent block -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Windows 與 Android 所有應用程式 | Dhinovatech</title>
+  <meta name="description" content="瀏覽 Dhinovatech 所有應用程式：相片與檔案整理、重複檔案搜尋、步驟收錄程式、MPP Viewer、pub 檔案編輯器、檔案加密、益智遊戲等。可於 Microsoft Store 與 Google Play 免費取得。">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" integrity="sha384-XGjxtQfXaH2tnPFa9x+ruJTuLE3Aa6LhHSWRr1XeTyhezb4abCG4ccI5AkVDxqC+" crossorigin="anonymous">
+  <link rel="stylesheet" href="/assets/css/custom.css">
+  <link rel="stylesheet" href="/assets/css/root.css">
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="apple-touch-icon" href="/favicon.png">
+  <!-- BEGIN SEO block (canonical/hreflang/social/schema) -->
+  <link rel="canonical" href="https://www.dhinovatech.com/zh-tw/apps/">
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+  <link rel="alternate" hreflang="x-default" href="https://www.dhinovatech.com/apps/">
+  <link rel="alternate" hreflang="en" href="https://www.dhinovatech.com/apps/">
+  <link rel="alternate" hreflang="de" href="https://www.dhinovatech.com/de/apps/">
+  <link rel="alternate" hreflang="fr" href="https://www.dhinovatech.com/fr/apps/">
+  <link rel="alternate" hreflang="es" href="https://www.dhinovatech.com/es/apps/">
+  <link rel="alternate" hreflang="it" href="https://www.dhinovatech.com/it/apps/">
+  <link rel="alternate" hreflang="pt-BR" href="https://www.dhinovatech.com/pt/apps/">
+  <link rel="alternate" hreflang="nl" href="https://www.dhinovatech.com/nl/apps/">
+  <link rel="alternate" hreflang="pl" href="https://www.dhinovatech.com/pl/apps/">
+  <link rel="alternate" hreflang="cs" href="https://www.dhinovatech.com/cs/apps/">
+  <link rel="alternate" hreflang="ro" href="https://www.dhinovatech.com/ro/apps/">
+  <link rel="alternate" hreflang="hu" href="https://www.dhinovatech.com/hu/apps/">
+  <link rel="alternate" hreflang="sv" href="https://www.dhinovatech.com/sv/apps/">
+  <link rel="alternate" hreflang="da" href="https://www.dhinovatech.com/da/apps/">
+  <link rel="alternate" hreflang="nb" href="https://www.dhinovatech.com/nb/apps/">
+  <link rel="alternate" hreflang="fi" href="https://www.dhinovatech.com/fi/apps/">
+  <link rel="alternate" hreflang="uk" href="https://www.dhinovatech.com/uk/apps/">
+  <link rel="alternate" hreflang="ru" href="https://www.dhinovatech.com/ru/apps/">
+  <link rel="alternate" hreflang="tr" href="https://www.dhinovatech.com/tr/apps/">
+  <link rel="alternate" hreflang="ja" href="https://www.dhinovatech.com/ja/apps/">
+  <link rel="alternate" hreflang="ko" href="https://www.dhinovatech.com/ko/apps/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://www.dhinovatech.com/zh/apps/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://www.dhinovatech.com/zh-tw/apps/">
+  <link rel="alternate" hreflang="id" href="https://www.dhinovatech.com/id/apps/">
+  <link rel="alternate" hreflang="ms" href="https://www.dhinovatech.com/ms/apps/">
+  <link rel="alternate" hreflang="fil" href="https://www.dhinovatech.com/fil/apps/">
+  <link rel="alternate" hreflang="vi" href="https://www.dhinovatech.com/vi/apps/">
+  <link rel="alternate" hreflang="th" href="https://www.dhinovatech.com/th/apps/">
+  <link rel="alternate" hreflang="hi" href="https://www.dhinovatech.com/hi/apps/">
+  <link rel="alternate" hreflang="ar" href="https://www.dhinovatech.com/ar/apps/">
+  <link rel="alternate" hreflang="he" href="https://www.dhinovatech.com/he/apps/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Dhinovatech">
+  <meta property="og:title" content="Windows 與 Android 所有應用程式 | Dhinovatech">
+  <meta property="og:description" content="瀏覽 Dhinovatech 所有應用程式：相片與檔案整理、重複檔案搜尋、步驟收錄程式、MPP Viewer、pub 檔案編輯器、檔案加密、益智遊戲等。可於 Microsoft Store 與 Google Play 免費取得。">
+  <meta property="og:url" content="https://www.dhinovatech.com/zh-tw/apps/">
+  <meta property="og:image" content="https://www.dhinovatech.com/assets/images/dhinovatech-hero.jpg">
+  <meta property="og:image:width" content="1376">
+  <meta property="og:image:height" content="768">
+  <meta property="og:image:alt" content="尊重隱私的 日常好用應用程式">
+  <meta property="og:locale" content="zh_TW">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="de_DE">
+  <meta property="og:locale:alternate" content="fr_FR">
+  <meta property="og:locale:alternate" content="es_ES">
+  <meta property="og:locale:alternate" content="it_IT">
+  <meta property="og:locale:alternate" content="pt_BR">
+  <meta property="og:locale:alternate" content="nl_NL">
+  <meta property="og:locale:alternate" content="pl_PL">
+  <meta property="og:locale:alternate" content="cs_CZ">
+  <meta property="og:locale:alternate" content="ro_RO">
+  <meta property="og:locale:alternate" content="hu_HU">
+  <meta property="og:locale:alternate" content="sv_SE">
+  <meta property="og:locale:alternate" content="da_DK">
+  <meta property="og:locale:alternate" content="nb_NO">
+  <meta property="og:locale:alternate" content="fi_FI">
+  <meta property="og:locale:alternate" content="uk_UA">
+  <meta property="og:locale:alternate" content="ru_RU">
+  <meta property="og:locale:alternate" content="tr_TR">
+  <meta property="og:locale:alternate" content="ja_JP">
+  <meta property="og:locale:alternate" content="ko_KR">
+  <meta property="og:locale:alternate" content="zh_CN">
+  <meta property="og:locale:alternate" content="id_ID">
+  <meta property="og:locale:alternate" content="ms_MY">
+  <meta property="og:locale:alternate" content="fil_PH">
+  <meta property="og:locale:alternate" content="vi_VN">
+  <meta property="og:locale:alternate" content="th_TH">
+  <meta property="og:locale:alternate" content="hi_IN">
+  <meta property="og:locale:alternate" content="ar_AR">
+  <meta property="og:locale:alternate" content="he_IL">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Windows 與 Android 所有應用程式 | Dhinovatech">
+  <meta name="twitter:description" content="瀏覽 Dhinovatech 所有應用程式：相片與檔案整理、重複檔案搜尋、步驟收錄程式、MPP Viewer、pub 檔案編輯器、檔案加密、益智遊戲等。可於 Microsoft Store 與 Google Play 免費取得。">
+  <meta name="twitter:image" content="https://www.dhinovatech.com/assets/images/dhinovatech-hero.jpg">
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://www.dhinovatech.com/#organization","name":"Dhinovatech","url":"https://www.dhinovatech.com/","email":"contact@dhinovatech.com","logo":{"@type":"ImageObject","url":"https://www.dhinovatech.com/assets/images/LogoWithText.png","width":512,"height":82},"description":"Dhinovatech is an independent app studio making privacy-first apps for Windows and Android, available on the Microsoft Store and Google Play.","contactPoint":[{"@type":"ContactPoint","contactType":"customer support","email":"support@dhinovatech.com","availableLanguage":["en","de","fr","es","it","pt-BR","nl","pl","cs","ro","hu","sv","da","nb","fi","uk","ru","tr","ja","ko","zh-Hans","zh-Hant","id","ms","fil","vi","th","hi","ar","he"]}]},{"@type":"WebSite","@id":"https://www.dhinovatech.com/#website","url":"https://www.dhinovatech.com/","name":"Dhinovatech","publisher":{"@id":"https://www.dhinovatech.com/#organization"},"inLanguage":["en","de","fr","es","it","pt-BR","nl","pl","cs","ro","hu","sv","da","nb","fi","uk","ru","tr","ja","ko","zh-Hans","zh-Hant","id","ms","fil","vi","th","hi","ar","he"]},{"@type":"CollectionPage","@id":"https://www.dhinovatech.com/zh-tw/apps/#webpage","url":"https://www.dhinovatech.com/zh-tw/apps/","name":"Windows 與 Android 所有應用程式 | Dhinovatech","description":"瀏覽 Dhinovatech 所有應用程式：相片與檔案整理、重複檔案搜尋、步驟收錄程式、MPP Viewer、pub 檔案編輯器、檔案加密、益智遊戲等。可於 Microsoft Store 與 Google Play 免費取得。","inLanguage":"zh-Hant","dateModified":"2026-12-01","isPartOf":{"@id":"https://www.dhinovatech.com/#website"},"about":{"@id":"https://www.dhinovatech.com/#organization"},"primaryImageOfPage":"https://www.dhinovatech.com/assets/images/dhinovatech-hero.jpg","mainEntity":{"@id":"https://www.dhinovatech.com/zh-tw/apps/#apps"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://www.dhinovatech.com/zh-tw/"},{"@type":"ListItem","position":2,"name":"應用程式","item":"https://www.dhinovatech.com/zh-tw/apps/"}]},{"@type":"ItemList","@id":"https://www.dhinovatech.com/zh-tw/apps/#apps","name":"Windows 與 Android 應用程式","numberOfItems":17,"itemListElement":[{"@type":"ListItem","position":1,"item":{"@type":"SoftwareApplication","name":"Smart Photos","alternateName":"Smart Photos: AI 相片檢視器與相簿","description":"用自己的話搜尋相片、依人臉自動分組、在地圖上重溫旅程，AI 在你的電腦本機執行。不需帳號，不上雲端。","url":"https://www.dhinovatech.com/smart-photos/zh-tw/","image":"https://www.dhinovatech.com/assets/images/smart-photos-icon.png","applicationCategory":"MultimediaApplication","operatingSystem":"Windows 10, Windows 11","installUrl":"https://apps.microsoft.com/detail/9N1J0MC0V89G","publisher":{"@id":"https://www.dhinovatech.com/#organization"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://apps.microsoft.com/detail/9N1J0MC0V89G"}}},{"@type":"ListItem","position":2,"item":{"@type":"SoftwareApplication","name":"KeepOne","alternateName":"KeepOne: 重複相片與重複檔案搜尋","description":"找出重複與相似的相片、影片和檔案，保留最好的一份並釋放空間。每次清理都能復原。","url":"https://www.dhinovatech.com/KeepOne/","image":"https://www.dhinovatech.com/assets/images/keepone-icon.png","applicationCategory":"UtilitiesApplication","operatingSystem":"Windows 10, Windows 11","installUrl":"https://apps.microsoft.com/detail/9PP2PKFG978L","publisher":{"@id":"https://www.dhinovatech.com/#organization"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://apps.microsoft.com/detail/9PP2PKFG978L"}}},{"@type":"ListItem","position":3,"item":{"@type":"SoftwareApplication","name":"Sortwise","alternateName":"Sortwise: AI 相片與檔案整理工具","description":"一分鐘整理好下載、桌面和多年累積的相片。移動前先看計畫，任何變更都能復原。","url":"https://www.dhinovatech.com/Sortwise/","image":"https://www.dhinovatech.com/assets/images/sortwise-icon.png","applicationCategory":"UtilitiesApplication","operatingSystem":"Windows 10, Windows 11","installUrl":"https://apps.microsoft.com/detail/9NSTWXHBQBJ0","publisher":{"@id":"https://www.dhinovatech.com/#organization"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://apps.microsoft.com/detail/9NSTWXHBQBJ0"}}},{"@type":"ListItem","position":4,"item":{"@type":"SoftwareApplication","name":"Stow","alternateName":"Stow: 離線檔案整理與清理","description":"整理檔案、移除重複、清理垃圾，每次變更前都能預覽，一鍵復原。不會上傳任何內容。","url":"https://www.dhinovatech.com/stow/","image":"https://www.dhinovatech.com/assets/images/stow-icon.png","applicationCategory":"UtilitiesApplication","operatingSystem":"Windows 10, Windows 11","installUrl":"https://apps.microsoft.com/detail/9NHBR7SW2TZ0","publisher":{"@id":"https://www.dhinovatech.com/#organization"}}},{"@type":"ListItem","position":5,"item":{"@type":"SoftwareApplication","name":"Steptell","alternateName":"Steptell: 步驟收錄程式 & 教學製作工具","description":"把任何操作錄製成附截圖的編號步驟，模糊隱私資訊，匯出成 Word、PDF 或影片。所有功能免費。","url":"https://www.dhinovatech.com/steptell/zh-tw/","image":"https://www.dhinovatech.com/assets/images/steptell-icon.png","applicationCategory":"BusinessApplication","operatingSystem":"Windows 10, Windows 11","installUrl":"https://apps.microsoft.com/detail/9MWWT8XPVF5K","publisher":{"@id":"https://www.dhinovatech.com/#organization"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://apps.microsoft.com/detail/9MWWT8XPVF5K"}}},{"@type":"ListItem","position":6,"item":{"@type":"SoftwareApplication","name":"PubMaker","alternateName":"PubMaker: pub 檔案編輯器與桌面排版","description":"開啟並編輯 .pub 檔案，用 200 多種範本製作傳單、電子報、卡片和標籤。離線使用，不需帳號。","url":"https://www.dhinovatech.com/pubmaker/zh-tw/","image":"https://www.dhinovatech.com/assets/images/pubmaker-icon.png","applicationCategory":"DesignApplication","operatingSystem":"Windows 10, Windows 11","installUrl":"https://apps.microsoft.com/detail/9NXH5KK1JGTW","publisher":{"@id":"https://www.dhinovatech.com/#organization"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://apps.microsoft.com/detail/9NXH5KK1JGTW"}}},{"@type":"ListItem","position":7,"item":{"@type":"SoftwareApplication","name":"PlanTell","alternateName":"PlanTell: MPP Viewer 與甘特圖","description":"不需 Project 即可開啟 Microsoft Project .mpp 與 Primavera P6 .xer 檔案：甘特圖、要徑、匯出 PDF 與 Excel。","url":"https://www.dhinovatech.com/plantell/zh-tw/","image":"https://www.dhinovatech.com/assets/images/plantell-icon.png","applicationCategory":"BusinessApplication","operatingSystem":"Windows 10, Windows 11","installUrl":"https://apps.microsoft.com/detail/9NMB4ND1JF0J","publisher":{"@id":"https://www.dhinovatech.com/#organization"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://apps.microsoft.com/detail/9NMB4ND1JF0J"}}},{"@type":"ListItem","position":8,"item":{"@type":"SoftwareApplication","name":"AES Vault","alternateName":"AES Vault: 檔案與資料夾加密鎖","description":"直接在檔案總管以 AES-256 為任何檔案或資料夾設定密碼。100% 離線，不需帳號。15 天免費試用。","url":"https://www.dhinovatech.com/aes-vault/zh-tw/","image":"https://www.dhinovatech.com/assets/images/aes-vault-icon.png","applicationCategory":"SecurityApplication","operatingSystem":"Windows 10, Windows 11","installUrl":"https://apps.microsoft.com/detail/9N8XWF00VRNJ","publisher":{"@id":"https://www.dhinovatech.com/#organization"}}},{"@type":"ListItem","position":9,"item":{"@type":"SoftwareApplication","name":"Notelock","alternateName":"Notelock: 密碼保護記事本","description":"在自己的電腦上撰寫私人筆記，以 AES-256 加密，並用你自己的密碼鎖定。","url":"https://www.dhinovatech.com/notelock/","image":"https://www.dhinovatech.com/assets/images/notelock-icon.png","applicationCategory":"SecurityApplication","operatingSystem":"Windows 10, Windows 11","installUrl":"https://apps.microsoft.com/detail/9NRQLDJ9ZFCM","publisher":{"@id":"https://www.dhinovatech.com/#organization"}}},{"@type":"ListItem","position":10,"item":{"@type":"SoftwareApplication","name":"Crownwise","alternateName":"Crownwise: Queens Puzzle · 皇后謎題邏輯遊戲","description":"在每一列、每一行和每個顏色區域各放一頂王冠，且彼此不相鄰。每天一道新謎題。免費，無廣告。","url":"https://www.dhinovatech.com/crownwise/zh-tw/","image":"https://www.dhinovatech.com/assets/images/crownwise-icon.png","applicationCategory":"GameApplication","operatingSystem":"Windows 10, Windows 11","installUrl":"https://apps.microsoft.com/detail/9P8JFJRPF7WK","publisher":{"@id":"https://www.dhinovatech.com/#organization"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://apps.microsoft.com/detail/9P8JFJRPF7WK"}}},{"@type":"ListItem","position":11,"item":{"@type":"SoftwareApplication","name":"Blockzen","alternateName":"Blockzen: 經典 8×8 Block Puzzle","description":"輕鬆繽紛的方塊拼圖：消除整列整行、打出連擊，挑戰每日任務。免費，無廣告。","url":"https://www.dhinovatech.com/blockzen/zh-tw/","image":"https://www.dhinovatech.com/assets/images/blockzen-icon.png","applicationCategory":"GameApplication","operatingSystem":"Windows 10, Windows 11","installUrl":"https://apps.microsoft.com/detail/9MVDR0KHMM89","publisher":{"@id":"https://www.dhinovatech.com/#organization"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://apps.microsoft.com/detail/9MVDR0KHMM89"}}},{"@type":"ListItem","position":12,"item":{"@type":"SoftwareApplication","name":"NudgeInward","alternateName":"NudgeInward: 離線日記與隨筆，搭配本機 AI","description":"100% 離線運作的私密日記。用 Windows Hello 上鎖，可選的本機 AI 會溫和地向你提問。","url":"https://www.dhinovatech.com/nudge/","image":"https://www.dhinovatech.com/assets/images/nudge-icon.png","applicationCategory":"LifestyleApplication","operatingSystem":"Windows 10, Windows 11","installUrl":"https://apps.microsoft.com/detail/9MV92P7RLDGB","publisher":{"@id":"https://www.dhinovatech.com/#organization"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://apps.microsoft.com/detail/9MV92P7RLDGB"}}},{"@type":"ListItem","position":13,"item":{"@type":"SoftwareApplication","name":"Slouch Guard","alternateName":"Slouch Guard: AI 坐姿矯正","description":"利用電腦的網路攝影機在本機即時偵測駝背，提醒你坐直。可離線使用。","url":"https://www.dhinovatech.com/slouch-guard/","image":"https://www.dhinovatech.com/assets/images/slouch-guard-icon.png","applicationCategory":"HealthApplication","operatingSystem":"Windows 10, Windows 11","installUrl":"https://apps.microsoft.com/detail/9NJH1LC3PQ8N","publisher":{"@id":"https://www.dhinovatech.com/#organization"}}},{"@type":"ListItem","position":14,"item":{"@type":"SoftwareApplication","name":"GlowCompare for Windows","alternateName":"GlowCompare for Windows: AI 保養記錄","description":"拍攝一致的肌膚相片，並排比較前後差異，記錄保養流程。Windows Hello 鎖定，無廣告。","url":"https://www.dhinovatech.com/glowcompare-windows/","image":"https://www.dhinovatech.com/assets/images/glowcompare-icon.png","applicationCategory":"HealthApplication","operatingSystem":"Windows 10, Windows 11","installUrl":"https://apps.microsoft.com/detail/9N4QM1FDQ1CB","publisher":{"@id":"https://www.dhinovatech.com/#organization"}}},{"@type":"ListItem","position":15,"item":{"@type":"SoftwareApplication","name":"GlowCompare","alternateName":"GlowCompare: 保養成效追蹤","description":"用對齊的相片、前後比較滑桿、AI 肌膚分析與到期提醒，證明你的保養真的有效。","url":"https://www.dhinovatech.com/glowcompare/","image":"https://www.dhinovatech.com/assets/images/glowcompare-icon.png","applicationCategory":"HealthApplication","operatingSystem":"Android","installUrl":"https://play.google.com/store/apps/details?id=com.dhinova.glowcompare","publisher":{"@id":"https://www.dhinovatech.com/#organization"}}},{"@type":"ListItem","position":16,"item":{"@type":"SoftwareApplication","name":"Mortgage Loan EMI Pro","alternateName":"Mortgage Loan EMI Pro: 房貸與貸款計算機","description":"看清一筆貸款的真實成本、完整還款計畫，以及提前還款能省多少。基本計算機免費，離線可用。","url":"https://www.dhinovatech.com/mortgage-loan-emi-pro/zh-tw/","image":"https://www.dhinovatech.com/assets/images/mortgage-emi-icon.png","applicationCategory":"FinanceApplication","operatingSystem":"Windows 10, Windows 11","installUrl":"https://apps.microsoft.com/detail/9PFS2J56BJXR","publisher":{"@id":"https://www.dhinovatech.com/#organization"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://apps.microsoft.com/detail/9PFS2J56BJXR"}}},{"@type":"ListItem","position":17,"item":{"@type":"SoftwareApplication","name":"Milk Monthly Expense Calendar","alternateName":"Milk Monthly Expense Calendar: 牛奶日記與開銷日曆","description":"在日曆上記錄每天的送奶狀況，自動算好每月帳單，並以 PDF 分享。","url":"https://www.dhinovatech.com/milk-monthly-expense-calendar/","image":"https://www.dhinovatech.com/assets/images/milk-calendar-icon.png","applicationCategory":"FinanceApplication","operatingSystem":"Android","installUrl":"https://play.google.com/store/apps/details?id=com.dhinova.milkmonthlyexpensecalendar","publisher":{"@id":"https://www.dhinovatech.com/#organization"}}}]},{"@type":"FAQPage","@id":"https://www.dhinovatech.com/zh-tw/apps/#faq","inLanguage":"zh-Hant","mainEntity":[{"@type":"Question","name":"Dhinovatech 的應用程式免費嗎？","acceptedAnswer":{"@type":"Answer","text":"我們大多數的應用程式都能免費下載與使用，部分應用程式提供可選的一次性 Pro 升級。AES Vault 與 Notelock 從免費試用開始。每款應用程式的頁面都會清楚說明哪些功能免費。"}},{"@type":"Question","name":"在哪裡可以安全下載這些應用程式？","acceptedAnswer":{"@type":"Answer","text":"只在官方 Microsoft Store 與 Google Play。商店會為你安裝並更新每款應用程式，我們絕不會要求你從本網站下載安裝程式。"}},{"@type":"Question","name":"應用程式可以離線使用嗎？","acceptedAnswer":{"@type":"Answer","text":"大多數都能完全離線運作，你的相片、檔案和筆記都留在裝置上。如果某項功能需要網路，應用程式頁面會註明。"}},{"@type":"Question","name":"支援哪些語言？","acceptedAnswer":{"@type":"Answer","text":"我們大多數的 Windows 應用程式都已翻譯成 23 到 50 種語言，並會自動依照 Windows 顯示語言。"}},{"@type":"Question","name":"如何取得應用程式的協助？","acceptedAnswer":{"@type":"Answer","text":"請寄信至 support@dhinovatech.com，註明應用程式名稱與發生的狀況。我們通常會在 24 小時內回覆。"}}]}]}
+  </script>
+  <!-- END SEO block -->
+  <!-- BEGIN resource hints -->
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap">
+  <link rel="preconnect" href="https://www.googletagmanager.com">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="theme-color" content="#080c14">
+  <meta name="color-scheme" content="dark light">
+  <!-- END resource hints -->
+</head>
+<body class="root-page root-apps">
+<a class="skip-link" href="#main">跳到主要内容</a>
+  <!-- root nav (tools/build-root.py) -->
+  <nav class="navbar navbar-expand-lg navbar-dhin sticky-top py-3">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="/zh-tw/">
+        <img src="/assets/images/LogoWithText.webp" alt="Dhinovatech" class="brand-logo-with-text-img" decoding="async" width="512" height="82">
+      </a>
+      <button class="navbar-toggler border-0 text-white" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="展開或收合選單">
+        <i class="bi bi-list fs-2" aria-hidden="true"></i>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto align-items-lg-center">
+          <li class="nav-item">
+            <a class="nav-link nav-link-custom" href="/zh-tw/">首頁</a>
+          </li>
+          <!-- BEGIN Apps nav link -->
+                    <li class="nav-item">
+                      <a class="nav-link nav-link-custom active" href="/zh-tw/apps/" aria-current="page"><i class="bi bi-grid-3x3-gap-fill me-1" aria-hidden="true"></i>應用程式<span class="nav-count" aria-hidden="true">17</span></a>
+                    </li>
+                    <!-- END Apps nav link -->
+          <li class="nav-item">
+            <a class="nav-link nav-link-custom" href="/zh-tw/about.html">關於我們</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link nav-link-custom" href="/zh-tw/contact.html">聯絡我們</a>
+          </li>
+          <li class="nav-item dropdown ms-lg-1">
+            <button class="nav-link nav-link-custom dropdown-toggle lang-toggle" type="button" id="langMenu" data-bs-toggle="dropdown" aria-expanded="false" aria-label="語言: 繁體中文">
+              <i class="bi bi-globe2 me-1" aria-hidden="true"></i><span>繁體中文</span>
+            </button>
+            <ul class="dropdown-menu dropdown-menu-dark dropdown-menu-end border-secondary shadow-lg lang-menu" aria-labelledby="langMenu">
+              <li><a class="dropdown-item py-1" href="/apps/" hreflang="en" lang="en">English</a></li>
+              <li><a class="dropdown-item py-1" href="/de/apps/" hreflang="de" lang="de">Deutsch</a></li>
+              <li><a class="dropdown-item py-1" href="/fr/apps/" hreflang="fr" lang="fr">Français</a></li>
+              <li><a class="dropdown-item py-1" href="/es/apps/" hreflang="es" lang="es">Español</a></li>
+              <li><a class="dropdown-item py-1" href="/it/apps/" hreflang="it" lang="it">Italiano</a></li>
+              <li><a class="dropdown-item py-1" href="/pt/apps/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li>
+              <li><a class="dropdown-item py-1" href="/nl/apps/" hreflang="nl" lang="nl">Nederlands</a></li>
+              <li><a class="dropdown-item py-1" href="/pl/apps/" hreflang="pl" lang="pl">Polski</a></li>
+              <li><a class="dropdown-item py-1" href="/cs/apps/" hreflang="cs" lang="cs">Čeština</a></li>
+              <li><a class="dropdown-item py-1" href="/ro/apps/" hreflang="ro" lang="ro">Română</a></li>
+              <li><a class="dropdown-item py-1" href="/hu/apps/" hreflang="hu" lang="hu">Magyar</a></li>
+              <li><a class="dropdown-item py-1" href="/sv/apps/" hreflang="sv" lang="sv">Svenska</a></li>
+              <li><a class="dropdown-item py-1" href="/da/apps/" hreflang="da" lang="da">Dansk</a></li>
+              <li><a class="dropdown-item py-1" href="/nb/apps/" hreflang="nb" lang="nb">Norsk bokmål</a></li>
+              <li><a class="dropdown-item py-1" href="/fi/apps/" hreflang="fi" lang="fi">Suomi</a></li>
+              <li><a class="dropdown-item py-1" href="/uk/apps/" hreflang="uk" lang="uk">Українська</a></li>
+              <li><a class="dropdown-item py-1" href="/ru/apps/" hreflang="ru" lang="ru">Русский</a></li>
+              <li><a class="dropdown-item py-1" href="/tr/apps/" hreflang="tr" lang="tr">Türkçe</a></li>
+              <li><a class="dropdown-item py-1" href="/ja/apps/" hreflang="ja" lang="ja">日本語</a></li>
+              <li><a class="dropdown-item py-1" href="/ko/apps/" hreflang="ko" lang="ko">한국어</a></li>
+              <li><a class="dropdown-item py-1" href="/zh/apps/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li>
+              <li><a class="dropdown-item py-1 active fw-semibold" href="/zh-tw/apps/" hreflang="zh-Hant" lang="zh-Hant" aria-current="true">繁體中文</a></li>
+              <li><a class="dropdown-item py-1" href="/id/apps/" hreflang="id" lang="id">Bahasa Indonesia</a></li>
+              <li><a class="dropdown-item py-1" href="/ms/apps/" hreflang="ms" lang="ms">Bahasa Melayu</a></li>
+              <li><a class="dropdown-item py-1" href="/fil/apps/" hreflang="fil" lang="fil">Filipino</a></li>
+              <li><a class="dropdown-item py-1" href="/vi/apps/" hreflang="vi" lang="vi">Tiếng Việt</a></li>
+              <li><a class="dropdown-item py-1" href="/th/apps/" hreflang="th" lang="th">ไทย</a></li>
+              <li><a class="dropdown-item py-1" href="/hi/apps/" hreflang="hi" lang="hi">हिन्दी</a></li>
+              <li><a class="dropdown-item py-1" href="/ar/apps/" hreflang="ar" lang="ar">العربية</a></li>
+              <li><a class="dropdown-item py-1" href="/he/apps/" hreflang="he" lang="he">עברית</a></li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+<main id="main">
+
+  <section class="apps-hero">
+    <div class="container text-center">
+          <nav aria-label="breadcrumb" class="root-crumbs">
+            <ol class="breadcrumb justify-content-center mb-3">
+              <li class="breadcrumb-item"><a href="/zh-tw/">首頁</a></li>
+              <li class="breadcrumb-item active" aria-current="page">應用程式</li>
+            </ol>
+          </nav>
+      <span class="badge bg-info-subtle text-info border border-info-subtle rounded-pill px-3 py-2 fw-semibold mb-3"><i class="bi bi-grid-3x3-gap me-1" aria-hidden="true"></i> 應用程式目錄</span>
+      <h1 class="display-5 fw-bold text-white mb-3">Windows 與 Android 應用程式</h1>
+      <p class="lead text-secondary fs-5 mx-auto root-narrow mb-4">來自一間獨立工作室的隱私優先應用程式。依需求篩選，再從 Microsoft Store 或 Google Play 安全安裝。</p>
+      <ul class="apps-hero-facts">
+        <li><i class="bi bi-grid-3x3-gap-fill" aria-hidden="true"></i>17 款應用程式</li>
+        <li><i class="bi bi-microsoft" aria-hidden="true"></i>Microsoft Store: 15</li>
+        <li><i class="bi bi-google-play" aria-hidden="true"></i>Google Play: 2</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="apps-toolbar" id="appsToolbar" hidden data-shown-n="顯示 {n} 款應用程式" data-shown-one="顯示 1 款應用程式">
+    <div class="container">
+      <div class="apps-toolbar-row">
+        <div class="apps-search">
+          <i class="bi bi-search" aria-hidden="true"></i>
+          <label class="visually-hidden" for="appSearch">搜尋應用程式</label>
+          <input type="search" id="appSearch" placeholder="搜尋，例如：重複相片、PDF、謎題…" autocomplete="off" spellcheck="false" enterkeyhint="search">
+          <kbd aria-hidden="true">/</kbd>
+        </div>
+        <div class="apps-seg" role="group" aria-label="平台"><button type="button" class="apps-seg-btn" data-platform="all" aria-pressed="true">全部</button><button type="button" class="apps-seg-btn" data-platform="windows" aria-pressed="false"><i class="bi bi-windows me-1" aria-hidden="true"></i>Windows</button><button type="button" class="apps-seg-btn" data-platform="android" aria-pressed="false"><i class="bi bi-android2 me-1" aria-hidden="true"></i>Android</button></div>
+      </div>
+      <div class="apps-chips" role="group" aria-label="類別">
+        <button type="button" class="apps-chip" data-cat="all" aria-pressed="true">全部<span>17</span></button>
+        <button type="button" class="apps-chip" data-cat="photos" aria-pressed="false"><i class="bi bi-images" aria-hidden="true"></i>相片與檔案<span>4</span></button>
+        <button type="button" class="apps-chip" data-cat="productivity" aria-pressed="false"><i class="bi bi-briefcase" aria-hidden="true"></i>生產力與辦公<span>3</span></button>
+        <button type="button" class="apps-chip" data-cat="security" aria-pressed="false"><i class="bi bi-shield-lock" aria-hidden="true"></i>安全與隱私<span>2</span></button>
+        <button type="button" class="apps-chip" data-cat="games" aria-pressed="false"><i class="bi bi-controller" aria-hidden="true"></i>遊戲<span>2</span></button>
+        <button type="button" class="apps-chip" data-cat="wellbeing" aria-pressed="false"><i class="bi bi-heart-pulse" aria-hidden="true"></i>健康與生活<span>4</span></button>
+        <button type="button" class="apps-chip" data-cat="finance" aria-pressed="false"><i class="bi bi-calculator" aria-hidden="true"></i>理財與居家<span>2</span></button>
+      </div>
+    </div>
+  </div>
+
+  <div class="container pb-4" id="catalog">
+    <p class="apps-count" id="appsCount" aria-live="polite"></p>
+    <section class="apps-cat" id="cat-photos" data-cat-section="photos" aria-labelledby="h-photos">
+      <div class="apps-cat-head">
+        <span class="apps-cat-icon"><i class="bi bi-images" aria-hidden="true"></i></span>
+        <div class="flex-grow-1">
+          <h2 class="h3 text-white fw-bold mb-1" id="h-photos">相片與檔案</h2>
+          <p class="text-secondary mb-0">整理、搜尋並清理電腦上的相片與檔案。</p>
+        </div>
+        <span class="apps-cat-count">4 款應用程式</span>
+      </div>
+      <div class="app-grid">
+          <article class="app-tile" data-cat="photos" data-platform="windows" data-search="smart photos ai 相片檢視器與相簿 用自己的話搜尋相片、依人臉自動分組、在地圖上重溫旅程，ai 在你的電腦本機執行。不需帳號，不上雲端。 ai photo organizer &amp; gallery 相片與檔案 photos &amp; files">
+            <div class="app-tile-head">
+              <img class="app-tile-icon" src="/assets/images/smart-photos-icon.webp" alt="" width="256" height="256" loading="lazy" decoding="async">
+              <div class="app-tile-title">
+                <h3 class="app-tile-name"><a href="/smart-photos/zh-tw/">Smart Photos</a></h3>
+                <p class="app-tile-kind">AI 相片檢視器與相簿</p>
+              </div>
+            </div>
+            <p class="app-tile-blurb">用自己的話搜尋相片、依人臉自動分組、在地圖上重溫旅程，AI 在你的電腦本機執行。不需帳號，不上雲端。</p>
+            <ul class="app-tile-meta"><li><i class="bi bi-windows" aria-hidden="true"></i>Windows</li><li class="is-price"><i class="bi bi-tag" aria-hidden="true"></i>免費 · 可選 Pro</li><li><i class="bi bi-translate" aria-hidden="true"></i>25 種語言</li></ul>
+            <div class="app-tile-actions">
+              <a class="btn btn-sm btn-dhin-outline rounded-pill px-3" href="/smart-photos/zh-tw/" aria-label="詳細資訊: Smart Photos">詳細資訊<i class="bi bi-arrow-right ms-1 flip-rtl" aria-hidden="true"></i></a>
+              <a class="btn btn-sm app-tile-store" href="https://apps.microsoft.com/detail/9N1J0MC0V89G?ocid=dhinovatech_site&amp;cid=FromDhinoWebsite" target="_blank" rel="noopener" aria-label="下載自 Microsoft Store: Smart Photos"><i class="bi bi-microsoft me-1" aria-hidden="true"></i>取得</a>
+            </div>
+          </article>
+          <article class="app-tile" data-cat="photos" data-platform="windows" data-search="keepone 重複相片與重複檔案搜尋 找出重複與相似的相片、影片和檔案，保留最好的一份並釋放空間。每次清理都能復原。 duplicate photo &amp; file finder 相片與檔案 photos &amp; files">
+            <div class="app-tile-head">
+              <img class="app-tile-icon" src="/assets/images/keepone-icon.webp" alt="" width="256" height="256" loading="lazy" decoding="async">
+              <div class="app-tile-title">
+                <h3 class="app-tile-name"><a href="/KeepOne/">KeepOne</a></h3>
+                <p class="app-tile-kind">重複相片與重複檔案搜尋</p>
+              </div>
+            </div>
+            <p class="app-tile-blurb">找出重複與相似的相片、影片和檔案，保留最好的一份並釋放空間。每次清理都能復原。</p>
+            <ul class="app-tile-meta"><li><i class="bi bi-windows" aria-hidden="true"></i>Windows</li><li class="is-price"><i class="bi bi-tag" aria-hidden="true"></i>免費</li><li><i class="bi bi-translate" aria-hidden="true"></i>23 種語言</li></ul>
+            <div class="app-tile-actions">
+              <a class="btn btn-sm btn-dhin-outline rounded-pill px-3" href="/KeepOne/" aria-label="詳細資訊: KeepOne">詳細資訊<i class="bi bi-arrow-right ms-1 flip-rtl" aria-hidden="true"></i></a>
+              <a class="btn btn-sm app-tile-store" href="https://apps.microsoft.com/detail/9PP2PKFG978L?ocid=dhinovatech_site&amp;cid=FromDhinoWebsite" target="_blank" rel="noopener" aria-label="下載自 Microsoft Store: KeepOne"><i class="bi bi-microsoft me-1" aria-hidden="true"></i>取得</a>
+            </div>
+          </article>
+          <article class="app-tile" data-cat="photos" data-platform="windows" data-search="sortwise ai 相片與檔案整理工具 一分鐘整理好下載、桌面和多年累積的相片。移動前先看計畫，任何變更都能復原。 ai photo &amp; file organizer 相片與檔案 photos &amp; files">
+            <div class="app-tile-head">
+              <img class="app-tile-icon" src="/assets/images/sortwise-icon.webp" alt="" width="256" height="256" loading="lazy" decoding="async">
+              <div class="app-tile-title">
+                <h3 class="app-tile-name"><a href="/Sortwise/">Sortwise</a></h3>
+                <p class="app-tile-kind">AI 相片與檔案整理工具</p>
+              </div>
+            </div>
+            <p class="app-tile-blurb">一分鐘整理好下載、桌面和多年累積的相片。移動前先看計畫，任何變更都能復原。</p>
+            <ul class="app-tile-meta"><li><i class="bi bi-windows" aria-hidden="true"></i>Windows</li><li class="is-price"><i class="bi bi-tag" aria-hidden="true"></i>免費 · 可選 Pro</li><li><i class="bi bi-translate" aria-hidden="true"></i>23 種語言</li></ul>
+            <div class="app-tile-actions">
+              <a class="btn btn-sm btn-dhin-outline rounded-pill px-3" href="/Sortwise/" aria-label="詳細資訊: Sortwise">詳細資訊<i class="bi bi-arrow-right ms-1 flip-rtl" aria-hidden="true"></i></a>
+              <a class="btn btn-sm app-tile-store" href="https://apps.microsoft.com/detail/9NSTWXHBQBJ0?ocid=dhinovatech_site&amp;cid=FromDhinoWebsite" target="_blank" rel="noopener" aria-label="下載自 Microsoft Store: Sortwise"><i class="bi bi-microsoft me-1" aria-hidden="true"></i>取得</a>
+            </div>
+          </article>
+          <article class="app-tile" data-cat="photos" data-platform="windows" data-search="stow 離線檔案整理與清理 整理檔案、移除重複、清理垃圾，每次變更前都能預覽，一鍵復原。不會上傳任何內容。 offline file organizer &amp; cleaner 相片與檔案 photos &amp; files">
+            <div class="app-tile-head">
+              <img class="app-tile-icon" src="/assets/images/stow-icon.webp" alt="" width="512" height="512" loading="lazy" decoding="async">
+              <div class="app-tile-title">
+                <h3 class="app-tile-name"><a href="/stow/">Stow</a></h3>
+                <p class="app-tile-kind">離線檔案整理與清理</p>
+              </div>
+            </div>
+            <p class="app-tile-blurb">整理檔案、移除重複、清理垃圾，每次變更前都能預覽，一鍵復原。不會上傳任何內容。</p>
+            <ul class="app-tile-meta"><li><i class="bi bi-windows" aria-hidden="true"></i>Windows</li><li><i class="bi bi-translate" aria-hidden="true"></i>23 種語言</li></ul>
+            <div class="app-tile-actions">
+              <a class="btn btn-sm btn-dhin-outline rounded-pill px-3" href="/stow/" aria-label="詳細資訊: Stow">詳細資訊<i class="bi bi-arrow-right ms-1 flip-rtl" aria-hidden="true"></i></a>
+              <a class="btn btn-sm app-tile-store" href="https://apps.microsoft.com/detail/9NHBR7SW2TZ0?ocid=dhinovatech_site&amp;cid=FromDhinoWebsite" target="_blank" rel="noopener" aria-label="下載自 Microsoft Store: Stow"><i class="bi bi-microsoft me-1" aria-hidden="true"></i>取得</a>
+            </div>
+          </article>
+      </div>
+    </section>
+
+    <section class="apps-cat" id="cat-productivity" data-cat-section="productivity" aria-labelledby="h-productivity">
+      <div class="apps-cat-head">
+        <span class="apps-cat-icon"><i class="bi bi-briefcase" aria-hidden="true"></i></span>
+        <div class="flex-grow-1">
+          <h2 class="h3 text-white fw-bold mb-1" id="h-productivity">生產力與辦公</h2>
+          <p class="text-secondary mb-0">不需昂貴套裝軟體，就能製作教學、排版與專案進度表。</p>
+        </div>
+        <span class="apps-cat-count">3 款應用程式</span>
+      </div>
+      <div class="app-grid">
+          <article class="app-tile" data-cat="productivity" data-platform="windows" data-search="steptell 步驟收錄程式 &amp; 教學製作工具 把任何操作錄製成附截圖的編號步驟，模糊隱私資訊，匯出成 word、pdf 或影片。所有功能免費。 steps recorder &amp; guide maker 生產力與辦公 productivity &amp; office">
+            <div class="app-tile-head">
+              <img class="app-tile-icon" src="/assets/images/steptell-icon.webp" alt="" width="256" height="256" loading="lazy" decoding="async">
+              <div class="app-tile-title">
+                <h3 class="app-tile-name"><a href="/steptell/zh-tw/">Steptell</a></h3>
+                <p class="app-tile-kind">步驟收錄程式 &amp; 教學製作工具</p>
+              </div>
+            </div>
+            <p class="app-tile-blurb">把任何操作錄製成附截圖的編號步驟，模糊隱私資訊，匯出成 Word、PDF 或影片。所有功能免費。</p>
+            <ul class="app-tile-meta"><li><i class="bi bi-windows" aria-hidden="true"></i>Windows</li><li class="is-price"><i class="bi bi-tag" aria-hidden="true"></i>免費</li><li><i class="bi bi-translate" aria-hidden="true"></i>25 種語言</li></ul>
+            <div class="app-tile-actions">
+              <a class="btn btn-sm btn-dhin-outline rounded-pill px-3" href="/steptell/zh-tw/" aria-label="詳細資訊: Steptell">詳細資訊<i class="bi bi-arrow-right ms-1 flip-rtl" aria-hidden="true"></i></a>
+              <a class="btn btn-sm app-tile-store" href="https://apps.microsoft.com/detail/9MWWT8XPVF5K?ocid=dhinovatech_site&amp;cid=FromDhinoWebsite" target="_blank" rel="noopener" aria-label="下載自 Microsoft Store: Steptell"><i class="bi bi-microsoft me-1" aria-hidden="true"></i>取得</a>
+            </div>
+          </article>
+          <article class="app-tile" data-cat="productivity" data-platform="windows" data-search="pubmaker pub 檔案編輯器與桌面排版 開啟並編輯 .pub 檔案，用 200 多種範本製作傳單、電子報、卡片和標籤。離線使用，不需帳號。 pub file editor &amp; desktop publishing 生產力與辦公 productivity &amp; office">
+            <div class="app-tile-head">
+              <img class="app-tile-icon" src="/assets/images/pubmaker-icon.webp" alt="" width="256" height="256" loading="lazy" decoding="async">
+              <div class="app-tile-title">
+                <h3 class="app-tile-name"><a href="/pubmaker/zh-tw/">PubMaker</a></h3>
+                <p class="app-tile-kind">pub 檔案編輯器與桌面排版</p>
+              </div>
+            </div>
+            <p class="app-tile-blurb">開啟並編輯 .pub 檔案，用 200 多種範本製作傳單、電子報、卡片和標籤。離線使用，不需帳號。</p>
+            <ul class="app-tile-meta"><li><i class="bi bi-windows" aria-hidden="true"></i>Windows</li><li class="is-price"><i class="bi bi-tag" aria-hidden="true"></i>免費 · 可選 Pro</li><li><i class="bi bi-translate" aria-hidden="true"></i>25 種語言</li></ul>
+            <div class="app-tile-actions">
+              <a class="btn btn-sm btn-dhin-outline rounded-pill px-3" href="/pubmaker/zh-tw/" aria-label="詳細資訊: PubMaker">詳細資訊<i class="bi bi-arrow-right ms-1 flip-rtl" aria-hidden="true"></i></a>
+              <a class="btn btn-sm app-tile-store" href="https://apps.microsoft.com/detail/9NXH5KK1JGTW?ocid=dhinovatech_site&amp;cid=FromDhinoWebsite" target="_blank" rel="noopener" aria-label="下載自 Microsoft Store: PubMaker"><i class="bi bi-microsoft me-1" aria-hidden="true"></i>取得</a>
+            </div>
+          </article>
+          <article class="app-tile" data-cat="productivity" data-platform="windows" data-search="plantell mpp viewer 與甘特圖 不需 project 即可開啟 microsoft project .mpp 與 primavera p6 .xer 檔案：甘特圖、要徑、匯出 pdf 與 excel。 mpp viewer &amp; gantt chart 生產力與辦公 productivity &amp; office">
+            <div class="app-tile-head">
+              <img class="app-tile-icon" src="/assets/images/plantell-icon.webp" alt="" width="256" height="256" loading="lazy" decoding="async">
+              <div class="app-tile-title">
+                <h3 class="app-tile-name"><a href="/plantell/zh-tw/">PlanTell</a></h3>
+                <p class="app-tile-kind">MPP Viewer 與甘特圖</p>
+              </div>
+            </div>
+            <p class="app-tile-blurb">不需 Project 即可開啟 Microsoft Project .mpp 與 Primavera P6 .xer 檔案：甘特圖、要徑、匯出 PDF 與 Excel。</p>
+            <ul class="app-tile-meta"><li><i class="bi bi-windows" aria-hidden="true"></i>Windows</li><li class="is-price"><i class="bi bi-tag" aria-hidden="true"></i>免費 · 可選 Pro</li><li><i class="bi bi-translate" aria-hidden="true"></i>25 種語言</li></ul>
+            <div class="app-tile-actions">
+              <a class="btn btn-sm btn-dhin-outline rounded-pill px-3" href="/plantell/zh-tw/" aria-label="詳細資訊: PlanTell">詳細資訊<i class="bi bi-arrow-right ms-1 flip-rtl" aria-hidden="true"></i></a>
+              <a class="btn btn-sm app-tile-store" href="https://apps.microsoft.com/detail/9NMB4ND1JF0J?ocid=dhinovatech_site&amp;cid=FromDhinoWebsite" target="_blank" rel="noopener" aria-label="下載自 Microsoft Store: PlanTell"><i class="bi bi-microsoft me-1" aria-hidden="true"></i>取得</a>
+            </div>
+          </article>
+      </div>
+    </section>
+
+    <section class="apps-cat" id="cat-security" data-cat-section="security" aria-labelledby="h-security">
+      <div class="apps-cat-head">
+        <span class="apps-cat-icon"><i class="bi bi-shield-lock" aria-hidden="true"></i></span>
+        <div class="flex-grow-1">
+          <h2 class="h3 text-white fw-bold mb-1" id="h-security">安全與隱私</h2>
+          <p class="text-secondary mb-0">加密檔案、鎖定資料夾，讓私人筆記保持私密。</p>
+        </div>
+        <span class="apps-cat-count">2 款應用程式</span>
+      </div>
+      <div class="app-grid">
+          <article class="app-tile" data-cat="security" data-platform="windows" data-search="aes vault 檔案與資料夾加密鎖 直接在檔案總管以 aes-256 為任何檔案或資料夾設定密碼。100% 離線，不需帳號。15 天免費試用。 file encryption &amp; folder lock 安全與隱私 security &amp; privacy">
+            <div class="app-tile-head">
+              <img class="app-tile-icon" src="/assets/images/aes-vault-icon.webp" alt="" width="256" height="256" loading="lazy" decoding="async">
+              <div class="app-tile-title">
+                <h3 class="app-tile-name"><a href="/aes-vault/zh-tw/">AES Vault</a></h3>
+                <p class="app-tile-kind">檔案與資料夾加密鎖</p>
+              </div>
+            </div>
+            <p class="app-tile-blurb">直接在檔案總管以 AES-256 為任何檔案或資料夾設定密碼。100% 離線，不需帳號。15 天免費試用。</p>
+            <ul class="app-tile-meta"><li><i class="bi bi-windows" aria-hidden="true"></i>Windows</li><li class="is-price"><i class="bi bi-tag" aria-hidden="true"></i>免費試用</li><li><i class="bi bi-translate" aria-hidden="true"></i>25 種語言</li></ul>
+            <div class="app-tile-actions">
+              <a class="btn btn-sm btn-dhin-outline rounded-pill px-3" href="/aes-vault/zh-tw/" aria-label="詳細資訊: AES Vault">詳細資訊<i class="bi bi-arrow-right ms-1 flip-rtl" aria-hidden="true"></i></a>
+              <a class="btn btn-sm app-tile-store" href="https://apps.microsoft.com/detail/9N8XWF00VRNJ?ocid=dhinovatech_site&amp;cid=FromDhinoWebsite" target="_blank" rel="noopener" aria-label="下載自 Microsoft Store: AES Vault"><i class="bi bi-microsoft me-1" aria-hidden="true"></i>取得</a>
+            </div>
+          </article>
+          <article class="app-tile" data-cat="security" data-platform="windows" data-search="notelock 密碼保護記事本 在自己的電腦上撰寫私人筆記，以 aes-256 加密，並用你自己的密碼鎖定。 password-protected notepad 安全與隱私 security &amp; privacy">
+            <div class="app-tile-head">
+              <img class="app-tile-icon" src="/assets/images/notelock-icon.webp" alt="" width="256" height="256" loading="lazy" decoding="async">
+              <div class="app-tile-title">
+                <h3 class="app-tile-name"><a href="/notelock/">Notelock</a></h3>
+                <p class="app-tile-kind">密碼保護記事本</p>
+              </div>
+            </div>
+            <p class="app-tile-blurb">在自己的電腦上撰寫私人筆記，以 AES-256 加密，並用你自己的密碼鎖定。</p>
+            <ul class="app-tile-meta"><li><i class="bi bi-windows" aria-hidden="true"></i>Windows</li><li class="is-price"><i class="bi bi-tag" aria-hidden="true"></i>免費試用</li><li><i class="bi bi-translate" aria-hidden="true"></i>41 種語言</li></ul>
+            <div class="app-tile-actions">
+              <a class="btn btn-sm btn-dhin-outline rounded-pill px-3" href="/notelock/" aria-label="詳細資訊: Notelock">詳細資訊<i class="bi bi-arrow-right ms-1 flip-rtl" aria-hidden="true"></i></a>
+              <a class="btn btn-sm app-tile-store" href="https://apps.microsoft.com/detail/9NRQLDJ9ZFCM?ocid=dhinovatech_site&amp;cid=FromDhinoWebsite" target="_blank" rel="noopener" aria-label="下載自 Microsoft Store: Notelock"><i class="bi bi-microsoft me-1" aria-hidden="true"></i>取得</a>
+            </div>
+          </article>
+      </div>
+    </section>
+
+    <section class="apps-cat" id="cat-games" data-cat-section="games" aria-labelledby="h-games">
+      <div class="apps-cat-head">
+        <span class="apps-cat-icon"><i class="bi bi-controller" aria-hidden="true"></i></span>
+        <div class="flex-grow-1">
+          <h2 class="h3 text-white fw-bold mb-1" id="h-games">遊戲</h2>
+          <p class="text-secondary mb-0">輕鬆的益智遊戲，每日挑戰，沒有廣告。</p>
+        </div>
+        <span class="apps-cat-count">2 款應用程式</span>
+      </div>
+      <div class="app-grid">
+          <article class="app-tile" data-cat="games" data-platform="windows" data-search="crownwise queens puzzle · 皇后謎題邏輯遊戲 在每一列、每一行和每個顏色區域各放一頂王冠，且彼此不相鄰。每天一道新謎題。免費，無廣告。 queens puzzle · daily logic game 遊戲 games">
+            <div class="app-tile-head">
+              <img class="app-tile-icon" src="/assets/images/crownwise-icon.webp" alt="" width="256" height="256" loading="lazy" decoding="async">
+              <div class="app-tile-title">
+                <h3 class="app-tile-name"><a href="/crownwise/zh-tw/">Crownwise</a></h3>
+                <p class="app-tile-kind">Queens Puzzle · 皇后謎題邏輯遊戲</p>
+              </div>
+            </div>
+            <p class="app-tile-blurb">在每一列、每一行和每個顏色區域各放一頂王冠，且彼此不相鄰。每天一道新謎題。免費，無廣告。</p>
+            <ul class="app-tile-meta"><li><i class="bi bi-windows" aria-hidden="true"></i>Windows</li><li class="is-price"><i class="bi bi-tag" aria-hidden="true"></i>免費 · 可選 Pro</li><li><i class="bi bi-slash-circle" aria-hidden="true"></i>無廣告</li><li><i class="bi bi-translate" aria-hidden="true"></i>25 種語言</li></ul>
+            <div class="app-tile-actions">
+              <a class="btn btn-sm btn-dhin-outline rounded-pill px-3" href="/crownwise/zh-tw/" aria-label="詳細資訊: Crownwise">詳細資訊<i class="bi bi-arrow-right ms-1 flip-rtl" aria-hidden="true"></i></a>
+              <a class="btn btn-sm app-tile-store" href="https://apps.microsoft.com/detail/9P8JFJRPF7WK?ocid=dhinovatech_site&amp;cid=FromDhinoWebsite" target="_blank" rel="noopener" aria-label="下載自 Microsoft Store: Crownwise"><i class="bi bi-microsoft me-1" aria-hidden="true"></i>取得</a>
+            </div>
+          </article>
+          <article class="app-tile" data-cat="games" data-platform="windows" data-search="blockzen 經典 8×8 block puzzle 輕鬆繽紛的方塊拼圖：消除整列整行、打出連擊，挑戰每日任務。免費，無廣告。 classic 8×8 block puzzle 遊戲 games">
+            <div class="app-tile-head">
+              <img class="app-tile-icon" src="/assets/images/blockzen-icon.webp" alt="" width="256" height="256" loading="lazy" decoding="async">
+              <div class="app-tile-title">
+                <h3 class="app-tile-name"><a href="/blockzen/zh-tw/">Blockzen</a></h3>
+                <p class="app-tile-kind">經典 8×8 Block Puzzle</p>
+              </div>
+            </div>
+            <p class="app-tile-blurb">輕鬆繽紛的方塊拼圖：消除整列整行、打出連擊，挑戰每日任務。免費，無廣告。</p>
+            <ul class="app-tile-meta"><li><i class="bi bi-windows" aria-hidden="true"></i>Windows</li><li class="is-price"><i class="bi bi-tag" aria-hidden="true"></i>免費 · 可選 Pro</li><li><i class="bi bi-slash-circle" aria-hidden="true"></i>無廣告</li><li><i class="bi bi-translate" aria-hidden="true"></i>25 種語言</li></ul>
+            <div class="app-tile-actions">
+              <a class="btn btn-sm btn-dhin-outline rounded-pill px-3" href="/blockzen/zh-tw/" aria-label="詳細資訊: Blockzen">詳細資訊<i class="bi bi-arrow-right ms-1 flip-rtl" aria-hidden="true"></i></a>
+              <a class="btn btn-sm app-tile-store" href="https://apps.microsoft.com/detail/9MVDR0KHMM89?ocid=dhinovatech_site&amp;cid=FromDhinoWebsite" target="_blank" rel="noopener" aria-label="下載自 Microsoft Store: Blockzen"><i class="bi bi-microsoft me-1" aria-hidden="true"></i>取得</a>
+            </div>
+          </article>
+      </div>
+    </section>
+
+    <section class="apps-cat" id="cat-wellbeing" data-cat-section="wellbeing" aria-labelledby="h-wellbeing">
+      <div class="apps-cat-head">
+        <span class="apps-cat-icon"><i class="bi bi-heart-pulse" aria-hidden="true"></i></span>
+        <div class="flex-grow-1">
+          <h2 class="h3 text-white fw-bold mb-1" id="h-wellbeing">健康與生活</h2>
+          <p class="text-secondary mb-0">日記、坐姿與保養，私密記錄。</p>
+        </div>
+        <span class="apps-cat-count">4 款應用程式</span>
+      </div>
+      <div class="app-grid">
+          <article class="app-tile" data-cat="wellbeing" data-platform="windows" data-search="nudgeinward 離線日記與隨筆，搭配本機 ai 100% 離線運作的私密日記。用 windows hello 上鎖，可選的本機 ai 會溫和地向你提問。 offline journal &amp; diary with ai 健康與生活 health &amp; lifestyle">
+            <div class="app-tile-head">
+              <img class="app-tile-icon" src="/assets/images/nudge-icon.webp" alt="" width="512" height="512" loading="lazy" decoding="async">
+              <div class="app-tile-title">
+                <h3 class="app-tile-name"><a href="/nudge/">NudgeInward</a></h3>
+                <p class="app-tile-kind">離線日記與隨筆，搭配本機 AI</p>
+              </div>
+            </div>
+            <p class="app-tile-blurb">100% 離線運作的私密日記。用 Windows Hello 上鎖，可選的本機 AI 會溫和地向你提問。</p>
+            <ul class="app-tile-meta"><li><i class="bi bi-windows" aria-hidden="true"></i>Windows</li><li class="is-price"><i class="bi bi-tag" aria-hidden="true"></i>免費 · 可選 Pro</li><li><i class="bi bi-translate" aria-hidden="true"></i>50 種語言</li></ul>
+            <div class="app-tile-actions">
+              <a class="btn btn-sm btn-dhin-outline rounded-pill px-3" href="/nudge/" aria-label="詳細資訊: NudgeInward">詳細資訊<i class="bi bi-arrow-right ms-1 flip-rtl" aria-hidden="true"></i></a>
+              <a class="btn btn-sm app-tile-store" href="https://apps.microsoft.com/detail/9MV92P7RLDGB?ocid=dhinovatech_site&amp;cid=FromDhinoWebsite" target="_blank" rel="noopener" aria-label="下載自 Microsoft Store: NudgeInward"><i class="bi bi-microsoft me-1" aria-hidden="true"></i>取得</a>
+            </div>
+          </article>
+          <article class="app-tile" data-cat="wellbeing" data-platform="windows" data-search="slouch guard ai 坐姿矯正 利用電腦的網路攝影機在本機即時偵測駝背，提醒你坐直。可離線使用。 ai posture corrector 健康與生活 health &amp; lifestyle">
+            <div class="app-tile-head">
+              <img class="app-tile-icon" src="/assets/images/slouch-guard-icon.webp" alt="" width="256" height="256" loading="lazy" decoding="async">
+              <div class="app-tile-title">
+                <h3 class="app-tile-name"><a href="/slouch-guard/">Slouch Guard</a></h3>
+                <p class="app-tile-kind">AI 坐姿矯正</p>
+              </div>
+            </div>
+            <p class="app-tile-blurb">利用電腦的網路攝影機在本機即時偵測駝背，提醒你坐直。可離線使用。</p>
+            <ul class="app-tile-meta"><li><i class="bi bi-windows" aria-hidden="true"></i>Windows</li><li><i class="bi bi-translate" aria-hidden="true"></i>42 種語言</li></ul>
+            <div class="app-tile-actions">
+              <a class="btn btn-sm btn-dhin-outline rounded-pill px-3" href="/slouch-guard/" aria-label="詳細資訊: Slouch Guard">詳細資訊<i class="bi bi-arrow-right ms-1 flip-rtl" aria-hidden="true"></i></a>
+              <a class="btn btn-sm app-tile-store" href="https://apps.microsoft.com/detail/9NJH1LC3PQ8N?ocid=dhinovatech_site&amp;cid=FromDhinoWebsite" target="_blank" rel="noopener" aria-label="下載自 Microsoft Store: Slouch Guard"><i class="bi bi-microsoft me-1" aria-hidden="true"></i>取得</a>
+            </div>
+          </article>
+          <article class="app-tile" data-cat="wellbeing" data-platform="windows" data-search="glowcompare for windows ai 保養記錄 拍攝一致的肌膚相片，並排比較前後差異，記錄保養流程。windows hello 鎖定，無廣告。 skincare tracker &amp; progress ai 健康與生活 health &amp; lifestyle">
+            <div class="app-tile-head">
+              <img class="app-tile-icon" src="/assets/images/glowcompare-icon.webp" alt="" width="256" height="256" loading="lazy" decoding="async">
+              <div class="app-tile-title">
+                <h3 class="app-tile-name"><a href="/glowcompare-windows/">GlowCompare for Windows</a></h3>
+                <p class="app-tile-kind">AI 保養記錄</p>
+              </div>
+            </div>
+            <p class="app-tile-blurb">拍攝一致的肌膚相片，並排比較前後差異，記錄保養流程。Windows Hello 鎖定，無廣告。</p>
+            <ul class="app-tile-meta"><li><i class="bi bi-windows" aria-hidden="true"></i>Windows</li><li><i class="bi bi-translate" aria-hidden="true"></i>28 種語言</li></ul>
+            <div class="app-tile-actions">
+              <a class="btn btn-sm btn-dhin-outline rounded-pill px-3" href="/glowcompare-windows/" aria-label="詳細資訊: GlowCompare for Windows">詳細資訊<i class="bi bi-arrow-right ms-1 flip-rtl" aria-hidden="true"></i></a>
+              <a class="btn btn-sm app-tile-store" href="https://apps.microsoft.com/detail/9N4QM1FDQ1CB?ocid=dhinovatech_site&amp;cid=FromDhinoWebsite" target="_blank" rel="noopener" aria-label="下載自 Microsoft Store: GlowCompare for Windows"><i class="bi bi-microsoft me-1" aria-hidden="true"></i>取得</a>
+            </div>
+          </article>
+          <article class="app-tile" data-cat="wellbeing" data-platform="android" data-search="glowcompare 保養成效追蹤 用對齊的相片、前後比較滑桿、ai 肌膚分析與到期提醒，證明你的保養真的有效。 skincare progress tracker 健康與生活 health &amp; lifestyle">
+            <div class="app-tile-head">
+              <img class="app-tile-icon" src="/assets/images/glowcompare-icon.webp" alt="" width="256" height="256" loading="lazy" decoding="async">
+              <div class="app-tile-title">
+                <h3 class="app-tile-name"><a href="/glowcompare/">GlowCompare</a></h3>
+                <p class="app-tile-kind">保養成效追蹤</p>
+              </div>
+            </div>
+            <p class="app-tile-blurb">用對齊的相片、前後比較滑桿、AI 肌膚分析與到期提醒，證明你的保養真的有效。</p>
+            <ul class="app-tile-meta"><li><i class="bi bi-android2" aria-hidden="true"></i>Android</li><li><i class="bi bi-translate" aria-hidden="true"></i>8 種語言</li></ul>
+            <div class="app-tile-actions">
+              <a class="btn btn-sm btn-dhin-outline rounded-pill px-3" href="/glowcompare/" aria-label="詳細資訊: GlowCompare">詳細資訊<i class="bi bi-arrow-right ms-1 flip-rtl" aria-hidden="true"></i></a>
+              <a class="btn btn-sm app-tile-store is-play" href="https://play.google.com/store/apps/details?id=com.dhinova.glowcompare&amp;hl=zh_Hant&amp;referrer=utm_source%3Ddhinovatech.com%26utm_medium%3Dwebsite%26utm_campaign%3Dsite" target="_blank" rel="noopener" aria-label="下載自 Google Play: GlowCompare"><i class="bi bi-google-play me-1" aria-hidden="true"></i>取得</a>
+            </div>
+          </article>
+      </div>
+    </section>
+
+    <section class="apps-cat" id="cat-finance" data-cat-section="finance" aria-labelledby="h-finance">
+      <div class="apps-cat-head">
+        <span class="apps-cat-icon"><i class="bi bi-calculator" aria-hidden="true"></i></span>
+        <div class="flex-grow-1">
+          <h2 class="h3 text-white fw-bold mb-1" id="h-finance">理財與居家</h2>
+          <p class="text-secondary mb-0">貸款、房貸與家庭帳單，幫你算清楚。</p>
+        </div>
+        <span class="apps-cat-count">2 款應用程式</span>
+      </div>
+      <div class="app-grid">
+          <article class="app-tile" data-cat="finance" data-platform="windows" data-search="mortgage loan emi pro 房貸與貸款計算機 看清一筆貸款的真實成本、完整還款計畫，以及提前還款能省多少。基本計算機免費，離線可用。 mortgage &amp; loan emi calculator 理財與居家 money &amp; home">
+            <div class="app-tile-head">
+              <img class="app-tile-icon" src="/assets/images/mortgage-emi-icon.webp" alt="" width="256" height="256" loading="lazy" decoding="async">
+              <div class="app-tile-title">
+                <h3 class="app-tile-name"><a href="/mortgage-loan-emi-pro/zh-tw/">Mortgage Loan EMI Pro</a></h3>
+                <p class="app-tile-kind">房貸與貸款計算機</p>
+              </div>
+            </div>
+            <p class="app-tile-blurb">看清一筆貸款的真實成本、完整還款計畫，以及提前還款能省多少。基本計算機免費，離線可用。</p>
+            <ul class="app-tile-meta"><li><i class="bi bi-windows" aria-hidden="true"></i>Windows</li><li class="is-price"><i class="bi bi-tag" aria-hidden="true"></i>免費 · 可選 Pro</li><li><i class="bi bi-translate" aria-hidden="true"></i>23 種語言</li></ul>
+            <div class="app-tile-actions">
+              <a class="btn btn-sm btn-dhin-outline rounded-pill px-3" href="/mortgage-loan-emi-pro/zh-tw/" aria-label="詳細資訊: Mortgage Loan EMI Pro">詳細資訊<i class="bi bi-arrow-right ms-1 flip-rtl" aria-hidden="true"></i></a>
+              <a class="btn btn-sm app-tile-store" href="https://apps.microsoft.com/detail/9PFS2J56BJXR?ocid=dhinovatech_site&amp;cid=FromDhinoWebsite" target="_blank" rel="noopener" aria-label="下載自 Microsoft Store: Mortgage Loan EMI Pro"><i class="bi bi-microsoft me-1" aria-hidden="true"></i>取得</a>
+            </div>
+          </article>
+          <article class="app-tile" data-cat="finance" data-platform="android" data-search="milk monthly expense calendar 牛奶日記與開銷日曆 在日曆上記錄每天的送奶狀況，自動算好每月帳單，並以 pdf 分享。 milk diary &amp; expense calendar 理財與居家 money &amp; home">
+            <div class="app-tile-head">
+              <img class="app-tile-icon" src="/assets/images/milk-calendar-icon.webp" alt="" width="256" height="256" loading="lazy" decoding="async">
+              <div class="app-tile-title">
+                <h3 class="app-tile-name"><a href="/milk-monthly-expense-calendar/">Milk Monthly Expense Calendar</a></h3>
+                <p class="app-tile-kind">牛奶日記與開銷日曆</p>
+              </div>
+            </div>
+            <p class="app-tile-blurb">在日曆上記錄每天的送奶狀況，自動算好每月帳單，並以 PDF 分享。</p>
+            <ul class="app-tile-meta"><li><i class="bi bi-android2" aria-hidden="true"></i>Android</li><li><i class="bi bi-translate" aria-hidden="true"></i>19 種語言</li></ul>
+            <div class="app-tile-actions">
+              <a class="btn btn-sm btn-dhin-outline rounded-pill px-3" href="/milk-monthly-expense-calendar/" aria-label="詳細資訊: Milk Monthly Expense Calendar">詳細資訊<i class="bi bi-arrow-right ms-1 flip-rtl" aria-hidden="true"></i></a>
+              <a class="btn btn-sm app-tile-store is-play" href="https://play.google.com/store/apps/details?id=com.dhinova.milkmonthlyexpensecalendar&amp;hl=zh_Hant&amp;referrer=utm_source%3Ddhinovatech.com%26utm_medium%3Dwebsite%26utm_campaign%3Dsite" target="_blank" rel="noopener" aria-label="下載自 Google Play: Milk Monthly Expense Calendar"><i class="bi bi-google-play me-1" aria-hidden="true"></i>取得</a>
+            </div>
+          </article>
+      </div>
+    </section>
+    <div class="apps-empty card-glass text-center" id="appsEmpty" hidden>
+      <i class="bi bi-search fs-1 text-secondary d-block mb-3" aria-hidden="true"></i>
+      <p class="fs-5 text-white mb-3">沒有符合搜尋的應用程式。</p>
+      <button type="button" class="btn btn-dhin-outline rounded-pill px-4" id="appsReset">清除篩選</button>
+    </div>
+  </div>
+
+  <section class="py-5 root-band" id="faq">
+    <div class="container py-4">
+      <div class="text-center mx-auto mb-5 root-narrow">
+        <span class="badge bg-info-subtle text-info border border-info-subtle rounded-pill px-3 py-2 fw-semibold mb-3"><i class="bi bi-question-circle me-1" aria-hidden="true"></i> 常見問題</span>
+        <h2 class="display-6 fw-bold text-white">常見問題</h2>
+        
+      </div>
+      <div class="accordion accordion-flush root-faq mx-auto" id="appsFaq">
+        <div class="accordion-item">
+          <h3 class="accordion-header">
+            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1" aria-expanded="true" aria-controls="faq1">Dhinovatech 的應用程式免費嗎？</button>
+          </h3>
+          <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#appsFaq">
+            <div class="accordion-body text-secondary">我們大多數的應用程式都能免費下載與使用，部分應用程式提供可選的一次性 Pro 升級。AES Vault 與 Notelock 從免費試用開始。每款應用程式的頁面都會清楚說明哪些功能免費。</div>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <h3 class="accordion-header">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2" aria-expanded="false" aria-controls="faq2">在哪裡可以安全下載這些應用程式？</button>
+          </h3>
+          <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#appsFaq">
+            <div class="accordion-body text-secondary">只在官方 Microsoft Store 與 Google Play。商店會為你安裝並更新每款應用程式，我們絕不會要求你從本網站下載安裝程式。</div>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <h3 class="accordion-header">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3" aria-expanded="false" aria-controls="faq3">應用程式可以離線使用嗎？</button>
+          </h3>
+          <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#appsFaq">
+            <div class="accordion-body text-secondary">大多數都能完全離線運作，你的相片、檔案和筆記都留在裝置上。如果某項功能需要網路，應用程式頁面會註明。</div>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <h3 class="accordion-header">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq4" aria-expanded="false" aria-controls="faq4">支援哪些語言？</button>
+          </h3>
+          <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#appsFaq">
+            <div class="accordion-body text-secondary">我們大多數的 Windows 應用程式都已翻譯成 23 到 50 種語言，並會自動依照 Windows 顯示語言。</div>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <h3 class="accordion-header">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq5" aria-expanded="false" aria-controls="faq5">如何取得應用程式的協助？</button>
+          </h3>
+          <div id="faq5" class="accordion-collapse collapse" data-bs-parent="#appsFaq">
+            <div class="accordion-body text-secondary">請寄信至 support@dhinovatech.com，註明應用程式名稱與發生的狀況。我們通常會在 24 小時內回覆。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-5">
+    <div class="container py-3">
+      <div class="root-cta card-glass text-center mx-auto">
+        <h2 class="display-6 fw-bold text-white mb-3">沒找到需要的嗎？</h2>
+        <p class="text-secondary fs-5 mb-4 root-narrow mx-auto">告訴我們你在找什麼。我們許多功能都來自使用者的一則訊息。</p>
+        <div class="d-flex flex-wrap justify-content-center gap-3">
+          <a href="/zh-tw/contact.html" class="btn btn-dhin-primary btn-lg rounded-pill px-4">聯絡我們</a>
+          
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+<!-- BEGIN root footer -->
+  <footer class="footer-dhin">
+    <div class="container">
+      <div class="row gy-4 mb-5">
+        <div class="col-lg-4">
+          <a class="d-inline-flex align-items-center gap-2 mb-3" href="/zh-tw/">
+            <img src="/assets/images/LogoWithText.webp" alt="Dhinovatech" class="brand-logo-with-text-img" loading="lazy" decoding="async" width="512" height="82">
+          </a>
+          <p class="text-secondary small pe-lg-4">Dhinovatech 是一間獨立應用程式工作室，為 Windows 與 Android 打造重視隱私的應用程式，可於 Microsoft Store 與 Google Play 取得。</p>
+          <div class="d-flex gap-3 fs-5">
+            <a href="/zh-tw/apps/#cat-photos" class="footer-link" aria-label="Microsoft Store"><i class="bi bi-microsoft" aria-hidden="true"></i></a>
+            <a href="/zh-tw/apps/#cat-wellbeing" class="footer-link" aria-label="Google Play"><i class="bi bi-google-play" aria-hidden="true"></i></a>
+            <a href="mailto:support@dhinovatech.com" class="footer-link" aria-label="support@dhinovatech.com"><i class="bi bi-envelope-fill" aria-hidden="true"></i></a>
+          </div>
+        </div>
+        <div class="col-lg-2 col-6">
+          <h2 class="h6 text-white fw-bold mb-3">工作室</h2>
+          <ul class="list-unstyled small d-flex flex-column gap-2 mb-0">
+            <li><a href="/zh-tw/" class="footer-link">首頁</a></li>
+            <li><a href="/zh-tw/apps/" class="footer-link">所有應用程式</a></li>
+            <li><a href="/zh-tw/about.html" class="footer-link">關於我們</a></li>
+            <li><a href="/zh-tw/contact.html" class="footer-link">聯絡我們</a></li>
+            <li><a href="/privacy.html" class="footer-link">隱私權政策</a></li>
+            <li><a href="/terms.html" class="footer-link">服務條款</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-3 col-6">
+          <h2 class="h6 text-white fw-bold mb-3">應用程式</h2>
+          <ul class="list-unstyled small footer-app-list mb-0">
+            <li><a href="/smart-photos/zh-tw/" class="footer-link">Smart Photos</a></li>
+            <li><a href="/KeepOne/" class="footer-link">KeepOne</a></li>
+            <li><a href="/Sortwise/" class="footer-link">Sortwise</a></li>
+            <li><a href="/stow/" class="footer-link">Stow</a></li>
+            <li><a href="/steptell/zh-tw/" class="footer-link">Steptell</a></li>
+            <li><a href="/pubmaker/zh-tw/" class="footer-link">PubMaker</a></li>
+            <li><a href="/plantell/zh-tw/" class="footer-link">PlanTell</a></li>
+            <li><a href="/aes-vault/zh-tw/" class="footer-link">AES Vault</a></li>
+            <li><a href="/notelock/" class="footer-link">Notelock</a></li>
+            <li><a href="/crownwise/zh-tw/" class="footer-link">Crownwise</a></li>
+            <li><a href="/blockzen/zh-tw/" class="footer-link">Blockzen</a></li>
+            <li><a href="/nudge/" class="footer-link">NudgeInward</a></li>
+            <li><a href="/slouch-guard/" class="footer-link">Slouch Guard</a></li>
+            <li><a href="/glowcompare-windows/" class="footer-link">GlowCompare for Windows</a></li>
+            <li><a href="/glowcompare/" class="footer-link">GlowCompare</a></li>
+            <li><a href="/mortgage-loan-emi-pro/zh-tw/" class="footer-link">Mortgage Loan EMI Pro</a></li>
+            <li><a href="/milk-monthly-expense-calendar/" class="footer-link">Milk Monthly Expense Calendar</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-3">
+          <h2 class="h6 text-white fw-bold mb-3">支援</h2>
+          <a href="mailto:support@dhinovatech.com" class="text-info fw-semibold text-decoration-none d-block mb-2">support@dhinovatech.com</a>
+          <p class="text-secondary small mb-0">我們通常會在 24 小時內回覆。</p>
+        </div>
+      </div>
+      <div class="pt-4 border-top border-secondary-subtle d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2 small text-secondary">
+        <p class="mb-0">&copy; 2026 Dhinovatech. 保留所有權利。</p>
+        <p class="mb-0"><i class="bi bi-globe2 me-1" aria-hidden="true"></i>繁體中文</p>
+      </div>
+    </div>
+  </footer>
+<!-- END root footer -->
+  <script type="application/json" id="langHints">{"en":["This page is available in English.","Switch to English","Close","/apps/"],"de":["Diese Seite gibt es auch auf Deutsch.","Auf Deutsch ansehen","Schließen","/de/apps/"],"fr":["Cette page existe aussi en français.","Voir en français","Fermer","/fr/apps/"],"es":["Esta página también está disponible en español.","Ver en español","Cerrar","/es/apps/"],"it":["Questa pagina è disponibile anche in italiano.","Leggi in italiano","Chiudi","/it/apps/"],"pt-BR":["Esta página também está disponível em português.","Ver em português","Fechar","/pt/apps/"],"nl":["Deze pagina is ook beschikbaar in het Nederlands.","Bekijk in het Nederlands","Sluiten","/nl/apps/"],"pl":["Ta strona jest dostępna także po polsku.","Zobacz po polsku","Zamknij","/pl/apps/"],"cs":["Tato stránka je k dispozici i v češtině.","Zobrazit česky","Zavřít","/cs/apps/"],"ro":["Această pagină este disponibilă și în română.","Vezi în română","Închide","/ro/apps/"],"hu":["Ez az oldal magyarul is elérhető.","Megtekintés magyarul","Bezárás","/hu/apps/"],"sv":["Den här sidan finns också på svenska.","Visa på svenska","Stäng","/sv/apps/"],"da":["Denne side findes også på dansk.","Vis på dansk","Luk","/da/apps/"],"nb":["Denne siden finnes også på norsk.","Vis på norsk","Lukk","/nb/apps/"],"fi":["Tämä sivu on saatavilla myös suomeksi.","Näytä suomeksi","Sulje","/fi/apps/"],"uk":["Ця сторінка доступна також українською.","Переглянути українською","Закрити","/uk/apps/"],"ru":["Эта страница доступна и на русском языке.","Открыть на русском","Закрыть","/ru/apps/"],"tr":["Bu sayfanın Türkçesi de var.","Türkçe görüntüle","Kapat","/tr/apps/"],"ja":["このページは日本語でもご覧いただけます。","日本語で見る","閉じる","/ja/apps/"],"ko":["이 페이지는 한국어로도 볼 수 있습니다.","한국어로 보기","닫기","/ko/apps/"],"zh-Hans":["本页面也提供简体中文版本。","查看简体中文版","关闭","/zh/apps/"],"zh-Hant":["本頁也提供繁體中文版本。","查看繁體中文版","關閉","/zh-tw/apps/"],"id":["Halaman ini juga tersedia dalam Bahasa Indonesia.","Lihat dalam Bahasa Indonesia","Tutup","/id/apps/"],"ms":["Halaman ini juga tersedia dalam Bahasa Melayu.","Lihat dalam Bahasa Melayu","Tutup","/ms/apps/"],"fil":["Mayroon ding bersyong Filipino ang pahinang ito.","Tingnan sa Filipino","Isara","/fil/apps/"],"vi":["Trang này cũng có bản tiếng Việt.","Xem bằng tiếng Việt","Đóng","/vi/apps/"],"th":["หน้านี้มีฉบับภาษาไทยด้วย","ดูเป็นภาษาไทย","ปิด","/th/apps/"],"hi":["यह पेज हिन्दी में भी उपलब्ध है।","हिन्दी में देखें","बंद करें","/hi/apps/"],"ar":["هذه الصفحة متاحة أيضًا باللغة العربية.","عرض بالعربية","إغلاق","/ar/apps/"],"he":["הדף הזה זמין גם בעברית.","הצגה בעברית","סגירה","/he/apps/"]}</script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+  <script src="/assets/js/root.js" defer></script>
+<!-- BEGIN generated UX block -->
+<button type="button" class="to-top" aria-label="返回顶部" title="返回顶部">
+  <i class="bi bi-arrow-up" aria-hidden="true"></i>
+</button>
+<script src="/assets/js/ux.js"></script>
+<!-- END generated UX block -->
+<!-- BEGIN generated consent banner -->
+<div class="consent-bar" id="consentBar" role="region" aria-label="Cookie 同意" hidden>
+  <p class="consent-bar-text">Google Analytics 了解本站的使用情况，Google 和 Microsoft 的广告代码衡量广告是否有效。两者可能为此设置 Cookie——拒绝即停止。都不会用来建立广告画像。 <a href="/privacy.html" class="consent-bar-link">隐私政策</a></p>
+  <div class="consent-bar-actions">
+    <button type="button" class="consent-btn consent-btn-ghost" data-consent="deny">拒绝</button>
+    <button type="button" class="consent-btn consent-btn-solid" data-consent="allow">接受</button>
+  </div>
+</div>
+<script src="/assets/js/consent.js"></script>
+<!-- END generated consent banner -->
+</body>
+</html>

@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="ms" dir="ltr" data-bs-theme="dark">
+<head>
+  <!-- BEGIN generated analytics + consent block -->
+  <!-- Google tag (gtag.js), gated by Consent Mode v2. -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-T0S5ZW1QGM"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+
+    /* Which version of the consent notice this page is showing.
+       assets/js/consent.js draws the banner again when a reader's stored
+       answer was given against an older one, and the block further down
+       refuses to read an older acceptance as consent to advertising. It is
+       declared here rather than in consent.js because the head block needs it
+       before consent.js has loaded, and one value beats two that can drift. */
+    window.DHIN_NOTICE = '2026-09-09b';
+
+    /* Two defaults. Order between them does not matter: Consent Mode applies
+       the most specific region match, and the call without a region key is the
+       catch-all for everyone the first one does not name.
+
+       Google resolves which one applies on its own side, from the request.
+       Nothing here reads, derives or stores a location, and the page itself
+       never learns where the reader is - which is why the banner below is
+       drawn for everyone rather than being hidden by region.
+
+       EEA/UK/CH: everything denied until the reader accepts. This runs before
+       gtag.js has loaded, so there is no window in which anything is granted
+       by default, and it holds even if the banner script never runs at all.
+       wait_for_update gives a returning reader's stored answer time to land
+       before the first hit is sent. */
+    gtag('consent', 'default', {
+      'ad_storage': 'denied',
+      'ad_user_data': 'denied',
+      'ad_personalization': 'denied',
+      'analytics_storage': 'denied',
+      'functionality_storage': 'granted',
+      'security_storage': 'granted',
+      'region': [
+        'AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR',
+        'DE', 'GR', 'HU', 'IE', 'IT', 'LV', 'LT', 'LU', 'MT', 'NL',
+        'PL', 'PT', 'RO', 'SK', 'SI', 'ES', 'SE', 'IS', 'LI', 'NO',
+        'GB', 'CH'
+      ],
+      'wait_for_update': 500
+    });
+    /* Everywhere else the notice is an opt-out rather than a gate, and that
+       now covers ad measurement as well as analytics. Section 2 of
+       /privacy.html says so in as many words.
+
+       ad_personalization stays denied in every region, accepted or not. It is
+       the one that builds remarketing audiences and personalises ads, and
+       none of the campaigns need it: what they need is to know whether a
+       click became a visit to a store listing, which is ad_storage and
+       ad_user_data. Denying the third costs nothing and is the difference
+       between measuring an ad and profiling a reader. */
+    gtag('consent', 'default', {
+      'ad_storage': 'granted',
+      'ad_user_data': 'granted',
+      'ad_personalization': 'denied',
+      'analytics_storage': 'granted',
+      'functionality_storage': 'granted',
+      'security_storage': 'granted'
+    });
+    /* A stored answer overrides the default in either direction. 'denied' has
+       to be re-applied and not just skipped: a reader outside the EEA who
+       declined would otherwise be granted again by the catch-all on their
+       next visit.
+
+       An acceptance only reaches advertising if it was given against the
+       notice currently on the page. Readers who accepted the previous one
+       agreed to analytics at a time when the notice promised no advertising
+       cookie was set; treating that as agreement to advertising would be
+       helping ourselves to consent that was never given. They keep analytics
+       and are asked again. A refusal carries in full either way - nobody who
+       declined meant "except for ads". */
+    (function () {
+      try {
+        var answered = localStorage.getItem('dhin-consent');
+        if (answered !== 'granted' && answered !== 'denied') return;
+        var update = {'analytics_storage': answered};
+        if (answered === 'denied') {
+          update.ad_storage = 'denied';
+          update.ad_user_data = 'denied';
+        } else if (localStorage.getItem('dhin-consent-notice') === window.DHIN_NOTICE) {
+          update.ad_storage = 'granted';
+          update.ad_user_data = 'granted';
+        }
+        gtag('consent', 'update', update);
+      } catch (e) { /* storage blocked - the defaults above stand */ }
+    })();
+    gtag('js', new Date());
+    gtag('config', 'G-T0S5ZW1QGM');
+    gtag('config', 'AW-18122344867');
+  </script>
+  <!-- Microsoft Advertising UET. -->
+  <script>
+    /* UET reads window.uetq as it initialises, so the default is queued
+       before the tag is inserted, exactly as the gtag defaults above are
+       armed before gtag.js loads.
+
+       Denied here for everyone, in every region, which is stricter than the
+       Google side above - not by preference but because UET has no region
+       parameter. Google resolves the reader's region on its own side, so a
+       default can be scoped to the EEA; Microsoft's consent call takes
+       ad_storage and nothing else, and this site deliberately never works out
+       where anyone is. Denying by default everywhere and granting on
+       acceptance is the only version of that which is correct in the EEA, so
+       it is the version everyone gets.
+
+       Microsoft's own guidance is that the tag must load before the reader
+       answers, with the default denied, and be updated to granted once they
+       accept - which is what the block below does on a return visit and
+       consent.js does on the click itself. */
+    window.uetq = window.uetq || [];
+    window.uetq.push('consent', 'default', {'ad_storage': 'denied'});
+    (function () {
+      try {
+        if (localStorage.getItem('dhin-consent') === 'granted' &&
+            localStorage.getItem('dhin-consent-notice') === window.DHIN_NOTICE) {
+          window.uetq.push('consent', 'update', {'ad_storage': 'granted'});
+        }
+      } catch (e) { /* storage blocked - denied stands */ }
+    })();
+  </script>
+  <script>(function(w, d, t, u, o) {w[u] = w[u] || [], o.ts = (new Date).getTime();var n = d.createElement(t);n.src = "https://bat.bing.net/bat.js?ti=" + o.ti + ("uetq" != u ? "&q=" + u : ""),n.async = 1, n.onload = n.onreadystatechange = function() {var s = this.readyState;s && "loaded" !== s && "complete" !== s ||(o.q = w[u], w[u] = new UET(o), w[u].push("pageLoad"),n.onload = n.onreadystatechange = null)};var i = d.getElementsByTagName(t)[0];i.parentNode.insertBefore(n, i);})(window, document, "script", "uetq", {ti:"97267869",enableAutoSpaTracking: true});</script>
+  <!-- END generated analytics + consent block -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tentang Dhinovatech | Studio aplikasi bebas yang mengutamakan privasi</title>
+  <meta name="description" content="Dhinovatech ialah studio bebas yang membina aplikasi pantas, luar talian dan mengutamakan privasi untuk Windows dan Android. Ketahui apa yang mendorong kami dan cara kami membina aplikasi.">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" integrity="sha384-XGjxtQfXaH2tnPFa9x+ruJTuLE3Aa6LhHSWRr1XeTyhezb4abCG4ccI5AkVDxqC+" crossorigin="anonymous">
+  <link rel="stylesheet" href="/assets/css/custom.css">
+  <link rel="stylesheet" href="/assets/css/root.css">
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="apple-touch-icon" href="/favicon.png">
+  <!-- BEGIN SEO block (canonical/hreflang/social/schema) -->
+  <link rel="canonical" href="https://www.dhinovatech.com/ms/about.html">
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+  <link rel="alternate" hreflang="x-default" href="https://www.dhinovatech.com/about.html">
+  <link rel="alternate" hreflang="en" href="https://www.dhinovatech.com/about.html">
+  <link rel="alternate" hreflang="de" href="https://www.dhinovatech.com/de/about.html">
+  <link rel="alternate" hreflang="fr" href="https://www.dhinovatech.com/fr/about.html">
+  <link rel="alternate" hreflang="es" href="https://www.dhinovatech.com/es/about.html">
+  <link rel="alternate" hreflang="it" href="https://www.dhinovatech.com/it/about.html">
+  <link rel="alternate" hreflang="pt-BR" href="https://www.dhinovatech.com/pt/about.html">
+  <link rel="alternate" hreflang="nl" href="https://www.dhinovatech.com/nl/about.html">
+  <link rel="alternate" hreflang="pl" href="https://www.dhinovatech.com/pl/about.html">
+  <link rel="alternate" hreflang="cs" href="https://www.dhinovatech.com/cs/about.html">
+  <link rel="alternate" hreflang="ro" href="https://www.dhinovatech.com/ro/about.html">
+  <link rel="alternate" hreflang="hu" href="https://www.dhinovatech.com/hu/about.html">
+  <link rel="alternate" hreflang="sv" href="https://www.dhinovatech.com/sv/about.html">
+  <link rel="alternate" hreflang="da" href="https://www.dhinovatech.com/da/about.html">
+  <link rel="alternate" hreflang="nb" href="https://www.dhinovatech.com/nb/about.html">
+  <link rel="alternate" hreflang="fi" href="https://www.dhinovatech.com/fi/about.html">
+  <link rel="alternate" hreflang="uk" href="https://www.dhinovatech.com/uk/about.html">
+  <link rel="alternate" hreflang="ru" href="https://www.dhinovatech.com/ru/about.html">
+  <link rel="alternate" hreflang="tr" href="https://www.dhinovatech.com/tr/about.html">
+  <link rel="alternate" hreflang="ja" href="https://www.dhinovatech.com/ja/about.html">
+  <link rel="alternate" hreflang="ko" href="https://www.dhinovatech.com/ko/about.html">
+  <link rel="alternate" hreflang="zh-Hans" href="https://www.dhinovatech.com/zh/about.html">
+  <link rel="alternate" hreflang="zh-Hant" href="https://www.dhinovatech.com/zh-tw/about.html">
+  <link rel="alternate" hreflang="id" href="https://www.dhinovatech.com/id/about.html">
+  <link rel="alternate" hreflang="ms" href="https://www.dhinovatech.com/ms/about.html">
+  <link rel="alternate" hreflang="fil" href="https://www.dhinovatech.com/fil/about.html">
+  <link rel="alternate" hreflang="vi" href="https://www.dhinovatech.com/vi/about.html">
+  <link rel="alternate" hreflang="th" href="https://www.dhinovatech.com/th/about.html">
+  <link rel="alternate" hreflang="hi" href="https://www.dhinovatech.com/hi/about.html">
+  <link rel="alternate" hreflang="ar" href="https://www.dhinovatech.com/ar/about.html">
+  <link rel="alternate" hreflang="he" href="https://www.dhinovatech.com/he/about.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Dhinovatech">
+  <meta property="og:title" content="Tentang Dhinovatech | Studio aplikasi bebas yang mengutamakan privasi">
+  <meta property="og:description" content="Dhinovatech ialah studio bebas yang membina aplikasi pantas, luar talian dan mengutamakan privasi untuk Windows dan Android. Ketahui apa yang mendorong kami dan cara kami membina aplikasi.">
+  <meta property="og:url" content="https://www.dhinovatech.com/ms/about.html">
+  <meta property="og:image" content="https://www.dhinovatech.com/assets/images/dhinovatech-hero.jpg">
+  <meta property="og:image:width" content="1376">
+  <meta property="og:image:height" content="768">
+  <meta property="og:image:alt" content="Aplikasi harian yang menghormati privasi anda">
+  <meta property="og:locale" content="ms_MY">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="de_DE">
+  <meta property="og:locale:alternate" content="fr_FR">
+  <meta property="og:locale:alternate" content="es_ES">
+  <meta property="og:locale:alternate" content="it_IT">
+  <meta property="og:locale:alternate" content="pt_BR">
+  <meta property="og:locale:alternate" content="nl_NL">
+  <meta property="og:locale:alternate" content="pl_PL">
+  <meta property="og:locale:alternate" content="cs_CZ">
+  <meta property="og:locale:alternate" content="ro_RO">
+  <meta property="og:locale:alternate" content="hu_HU">
+  <meta property="og:locale:alternate" content="sv_SE">
+  <meta property="og:locale:alternate" content="da_DK">
+  <meta property="og:locale:alternate" content="nb_NO">
+  <meta property="og:locale:alternate" content="fi_FI">
+  <meta property="og:locale:alternate" content="uk_UA">
+  <meta property="og:locale:alternate" content="ru_RU">
+  <meta property="og:locale:alternate" content="tr_TR">
+  <meta property="og:locale:alternate" content="ja_JP">
+  <meta property="og:locale:alternate" content="ko_KR">
+  <meta property="og:locale:alternate" content="zh_CN">
+  <meta property="og:locale:alternate" content="zh_TW">
+  <meta property="og:locale:alternate" content="id_ID">
+  <meta property="og:locale:alternate" content="fil_PH">
+  <meta property="og:locale:alternate" content="vi_VN">
+  <meta property="og:locale:alternate" content="th_TH">
+  <meta property="og:locale:alternate" content="hi_IN">
+  <meta property="og:locale:alternate" content="ar_AR">
+  <meta property="og:locale:alternate" content="he_IL">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Tentang Dhinovatech | Studio aplikasi bebas yang mengutamakan privasi">
+  <meta name="twitter:description" content="Dhinovatech ialah studio bebas yang membina aplikasi pantas, luar talian dan mengutamakan privasi untuk Windows dan Android. Ketahui apa yang mendorong kami dan cara kami membina aplikasi.">
+  <meta name="twitter:image" content="https://www.dhinovatech.com/assets/images/dhinovatech-hero.jpg">
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://www.dhinovatech.com/#organization","name":"Dhinovatech","url":"https://www.dhinovatech.com/","email":"contact@dhinovatech.com","logo":{"@type":"ImageObject","url":"https://www.dhinovatech.com/assets/images/LogoWithText.png","width":512,"height":82},"description":"Dhinovatech is an independent app studio making privacy-first apps for Windows and Android, available on the Microsoft Store and Google Play.","contactPoint":[{"@type":"ContactPoint","contactType":"customer support","email":"support@dhinovatech.com","availableLanguage":["en","de","fr","es","it","pt-BR","nl","pl","cs","ro","hu","sv","da","nb","fi","uk","ru","tr","ja","ko","zh-Hans","zh-Hant","id","ms","fil","vi","th","hi","ar","he"]}]},{"@type":"WebSite","@id":"https://www.dhinovatech.com/#website","url":"https://www.dhinovatech.com/","name":"Dhinovatech","publisher":{"@id":"https://www.dhinovatech.com/#organization"},"inLanguage":["en","de","fr","es","it","pt-BR","nl","pl","cs","ro","hu","sv","da","nb","fi","uk","ru","tr","ja","ko","zh-Hans","zh-Hant","id","ms","fil","vi","th","hi","ar","he"]},{"@type":"AboutPage","@id":"https://www.dhinovatech.com/ms/about.html#webpage","url":"https://www.dhinovatech.com/ms/about.html","name":"Tentang Dhinovatech | Studio aplikasi bebas yang mengutamakan privasi","description":"Dhinovatech ialah studio bebas yang membina aplikasi pantas, luar talian dan mengutamakan privasi untuk Windows dan Android. Ketahui apa yang mendorong kami dan cara kami membina aplikasi.","inLanguage":"ms","dateModified":"2026-12-01","isPartOf":{"@id":"https://www.dhinovatech.com/#website"},"about":{"@id":"https://www.dhinovatech.com/#organization"},"primaryImageOfPage":"https://www.dhinovatech.com/assets/images/dhinovatech-hero.jpg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Utama","item":"https://www.dhinovatech.com/ms/"},{"@type":"ListItem","position":2,"name":"Tentang kami","item":"https://www.dhinovatech.com/ms/about.html"}]}]}
+  </script>
+  <!-- END SEO block -->
+  <!-- BEGIN resource hints -->
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap">
+  <link rel="preconnect" href="https://www.googletagmanager.com">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="theme-color" content="#080c14">
+  <meta name="color-scheme" content="dark light">
+  <!-- END resource hints -->
+</head>
+<body class="root-page root-about">
+<a class="skip-link" href="#main">Langkau ke kandungan utama</a>
+  <!-- root nav (tools/build-root.py) -->
+  <nav class="navbar navbar-expand-lg navbar-dhin sticky-top py-3">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="/ms/">
+        <img src="/assets/images/LogoWithText.webp" alt="Dhinovatech" class="brand-logo-with-text-img" decoding="async" width="512" height="82">
+      </a>
+      <button class="navbar-toggler border-0 text-white" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Buka atau tutup menu">
+        <i class="bi bi-list fs-2" aria-hidden="true"></i>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto align-items-lg-center">
+          <li class="nav-item">
+            <a class="nav-link nav-link-custom" href="/ms/">Utama</a>
+          </li>
+          <!-- BEGIN Apps nav link -->
+                    <li class="nav-item">
+                      <a class="nav-link nav-link-custom" href="/ms/apps/"><i class="bi bi-grid-3x3-gap-fill me-1" aria-hidden="true"></i>Aplikasi<span class="nav-count" aria-hidden="true">17</span></a>
+                    </li>
+                    <!-- END Apps nav link -->
+          <li class="nav-item">
+            <a class="nav-link nav-link-custom active" href="/ms/about.html" aria-current="page">Tentang kami</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link nav-link-custom" href="/ms/contact.html">Hubungi</a>
+          </li>
+          <li class="nav-item dropdown ms-lg-1">
+            <button class="nav-link nav-link-custom dropdown-toggle lang-toggle" type="button" id="langMenu" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Bahasa: Bahasa Melayu">
+              <i class="bi bi-globe2 me-1" aria-hidden="true"></i><span>Bahasa Melayu</span>
+            </button>
+            <ul class="dropdown-menu dropdown-menu-dark dropdown-menu-end border-secondary shadow-lg lang-menu" aria-labelledby="langMenu">
+              <li><a class="dropdown-item py-1" href="/about.html" hreflang="en" lang="en">English</a></li>
+              <li><a class="dropdown-item py-1" href="/de/about.html" hreflang="de" lang="de">Deutsch</a></li>
+              <li><a class="dropdown-item py-1" href="/fr/about.html" hreflang="fr" lang="fr">Français</a></li>
+              <li><a class="dropdown-item py-1" href="/es/about.html" hreflang="es" lang="es">Español</a></li>
+              <li><a class="dropdown-item py-1" href="/it/about.html" hreflang="it" lang="it">Italiano</a></li>
+              <li><a class="dropdown-item py-1" href="/pt/about.html" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li>
+              <li><a class="dropdown-item py-1" href="/nl/about.html" hreflang="nl" lang="nl">Nederlands</a></li>
+              <li><a class="dropdown-item py-1" href="/pl/about.html" hreflang="pl" lang="pl">Polski</a></li>
+              <li><a class="dropdown-item py-1" href="/cs/about.html" hreflang="cs" lang="cs">Čeština</a></li>
+              <li><a class="dropdown-item py-1" href="/ro/about.html" hreflang="ro" lang="ro">Română</a></li>
+              <li><a class="dropdown-item py-1" href="/hu/about.html" hreflang="hu" lang="hu">Magyar</a></li>
+              <li><a class="dropdown-item py-1" href="/sv/about.html" hreflang="sv" lang="sv">Svenska</a></li>
+              <li><a class="dropdown-item py-1" href="/da/about.html" hreflang="da" lang="da">Dansk</a></li>
+              <li><a class="dropdown-item py-1" href="/nb/about.html" hreflang="nb" lang="nb">Norsk bokmål</a></li>
+              <li><a class="dropdown-item py-1" href="/fi/about.html" hreflang="fi" lang="fi">Suomi</a></li>
+              <li><a class="dropdown-item py-1" href="/uk/about.html" hreflang="uk" lang="uk">Українська</a></li>
+              <li><a class="dropdown-item py-1" href="/ru/about.html" hreflang="ru" lang="ru">Русский</a></li>
+              <li><a class="dropdown-item py-1" href="/tr/about.html" hreflang="tr" lang="tr">Türkçe</a></li>
+              <li><a class="dropdown-item py-1" href="/ja/about.html" hreflang="ja" lang="ja">日本語</a></li>
+              <li><a class="dropdown-item py-1" href="/ko/about.html" hreflang="ko" lang="ko">한국어</a></li>
+              <li><a class="dropdown-item py-1" href="/zh/about.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li>
+              <li><a class="dropdown-item py-1" href="/zh-tw/about.html" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></li>
+              <li><a class="dropdown-item py-1" href="/id/about.html" hreflang="id" lang="id">Bahasa Indonesia</a></li>
+              <li><a class="dropdown-item py-1 active fw-semibold" href="/ms/about.html" hreflang="ms" lang="ms" aria-current="true">Bahasa Melayu</a></li>
+              <li><a class="dropdown-item py-1" href="/fil/about.html" hreflang="fil" lang="fil">Filipino</a></li>
+              <li><a class="dropdown-item py-1" href="/vi/about.html" hreflang="vi" lang="vi">Tiếng Việt</a></li>
+              <li><a class="dropdown-item py-1" href="/th/about.html" hreflang="th" lang="th">ไทย</a></li>
+              <li><a class="dropdown-item py-1" href="/hi/about.html" hreflang="hi" lang="hi">हिन्दी</a></li>
+              <li><a class="dropdown-item py-1" href="/ar/about.html" hreflang="ar" lang="ar">العربية</a></li>
+              <li><a class="dropdown-item py-1" href="/he/about.html" hreflang="he" lang="he">עברית</a></li>
+            </ul>
+          </li>
+          <li class="nav-item ms-lg-2 mt-3 mt-lg-0">
+            <a href="/ms/apps/" class="btn btn-dhin-primary btn-sm rounded-pill px-4"><i class="bi bi-grid-3x3-gap-fill me-2" aria-hidden="true"></i>Lihat aplikasi</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+<main id="main">
+
+  <section class="hero-section text-center root-hero-sm">
+    <div class="container">
+          <nav aria-label="breadcrumb" class="root-crumbs">
+            <ol class="breadcrumb justify-content-center mb-3">
+              <li class="breadcrumb-item"><a href="/ms/">Utama</a></li>
+              <li class="breadcrumb-item active" aria-current="page">Tentang kami</li>
+            </ol>
+          </nav>
+      <span class="badge bg-info-subtle text-info border border-info-subtle rounded-pill px-3 py-2 fw-semibold mb-3"><i class="bi bi-award me-1" aria-hidden="true"></i> Kisah kami</span>
+      <h1 class="display-5 fw-bold text-white mb-3">Studio kecil. <span class="text-gradient">Aplikasi yang dibuat dengan teliti.</span></h1>
+      <p class="lead text-secondary root-narrow mx-auto fs-5 mb-4">Kami menukar masalah harian kepada aplikasi yang ringkas, peribadi dan pantas untuk Windows dan Android.</p>
+      <img src="/assets/images/BiggerLogo.webp" alt="Dhinovatech" class="img-fluid rounded-4 shadow-lg border border-secondary about-logo" decoding="async" fetchpriority="high" width="900" height="600">
+    </div>
+  </section>
+
+  <section class="py-5">
+    <div class="container py-3">
+      <div class="row align-items-start gy-5">
+        <div class="col-lg-6">
+          <h2 class="h1 text-white fw-bold mb-4">Kenapa kami membina aplikasi</h2>
+          <p class="text-light fs-5 mb-4">Dhinovatech ialah studio aplikasi bebas dengan satu idea mudah: perisian mesti berkhidmat kepada penggunanya, menghormati privasi mereka dan tidak menghalang.</p>
+          <p class="text-secondary mb-4">Sebab itu aplikasi kami berjalan pada peranti anda sendiri apabila boleh. Foto dicari dengan AI pada peranti, fail disulitkan secara setempat dan jurnal anda kekal dalam fail biasa milik anda.</p>
+          <p class="text-secondary mb-0">Setiap aplikasi bermula daripada masalah harian yang sebenar: foto pendua yang memenuhi cakera, fail .pub yang tiada siapa boleh buka, jadual projek tanpa Microsoft Project atau postur membongkok di meja. Kami memperhalusi butiran sehingga penyelesaiannya terasa mudah.</p>
+        </div>
+        <div class="col-lg-6">
+          <div class="card card-glass p-4 p-lg-5 border border-info-subtle shadow-lg">
+            <h2 class="h4 text-white fw-bold mb-4"><i class="bi bi-lightbulb-fill text-warning me-2" aria-hidden="true"></i>Apa yang membezakan aplikasi kami</h2>
+            <ul class="list-unstyled d-flex flex-column gap-4 mb-0">
+              <li class="d-flex align-items-start gap-3">
+                <span class="about-why-icon"><i class="bi bi-shield-lock" aria-hidden="true"></i></span>
+                <div>
+                  <h3 class="h6 text-white fw-bold mb-1">Data anda milik anda</h3>
+                  <p class="text-secondary small mb-0">Tiada akaun diwajibkan, tiada muat naik tersembunyi dan tiada iklan yang mengekori anda.</p>
+                </div>
+              </li>
+              <li class="d-flex align-items-start gap-3">
+                <span class="about-why-icon"><i class="bi bi-tag" aria-hidden="true"></i></span>
+                <div>
+                  <h3 class="h6 text-white fw-bold mb-1">Harga yang jujur</h3>
+                  <p class="text-secondary small mb-0">Percuma jika boleh, naik taraf Pro sekali bayar yang jelas apabila membantu, dan tiada perangkap langganan.</p>
+                </div>
+              </li>
+              <li class="d-flex align-items-start gap-3">
+                <span class="about-why-icon"><i class="bi bi-translate" aria-hidden="true"></i></span>
+                <div>
+                  <h3 class="h6 text-white fw-bold mb-1">Untuk semua orang</h3>
+                  <p class="text-secondary small mb-0">Diterjemah ke berpuluh bahasa, dengan tema gelap, sokongan papan kekunci dan reka bentuk yang mudah diakses.</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-5 root-band">
+    <div class="container py-4">
+      <div class="text-center mx-auto mb-5 root-narrow">
+        <span class="badge bg-info-subtle text-info border border-info-subtle rounded-pill px-3 py-2 fw-semibold mb-3"><i class="bi bi-patch-check me-1" aria-hidden="true"></i> Muat turun selamat</span>
+        <h2 class="display-6 fw-bold text-white">Hanya di gedung rasmi</h2>
+        <p class="text-secondary fs-5 mb-0">Setiap aplikasi dipasang, dikemas kini dan disemak oleh Microsoft Store atau Google Play. Kami tidak pernah meminta anda memuat turun pemasang dari laman ini.</p>
+      </div>
+      <div class="row g-4 justify-content-center">
+        <div class="col-md-6 col-lg-5">
+          <a class="store-card card-glass h-100" href="/ms/apps/#cat-photos">
+            <span class="store-card-logo"><i class="bi bi-microsoft" aria-hidden="true"></i></span>
+            <span class="store-card-name">Microsoft Store</span>
+            <span class="store-card-count">15 aplikasi · Windows 10 &amp; 11</span>
+            <span class="store-card-desc">Aplikasi Windows 10 dan 11 untuk foto, fail, kerja pejabat, keselamatan dan permainan.</span>
+            <span class="store-card-icons"><img src="/assets/images/smart-photos-icon.webp" alt="Smart Photos" title="Smart Photos" width="40" height="40" loading="lazy" decoding="async"><img src="/assets/images/keepone-icon.webp" alt="KeepOne" title="KeepOne" width="40" height="40" loading="lazy" decoding="async"><img src="/assets/images/sortwise-icon.webp" alt="Sortwise" title="Sortwise" width="40" height="40" loading="lazy" decoding="async"><img src="/assets/images/stow-icon.webp" alt="Stow" title="Stow" width="40" height="40" loading="lazy" decoding="async"><img src="/assets/images/steptell-icon.webp" alt="Steptell" title="Steptell" width="40" height="40" loading="lazy" decoding="async"><img src="/assets/images/pubmaker-icon.webp" alt="PubMaker" title="PubMaker" width="40" height="40" loading="lazy" decoding="async"><img src="/assets/images/plantell-icon.webp" alt="PlanTell" title="PlanTell" width="40" height="40" loading="lazy" decoding="async"><img src="/assets/images/aes-vault-icon.webp" alt="AES Vault" title="AES Vault" width="40" height="40" loading="lazy" decoding="async"><img src="/assets/images/notelock-icon.webp" alt="Notelock" title="Notelock" width="40" height="40" loading="lazy" decoding="async"><img src="/assets/images/crownwise-icon.webp" alt="Crownwise" title="Crownwise" width="40" height="40" loading="lazy" decoding="async"><img src="/assets/images/blockzen-icon.webp" alt="Blockzen" title="Blockzen" width="40" height="40" loading="lazy" decoding="async"><img src="/assets/images/nudge-icon.webp" alt="NudgeInward" title="NudgeInward" width="40" height="40" loading="lazy" decoding="async"><img src="/assets/images/slouch-guard-icon.webp" alt="Slouch Guard" title="Slouch Guard" width="40" height="40" loading="lazy" decoding="async"><img src="/assets/images/glowcompare-icon.webp" alt="GlowCompare for Windows" title="GlowCompare for Windows" width="40" height="40" loading="lazy" decoding="async"><img src="/assets/images/mortgage-emi-icon.webp" alt="Mortgage Loan EMI Pro" title="Mortgage Loan EMI Pro" width="40" height="40" loading="lazy" decoding="async"></span>
+          </a>
+        </div>
+        <div class="col-md-6 col-lg-5">
+          <a class="store-card card-glass h-100 is-play" href="/ms/apps/#cat-wellbeing">
+            <span class="store-card-logo"><i class="bi bi-google-play" aria-hidden="true"></i></span>
+            <span class="store-card-name">Google Play</span>
+            <span class="store-card-count">2 aplikasi · Android</span>
+            <span class="store-card-desc">Aplikasi Android untuk penjagaan kulit dan perbelanjaan isi rumah.</span>
+            <span class="store-card-icons"><img src="/assets/images/glowcompare-icon.webp" alt="GlowCompare" title="GlowCompare" width="40" height="40" loading="lazy" decoding="async"><img src="/assets/images/milk-calendar-icon.webp" alt="Milk Monthly Expense Calendar" title="Milk Monthly Expense Calendar" width="40" height="40" loading="lazy" decoding="async"></span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-5">
+    <div class="container py-3">
+      <div class="root-cta card-glass text-center mx-auto">
+        <h2 class="display-6 fw-bold text-white mb-3">Ada cadangan ciri?</h2>
+        <p class="text-secondary fs-5 mb-4 root-narrow mx-auto">Kami suka mendengar daripada pengguna aplikasi kami. Beritahu kami apa yang akan memudahkan hari anda.</p>
+        <div class="d-flex flex-wrap justify-content-center gap-3">
+          <a href="/ms/contact.html" class="btn btn-dhin-primary btn-lg rounded-pill px-4">Hubungi kami</a>
+          <a href="/ms/apps/" class="btn btn-dhin-outline btn-lg rounded-pill px-4">Lihat kesemua 17 aplikasi</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+<!-- BEGIN root footer -->
+  <footer class="footer-dhin">
+    <div class="container">
+      <div class="row gy-4 mb-5">
+        <div class="col-lg-4">
+          <a class="d-inline-flex align-items-center gap-2 mb-3" href="/ms/">
+            <img src="/assets/images/LogoWithText.webp" alt="Dhinovatech" class="brand-logo-with-text-img" loading="lazy" decoding="async" width="512" height="82">
+          </a>
+          <p class="text-secondary small pe-lg-4">Dhinovatech ialah studio aplikasi bebas yang membina aplikasi yang mengutamakan privasi untuk Windows dan Android, tersedia di Microsoft Store dan Google Play.</p>
+          <div class="d-flex gap-3 fs-5">
+            <a href="/ms/apps/#cat-photos" class="footer-link" aria-label="Microsoft Store"><i class="bi bi-microsoft" aria-hidden="true"></i></a>
+            <a href="/ms/apps/#cat-wellbeing" class="footer-link" aria-label="Google Play"><i class="bi bi-google-play" aria-hidden="true"></i></a>
+            <a href="mailto:support@dhinovatech.com" class="footer-link" aria-label="support@dhinovatech.com"><i class="bi bi-envelope-fill" aria-hidden="true"></i></a>
+          </div>
+        </div>
+        <div class="col-lg-2 col-6">
+          <h2 class="h6 text-white fw-bold mb-3">Studio</h2>
+          <ul class="list-unstyled small d-flex flex-column gap-2 mb-0">
+            <li><a href="/ms/" class="footer-link">Utama</a></li>
+            <li><a href="/ms/apps/" class="footer-link">Semua aplikasi</a></li>
+            <li><a href="/ms/about.html" class="footer-link">Tentang kami</a></li>
+            <li><a href="/ms/contact.html" class="footer-link">Hubungi</a></li>
+            <li><a href="/privacy.html" class="footer-link">Dasar Privasi</a></li>
+            <li><a href="/terms.html" class="footer-link">Terma Perkhidmatan</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-3 col-6">
+          <h2 class="h6 text-white fw-bold mb-3">Aplikasi</h2>
+          <ul class="list-unstyled small footer-app-list mb-0">
+            <li><a href="/smart-photos/" class="footer-link">Smart Photos</a></li>
+            <li><a href="/KeepOne/" class="footer-link">KeepOne</a></li>
+            <li><a href="/Sortwise/" class="footer-link">Sortwise</a></li>
+            <li><a href="/stow/" class="footer-link">Stow</a></li>
+            <li><a href="/steptell/" class="footer-link">Steptell</a></li>
+            <li><a href="/pubmaker/" class="footer-link">PubMaker</a></li>
+            <li><a href="/plantell/ms/" class="footer-link">PlanTell</a></li>
+            <li><a href="/aes-vault/" class="footer-link">AES Vault</a></li>
+            <li><a href="/notelock/" class="footer-link">Notelock</a></li>
+            <li><a href="/crownwise/ms/" class="footer-link">Crownwise</a></li>
+            <li><a href="/blockzen/ms/" class="footer-link">Blockzen</a></li>
+            <li><a href="/nudge/" class="footer-link">NudgeInward</a></li>
+            <li><a href="/slouch-guard/" class="footer-link">Slouch Guard</a></li>
+            <li><a href="/glowcompare-windows/" class="footer-link">GlowCompare for Windows</a></li>
+            <li><a href="/glowcompare/" class="footer-link">GlowCompare</a></li>
+            <li><a href="/mortgage-loan-emi-pro/" class="footer-link">Mortgage Loan EMI Pro</a></li>
+            <li><a href="/milk-monthly-expense-calendar/" class="footer-link">Milk Monthly Expense Calendar</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-3">
+          <h2 class="h6 text-white fw-bold mb-3">Sokongan</h2>
+          <a href="mailto:support@dhinovatech.com" class="text-info fw-semibold text-decoration-none d-block mb-2">support@dhinovatech.com</a>
+          <p class="text-secondary small mb-0">Kami biasanya membalas dalam masa 24 jam.</p>
+        </div>
+      </div>
+      <div class="pt-4 border-top border-secondary-subtle d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2 small text-secondary">
+        <p class="mb-0">&copy; 2026 Dhinovatech. Hak cipta terpelihara.</p>
+        <p class="mb-0"><i class="bi bi-globe2 me-1" aria-hidden="true"></i>Bahasa Melayu</p>
+      </div>
+    </div>
+  </footer>
+<!-- END root footer -->
+  <script type="application/json" id="langHints">{"en":["This page is available in English.","Switch to English","Close","/about.html"],"de":["Diese Seite gibt es auch auf Deutsch.","Auf Deutsch ansehen","Schließen","/de/about.html"],"fr":["Cette page existe aussi en français.","Voir en français","Fermer","/fr/about.html"],"es":["Esta página también está disponible en español.","Ver en español","Cerrar","/es/about.html"],"it":["Questa pagina è disponibile anche in italiano.","Leggi in italiano","Chiudi","/it/about.html"],"pt-BR":["Esta página também está disponível em português.","Ver em português","Fechar","/pt/about.html"],"nl":["Deze pagina is ook beschikbaar in het Nederlands.","Bekijk in het Nederlands","Sluiten","/nl/about.html"],"pl":["Ta strona jest dostępna także po polsku.","Zobacz po polsku","Zamknij","/pl/about.html"],"cs":["Tato stránka je k dispozici i v češtině.","Zobrazit česky","Zavřít","/cs/about.html"],"ro":["Această pagină este disponibilă și în română.","Vezi în română","Închide","/ro/about.html"],"hu":["Ez az oldal magyarul is elérhető.","Megtekintés magyarul","Bezárás","/hu/about.html"],"sv":["Den här sidan finns också på svenska.","Visa på svenska","Stäng","/sv/about.html"],"da":["Denne side findes også på dansk.","Vis på dansk","Luk","/da/about.html"],"nb":["Denne siden finnes også på norsk.","Vis på norsk","Lukk","/nb/about.html"],"fi":["Tämä sivu on saatavilla myös suomeksi.","Näytä suomeksi","Sulje","/fi/about.html"],"uk":["Ця сторінка доступна також українською.","Переглянути українською","Закрити","/uk/about.html"],"ru":["Эта страница доступна и на русском языке.","Открыть на русском","Закрыть","/ru/about.html"],"tr":["Bu sayfanın Türkçesi de var.","Türkçe görüntüle","Kapat","/tr/about.html"],"ja":["このページは日本語でもご覧いただけます。","日本語で見る","閉じる","/ja/about.html"],"ko":["이 페이지는 한국어로도 볼 수 있습니다.","한국어로 보기","닫기","/ko/about.html"],"zh-Hans":["本页面也提供简体中文版本。","查看简体中文版","关闭","/zh/about.html"],"zh-Hant":["本頁也提供繁體中文版本。","查看繁體中文版","關閉","/zh-tw/about.html"],"id":["Halaman ini juga tersedia dalam Bahasa Indonesia.","Lihat dalam Bahasa Indonesia","Tutup","/id/about.html"],"ms":["Halaman ini juga tersedia dalam Bahasa Melayu.","Lihat dalam Bahasa Melayu","Tutup","/ms/about.html"],"fil":["Mayroon ding bersyong Filipino ang pahinang ito.","Tingnan sa Filipino","Isara","/fil/about.html"],"vi":["Trang này cũng có bản tiếng Việt.","Xem bằng tiếng Việt","Đóng","/vi/about.html"],"th":["หน้านี้มีฉบับภาษาไทยด้วย","ดูเป็นภาษาไทย","ปิด","/th/about.html"],"hi":["यह पेज हिन्दी में भी उपलब्ध है।","हिन्दी में देखें","बंद करें","/hi/about.html"],"ar":["هذه الصفحة متاحة أيضًا باللغة العربية.","عرض بالعربية","إغلاق","/ar/about.html"],"he":["הדף הזה זמין גם בעברית.","הצגה בעברית","סגירה","/he/about.html"]}</script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+  <script src="/assets/js/root.js" defer></script>
+<!-- BEGIN generated UX block -->
+<button type="button" class="to-top" aria-label="Kembali ke atas" title="Kembali ke atas">
+  <i class="bi bi-arrow-up" aria-hidden="true"></i>
+</button>
+<script src="/assets/js/ux.js"></script>
+<!-- END generated UX block -->
+<!-- BEGIN generated consent banner -->
+<div class="consent-bar" id="consentBar" role="region" aria-label="Cookie consent" hidden>
+  <p class="consent-bar-text">Google Analytics tells us how this site is used; Google and Microsoft ad tags measure whether our ads work. Both may set cookies to do it — decline and they stop. Neither is used to build an advertising profile. <a href="/privacy.html" class="consent-bar-link">Privacy Policy</a></p>
+  <div class="consent-bar-actions">
+    <button type="button" class="consent-btn consent-btn-ghost" data-consent="deny">Decline</button>
+    <button type="button" class="consent-btn consent-btn-solid" data-consent="allow">Accept</button>
+  </div>
+</div>
+<script src="/assets/js/consent.js"></script>
+<!-- END generated consent banner -->
+</body>
+</html>

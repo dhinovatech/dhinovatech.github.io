@@ -97,6 +97,11 @@ def main():
     for path in html_files():
         with open(path, encoding="utf-8") as fh:
             doc = fh.read()
+        # The studio pages (tools/build-root.py) write a complete, localized
+        # footer whose app links point at each app's page in that language;
+        # matching them against the English hrefs here would add duplicates.
+        if "<!-- BEGIN root footer -->" in doc:
+            continue
         start = doc.find("<footer")
         if start < 0:
             continue

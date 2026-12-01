@@ -41,6 +41,10 @@ EXCLUDE = {"404.html", "landing.html", "ads.html"}
 # sitemap.xml exactly as before.
 SELF_MANAGED = ("glowcompare-windows", "nudge")
 
+# Language folders of the studio pages (tools/build-root.py), for sitemap priority.
+ROOT_CODES = {f[:-5] for f in os.listdir(os.path.join(ROOT, "tools", "root-strings"))
+              if f.endswith(".json")} - {"en"}
+
 # Intrinsic dimensions of everything under assets/images, written by
 # build-images.py. og:image:width/height have to match the file actually
 # served or the card renders letterboxed, and hard-coding them here means they
@@ -574,9 +578,13 @@ def write_sitemap(pages):
         lm = datetime.date.fromtimestamp(os.path.getmtime(p)).isoformat()
         r = relpath(p)
         depth = r.count('/')
+        # Studio pages (tools/build-root.py) exist once per language: /, /apps/,
+        # /about.html, /contact.html and the same under /<code>/.
+        studio = re.sub(r'^[a-z]{2,3}(-[a-z]{2})?/', '', r) if r.split('/')[0] in ROOT_CODES else r
         if r == 'index.html':                              pr, cf = '1.0', 'weekly'
+        elif studio in ('index.html', 'apps/index.html'):   pr, cf = '0.9', 'weekly'
         elif depth == 1 and r.endswith('index.html'):       pr, cf = '0.9', 'weekly'
-        elif r in ('about.html', 'contact.html'):           pr, cf = '0.6', 'monthly'
+        elif studio in ('about.html', 'contact.html'):      pr, cf = '0.6', 'monthly'
         elif 'privacy' in r:                                pr, cf = '0.3', 'yearly'
         else:                                               pr, cf = '0.7', 'monthly'
         out += ['  <url>', f'    <loc>{escape(canon)}</loc>',

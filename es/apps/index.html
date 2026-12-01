@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="es" dir="ltr" data-bs-theme="dark">
+<head>
+  <!-- BEGIN generated analytics + consent block -->
+  <!-- Google tag (gtag.js), gated by Consent Mode v2. -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-T0S5ZW1QGM"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+
+    /* Which version of the consent notice this page is showing.
+       assets/js/consent.js draws the banner again when a reader's stored
+       answer was given against an older one, and the block further down
+       refuses to read an older acceptance as consent to advertising. It is
+       declared here rather than in consent.js because the head block needs it
+       before consent.js has loaded, and one value beats two that can drift. */
+    window.DHIN_NOTICE = '2026-09-09b';
+
+    /* Two defaults. Order between them does not matter: Consent Mode applies
+       the most specific region match, and the call without a region key is the
+       catch-all for everyone the first one does not name.
+
+       Google resolves which one applies on its own side, from the request.
+       Nothing here reads, derives or stores a location, and the page itself
+       never learns where the reader is - which is why the banner below is
+       drawn for everyone rather than being hidden by region.
+
+       EEA/UK/CH: everything denied until the reader accepts. This runs before
+       gtag.js has loaded, so there is no window in which anything is granted
+       by default, and it holds even if the banner script never runs at all.
+       wait_for_update gives a returning reader's stored answer time to land
+       before the first hit is sent. */
+    gtag('consent', 'default', {
+      'ad_storage': 'denied',
+      'ad_user_data': 'denied',
+      'ad_personalization': 'denied',
+      'analytics_storage': 'denied',
+      'functionality_storage': 'granted',
+      'security_storage': 'granted',
+      'region': [
+        'AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR',
+        'DE', 'GR', 'HU', 'IE', 'IT', 'LV', 'LT', 'LU', 'MT', 'NL',
+        'PL', 'PT', 'RO', 'SK', 'SI', 'ES', 'SE', 'IS', 'LI', 'NO',
+        'GB', 'CH'
+      ],
+      'wait_for_update': 500
+    });
+    /* Everywhere else the notice is an opt-out rather than a gate, and that
+       now covers ad measurement as well as analytics. Section 2 of
+       /privacy.html says so in as many words.
+
+       ad_personalization stays denied in every region, accepted or not. It is
+       the one that builds remarketing audiences and personalises ads, and
+       none of the campaigns need it: what they need is to know whether a
+       click became a visit to a store listing, which is ad_storage and
+       ad_user_data. Denying the third costs nothing and is the difference
+       between measuring an ad and profiling a reader. */
+    gtag('consent', 'default', {
+      'ad_storage': 'granted',
+      'ad_user_data': 'granted',
+      'ad_personalization': 'denied',
+      'analytics_storage': 'granted',
+      'functionality_storage': 'granted',
+      'security_storage': 'granted'
+    });
+    /* A stored answer overrides the default in either direction. 'denied' has
+       to be re-applied and not just skipped: a reader outside the EEA who
+       declined would otherwise be granted again by the catch-all on their
+       next visit.
+
+       An acceptance only reaches advertising if it was given against the
+       notice currently on the page. Readers who accepted the previous one
+       agreed to analytics at a time when the notice promised no advertising
+       cookie was set; treating that as agreement to advertising would be
+       helping ourselves to consent that was never given. They keep analytics
+       and are asked again. A refusal carries in full either way - nobody who
+       declined meant "except for ads". */
+    (function () {
+      try {
+        var answered = localStorage.getItem('dhin-consent');
+        if (answered !== 'granted' && answered !== 'denied') return;
+        var update = {'analytics_storage': answered};
+        if (answered === 'denied') {
+          update.ad_storage = 'denied';
+          update.ad_user_data = 'denied';
+        } else if (localStorage.getItem('dhin-consent-notice') === window.DHIN_NOTICE) {
+          update.ad_storage = 'granted';
+          update.ad_user_data = 'granted';
+        }
+        gtag('consent', 'update', update);
+      } catch (e) { /* storage blocked - the defaults above stand */ }
+    })();
+    gtag('js', new Date());
+    gtag('config', 'G-T0S5ZW1QGM');
+    gtag('config', 'AW-18122344867');
+  </script>
+  <!-- Microsoft Advertising UET. -->
+  <script>
+    /* UET reads window.uetq as it initialises, so the default is queued
+       before the tag is inserted, exactly as the gtag defaults above are
+       armed before gtag.js loads.
+
+       Denied here for everyone, in every region, which is stricter than the
+       Google side above - not by preference but because UET has no region
+       parameter. Google resolves the reader's region on its own side, so a
+       default can be scoped to the EEA; Microsoft's consent call takes
+       ad_storage and nothing else, and this site deliberately never works out
+       where anyone is. Denying by default everywhere and granting on
+       acceptance is the only version of that which is correct in the EEA, so
+       it is the version everyone gets.
+
+       Microsoft's own guidance is that the tag must load before the reader
+       answers, with the default denied, and be updated to granted once they
+       accept - which is what the block below does on a return visit and
+       consent.js does on the click itself. */
+    window.uetq = window.uetq || [];
+    window.uetq.push('consent', 'default', {'ad_storage': 'denied'});
+    (function () {
+      try {
+        if (localStorage.getItem('dhin-consent') === 'granted' &&
+            localStorage.getItem('dhin-consent-notice') === window.DHIN_NOTICE) {
+          window.uetq.push('consent', 'update', {'ad_storage': 'granted'});
+        }
+      } catch (e) { /* storage blocked - denied stands */ }
+    })();
+  </script>
+  <script>(function(w, d, t, u, o) {w[u] = w[u] || [], o.ts = (new Date).getTime();var n = d.createElement(t);n.src = "https://bat.bing.net/bat.js?ti=" + o.ti + ("uetq" != u ? "&q=" + u : ""),n.async = 1, n.onload = n.onreadystatechange = function() {var s = this.readyState;s && "loaded" !== s && "complete" !== s ||(o.q = w[u], w[u] = new UET(o), w[u].push("pageLoad"),n.onload = n.onreadystatechange = null)};var i = d.getElementsByTagName(t)[0];i.parentNode.insertBefore(n, i);})(window, document, "script", "uetq", {ti:"97267869",enableAutoSpaTracking: true});</script>
+  <!-- END generated analytics + consent block -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Todas las apps para Windows y Android | Dhinovatech</title>
+  <meta name="description" content="Descubre todas las apps de Dhinovatech: organizadores de fotos y archivos, buscador de duplicados, grabador de pasos, MPP Viewer, editor de archivos pub, cifrado, juegos de lógica y más. Gratis en Microsoft Store y Google Play.">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" integrity="sha384-XGjxtQfXaH2tnPFa9x+ruJTuLE3Aa6LhHSWRr1XeTyhezb4abCG4ccI5AkVDxqC+" crossorigin="anonymous">
+  <link rel="stylesheet" href="/assets/css/custom.css">
+  <link rel="stylesheet" href="/assets/css/root.css">
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="apple-touch-icon" href="/favicon.png">
+  <!-- BEGIN SEO block (canonical/hreflang/social/schema) -->
+  <link rel="canonical" href="https://www.dhinovatech.com/es/apps/">
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+  <link rel="alternate" hreflang="x-default" href="https://www.dhinovatech.com/apps/">
+  <link rel="alternate" hreflang="en" href="https://www.dhinovatech.com/apps/">
+  <link rel="alternate" hreflang="de" href="https://www.dhinovatech.com/de/apps/">
+  <link rel="alternate" hreflang="fr" href="https://www.dhinovatech.com/fr/apps/">
+  <link rel="alternate" hreflang="es" href="https://www.dhinovatech.com/es/apps/">
+  <link rel="alternate" hreflang="it" href="https://www.dhinovatech.com/it/apps/">
+  <link rel="alternate" hreflang="pt-BR" href="https://www.dhinovatech.com/pt/apps/">
+  <link rel="alternate" hreflang="nl" href="https://www.dhinovatech.com/nl/apps/">
+  <link rel="alternate" hreflang="pl" href="https://www.dhinovatech.com/pl/apps/">
+  <link rel="alternate" hreflang="cs" href="https://www.dhinovatech.com/cs/apps/">
+  <link rel="alternate" hreflang="ro" href="https://www.dhinovatech.com/ro/apps/">
+  <link rel="alternate" hreflang="hu" href="https://www.dhinovatech.com/hu/apps/">
+  <link rel="alternate" hreflang="sv" href="https://www.dhinovatech.com/sv/apps/">
+  <link rel="alternate" hreflang="da" href="https://www.dhinovatech.com/da/apps/">
+  <link rel="alternate" hreflang="nb" href="https://www.dhinovatech.com/nb/apps/">
+  <link rel="alternate" hreflang="fi" href="https://www.dhinovatech.com/fi/apps/">
+  <link rel="alternate" hreflang="uk" href="https://www.dhinovatech.com/uk/apps/">
+  <link rel="alternate" hreflang="ru" href="https://www.dhinovatech.com/ru/apps/">
+  <link rel="alternate" hreflang="tr" href="https://www.dhinovatech.com/tr/apps/">
+  <link rel="alternate" hreflang="ja" href="https://www.dhinovatech.com/ja/apps/">
+  <link rel="alternate" hreflang="ko" href="https://www.dhinovatech.com/ko/apps/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://www.dhinovatech.com/zh/apps/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://www.dhinovatech.com/zh-tw/apps/">
+  <link rel="alternate" hreflang="id" href="https://www.dhinovatech.com/id/apps/">
+  <link rel="alternate" hreflang="ms" href="https://www.dhinovatech.com/ms/apps/">
+  <link rel="alternate" hreflang="fil" href="https://www.dhinovatech.com/fil/apps/">
+  <link rel="alternate" hreflang="vi" href="https://www.dhinovatech.com/vi/apps/">
+  <link rel="alternate" hreflang="th" href="https://www.dhinovatech.com/th/apps/">
+  <link rel="alternate" hreflang="hi" href="https://www.dhinovatech.com/hi/apps/">
+  <link rel="alternate" hreflang="ar" href="https://www.dhinovatech.com/ar/apps/">
+  <link rel="alternate" hreflang="he" href="https://www.dhinovatech.com/he/apps/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Dhinovatech">
+  <meta property="og:title" content="Todas las apps para Windows y Android | Dhinovatech">
+  <meta property="og:description" content="Descubre todas las apps de Dhinovatech: organizadores de fotos y archivos, buscador de duplicados, grabador de pasos, MPP Viewer, editor de archivos pub, cifrado, juegos de lógica y más. Gratis en Microsoft Store y Google Play.">
+  <meta property="og:url" content="https://www.dhinovatech.com/es/apps/">
+  <meta property="og:image" content="https://www.dhinovatech.com/assets/images/dhinovatech-hero.jpg">
+  <meta property="og:image:width" content="1376">
+  <meta property="og:image:height" content="768">
+  <meta property="og:image:alt" content="Apps para el día a día que respetan tu privacidad">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="de_DE">
+  <meta property="og:locale:alternate" content="fr_FR">
+  <meta property="og:locale:alternate" content="it_IT">
+  <meta property="og:locale:alternate" content="pt_BR">
+  <meta property="og:locale:alternate" content="nl_NL">
+  <meta property="og:locale:alternate" content="pl_PL">
+  <meta property="og:locale:alternate" content="cs_CZ">
+  <meta property="og:locale:alternate" content="ro_RO">
+  <meta property="og:locale:alternate" content="hu_HU">
+  <meta property="og:locale:alternate" content="sv_SE">
+  <meta property="og:locale:alternate" content="da_DK">
+  <meta property="og:locale:alternate" content="nb_NO">
+  <meta property="og:locale:alternate" content="fi_FI">
+  <meta property="og:locale:alternate" content="uk_UA">
+  <meta property="og:locale:alternate" content="ru_RU">
+  <meta property="og:locale:alternate" content="tr_TR">
+  <meta property="og:locale:alternate" content="ja_JP">
+  <meta property="og:locale:alternate" content="ko_KR">
+  <meta property="og:locale:alternate" content="zh_CN">
+  <meta property="og:locale:alternate" content="zh_TW">
+  <meta property="og:locale:alternate" content="id_ID">
+  <meta property="og:locale:alternate" content="ms_MY">
+  <meta property="og:locale:alternate" content="fil_PH">
+  <meta property="og:locale:alternate" content="vi_VN">
+  <meta property="og:locale:alternate" content="th_TH">
+  <meta property="og:locale:alternate" content="hi_IN">
+  <meta property="og:locale:alternate" content="ar_AR">
+  <meta property="og:locale:alternate" content="he_IL">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Todas las apps para Windows y Android | Dhinovatech">
+  <meta name="twitter:description" content="Descubre todas las apps de Dhinovatech: organizadores de fotos y archivos, buscador de duplicados, grabador de pasos, MPP Viewer, editor de archivos pub, cifrado, juegos de lógica y más. Gratis en Microsoft Store y Google Play.">
+  <meta name="twitter:image" content="https://www.dhinovatech.com/assets/images/dhinovatech-hero.jpg">
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://www.dhinovatech.com/#organization","name":"Dhinovatech","url":"https://www.dhinovatech.com/","email":"contact@dhinovatech.com","logo":{"@type":"ImageObject","url":"https://www.dhinovatech.com/assets/images/LogoWithText.png","width":512,"height":82},"description":"Dhinovatech is an independent app studio making privacy-first apps for Windows and Android, available on the Microsoft Store and Google Play.","contactPoint":[{"@type":"ContactPoint","contactType":"customer support","email":"support@dhinovatech.com","availableLanguage":["en","de","fr","es","it","pt-BR","nl","pl","cs","ro","hu","sv","da","nb","fi","uk","ru","tr","ja","ko","zh-Hans","zh-Hant","id","ms","fil","vi","th","hi","ar","he"]}]},{"@type":"WebSite","@id":"https://www.dhinovatech.com/#website","url":"https://www.dhinovatech.com/","name":"Dhinovatech","publisher":{"@id":"https://www.dhinovatech.com/#organization"},"inLanguage":["en","de","fr","es","it","pt-BR","nl","pl","cs","ro","hu","sv","da","nb","fi","uk","ru","tr","ja","ko","zh-Hans","zh-Hant","id","ms","fil","vi","th","hi","ar","he"]},{"@type":"CollectionPage","@id":"https://www.dhinovatech.com/es/apps/#webpage","url":"https://www.dhinovatech.com/es/apps/","name":"Todas las apps para Windows y Android | Dhinovatech","description":"Descubre todas las apps de Dhinovatech: organizadores de fotos y archivos, buscador de duplicados, grabador de pasos, MPP Viewer, editor de archivos pub, cifrado, juegos de lógica y más. Gratis en Microsoft Store y Google Play.","inLanguage":"es","dateModified":"2026-12-01","isPartOf":{"@id":"https://www.dhinovatech.com/#website"},"about":{"@id":"https://www.dhinovatech.com/#organization"},"primaryImageOfPage":"https://www.dhinovatech.com/assets/images/dhinovatech-hero.jpg","mainEntity":{"@id":"https://www.dhinovatech.com/es/apps/#apps"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://www.dhinovatech.com/es/"},{"@type":"ListItem","position":2,"name":"Apps","item":"https://www.dhinovatech.com/es/apps/"}]},{"@type":"ItemList","@id":"https://www.dhinovatech.com/es/apps/#apps","name":"Apps para Windows y Android","numberOfItems":17,"itemListElement":[{"@type":"ListItem","position":1,"item":{"@type":"SoftwareApplication","name":"Smart Photos","alternateName":"Smart Photos: Visor de fotos y galería con IA","description":"Busca tus fotos con tus propias palabras, ve las caras agrupadas y revive tus viajes en un mapa, con IA que funciona en tu PC. Sin cuenta ni nube.","url":"https://www.dhinovatech.com/smart-photos/es/","image":"https://www.dhinovatech.com/assets/images/smart-photos-icon.png","applicationCategory":"MultimediaApplication","operatingSystem":"Windows 10, Windows 11","installUrl":"https://apps.microsoft.com/detail/9N1J0MC0V89G","publisher":{"@id":"https://www.dhinovatech.com/#organization"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://apps.microsoft.com/detail/9N1J0MC0V89G"}}},{"@type":"ListItem","position":2,"item":{"@type":"SoftwareApplication","name":"KeepOne","alternateName":"KeepOne: Buscar fotos y archivos duplicados","description":"Encuentra fotos, vídeos y archivos duplicados o similares, quédate con el mejor y libera espacio. Cada limpieza se puede deshacer.","url":"https://www.dhinovatech.com/KeepOne/es/","image":"https://www.dhinovatech.com/assets/images/keepone-icon.png","applicationCategory":"UtilitiesApplication","operatingSystem":"Windows 10, Windows 11","installUrl":"https://apps.microsoft.com/detail/9PP2PKFG978L","publisher":{"@id":"https://www.dhinovatech.com/#organization"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://apps.microsoft.com/detail/9PP2PKFG978L"}}},{"@type":"ListItem","position":3,"item":{"@type":"SoftwareApplication","name":"Sortwise","alternateName":"Sortwise: Organizador de fotos y archivos con IA","description":"Ordena Descargas, Escritorio y años de fotos en un minuto. Mira el plan antes de mover nada y deshaz cualquier cambio.","url":"https://www.dhinovatech.com/Sortwise/es/","image":"https://www.dhinovatech.com/assets/images/sortwise-icon.png","applicationCategory":"UtilitiesApplication","operatingSystem":"Windows 10, Windows 11","installUrl":"https://apps.microsoft.com/detail/9NSTWXHBQBJ0","publisher":{"@id":"https://www.dhinovatech.com/#organization"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://apps.microsoft.com/detail/9NSTWXHBQBJ0"}}},{"@type":"ListItem","position":4,"item":{"@type":"SoftwareApplication","name":"Stow","alternateName":"Stow: Organizador y limpiador de archivos sin conexión","description":"Organiza, elimina duplicados y limpia tus archivos con vista previa antes de cada cambio y deshacer en un clic. No se sube nada.","url":"https://www.dhinovatech.com/stow/es/","image":"https://www.dhinovatech.com/assets/images/stow-icon.png","applicationCategory":"UtilitiesApplication","operatingSystem":"Windows 10, Windows 11","installUrl":"https://apps.microsoft.com/detail/9NHBR7SW2TZ0","publisher":{"@id":"https://www.dhinovatech.com/#organization"}}},{"@type":"ListItem","position":5,"item":{"@type":"SoftwareApplication","name":"Steptell","alternateName":"Steptell: Grabador de pasos y creador de manuales","description":"Graba cualquier tarea como pasos numerados con capturas, difumina datos privados y exporta a Word, PDF o vídeo. Todas las funciones gratis.","url":"https://www.dhinovatech.com/steptell/es/","image":"https://www.dhinovatech.com/assets/images/steptell-icon.png","applicationCategory":"BusinessApplication","operatingSystem":"Windows 10, Windows 11","installUrl":"https://apps.microsoft.com/detail/9MWWT8XPVF5K","publisher":{"@id":"https://www.dhinovatech.com/#organization"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://apps.microsoft.com/detail/9MWWT8XPVF5K"}}},{"@type":"ListItem","position":6,"item":{"@type":"SoftwareApplication","name":"PubMaker","alternateName":"PubMaker: Editor de archivos pub y maquetación","description":"Abre y edita archivos .pub y crea folletos, boletines, tarjetas y etiquetas con más de 200 plantillas. Sin conexión y sin cuenta.","url":"https://www.dhinovatech.com/pubmaker/es/","image":"https://www.dhinovatech.com/assets/images/pubmaker-icon.png","applicationCategory":"DesignApplication","operatingSystem":"Windows 10, Windows 11","installUrl":"https://apps.microsoft.com/detail/9NXH5KK1JGTW","publisher":{"@id":"https://www.dhinovatech.com/#organization"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://apps.microsoft.com/detail/9NXH5KK1JGTW"}}},{"@type":"ListItem","position":7,"item":{"@type":"SoftwareApplication","name":"PlanTell","alternateName":"PlanTell: MPP Viewer y diagrama de Gantt","description":"Abre archivos .mpp de Microsoft Project y .xer de Primavera P6 sin Project: diagrama de Gantt, ruta crítica y exportación a PDF y Excel.","url":"https://www.dhinovatech.com/plantell/es/","image":"https://www.dhinovatech.com/assets/images/plantell-icon.png","applicationCategory":"BusinessApplication","operatingSystem":"Windows 10, Windows 11","installUrl":"https://apps.microsoft.com/detail/9NMB4ND1JF0J","publisher":{"@id":"https://www.dhinovatech.com/#organization"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://apps.microsoft.com/detail/9NMB4ND1JF0J"}}},{"@type":"ListItem","position":8,"item":{"@type":"SoftwareApplication","name":"AES Vault","alternateName":"AES Vault: Cifrar y bloquear archivos y carpetas","description":"Protege con contraseña cualquier archivo o carpeta con AES-256 desde el Explorador de archivos. 100 % sin conexión, sin cuenta. Prueba gratis de 15 días.","url":"https://www.dhinovatech.com/aes-vault/es/","image":"https://www.dhinovatech.com/assets/images/aes-vault-icon.png","applicationCategory":"SecurityApplication","operatingSystem":"Windows 10, Windows 11","installUrl":"https://apps.microsoft.com/detail/9N8XWF00VRNJ","publisher":{"@id":"https://www.dhinovatech.com/#organization"}}},{"@type":"ListItem","position":9,"item":{"@type":"SoftwareApplication","name":"Notelock","alternateName":"Notelock: Bloc de notas con contraseña","description":"Escribe notas privadas cifradas con AES-256 y bloqueadas con tu propia contraseña, en tu propio PC.","url":"https://www.dhinovatech.com/notelock/es/","image":"https://www.dhinovatech.com/assets/images/notelock-icon.png","applicationCategory":"SecurityApplication","operatingSystem":"Windows 10, Windows 11","installUrl":"https://apps.microsoft.com/detail/9NRQLDJ9ZFCM","publisher":{"@id":"https://www.dhinovatech.com/#organization"}}},{"@type":"ListItem","position":10,"item":{"@type":"SoftwareApplication","name":"Crownwise","alternateName":"Crownwise: Queens Puzzle · Juego de reinas y lógica","description":"Coloca una corona en cada fila, columna y región de color, sin que dos se toquen. Un puzle nuevo cada día. Gratis, sin anuncios.","url":"https://www.dhinovatech.com/crownwise/es/","image":"https://www.dhinovatech.com/assets/images/crownwise-icon.png","applicationCategory":"GameApplication","operatingSystem":"Windows 10, Windows 11","installUrl":"https://apps.microsoft.com/detail/9P8JFJRPF7WK","publisher":{"@id":"https://www.dhinovatech.com/#organization"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://apps.microsoft.com/detail/9P8JFJRPF7WK"}}},{"@type":"ListItem","position":11,"item":{"@type":"SoftwareApplication","name":"Blockzen","alternateName":"Blockzen: 8×8 Block Puzzle clásico","description":"Un juego de bloques tranquilo y colorido: limpia filas y columnas, encadena combos y supera el Desafío diario. Gratis, sin anuncios.","url":"https://www.dhinovatech.com/blockzen/es/","image":"https://www.dhinovatech.com/assets/images/blockzen-icon.png","applicationCategory":"GameApplication","operatingSystem":"Windows 10, Windows 11","installUrl":"https://apps.microsoft.com/detail/9MVDR0KHMM89","publisher":{"@id":"https://www.dhinovatech.com/#organization"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://apps.microsoft.com/detail/9MVDR0KHMM89"}}},{"@type":"ListItem","position":12,"item":{"@type":"SoftwareApplication","name":"NudgeInward","alternateName":"NudgeInward: Diario personal sin conexión con IA","description":"Un diario privado que funciona 100 % sin conexión. Bloquéalo con Windows Hello y deja que una IA opcional en tu PC te haga preguntas amables.","url":"https://www.dhinovatech.com/nudge/es/","image":"https://www.dhinovatech.com/assets/images/nudge-icon.png","applicationCategory":"LifestyleApplication","operatingSystem":"Windows 10, Windows 11","installUrl":"https://apps.microsoft.com/detail/9MV92P7RLDGB","publisher":{"@id":"https://www.dhinovatech.com/#organization"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://apps.microsoft.com/detail/9MV92P7RLDGB"}}},{"@type":"ListItem","position":13,"item":{"@type":"SoftwareApplication","name":"Slouch Guard","alternateName":"Slouch Guard: Corrector de postura con IA","description":"Usa la webcam en tu PC para detectar en tiempo real cuándo te encorvas y te recuerda sentarte derecho. Funciona sin conexión.","url":"https://www.dhinovatech.com/slouch-guard/es/","image":"https://www.dhinovatech.com/assets/images/slouch-guard-icon.png","applicationCategory":"HealthApplication","operatingSystem":"Windows 10, Windows 11","installUrl":"https://apps.microsoft.com/detail/9NJH1LC3PQ8N","publisher":{"@id":"https://www.dhinovatech.com/#organization"}}},{"@type":"ListItem","position":14,"item":{"@type":"SoftwareApplication","name":"GlowCompare for Windows","alternateName":"GlowCompare for Windows: Seguimiento del cuidado de la piel con IA","description":"Toma fotos de la piel consistentes, compara el antes y el después lado a lado y sigue tu rutina. Bloqueo con Windows Hello, sin anuncios.","url":"https://www.dhinovatech.com/glowcompare-windows/es/","image":"https://www.dhinovatech.com/assets/images/glowcompare-icon.png","applicationCategory":"HealthApplication","operatingSystem":"Windows 10, Windows 11","installUrl":"https://apps.microsoft.com/detail/9N4QM1FDQ1CB","publisher":{"@id":"https://www.dhinovatech.com/#organization"}}},{"@type":"ListItem","position":15,"item":{"@type":"SoftwareApplication","name":"GlowCompare","alternateName":"GlowCompare: Seguimiento del progreso de la piel","description":"Demuestra que tu rutina funciona con fotos alineadas, deslizador de antes y después, análisis de piel con IA y avisos de caducidad.","url":"https://www.dhinovatech.com/glowcompare/","image":"https://www.dhinovatech.com/assets/images/glowcompare-icon.png","applicationCategory":"HealthApplication","operatingSystem":"Android","installUrl":"https://play.google.com/store/apps/details?id=com.dhinova.glowcompare","publisher":{"@id":"https://www.dhinovatech.com/#organization"}}},{"@type":"ListItem","position":16,"item":{"@type":"SoftwareApplication","name":"Mortgage Loan EMI Pro","alternateName":"Mortgage Loan EMI Pro: Calculadora de hipoteca y préstamos","description":"Mira lo que cuesta de verdad un préstamo, la tabla de amortización completa y cuánto ahorran los pagos extra. Calculadora básica gratis, sin conexión.","url":"https://www.dhinovatech.com/mortgage-loan-emi-pro/es/","image":"https://www.dhinovatech.com/assets/images/mortgage-emi-icon.png","applicationCategory":"FinanceApplication","operatingSystem":"Windows 10, Windows 11","installUrl":"https://apps.microsoft.com/detail/9PFS2J56BJXR","publisher":{"@id":"https://www.dhinovatech.com/#organization"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://apps.microsoft.com/detail/9PFS2J56BJXR"}}},{"@type":"ListItem","position":17,"item":{"@type":"SoftwareApplication","name":"Milk Monthly Expense Calendar","alternateName":"Milk Monthly Expense Calendar: Diario de leche y calendario de gastos","description":"Anota las entregas diarias de leche en un calendario, obtén la factura mensual calculada y compártela en PDF.","url":"https://www.dhinovatech.com/milk-monthly-expense-calendar/es/","image":"https://www.dhinovatech.com/assets/images/milk-calendar-icon.png","applicationCategory":"FinanceApplication","operatingSystem":"Android","installUrl":"https://play.google.com/store/apps/details?id=com.dhinova.milkmonthlyexpensecalendar","publisher":{"@id":"https://www.dhinovatech.com/#organization"}}}]},{"@type":"FAQPage","@id":"https://www.dhinovatech.com/es/apps/#faq","inLanguage":"es","mainEntity":[{"@type":"Question","name":"¿Las apps de Dhinovatech son gratuitas?","acceptedAnswer":{"@type":"Answer","text":"La mayoría de nuestras apps se descargan y usan gratis, y algunas ofrecen una mejora Pro opcional de pago único. AES Vault y Notelock empiezan con una prueba gratuita. La página de cada app indica exactamente qué es gratis."}},{"@type":"Question","name":"¿Dónde puedo descargar las apps de forma segura?","acceptedAnswer":{"@type":"Answer","text":"Solo en Microsoft Store y Google Play oficiales. La tienda instala y actualiza cada app por ti, y nunca te pediremos que descargues un instalador desde esta web."}},{"@type":"Question","name":"¿Las apps funcionan sin conexión?","acceptedAnswer":{"@type":"Answer","text":"La mayoría funcionan totalmente sin conexión, y tus fotos, archivos y notas se quedan en tu dispositivo. Si una función necesita internet, la página de la app lo indica."}},{"@type":"Question","name":"¿Qué idiomas admiten?","acceptedAnswer":{"@type":"Answer","text":"La mayoría de nuestras apps para Windows están traducidas a entre 23 y 50 idiomas y siguen automáticamente el idioma de Windows."}},{"@type":"Question","name":"¿Cómo consigo ayuda con una app?","acceptedAnswer":{"@type":"Answer","text":"Escribe a support@dhinovatech.com con el nombre de la app y lo que ocurrió. Solemos responder en menos de 24 horas."}}]}]}
+  </script>
+  <!-- END SEO block -->
+  <!-- BEGIN resource hints -->
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap">
+  <link rel="preconnect" href="https://www.googletagmanager.com">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="theme-color" content="#080c14">
+  <meta name="color-scheme" content="dark light">
+  <!-- END resource hints -->
+</head>
+<body class="root-page root-apps">
+<a class="skip-link" href="#main">Saltar al contenido principal</a>
+  <!-- root nav (tools/build-root.py) -->
+  <nav class="navbar navbar-expand-lg navbar-dhin sticky-top py-3">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="/es/">
+        <img src="/assets/images/LogoWithText.webp" alt="Dhinovatech" class="brand-logo-with-text-img" decoding="async" width="512" height="82">
+      </a>
+      <button class="navbar-toggler border-0 text-white" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Abrir o cerrar el menú">
+        <i class="bi bi-list fs-2" aria-hidden="true"></i>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto align-items-lg-center">
+          <li class="nav-item">
+            <a class="nav-link nav-link-custom" href="/es/">Inicio</a>
+          </li>
+          <!-- BEGIN Apps nav link -->
+                    <li class="nav-item">
+                      <a class="nav-link nav-link-custom active" href="/es/apps/" aria-current="page"><i class="bi bi-grid-3x3-gap-fill me-1" aria-hidden="true"></i>Apps<span class="nav-count" aria-hidden="true">17</span></a>
+                    </li>
+                    <!-- END Apps nav link -->
+          <li class="nav-item">
+            <a class="nav-link nav-link-custom" href="/es/about.html">Nosotros</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link nav-link-custom" href="/es/contact.html">Contacto</a>
+          </li>
+          <li class="nav-item dropdown ms-lg-1">
+            <button class="nav-link nav-link-custom dropdown-toggle lang-toggle" type="button" id="langMenu" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Idioma: Español">
+              <i class="bi bi-globe2 me-1" aria-hidden="true"></i><span>Español</span>
+            </button>
+            <ul class="dropdown-menu dropdown-menu-dark dropdown-menu-end border-secondary shadow-lg lang-menu" aria-labelledby="langMenu">
+              <li><a class="dropdown-item py-1" href="/apps/" hreflang="en" lang="en">English</a></li>
+              <li><a class="dropdown-item py-1" href="/de/apps/" hreflang="de" lang="de">Deutsch</a></li>
+              <li><a class="dropdown-item py-1" href="/fr/apps/" hreflang="fr" lang="fr">Français</a></li>
+              <li><a class="dropdown-item py-1 active fw-semibold" href="/es/apps/" hreflang="es" lang="es" aria-current="true">Español</a></li>
+              <li><a class="dropdown-item py-1" href="/it/apps/" hreflang="it" lang="it">Italiano</a></li>
+              <li><a class="dropdown-item py-1" href="/pt/apps/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li>
+              <li><a class="dropdown-item py-1" href="/nl/apps/" hreflang="nl" lang="nl">Nederlands</a></li>
+              <li><a class="dropdown-item py-1" href="/pl/apps/" hreflang="pl" lang="pl">Polski</a></li>
+              <li><a class="dropdown-item py-1" href="/cs/apps/" hreflang="cs" lang="cs">Čeština</a></li>
+              <li><a class="dropdown-item py-1" href="/ro/apps/" hreflang="ro" lang="ro">Română</a></li>
+              <li><a class="dropdown-item py-1" href="/hu/apps/" hreflang="hu" lang="hu">Magyar</a></li>
+              <li><a class="dropdown-item py-1" href="/sv/apps/" hreflang="sv" lang="sv">Svenska</a></li>
+              <li><a class="dropdown-item py-1" href="/da/apps/" hreflang="da" lang="da">Dansk</a></li>
+              <li><a class="dropdown-item py-1" href="/nb/apps/" hreflang="nb" lang="nb">Norsk bokmål</a></li>
+              <li><a class="dropdown-item py-1" href="/fi/apps/" hreflang="fi" lang="fi">Suomi</a></li>
+              <li><a class="dropdown-item py-1" href="/uk/apps/" hreflang="uk" lang="uk">Українська</a></li>
+              <li><a class="dropdown-item py-1" href="/ru/apps/" hreflang="ru" lang="ru">Русский</a></li>
+              <li><a class="dropdown-item py-1" href="/tr/apps/" hreflang="tr" lang="tr">Türkçe</a></li>
+              <li><a class="dropdown-item py-1" href="/ja/apps/" hreflang="ja" lang="ja">日本語</a></li>
+              <li><a class="dropdown-item py-1" href="/ko/apps/" hreflang="ko" lang="ko">한국어</a></li>
+              <li><a class="dropdown-item py-1" href="/zh/apps/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li>
+              <li><a class="dropdown-item py-1" href="/zh-tw/apps/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></li>
+              <li><a class="dropdown-item py-1" href="/id/apps/" hreflang="id" lang="id">Bahasa Indonesia</a></li>
+              <li><a class="dropdown-item py-1" href="/ms/apps/" hreflang="ms" lang="ms">Bahasa Melayu</a></li>
+              <li><a class="dropdown-item py-1" href="/fil/apps/" hreflang="fil" lang="fil">Filipino</a></li>
+              <li><a class="dropdown-item py-1" href="/vi/apps/" hreflang="vi" lang="vi">Tiếng Việt</a></li>
+              <li><a class="dropdown-item py-1" href="/th/apps/" hreflang="th" lang="th">ไทย</a></li>
+              <li><a class="dropdown-item py-1" href="/hi/apps/" hreflang="hi" lang="hi">हिन्दी</a></li>
+              <li><a class="dropdown-item py-1" href="/ar/apps/" hreflang="ar" lang="ar">العربية</a></li>
+              <li><a class="dropdown-item py-1" href="/he/apps/" hreflang="he" lang="he">עברית</a></li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+<main id="main">
+
+  <section class="apps-hero">
+    <div class="container text-center">
+          <nav aria-label="breadcrumb" class="root-crumbs">
+            <ol class="breadcrumb justify-content-center mb-3">
+              <li class="breadcrumb-item"><a href="/es/">Inicio</a></li>
+              <li class="breadcrumb-item active" aria-current="page">Apps</li>
+            </ol>
+          </nav>
+      <span class="badge bg-info-subtle text-info border border-info-subtle rounded-pill px-3 py-2 fw-semibold mb-3"><i class="bi bi-grid-3x3-gap me-1" aria-hidden="true"></i> Catálogo de apps</span>
+      <h1 class="display-5 fw-bold text-white mb-3">Apps para Windows y Android</h1>
+      <p class="lead text-secondary fs-5 mx-auto root-narrow mb-4">Apps centradas en la privacidad de un estudio independiente. Filtra según lo que necesites e instálalas de forma segura desde Microsoft Store o Google Play.</p>
+      <ul class="apps-hero-facts">
+        <li><i class="bi bi-grid-3x3-gap-fill" aria-hidden="true"></i>17 apps</li>
+        <li><i class="bi bi-microsoft" aria-hidden="true"></i>Microsoft Store: 15</li>
+        <li><i class="bi bi-google-play" aria-hidden="true"></i>Google Play: 2</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="apps-toolbar" id="appsToolbar" hidden data-shown-n="{n} apps mostradas" data-shown-one="1 app mostrada">
+    <div class="container">
+      <div class="apps-toolbar-row">
+        <div class="apps-search">
+          <i class="bi bi-search" aria-hidden="true"></i>
+          <label class="visually-hidden" for="appSearch">Buscar apps</label>
+          <input type="search" id="appSearch" placeholder="Busca, p. ej. fotos duplicadas, PDF, puzle…" autocomplete="off" spellcheck="false" enterkeyhint="search">
+          <kbd aria-hidden="true">/</kbd>
+        </div>
+        <div class="apps-seg" role="group" aria-label="Plataforma"><button type="button" class="apps-seg-btn" data-platform="all" aria-pressed="true">Todas</button><button type="button" class="apps-seg-btn" data-platform="windows" aria-pressed="false"><i class="bi bi-windows me-1" aria-hidden="true"></i>Windows</button><button type="button" class="apps-seg-btn" data-platform="android" aria-pressed="false"><i class="bi bi-android2 me-1" aria-hidden="true"></i>Android</button></div>
+      </div>
+      <div class="apps-chips" role="group" aria-label="Categoría">
+        <button type="button" class="apps-chip" data-cat="all" aria-pressed="true">Todas<span>17</span></button>
+        <button type="button" class="apps-chip" data-cat="photos" aria-pressed="false"><i class="bi bi-images" aria-hidden="true"></i>Fotos y archivos<span>4</span></button>
+        <button type="button" class="apps-chip" data-cat="productivity" aria-pressed="false"><i class="bi bi-briefcase" aria-hidden="true"></i>Productividad y oficina<span>3</span></button>
+        <button type="button" class="apps-chip" data-cat="security" aria-pressed="false"><i class="bi bi-shield-lock" aria-hidden="true"></i>Seguridad y privacidad<span>2</span></button>
+        <button type="button" class="apps-chip" data-cat="games" aria-pressed="false"><i class="bi bi-controller" aria-hidden="true"></i>Juegos<span>2</span></button>
+        <button type="button" class="apps-chip" data-cat="wellbeing" aria-pressed="false"><i class="bi bi-heart-pulse" aria-hidden="true"></i>Salud y estilo de vida<span>4</span></button>
+        <button type="button" class="apps-chip" data-cat="finance" aria-pressed="false"><i class="bi bi-calculator" aria-hidden="true"></i>Dinero y hogar<span>2</span></button>
+      </div>
+    </div>
+  </div>
+
+  <div class="container pb-4" id="catalog">
+    <p class="apps-count" id="appsCount" aria-live="polite"></p>
+    <section class="apps-cat" id="cat-photos" data-cat-section="photos" aria-labelledby="h-photos">
+      <div class="apps-cat-head">
+        <span class="apps-cat-icon"><i class="bi bi-images" aria-hidden="true"></i></span>
+        <div class="flex-grow-1">
+          <h2 class="h3 text-white fw-bold mb-1" id="h-photos">Fotos y archivos</h2>
+          <p class="text-secondary mb-0">Organiza, busca y limpia las fotos y archivos de tu PC.</p>
+        </div>
+        <span class="apps-cat-count">4 apps</span>
+      </div>
+      <div class="app-grid">
+          <article class="app-tile" data-cat="photos" data-platform="windows" data-search="smart photos visor de fotos y galería con ia busca tus fotos con tus propias palabras, ve las caras agrupadas y revive tus viajes en un mapa, con ia que funciona en tu pc. sin cuenta ni nube. ai photo organizer &amp; gallery fotos y archivos photos &amp; files">
+            <div class="app-tile-head">
+              <img class="app-tile-icon" src="/assets/images/smart-photos-icon.webp" alt="" width="256" height="256" loading="lazy" decoding="async">
+              <div class="app-tile-title">
+                <h3 class="app-tile-name"><a href="/smart-photos/es/">Smart Photos</a></h3>
+                <p class="app-tile-kind">Visor de fotos y galería con IA</p>
+              </div>
+            </div>
+            <p class="app-tile-blurb">Busca tus fotos con tus propias palabras, ve las caras agrupadas y revive tus viajes en un mapa, con IA que funciona en tu PC. Sin cuenta ni nube.</p>
+            <ul class="app-tile-meta"><li><i class="bi bi-windows" aria-hidden="true"></i>Windows</li><li class="is-price"><i class="bi bi-tag" aria-hidden="true"></i>Gratis · Pro opcional</li><li><i class="bi bi-translate" aria-hidden="true"></i>25 idiomas</li></ul>
+            <div class="app-tile-actions">
+              <a class="btn btn-sm btn-dhin-outline rounded-pill px-3" href="/smart-photos/es/" aria-label="Detalles: Smart Photos">Detalles<i class="bi bi-arrow-right ms-1 flip-rtl" aria-hidden="true"></i></a>
+              <a class="btn btn-sm app-tile-store" href="https://apps.microsoft.com/detail/9N1J0MC0V89G?ocid=dhinovatech_site&amp;cid=FromDhinoWebsite" target="_blank" rel="noopener" aria-label="Descárgala en Microsoft Store: Smart Photos"><i class="bi bi-microsoft me-1" aria-hidden="true"></i>Obtener</a>
+            </div>
+          </article>
+          <article class="app-tile" data-cat="photos" data-platform="windows" data-search="keepone buscar fotos y archivos duplicados encuentra fotos, vídeos y archivos duplicados o similares, quédate con el mejor y libera espacio. cada limpieza se puede deshacer. duplicate photo &amp; file finder fotos y archivos photos &amp; files">
+            <div class="app-tile-head">
+              <img class="app-tile-icon" src="/assets/images/keepone-icon.webp" alt="" width="256" height="256" loading="lazy" decoding="async">
+              <div class="app-tile-title">
+                <h3 class="app-tile-name"><a href="/KeepOne/es/">KeepOne</a></h3>
+                <p class="app-tile-kind">Buscar fotos y archivos duplicados</p>
+              </div>
+            </div>
+            <p class="app-tile-blurb">Encuentra fotos, vídeos y archivos duplicados o similares, quédate con el mejor y libera espacio. Cada limpieza se puede deshacer.</p>
+            <ul class="app-tile-meta"><li><i class="bi bi-windows" aria-hidden="true"></i>Windows</li><li class="is-price"><i class="bi bi-tag" aria-hidden="true"></i>Gratis</li><li><i class="bi bi-translate" aria-hidden="true"></i>23 idiomas</li></ul>
+            <div class="app-tile-actions">
+              <a class="btn btn-sm btn-dhin-outline rounded-pill px-3" href="/KeepOne/es/" aria-label="Detalles: KeepOne">Detalles<i class="bi bi-arrow-right ms-1 flip-rtl" aria-hidden="true"></i></a>
+              <a class="btn btn-sm app-tile-store" href="https://apps.microsoft.com/detail/9PP2PKFG978L?ocid=dhinovatech_site&amp;cid=FromDhinoWebsite" target="_blank" rel="noopener" aria-label="Descárgala en Microsoft Store: KeepOne"><i class="bi bi-microsoft me-1" aria-hidden="true"></i>Obtener</a>
+            </div>
+          </article>
+          <article class="app-tile" data-cat="photos" data-platform="windows" data-search="sortwise organizador de fotos y archivos con ia ordena descargas, escritorio y años de fotos en un minuto. mira el plan antes de mover nada y deshaz cualquier cambio. ai photo &amp; file organizer fotos y archivos photos &amp; files">
+            <div class="app-tile-head">
+              <img class="app-tile-icon" src="/assets/images/sortwise-icon.webp" alt="" width="256" height="256" loading="lazy" decoding="async">
+              <div class="app-tile-title">
+                <h3 class="app-tile-name"><a href="/Sortwise/es/">Sortwise</a></h3>
+                <p class="app-tile-kind">Organizador de fotos y archivos con IA</p>
+              </div>
+            </div>
+            <p class="app-tile-blurb">Ordena Descargas, Escritorio y años de fotos en un minuto. Mira el plan antes de mover nada y deshaz cualquier cambio.</p>
+            <ul class="app-tile-meta"><li><i class="bi bi-windows" aria-hidden="true"></i>Windows</li><li class="is-price"><i class="bi bi-tag" aria-hidden="true"></i>Gratis · Pro opcional</li><li><i class="bi bi-translate" aria-hidden="true"></i>23 idiomas</li></ul>
+            <div class="app-tile-actions">
+              <a class="btn btn-sm btn-dhin-outline rounded-pill px-3" href="/Sortwise/es/" aria-label="Detalles: Sortwise">Detalles<i class="bi bi-arrow-right ms-1 flip-rtl" aria-hidden="true"></i></a>
+              <a class="btn btn-sm app-tile-store" href="https://apps.microsoft.com/detail/9NSTWXHBQBJ0?ocid=dhinovatech_site&amp;cid=FromDhinoWebsite" target="_blank" rel="noopener" aria-label="Descárgala en Microsoft Store: Sortwise"><i class="bi bi-microsoft me-1" aria-hidden="true"></i>Obtener</a>
+            </div>
+          </article>
+          <article class="app-tile" data-cat="photos" data-platform="windows" data-search="stow organizador y limpiador de archivos sin conexión organiza, elimina duplicados y limpia tus archivos con vista previa antes de cada cambio y deshacer en un clic. no se sube nada. offline file organizer &amp; cleaner fotos y archivos photos &amp; files">
+            <div class="app-tile-head">
+              <img class="app-tile-icon" src="/assets/images/stow-icon.webp" alt="" width="512" height="512" loading="lazy" decoding="async">
+              <div class="app-tile-title">
+                <h3 class="app-tile-name"><a href="/stow/es/">Stow</a></h3>
+                <p class="app-tile-kind">Organizador y limpiador de archivos sin conexión</p>
+              </div>
+            </div>
+            <p class="app-tile-blurb">Organiza, elimina duplicados y limpia tus archivos con vista previa antes de cada cambio y deshacer en un clic. No se sube nada.</p>
+            <ul class="app-tile-meta"><li><i class="bi bi-windows" aria-hidden="true"></i>Windows</li><li><i class="bi bi-translate" aria-hidden="true"></i>23 idiomas</li></ul>
+            <div class="app-tile-actions">
+              <a class="btn btn-sm btn-dhin-outline rounded-pill px-3" href="/stow/es/" aria-label="Detalles: Stow">Detalles<i class="bi bi-arrow-right ms-1 flip-rtl" aria-hidden="true"></i></a>
+              <a class="btn btn-sm app-tile-store" href="https://apps.microsoft.com/detail/9NHBR7SW2TZ0?ocid=dhinovatech_site&amp;cid=FromDhinoWebsite" target="_blank" rel="noopener" aria-label="Descárgala en Microsoft Store: Stow"><i class="bi bi-microsoft me-1" aria-hidden="true"></i>Obtener</a>
+            </div>
+          </article>
+      </div>
+    </section>
+
+    <section class="apps-cat" id="cat-productivity" data-cat-section="productivity" aria-labelledby="h-productivity">
+      <div class="apps-cat-head">
+        <span class="apps-cat-icon"><i class="bi bi-briefcase" aria-hidden="true"></i></span>
+        <div class="flex-grow-1">
+          <h2 class="h3 text-white fw-bold mb-1" id="h-productivity">Productividad y oficina</h2>
+          <p class="text-secondary mb-0">Guías, maquetación y planificación de proyectos sin suites caras.</p>
+        </div>
+        <span class="apps-cat-count">3 apps</span>
+      </div>
+      <div class="app-grid">
+          <article class="app-tile" data-cat="productivity" data-platform="windows" data-search="steptell grabador de pasos y creador de manuales graba cualquier tarea como pasos numerados con capturas, difumina datos privados y exporta a word, pdf o vídeo. todas las funciones gratis. steps recorder &amp; guide maker productividad y oficina productivity &amp; office">
+            <div class="app-tile-head">
+              <img class="app-tile-icon" src="/assets/images/steptell-icon.webp" alt="" width="256" height="256" loading="lazy" decoding="async">
+              <div class="app-tile-title">
+                <h3 class="app-tile-name"><a href="/steptell/es/">Steptell</a></h3>
+                <p class="app-tile-kind">Grabador de pasos y creador de manuales</p>
+              </div>
+            </div>
+            <p class="app-tile-blurb">Graba cualquier tarea como pasos numerados con capturas, difumina datos privados y exporta a Word, PDF o vídeo. Todas las funciones gratis.</p>
+            <ul class="app-tile-meta"><li><i class="bi bi-windows" aria-hidden="true"></i>Windows</li><li class="is-price"><i class="bi bi-tag" aria-hidden="true"></i>Gratis</li><li><i class="bi bi-translate" aria-hidden="true"></i>25 idiomas</li></ul>
+            <div class="app-tile-actions">
+              <a class="btn btn-sm btn-dhin-outline rounded-pill px-3" href="/steptell/es/" aria-label="Detalles: Steptell">Detalles<i class="bi bi-arrow-right ms-1 flip-rtl" aria-hidden="true"></i></a>
+              <a class="btn btn-sm app-tile-store" href="https://apps.microsoft.com/detail/9MWWT8XPVF5K?ocid=dhinovatech_site&amp;cid=FromDhinoWebsite" target="_blank" rel="noopener" aria-label="Descárgala en Microsoft Store: Steptell"><i class="bi bi-microsoft me-1" aria-hidden="true"></i>Obtener</a>
+            </div>
+          </article>
+          <article class="app-tile" data-cat="productivity" data-platform="windows" data-search="pubmaker editor de archivos pub y maquetación abre y edita archivos .pub y crea folletos, boletines, tarjetas y etiquetas con más de 200 plantillas. sin conexión y sin cuenta. pub file editor &amp; desktop publishing productividad y oficina productivity &amp; office">
+            <div class="app-tile-head">
+              <img class="app-tile-icon" src="/assets/images/pubmaker-icon.webp" alt="" width="256" height="256" loading="lazy" decoding="async">
+              <div class="app-tile-title">
+                <h3 class="app-tile-name"><a href="/pubmaker/es/">PubMaker</a></h3>
+                <p class="app-tile-kind">Editor de archivos pub y maquetación</p>
+              </div>
+            </div>
+            <p class="app-tile-blurb">Abre y edita archivos .pub y crea folletos, boletines, tarjetas y etiquetas con más de 200 plantillas. Sin conexión y sin cuenta.</p>
+            <ul class="app-tile-meta"><li><i class="bi bi-windows" aria-hidden="true"></i>Windows</li><li class="is-price"><i class="bi bi-tag" aria-hidden="true"></i>Gratis · Pro opcional</li><li><i class="bi bi-translate" aria-hidden="true"></i>25 idiomas</li></ul>
+            <div class="app-tile-actions">
+              <a class="btn btn-sm btn-dhin-outline rounded-pill px-3" href="/pubmaker/es/" aria-label="Detalles: PubMaker">Detalles<i class="bi bi-arrow-right ms-1 flip-rtl" aria-hidden="true"></i></a>
+              <a class="btn btn-sm app-tile-store" href="https://apps.microsoft.com/detail/9NXH5KK1JGTW?ocid=dhinovatech_site&amp;cid=FromDhinoWebsite" target="_blank" rel="noopener" aria-label="Descárgala en Microsoft Store: PubMaker"><i class="bi bi-microsoft me-1" aria-hidden="true"></i>Obtener</a>
+            </div>
+          </article>
+          <article class="app-tile" data-cat="productivity" data-platform="windows" data-search="plantell mpp viewer y diagrama de gantt abre archivos .mpp de microsoft project y .xer de primavera p6 sin project: diagrama de gantt, ruta crítica y exportación a pdf y excel. mpp viewer &amp; gantt chart productividad y oficina productivity &amp; office">
+            <div class="app-tile-head">
+              <img class="app-tile-icon" src="/assets/images/plantell-icon.webp" alt="" width="256" height="256" loading="lazy" decoding="async">
+              <div class="app-tile-title">
+                <h3 class="app-tile-name"><a href="/plantell/es/">PlanTell</a></h3>
+                <p class="app-tile-kind">MPP Viewer y diagrama de Gantt</p>
+              </div>
+            </div>
+            <p class="app-tile-blurb">Abre archivos .mpp de Microsoft Project y .xer de Primavera P6 sin Project: diagrama de Gantt, ruta crítica y exportación a PDF y Excel.</p>
+            <ul class="app-tile-meta"><li><i class="bi bi-windows" aria-hidden="true"></i>Windows</li><li class="is-price"><i class="bi bi-tag" aria-hidden="true"></i>Gratis · Pro opcional</li><li><i class="bi bi-translate" aria-hidden="true"></i>25 idiomas</li></ul>
+            <div class="app-tile-actions">
+              <a class="btn btn-sm btn-dhin-outline rounded-pill px-3" href="/plantell/es/" aria-label="Detalles: PlanTell">Detalles<i class="bi bi-arrow-right ms-1 flip-rtl" aria-hidden="true"></i></a>
+              <a class="btn btn-sm app-tile-store" href="https://apps.microsoft.com/detail/9NMB4ND1JF0J?ocid=dhinovatech_site&amp;cid=FromDhinoWebsite" target="_blank" rel="noopener" aria-label="Descárgala en Microsoft Store: PlanTell"><i class="bi bi-microsoft me-1" aria-hidden="true"></i>Obtener</a>
+            </div>
+          </article>
+      </div>
+    </section>
+
+    <section class="apps-cat" id="cat-security" data-cat-section="security" aria-labelledby="h-security">
+      <div class="apps-cat-head">
+        <span class="apps-cat-icon"><i class="bi bi-shield-lock" aria-hidden="true"></i></span>
+        <div class="flex-grow-1">
+          <h2 class="h3 text-white fw-bold mb-1" id="h-security">Seguridad y privacidad</h2>
+          <p class="text-secondary mb-0">Cifra archivos, bloquea carpetas y mantén tus notas en privado.</p>
+        </div>
+        <span class="apps-cat-count">2 apps</span>
+      </div>
+      <div class="app-grid">
+          <article class="app-tile" data-cat="security" data-platform="windows" data-search="aes vault cifrar y bloquear archivos y carpetas protege con contraseña cualquier archivo o carpeta con aes-256 desde el explorador de archivos. 100 % sin conexión, sin cuenta. prueba gratis de 15 días. file encryption &amp; folder lock seguridad y privacidad security &amp; privacy">
+            <div class="app-tile-head">
+              <img class="app-tile-icon" src="/assets/images/aes-vault-icon.webp" alt="" width="256" height="256" loading="lazy" decoding="async">
+              <div class="app-tile-title">
+                <h3 class="app-tile-name"><a href="/aes-vault/es/">AES Vault</a></h3>
+                <p class="app-tile-kind">Cifrar y bloquear archivos y carpetas</p>
+              </div>
+            </div>
+            <p class="app-tile-blurb">Protege con contraseña cualquier archivo o carpeta con AES-256 desde el Explorador de archivos. 100 % sin conexión, sin cuenta. Prueba gratis de 15 días.</p>
+            <ul class="app-tile-meta"><li><i class="bi bi-windows" aria-hidden="true"></i>Windows</li><li class="is-price"><i class="bi bi-tag" aria-hidden="true"></i>Prueba gratuita</li><li><i class="bi bi-translate" aria-hidden="true"></i>25 idiomas</li></ul>
+            <div class="app-tile-actions">
+              <a class="btn btn-sm btn-dhin-outline rounded-pill px-3" href="/aes-vault/es/" aria-label="Detalles: AES Vault">Detalles<i class="bi bi-arrow-right ms-1 flip-rtl" aria-hidden="true"></i></a>
+              <a class="btn btn-sm app-tile-store" href="https://apps.microsoft.com/detail/9N8XWF00VRNJ?ocid=dhinovatech_site&amp;cid=FromDhinoWebsite" target="_blank" rel="noopener" aria-label="Descárgala en Microsoft Store: AES Vault"><i class="bi bi-microsoft me-1" aria-hidden="true"></i>Obtener</a>
+            </div>
+          </article>
+          <article class="app-tile" data-cat="security" data-platform="windows" data-search="notelock bloc de notas con contraseña escribe notas privadas cifradas con aes-256 y bloqueadas con tu propia contraseña, en tu propio pc. password-protected notepad seguridad y privacidad security &amp; privacy">
+            <div class="app-tile-head">
+              <img class="app-tile-icon" src="/assets/images/notelock-icon.webp" alt="" width="256" height="256" loading="lazy" decoding="async">
+              <div class="app-tile-title">
+                <h3 class="app-tile-name"><a href="/notelock/es/">Notelock</a></h3>
+                <p class="app-tile-kind">Bloc de notas con contraseña</p>
+              </div>
+            </div>
+            <p class="app-tile-blurb">Escribe notas privadas cifradas con AES-256 y bloqueadas con tu propia contraseña, en tu propio PC.</p>
+            <ul class="app-tile-meta"><li><i class="bi bi-windows" aria-hidden="true"></i>Windows</li><li class="is-price"><i class="bi bi-tag" aria-hidden="true"></i>Prueba gratuita</li><li><i class="bi bi-translate" aria-hidden="true"></i>41 idiomas</li></ul>
+            <div class="app-tile-actions">
+              <a class="btn btn-sm btn-dhin-outline rounded-pill px-3" href="/notelock/es/" aria-label="Detalles: Notelock">Detalles<i class="bi bi-arrow-right ms-1 flip-rtl" aria-hidden="true"></i></a>
+              <a class="btn btn-sm app-tile-store" href="https://apps.microsoft.com/detail/9NRQLDJ9ZFCM?ocid=dhinovatech_site&amp;cid=FromDhinoWebsite" target="_blank" rel="noopener" aria-label="Descárgala en Microsoft Store: Notelock"><i class="bi bi-microsoft me-1" aria-hidden="true"></i>Obtener</a>
+            </div>
+          </article>
+      </div>
+    </section>
+
+    <section class="apps-cat" id="cat-games" data-cat-section="games" aria-labelledby="h-games">
+      <div class="apps-cat-head">
+        <span class="apps-cat-icon"><i class="bi bi-controller" aria-hidden="true"></i></span>
+        <div class="flex-grow-1">
+          <h2 class="h3 text-white fw-bold mb-1" id="h-games">Juegos</h2>
+          <p class="text-secondary mb-0">Juegos de lógica relajantes, con retos diarios y sin anuncios.</p>
+        </div>
+        <span class="apps-cat-count">2 apps</span>
+      </div>
+      <div class="app-grid">
+          <article class="app-tile" data-cat="games" data-platform="windows" data-search="crownwise queens puzzle · juego de reinas y lógica coloca una corona en cada fila, columna y región de color, sin que dos se toquen. un puzle nuevo cada día. gratis, sin anuncios. queens puzzle · daily logic game juegos games">
+            <div class="app-tile-head">
+              <img class="app-tile-icon" src="/assets/images/crownwise-icon.webp" alt="" width="256" height="256" loading="lazy" decoding="async">
+              <div class="app-tile-title">
+                <h3 class="app-tile-name"><a href="/crownwise/es/">Crownwise</a></h3>
+                <p class="app-tile-kind">Queens Puzzle · Juego de reinas y lógica</p>
+              </div>
+            </div>
+            <p class="app-tile-blurb">Coloca una corona en cada fila, columna y región de color, sin que dos se toquen. Un puzle nuevo cada día. Gratis, sin anuncios.</p>
+            <ul class="app-tile-meta"><li><i class="bi bi-windows" aria-hidden="true"></i>Windows</li><li class="is-price"><i class="bi bi-tag" aria-hidden="true"></i>Gratis · Pro opcional</li><li><i class="bi bi-slash-circle" aria-hidden="true"></i>Sin anuncios</li><li><i class="bi bi-translate" aria-hidden="true"></i>25 idiomas</li></ul>
+            <div class="app-tile-actions">
+              <a class="btn btn-sm btn-dhin-outline rounded-pill px-3" href="/crownwise/es/" aria-label="Detalles: Crownwise">Detalles<i class="bi bi-arrow-right ms-1 flip-rtl" aria-hidden="true"></i></a>
+              <a class="btn btn-sm app-tile-store" href="https://apps.microsoft.com/detail/9P8JFJRPF7WK?ocid=dhinovatech_site&amp;cid=FromDhinoWebsite" target="_blank" rel="noopener" aria-label="Descárgala en Microsoft Store: Crownwise"><i class="bi bi-microsoft me-1" aria-hidden="true"></i>Obtener</a>
+            </div>
+          </article>
+          <article class="app-tile" data-cat="games" data-platform="windows" data-search="blockzen 8×8 block puzzle clásico un juego de bloques tranquilo y colorido: limpia filas y columnas, encadena combos y supera el desafío diario. gratis, sin anuncios. classic 8×8 block puzzle juegos games">
+            <div class="app-tile-head">
+              <img class="app-tile-icon" src="/assets/images/blockzen-icon.webp" alt="" width="256" height="256" loading="lazy" decoding="async">
+              <div class="app-tile-title">
+                <h3 class="app-tile-name"><a href="/blockzen/es/">Blockzen</a></h3>
+                <p class="app-tile-kind">8×8 Block Puzzle clásico</p>
+              </div>
+            </div>
+            <p class="app-tile-blurb">Un juego de bloques tranquilo y colorido: limpia filas y columnas, encadena combos y supera el Desafío diario. Gratis, sin anuncios.</p>
+            <ul class="app-tile-meta"><li><i class="bi bi-windows" aria-hidden="true"></i>Windows</li><li class="is-price"><i class="bi bi-tag" aria-hidden="true"></i>Gratis · Pro opcional</li><li><i class="bi bi-slash-circle" aria-hidden="true"></i>Sin anuncios</li><li><i class="bi bi-translate" aria-hidden="true"></i>25 idiomas</li></ul>
+            <div class="app-tile-actions">
+              <a class="btn btn-sm btn-dhin-outline rounded-pill px-3" href="/blockzen/es/" aria-label="Detalles: Blockzen">Detalles<i class="bi bi-arrow-right ms-1 flip-rtl" aria-hidden="true"></i></a>
+              <a class="btn btn-sm app-tile-store" href="https://apps.microsoft.com/detail/9MVDR0KHMM89?ocid=dhinovatech_site&amp;cid=FromDhinoWebsite" target="_blank" rel="noopener" aria-label="Descárgala en Microsoft Store: Blockzen"><i class="bi bi-microsoft me-1" aria-hidden="true"></i>Obtener</a>
+            </div>
+          </article>
+      </div>
+    </section>
+
+    <section class="apps-cat" id="cat-wellbeing" data-cat-section="wellbeing" aria-labelledby="h-wellbeing">
+      <div class="apps-cat-head">
+        <span class="apps-cat-icon"><i class="bi bi-heart-pulse" aria-hidden="true"></i></span>
+        <div class="flex-grow-1">
+          <h2 class="h3 text-white fw-bold mb-1" id="h-wellbeing">Salud y estilo de vida</h2>
+          <p class="text-secondary mb-0">Diario, postura y cuidado de la piel, registrados en privado.</p>
+        </div>
+        <span class="apps-cat-count">4 apps</span>
+      </div>
+      <div class="app-grid">
+          <article class="app-tile" data-cat="wellbeing" data-platform="windows" data-search="nudgeinward diario personal sin conexión con ia un diario privado que funciona 100 % sin conexión. bloquéalo con windows hello y deja que una ia opcional en tu pc te haga preguntas amables. offline journal &amp; diary with ai salud y estilo de vida health &amp; lifestyle">
+            <div class="app-tile-head">
+              <img class="app-tile-icon" src="/assets/images/nudge-icon.webp" alt="" width="512" height="512" loading="lazy" decoding="async">
+              <div class="app-tile-title">
+                <h3 class="app-tile-name"><a href="/nudge/es/">NudgeInward</a></h3>
+                <p class="app-tile-kind">Diario personal sin conexión con IA</p>
+              </div>
+            </div>
+            <p class="app-tile-blurb">Un diario privado que funciona 100 % sin conexión. Bloquéalo con Windows Hello y deja que una IA opcional en tu PC te haga preguntas amables.</p>
+            <ul class="app-tile-meta"><li><i class="bi bi-windows" aria-hidden="true"></i>Windows</li><li class="is-price"><i class="bi bi-tag" aria-hidden="true"></i>Gratis · Pro opcional</li><li><i class="bi bi-translate" aria-hidden="true"></i>50 idiomas</li></ul>
+            <div class="app-tile-actions">
+              <a class="btn btn-sm btn-dhin-outline rounded-pill px-3" href="/nudge/es/" aria-label="Detalles: NudgeInward">Detalles<i class="bi bi-arrow-right ms-1 flip-rtl" aria-hidden="true"></i></a>
+              <a class="btn btn-sm app-tile-store" href="https://apps.microsoft.com/detail/9MV92P7RLDGB?ocid=dhinovatech_site&amp;cid=FromDhinoWebsite" target="_blank" rel="noopener" aria-label="Descárgala en Microsoft Store: NudgeInward"><i class="bi bi-microsoft me-1" aria-hidden="true"></i>Obtener</a>
+            </div>
+          </article>
+          <article class="app-tile" data-cat="wellbeing" data-platform="windows" data-search="slouch guard corrector de postura con ia usa la webcam en tu pc para detectar en tiempo real cuándo te encorvas y te recuerda sentarte derecho. funciona sin conexión. ai posture corrector salud y estilo de vida health &amp; lifestyle">
+            <div class="app-tile-head">
+              <img class="app-tile-icon" src="/assets/images/slouch-guard-icon.webp" alt="" width="256" height="256" loading="lazy" decoding="async">
+              <div class="app-tile-title">
+                <h3 class="app-tile-name"><a href="/slouch-guard/es/">Slouch Guard</a></h3>
+                <p class="app-tile-kind">Corrector de postura con IA</p>
+              </div>
+            </div>
+            <p class="app-tile-blurb">Usa la webcam en tu PC para detectar en tiempo real cuándo te encorvas y te recuerda sentarte derecho. Funciona sin conexión.</p>
+            <ul class="app-tile-meta"><li><i class="bi bi-windows" aria-hidden="true"></i>Windows</li><li><i class="bi bi-translate" aria-hidden="true"></i>42 idiomas</li></ul>
+            <div class="app-tile-actions">
+              <a class="btn btn-sm btn-dhin-outline rounded-pill px-3" href="/slouch-guard/es/" aria-label="Detalles: Slouch Guard">Detalles<i class="bi bi-arrow-right ms-1 flip-rtl" aria-hidden="true"></i></a>
+              <a class="btn btn-sm app-tile-store" href="https://apps.microsoft.com/detail/9NJH1LC3PQ8N?ocid=dhinovatech_site&amp;cid=FromDhinoWebsite" target="_blank" rel="noopener" aria-label="Descárgala en Microsoft Store: Slouch Guard"><i class="bi bi-microsoft me-1" aria-hidden="true"></i>Obtener</a>
+            </div>
+          </article>
+          <article class="app-tile" data-cat="wellbeing" data-platform="windows" data-search="glowcompare for windows seguimiento del cuidado de la piel con ia toma fotos de la piel consistentes, compara el antes y el después lado a lado y sigue tu rutina. bloqueo con windows hello, sin anuncios. skincare tracker &amp; progress ai salud y estilo de vida health &amp; lifestyle">
+            <div class="app-tile-head">
+              <img class="app-tile-icon" src="/assets/images/glowcompare-icon.webp" alt="" width="256" height="256" loading="lazy" decoding="async">
+              <div class="app-tile-title">
+                <h3 class="app-tile-name"><a href="/glowcompare-windows/es/">GlowCompare for Windows</a></h3>
+                <p class="app-tile-kind">Seguimiento del cuidado de la piel con IA</p>
+              </div>
+            </div>
+            <p class="app-tile-blurb">Toma fotos de la piel consistentes, compara el antes y el después lado a lado y sigue tu rutina. Bloqueo con Windows Hello, sin anuncios.</p>
+            <ul class="app-tile-meta"><li><i class="bi bi-windows" aria-hidden="true"></i>Windows</li><li><i class="bi bi-translate" aria-hidden="true"></i>28 idiomas</li></ul>
+            <div class="app-tile-actions">
+              <a class="btn btn-sm btn-dhin-outline rounded-pill px-3" href="/glowcompare-windows/es/" aria-label="Detalles: GlowCompare for Windows">Detalles<i class="bi bi-arrow-right ms-1 flip-rtl" aria-hidden="true"></i></a>
+              <a class="btn btn-sm app-tile-store" href="https://apps.microsoft.com/detail/9N4QM1FDQ1CB?ocid=dhinovatech_site&amp;cid=FromDhinoWebsite" target="_blank" rel="noopener" aria-label="Descárgala en Microsoft Store: GlowCompare for Windows"><i class="bi bi-microsoft me-1" aria-hidden="true"></i>Obtener</a>
+            </div>
+          </article>
+          <article class="app-tile" data-cat="wellbeing" data-platform="android" data-search="glowcompare seguimiento del progreso de la piel demuestra que tu rutina funciona con fotos alineadas, deslizador de antes y después, análisis de piel con ia y avisos de caducidad. skincare progress tracker salud y estilo de vida health &amp; lifestyle">
+            <div class="app-tile-head">
+              <img class="app-tile-icon" src="/assets/images/glowcompare-icon.webp" alt="" width="256" height="256" loading="lazy" decoding="async">
+              <div class="app-tile-title">
+                <h3 class="app-tile-name"><a href="/glowcompare/">GlowCompare</a></h3>
+                <p class="app-tile-kind">Seguimiento del progreso de la piel</p>
+              </div>
+            </div>
+            <p class="app-tile-blurb">Demuestra que tu rutina funciona con fotos alineadas, deslizador de antes y después, análisis de piel con IA y avisos de caducidad.</p>
+            <ul class="app-tile-meta"><li><i class="bi bi-android2" aria-hidden="true"></i>Android</li><li><i class="bi bi-translate" aria-hidden="true"></i>8 idiomas</li></ul>
+            <div class="app-tile-actions">
+              <a class="btn btn-sm btn-dhin-outline rounded-pill px-3" href="/glowcompare/" aria-label="Detalles: GlowCompare">Detalles<i class="bi bi-arrow-right ms-1 flip-rtl" aria-hidden="true"></i></a>
+              <a class="btn btn-sm app-tile-store is-play" href="https://play.google.com/store/apps/details?id=com.dhinova.glowcompare&amp;hl=es&amp;referrer=utm_source%3Ddhinovatech.com%26utm_medium%3Dwebsite%26utm_campaign%3Dsite" target="_blank" rel="noopener" aria-label="Descárgala en Google Play: GlowCompare"><i class="bi bi-google-play me-1" aria-hidden="true"></i>Obtener</a>
+            </div>
+          </article>
+      </div>
+    </section>
+
+    <section class="apps-cat" id="cat-finance" data-cat-section="finance" aria-labelledby="h-finance">
+      <div class="apps-cat-head">
+        <span class="apps-cat-icon"><i class="bi bi-calculator" aria-hidden="true"></i></span>
+        <div class="flex-grow-1">
+          <h2 class="h3 text-white fw-bold mb-1" id="h-finance">Dinero y hogar</h2>
+          <p class="text-secondary mb-0">Préstamos, hipotecas y gastos del hogar, calculados por ti.</p>
+        </div>
+        <span class="apps-cat-count">2 apps</span>
+      </div>
+      <div class="app-grid">
+          <article class="app-tile" data-cat="finance" data-platform="windows" data-search="mortgage loan emi pro calculadora de hipoteca y préstamos mira lo que cuesta de verdad un préstamo, la tabla de amortización completa y cuánto ahorran los pagos extra. calculadora básica gratis, sin conexión. mortgage &amp; loan emi calculator dinero y hogar money &amp; home">
+            <div class="app-tile-head">
+              <img class="app-tile-icon" src="/assets/images/mortgage-emi-icon.webp" alt="" width="256" height="256" loading="lazy" decoding="async">
+              <div class="app-tile-title">
+                <h3 class="app-tile-name"><a href="/mortgage-loan-emi-pro/es/">Mortgage Loan EMI Pro</a></h3>
+                <p class="app-tile-kind">Calculadora de hipoteca y préstamos</p>
+              </div>
+            </div>
+            <p class="app-tile-blurb">Mira lo que cuesta de verdad un préstamo, la tabla de amortización completa y cuánto ahorran los pagos extra. Calculadora básica gratis, sin conexión.</p>
+            <ul class="app-tile-meta"><li><i class="bi bi-windows" aria-hidden="true"></i>Windows</li><li class="is-price"><i class="bi bi-tag" aria-hidden="true"></i>Gratis · Pro opcional</li><li><i class="bi bi-translate" aria-hidden="true"></i>23 idiomas</li></ul>
+            <div class="app-tile-actions">
+              <a class="btn btn-sm btn-dhin-outline rounded-pill px-3" href="/mortgage-loan-emi-pro/es/" aria-label="Detalles: Mortgage Loan EMI Pro">Detalles<i class="bi bi-arrow-right ms-1 flip-rtl" aria-hidden="true"></i></a>
+              <a class="btn btn-sm app-tile-store" href="https://apps.microsoft.com/detail/9PFS2J56BJXR?ocid=dhinovatech_site&amp;cid=FromDhinoWebsite" target="_blank" rel="noopener" aria-label="Descárgala en Microsoft Store: Mortgage Loan EMI Pro"><i class="bi bi-microsoft me-1" aria-hidden="true"></i>Obtener</a>
+            </div>
+          </article>
+          <article class="app-tile" data-cat="finance" data-platform="android" data-search="milk monthly expense calendar diario de leche y calendario de gastos anota las entregas diarias de leche en un calendario, obtén la factura mensual calculada y compártela en pdf. milk diary &amp; expense calendar dinero y hogar money &amp; home">
+            <div class="app-tile-head">
+              <img class="app-tile-icon" src="/assets/images/milk-calendar-icon.webp" alt="" width="256" height="256" loading="lazy" decoding="async">
+              <div class="app-tile-title">
+                <h3 class="app-tile-name"><a href="/milk-monthly-expense-calendar/es/">Milk Monthly Expense Calendar</a></h3>
+                <p class="app-tile-kind">Diario de leche y calendario de gastos</p>
+              </div>
+            </div>
+            <p class="app-tile-blurb">Anota las entregas diarias de leche en un calendario, obtén la factura mensual calculada y compártela en PDF.</p>
+            <ul class="app-tile-meta"><li><i class="bi bi-android2" aria-hidden="true"></i>Android</li><li><i class="bi bi-translate" aria-hidden="true"></i>19 idiomas</li></ul>
+            <div class="app-tile-actions">
+              <a class="btn btn-sm btn-dhin-outline rounded-pill px-3" href="/milk-monthly-expense-calendar/es/" aria-label="Detalles: Milk Monthly Expense Calendar">Detalles<i class="bi bi-arrow-right ms-1 flip-rtl" aria-hidden="true"></i></a>
+              <a class="btn btn-sm app-tile-store is-play" href="https://play.google.com/store/apps/details?id=com.dhinova.milkmonthlyexpensecalendar&amp;hl=es&amp;referrer=utm_source%3Ddhinovatech.com%26utm_medium%3Dwebsite%26utm_campaign%3Dsite" target="_blank" rel="noopener" aria-label="Descárgala en Google Play: Milk Monthly Expense Calendar"><i class="bi bi-google-play me-1" aria-hidden="true"></i>Obtener</a>
+            </div>
+          </article>
+      </div>
+    </section>
+    <div class="apps-empty card-glass text-center" id="appsEmpty" hidden>
+      <i class="bi bi-search fs-1 text-secondary d-block mb-3" aria-hidden="true"></i>
+      <p class="fs-5 text-white mb-3">Ninguna app coincide con tu búsqueda.</p>
+      <button type="button" class="btn btn-dhin-outline rounded-pill px-4" id="appsReset">Borrar filtros</button>
+    </div>
+  </div>
+
+  <section class="py-5 root-band" id="faq">
+    <div class="container py-4">
+      <div class="text-center mx-auto mb-5 root-narrow">
+        <span class="badge bg-info-subtle text-info border border-info-subtle rounded-pill px-3 py-2 fw-semibold mb-3"><i class="bi bi-question-circle me-1" aria-hidden="true"></i> Preguntas</span>
+        <h2 class="display-6 fw-bold text-white">Preguntas frecuentes</h2>
+        
+      </div>
+      <div class="accordion accordion-flush root-faq mx-auto" id="appsFaq">
+        <div class="accordion-item">
+          <h3 class="accordion-header">
+            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1" aria-expanded="true" aria-controls="faq1">¿Las apps de Dhinovatech son gratuitas?</button>
+          </h3>
+          <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#appsFaq">
+            <div class="accordion-body text-secondary">La mayoría de nuestras apps se descargan y usan gratis, y algunas ofrecen una mejora Pro opcional de pago único. AES Vault y Notelock empiezan con una prueba gratuita. La página de cada app indica exactamente qué es gratis.</div>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <h3 class="accordion-header">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2" aria-expanded="false" aria-controls="faq2">¿Dónde puedo descargar las apps de forma segura?</button>
+          </h3>
+          <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#appsFaq">
+            <div class="accordion-body text-secondary">Solo en Microsoft Store y Google Play oficiales. La tienda instala y actualiza cada app por ti, y nunca te pediremos que descargues un instalador desde esta web.</div>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <h3 class="accordion-header">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3" aria-expanded="false" aria-controls="faq3">¿Las apps funcionan sin conexión?</button>
+          </h3>
+          <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#appsFaq">
+            <div class="accordion-body text-secondary">La mayoría funcionan totalmente sin conexión, y tus fotos, archivos y notas se quedan en tu dispositivo. Si una función necesita internet, la página de la app lo indica.</div>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <h3 class="accordion-header">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq4" aria-expanded="false" aria-controls="faq4">¿Qué idiomas admiten?</button>
+          </h3>
+          <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#appsFaq">
+            <div class="accordion-body text-secondary">La mayoría de nuestras apps para Windows están traducidas a entre 23 y 50 idiomas y siguen automáticamente el idioma de Windows.</div>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <h3 class="accordion-header">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq5" aria-expanded="false" aria-controls="faq5">¿Cómo consigo ayuda con una app?</button>
+          </h3>
+          <div id="faq5" class="accordion-collapse collapse" data-bs-parent="#appsFaq">
+            <div class="accordion-body text-secondary">Escribe a support@dhinovatech.com con el nombre de la app y lo que ocurrió. Solemos responder en menos de 24 horas.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-5">
+    <div class="container py-3">
+      <div class="root-cta card-glass text-center mx-auto">
+        <h2 class="display-6 fw-bold text-white mb-3">¿No encuentras lo que buscas?</h2>
+        <p class="text-secondary fs-5 mb-4 root-narrow mx-auto">Cuéntanos qué necesitas. Muchas de nuestras funciones nacieron de un mensaje de un usuario.</p>
+        <div class="d-flex flex-wrap justify-content-center gap-3">
+          <a href="/es/contact.html" class="btn btn-dhin-primary btn-lg rounded-pill px-4">Contáctanos</a>
+          
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+<!-- BEGIN root footer -->
+  <footer class="footer-dhin">
+    <div class="container">
+      <div class="row gy-4 mb-5">
+        <div class="col-lg-4">
+          <a class="d-inline-flex align-items-center gap-2 mb-3" href="/es/">
+            <img src="/assets/images/LogoWithText.webp" alt="Dhinovatech" class="brand-logo-with-text-img" loading="lazy" decoding="async" width="512" height="82">
+          </a>
+          <p class="text-secondary small pe-lg-4">Dhinovatech es un estudio independiente que crea apps centradas en la privacidad para Windows y Android, disponibles en Microsoft Store y Google Play.</p>
+          <div class="d-flex gap-3 fs-5">
+            <a href="/es/apps/#cat-photos" class="footer-link" aria-label="Microsoft Store"><i class="bi bi-microsoft" aria-hidden="true"></i></a>
+            <a href="/es/apps/#cat-wellbeing" class="footer-link" aria-label="Google Play"><i class="bi bi-google-play" aria-hidden="true"></i></a>
+            <a href="mailto:support@dhinovatech.com" class="footer-link" aria-label="support@dhinovatech.com"><i class="bi bi-envelope-fill" aria-hidden="true"></i></a>
+          </div>
+        </div>
+        <div class="col-lg-2 col-6">
+          <h2 class="h6 text-white fw-bold mb-3">Estudio</h2>
+          <ul class="list-unstyled small d-flex flex-column gap-2 mb-0">
+            <li><a href="/es/" class="footer-link">Inicio</a></li>
+            <li><a href="/es/apps/" class="footer-link">Todas las apps</a></li>
+            <li><a href="/es/about.html" class="footer-link">Nosotros</a></li>
+            <li><a href="/es/contact.html" class="footer-link">Contacto</a></li>
+            <li><a href="/privacy.html" class="footer-link">Política de privacidad</a></li>
+            <li><a href="/terms.html" class="footer-link">Términos de servicio</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-3 col-6">
+          <h2 class="h6 text-white fw-bold mb-3">Apps</h2>
+          <ul class="list-unstyled small footer-app-list mb-0">
+            <li><a href="/smart-photos/es/" class="footer-link">Smart Photos</a></li>
+            <li><a href="/KeepOne/es/" class="footer-link">KeepOne</a></li>
+            <li><a href="/Sortwise/es/" class="footer-link">Sortwise</a></li>
+            <li><a href="/stow/es/" class="footer-link">Stow</a></li>
+            <li><a href="/steptell/es/" class="footer-link">Steptell</a></li>
+            <li><a href="/pubmaker/es/" class="footer-link">PubMaker</a></li>
+            <li><a href="/plantell/es/" class="footer-link">PlanTell</a></li>
+            <li><a href="/aes-vault/es/" class="footer-link">AES Vault</a></li>
+            <li><a href="/notelock/es/" class="footer-link">Notelock</a></li>
+            <li><a href="/crownwise/es/" class="footer-link">Crownwise</a></li>
+            <li><a href="/blockzen/es/" class="footer-link">Blockzen</a></li>
+            <li><a href="/nudge/es/" class="footer-link">NudgeInward</a></li>
+            <li><a href="/slouch-guard/es/" class="footer-link">Slouch Guard</a></li>
+            <li><a href="/glowcompare-windows/es/" class="footer-link">GlowCompare for Windows</a></li>
+            <li><a href="/glowcompare/" class="footer-link">GlowCompare</a></li>
+            <li><a href="/mortgage-loan-emi-pro/es/" class="footer-link">Mortgage Loan EMI Pro</a></li>
+            <li><a href="/milk-monthly-expense-calendar/es/" class="footer-link">Milk Monthly Expense Calendar</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-3">
+          <h2 class="h6 text-white fw-bold mb-3">Soporte</h2>
+          <a href="mailto:support@dhinovatech.com" class="text-info fw-semibold text-decoration-none d-block mb-2">support@dhinovatech.com</a>
+          <p class="text-secondary small mb-0">Solemos responder en menos de 24 horas.</p>
+        </div>
+      </div>
+      <div class="pt-4 border-top border-secondary-subtle d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2 small text-secondary">
+        <p class="mb-0">&copy; 2026 Dhinovatech. Todos los derechos reservados.</p>
+        <p class="mb-0"><i class="bi bi-globe2 me-1" aria-hidden="true"></i>Español</p>
+      </div>
+    </div>
+  </footer>
+<!-- END root footer -->
+  <script type="application/json" id="langHints">{"en":["This page is available in English.","Switch to English","Close","/apps/"],"de":["Diese Seite gibt es auch auf Deutsch.","Auf Deutsch ansehen","Schließen","/de/apps/"],"fr":["Cette page existe aussi en français.","Voir en français","Fermer","/fr/apps/"],"es":["Esta página también está disponible en español.","Ver en español","Cerrar","/es/apps/"],"it":["Questa pagina è disponibile anche in italiano.","Leggi in italiano","Chiudi","/it/apps/"],"pt-BR":["Esta página também está disponível em português.","Ver em português","Fechar","/pt/apps/"],"nl":["Deze pagina is ook beschikbaar in het Nederlands.","Bekijk in het Nederlands","Sluiten","/nl/apps/"],"pl":["Ta strona jest dostępna także po polsku.","Zobacz po polsku","Zamknij","/pl/apps/"],"cs":["Tato stránka je k dispozici i v češtině.","Zobrazit česky","Zavřít","/cs/apps/"],"ro":["Această pagină este disponibilă și în română.","Vezi în română","Închide","/ro/apps/"],"hu":["Ez az oldal magyarul is elérhető.","Megtekintés magyarul","Bezárás","/hu/apps/"],"sv":["Den här sidan finns också på svenska.","Visa på svenska","Stäng","/sv/apps/"],"da":["Denne side findes også på dansk.","Vis på dansk","Luk","/da/apps/"],"nb":["Denne siden finnes også på norsk.","Vis på norsk","Lukk","/nb/apps/"],"fi":["Tämä sivu on saatavilla myös suomeksi.","Näytä suomeksi","Sulje","/fi/apps/"],"uk":["Ця сторінка доступна також українською.","Переглянути українською","Закрити","/uk/apps/"],"ru":["Эта страница доступна и на русском языке.","Открыть на русском","Закрыть","/ru/apps/"],"tr":["Bu sayfanın Türkçesi de var.","Türkçe görüntüle","Kapat","/tr/apps/"],"ja":["このページは日本語でもご覧いただけます。","日本語で見る","閉じる","/ja/apps/"],"ko":["이 페이지는 한국어로도 볼 수 있습니다.","한국어로 보기","닫기","/ko/apps/"],"zh-Hans":["本页面也提供简体中文版本。","查看简体中文版","关闭","/zh/apps/"],"zh-Hant":["本頁也提供繁體中文版本。","查看繁體中文版","關閉","/zh-tw/apps/"],"id":["Halaman ini juga tersedia dalam Bahasa Indonesia.","Lihat dalam Bahasa Indonesia","Tutup","/id/apps/"],"ms":["Halaman ini juga tersedia dalam Bahasa Melayu.","Lihat dalam Bahasa Melayu","Tutup","/ms/apps/"],"fil":["Mayroon ding bersyong Filipino ang pahinang ito.","Tingnan sa Filipino","Isara","/fil/apps/"],"vi":["Trang này cũng có bản tiếng Việt.","Xem bằng tiếng Việt","Đóng","/vi/apps/"],"th":["หน้านี้มีฉบับภาษาไทยด้วย","ดูเป็นภาษาไทย","ปิด","/th/apps/"],"hi":["यह पेज हिन्दी में भी उपलब्ध है।","हिन्दी में देखें","बंद करें","/hi/apps/"],"ar":["هذه الصفحة متاحة أيضًا باللغة العربية.","عرض بالعربية","إغلاق","/ar/apps/"],"he":["הדף הזה זמין גם בעברית.","הצגה בעברית","סגירה","/he/apps/"]}</script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+  <script src="/assets/js/root.js" defer></script>
+<!-- BEGIN generated UX block -->
+<button type="button" class="to-top" aria-label="Volver arriba" title="Volver arriba">
+  <i class="bi bi-arrow-up" aria-hidden="true"></i>
+</button>
+<script src="/assets/js/ux.js"></script>
+<!-- END generated UX block -->
+<!-- BEGIN generated consent banner -->
+<div class="consent-bar" id="consentBar" role="region" aria-label="Consentimiento de cookies" hidden>
+  <p class="consent-bar-text">Google Analytics nos muestra cómo se usa este sitio; las etiquetas publicitarias de Google y Microsoft miden si nuestros anuncios funcionan. Ambas pueden instalar cookies para ello — si rechazas, se detienen. Ninguna crea un perfil publicitario. <a href="/privacy.html" class="consent-bar-link">Política de privacidad</a></p>
+  <div class="consent-bar-actions">
+    <button type="button" class="consent-btn consent-btn-ghost" data-consent="deny">Rechazar</button>
+    <button type="button" class="consent-btn consent-btn-solid" data-consent="allow">Aceptar</button>
+  </div>
+</div>
+<script src="/assets/js/consent.js"></script>
+<!-- END generated consent banner -->
+</body>
+</html>

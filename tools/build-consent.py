@@ -234,9 +234,19 @@ def banner(code):
          html.escape(t["decline"]), html.escape(t["accept"]), BAR_END)
 
 
+# The studio pages (tools/build-root.py) live under /<code>/ at the site root,
+# one folder per language with a strings file in tools/root-strings/.
+ROOT_CODES = {f[:-5] for f in os.listdir(os.path.join(ROOT, "tools", "root-strings"))
+              if f.endswith(".json")} - {"en"}
+# Banner copy is keyed by the older trees' codes.
+ROOT_ALIAS = {"fil": "tl", "zh-tw": "zh"}
+
+
 def locale_of(rel):
     """Directory code for a page, e.g. glowcompare/de/index.html -> 'de'."""
     parts = rel.split("/")
+    if parts[0] in ROOT_CODES and len(parts) in (2, 3):
+        return ROOT_ALIAS.get(parts[0], parts[0])
     if len(parts) == 3 and parts[2] == "index.html" and len(parts[1]) <= 3:
         return parts[1]
     return "en"

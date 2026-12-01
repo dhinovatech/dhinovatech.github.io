@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="ro" dir="ltr" data-bs-theme="dark">
+<head>
+  <!-- BEGIN generated analytics + consent block -->
+  <!-- Google tag (gtag.js), gated by Consent Mode v2. -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-T0S5ZW1QGM"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+
+    /* Which version of the consent notice this page is showing.
+       assets/js/consent.js draws the banner again when a reader's stored
+       answer was given against an older one, and the block further down
+       refuses to read an older acceptance as consent to advertising. It is
+       declared here rather than in consent.js because the head block needs it
+       before consent.js has loaded, and one value beats two that can drift. */
+    window.DHIN_NOTICE = '2026-09-09b';
+
+    /* Two defaults. Order between them does not matter: Consent Mode applies
+       the most specific region match, and the call without a region key is the
+       catch-all for everyone the first one does not name.
+
+       Google resolves which one applies on its own side, from the request.
+       Nothing here reads, derives or stores a location, and the page itself
+       never learns where the reader is - which is why the banner below is
+       drawn for everyone rather than being hidden by region.
+
+       EEA/UK/CH: everything denied until the reader accepts. This runs before
+       gtag.js has loaded, so there is no window in which anything is granted
+       by default, and it holds even if the banner script never runs at all.
+       wait_for_update gives a returning reader's stored answer time to land
+       before the first hit is sent. */
+    gtag('consent', 'default', {
+      'ad_storage': 'denied',
+      'ad_user_data': 'denied',
+      'ad_personalization': 'denied',
+      'analytics_storage': 'denied',
+      'functionality_storage': 'granted',
+      'security_storage': 'granted',
+      'region': [
+        'AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR',
+        'DE', 'GR', 'HU', 'IE', 'IT', 'LV', 'LT', 'LU', 'MT', 'NL',
+        'PL', 'PT', 'RO', 'SK', 'SI', 'ES', 'SE', 'IS', 'LI', 'NO',
+        'GB', 'CH'
+      ],
+      'wait_for_update': 500
+    });
+    /* Everywhere else the notice is an opt-out rather than a gate, and that
+       now covers ad measurement as well as analytics. Section 2 of
+       /privacy.html says so in as many words.
+
+       ad_personalization stays denied in every region, accepted or not. It is
+       the one that builds remarketing audiences and personalises ads, and
+       none of the campaigns need it: what they need is to know whether a
+       click became a visit to a store listing, which is ad_storage and
+       ad_user_data. Denying the third costs nothing and is the difference
+       between measuring an ad and profiling a reader. */
+    gtag('consent', 'default', {
+      'ad_storage': 'granted',
+      'ad_user_data': 'granted',
+      'ad_personalization': 'denied',
+      'analytics_storage': 'granted',
+      'functionality_storage': 'granted',
+      'security_storage': 'granted'
+    });
+    /* A stored answer overrides the default in either direction. 'denied' has
+       to be re-applied and not just skipped: a reader outside the EEA who
+       declined would otherwise be granted again by the catch-all on their
+       next visit.
+
+       An acceptance only reaches advertising if it was given against the
+       notice currently on the page. Readers who accepted the previous one
+       agreed to analytics at a time when the notice promised no advertising
+       cookie was set; treating that as agreement to advertising would be
+       helping ourselves to consent that was never given. They keep analytics
+       and are asked again. A refusal carries in full either way - nobody who
+       declined meant "except for ads". */
+    (function () {
+      try {
+        var answered = localStorage.getItem('dhin-consent');
+        if (answered !== 'granted' && answered !== 'denied') return;
+        var update = {'analytics_storage': answered};
+        if (answered === 'denied') {
+          update.ad_storage = 'denied';
+          update.ad_user_data = 'denied';
+        } else if (localStorage.getItem('dhin-consent-notice') === window.DHIN_NOTICE) {
+          update.ad_storage = 'granted';
+          update.ad_user_data = 'granted';
+        }
+        gtag('consent', 'update', update);
+      } catch (e) { /* storage blocked - the defaults above stand */ }
+    })();
+    gtag('js', new Date());
+    gtag('config', 'G-T0S5ZW1QGM');
+    gtag('config', 'AW-18122344867');
+  </script>
+  <!-- Microsoft Advertising UET. -->
+  <script>
+    /* UET reads window.uetq as it initialises, so the default is queued
+       before the tag is inserted, exactly as the gtag defaults above are
+       armed before gtag.js loads.
+
+       Denied here for everyone, in every region, which is stricter than the
+       Google side above - not by preference but because UET has no region
+       parameter. Google resolves the reader's region on its own side, so a
+       default can be scoped to the EEA; Microsoft's consent call takes
+       ad_storage and nothing else, and this site deliberately never works out
+       where anyone is. Denying by default everywhere and granting on
+       acceptance is the only version of that which is correct in the EEA, so
+       it is the version everyone gets.
+
+       Microsoft's own guidance is that the tag must load before the reader
+       answers, with the default denied, and be updated to granted once they
+       accept - which is what the block below does on a return visit and
+       consent.js does on the click itself. */
+    window.uetq = window.uetq || [];
+    window.uetq.push('consent', 'default', {'ad_storage': 'denied'});
+    (function () {
+      try {
+        if (localStorage.getItem('dhin-consent') === 'granted' &&
+            localStorage.getItem('dhin-consent-notice') === window.DHIN_NOTICE) {
+          window.uetq.push('consent', 'update', {'ad_storage': 'granted'});
+        }
+      } catch (e) { /* storage blocked - denied stands */ }
+    })();
+  </script>
+  <script>(function(w, d, t, u, o) {w[u] = w[u] || [], o.ts = (new Date).getTime();var n = d.createElement(t);n.src = "https://bat.bing.net/bat.js?ti=" + o.ti + ("uetq" != u ? "&q=" + u : ""),n.async = 1, n.onload = n.onreadystatechange = function() {var s = this.readyState;s && "loaded" !== s && "complete" !== s ||(o.q = w[u], w[u] = new UET(o), w[u].push("pageLoad"),n.onload = n.onreadystatechange = null)};var i = d.getElementsByTagName(t)[0];i.parentNode.insertBefore(n, i);})(window, document, "script", "uetq", {ti:"97267869",enableAutoSpaTracking: true});</script>
+  <!-- END generated analytics + consent block -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Toate aplicațiile pentru Windows și Android | Dhinovatech</title>
+  <meta name="description" content="Descoperă toate aplicațiile Dhinovatech: organizatoare de fotografii și fișiere, căutare de duplicate, înregistrator de pași, MPP Viewer, editor de fișiere pub, criptare, jocuri de logică și altele. Gratuit în Microsoft Store și Google Play.">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" integrity="sha384-XGjxtQfXaH2tnPFa9x+ruJTuLE3Aa6LhHSWRr1XeTyhezb4abCG4ccI5AkVDxqC+" crossorigin="anonymous">
+  <link rel="stylesheet" href="/assets/css/custom.css">
+  <link rel="stylesheet" href="/assets/css/root.css">
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="apple-touch-icon" href="/favicon.png">
+  <!-- BEGIN SEO block (canonical/hreflang/social/schema) -->
+  <link rel="canonical" href="https://www.dhinovatech.com/ro/apps/">
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+  <link rel="alternate" hreflang="x-default" href="https://www.dhinovatech.com/apps/">
+  <link rel="alternate" hreflang="en" href="https://www.dhinovatech.com/apps/">
+  <link rel="alternate" hreflang="de" href="https://www.dhinovatech.com/de/apps/">
+  <link rel="alternate" hreflang="fr" href="https://www.dhinovatech.com/fr/apps/">
+  <link rel="alternate" hreflang="es" href="https://www.dhinovatech.com/es/apps/">
+  <link rel="alternate" hreflang="it" href="https://www.dhinovatech.com/it/apps/">
+  <link rel="alternate" hreflang="pt-BR" href="https://www.dhinovatech.com/pt/apps/">
+  <link rel="alternate" hreflang="nl" href="https://www.dhinovatech.com/nl/apps/">
+  <link rel="alternate" hreflang="pl" href="https://www.dhinovatech.com/pl/apps/">
+  <link rel="alternate" hreflang="cs" href="https://www.dhinovatech.com/cs/apps/">
+  <link rel="alternate" hreflang="ro" href="https://www.dhinovatech.com/ro/apps/">
+  <link rel="alternate" hreflang="hu" href="https://www.dhinovatech.com/hu/apps/">
+  <link rel="alternate" hreflang="sv" href="https://www.dhinovatech.com/sv/apps/">
+  <link rel="alternate" hreflang="da" href="https://www.dhinovatech.com/da/apps/">
+  <link rel="alternate" hreflang="nb" href="https://www.dhinovatech.com/nb/apps/">
+  <link rel="alternate" hreflang="fi" href="https://www.dhinovatech.com/fi/apps/">
+  <link rel="alternate" hreflang="uk" href="https://www.dhinovatech.com/uk/apps/">
+  <link rel="alternate" hreflang="ru" href="https://www.dhinovatech.com/ru/apps/">
+  <link rel="alternate" hreflang="tr" href="https://www.dhinovatech.com/tr/apps/">
+  <link rel="alternate" hreflang="ja" href="https://www.dhinovatech.com/ja/apps/">
+  <link rel="alternate" hreflang="ko" href="https://www.dhinovatech.com/ko/apps/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://www.dhinovatech.com/zh/apps/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://www.dhinovatech.com/zh-tw/apps/">
+  <link rel="alternate" hreflang="id" href="https://www.dhinovatech.com/id/apps/">
+  <link rel="alternate" hreflang="ms" href="https://www.dhinovatech.com/ms/apps/">
+  <link rel="alternate" hreflang="fil" href="https://www.dhinovatech.com/fil/apps/">
+  <link rel="alternate" hreflang="vi" href="https://www.dhinovatech.com/vi/apps/">
+  <link rel="alternate" hreflang="th" href="https://www.dhinovatech.com/th/apps/">
+  <link rel="alternate" hreflang="hi" href="https://www.dhinovatech.com/hi/apps/">
+  <link rel="alternate" hreflang="ar" href="https://www.dhinovatech.com/ar/apps/">
+  <link rel="alternate" hreflang="he" href="https://www.dhinovatech.com/he/apps/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Dhinovatech">
+  <meta property="og:title" content="Toate aplicațiile pentru Windows și Android | Dhinovatech">
+  <meta property="og:description" content="Descoperă toate aplicațiile Dhinovatech: organizatoare de fotografii și fișiere, căutare de duplicate, înregistrator de pași, MPP Viewer, editor de fișiere pub, criptare, jocuri de logică și altele. Gratuit în Microsoft Store și Google Play.">
+  <meta property="og:url" content="https://www.dhinovatech.com/ro/apps/">
+  <meta property="og:image" content="https://www.dhinovatech.com/assets/images/dhinovatech-hero.jpg">
+  <meta property="og:image:width" content="1376">
+  <meta property="og:image:height" content="768">
+  <meta property="og:image:alt" content="Aplicații de zi cu zi care îți respectă confidențialitatea">
+  <meta property="og:locale" content="ro_RO">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="de_DE">
+  <meta property="og:locale:alternate" content="fr_FR">
+  <meta property="og:locale:alternate" content="es_ES">
+  <meta property="og:locale:alternate" content="it_IT">
+  <meta property="og:locale:alternate" content="pt_BR">
+  <meta property="og:locale:alternate" content="nl_NL">
+  <meta property="og:locale:alternate" content="pl_PL">
+  <meta property="og:locale:alternate" content="cs_CZ">
+  <meta property="og:locale:alternate" content="hu_HU">
+  <meta property="og:locale:alternate" content="sv_SE">
+  <meta property="og:locale:alternate" content="da_DK">
+  <meta property="og:locale:alternate" content="nb_NO">
+  <meta property="og:locale:alternate" content="fi_FI">
+  <meta property="og:locale:alternate" content="uk_UA">
+  <meta property="og:locale:alternate" content="ru_RU">
+  <meta property="og:locale:alternate" content="tr_TR">
+  <meta property="og:locale:alternate" content="ja_JP">
+  <meta property="og:locale:alternate" content="ko_KR">
+  <meta property="og:locale:alternate" content="zh_CN">
+  <meta property="og:locale:alternate" content="zh_TW">
+  <meta property="og:locale:alternate" content="id_ID">
+  <meta property="og:locale:alternate" content="ms_MY">
+  <meta property="og:locale:alternate" content="fil_PH">
+  <meta property="og:locale:alternate" content="vi_VN">
+  <meta property="og:locale:alternate" content="th_TH">
+  <meta property="og:locale:alternate" content="hi_IN">
+  <meta property="og:locale:alternate" content="ar_AR">
+  <meta property="og:locale:alternate" content="he_IL">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Toate aplicațiile pentru Windows și Android | Dhinovatech">
+  <meta name="twitter:description" content="Descoperă toate aplicațiile Dhinovatech: organizatoare de fotografii și fișiere, căutare de duplicate, înregistrator de pași, MPP Viewer, editor de fișiere pub, criptare, jocuri de logică și altele. Gratuit în Microsoft Store și Google Play.">
+  <meta name="twitter:image" content="https://www.dhinovatech.com/assets/images/dhinovatech-hero.jpg">
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://www.dhinovatech.com/#organization","name":"Dhinovatech","url":"https://www.dhinovatech.com/","email":"contact@dhinovatech.com","logo":{"@type":"ImageObject","url":"https://www.dhinovatech.com/assets/images/LogoWithText.png","width":512,"height":82},"description":"Dhinovatech is an independent app studio making privacy-first apps for Windows and Android, available on the Microsoft Store and Google Play.","contactPoint":[{"@type":"ContactPoint","contactType":"customer support","email":"support@dhinovatech.com","availableLanguage":["en","de","fr","es","it","pt-BR","nl","pl","cs","ro","hu","sv","da","nb","fi","uk","ru","tr","ja","ko","zh-Hans","zh-Hant","id","ms","fil","vi","th","hi","ar","he"]}]},{"@type":"WebSite","@id":"https://www.dhinovatech.com/#website","url":"https://www.dhinovatech.com/","name":"Dhinovatech","publisher":{"@id":"https://www.dhinovatech.com/#organization"},"inLanguage":["en","de","fr","es","it","pt-BR","nl","pl","cs","ro","hu","sv","da","nb","fi","uk","ru","tr","ja","ko","zh-Hans","zh-Hant","id","ms","fil","vi","th","hi","ar","he"]},{"@type":"CollectionPage","@id":"https://www.dhinovatech.com/ro/apps/#webpage","url":"https://www.dhinovatech.com/ro/apps/","name":"Toate aplicațiile pentru Windows și Android | Dhinovatech","description":"Descoperă toate aplicațiile Dhinovatech: organizatoare de fotografii și fișiere, căutare de duplicate, înregistrator de pași, MPP Viewer, editor de fișiere pub, criptare, jocuri de logică și altele. Gratuit în Microsoft Store și Google Play.","inLanguage":"ro","dateModified":"2026-12-01","isPartOf":{"@id":"https://www.dhinovatech.com/#website"},"about":{"@id":"https://www.dhinovatech.com/#organization"},"primaryImageOfPage":"https://www.dhinovatech.com/assets/images/dhinovatech-hero.jpg","mainEntity":{"@id":"https://www.dhinovatech.com/ro/apps/#apps"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Acasă","item":"https://www.dhinovatech.com/ro/"},{"@type":"ListItem","position":2,"name":"Aplicații","item":"https://www.dhinovatech.com/ro/apps/"}]},{"@type":"ItemList","@id":"https://www.dhinovatech.com/ro/apps/#apps","name":"Aplicații pentru Windows și Android","numberOfItems":17,"itemListElement":[{"@type":"ListItem","position":1,"item":{"@type":"SoftwareApplication","name":"Smart Photos","alternateName":"Smart Photos: Vizualizator și galerie foto cu AI","description":"Caută fotografii cu propriile cuvinte, vezi fețele grupate și retrăiește călătoriile pe hartă, cu AI care rulează pe PC-ul tău. Fără cont, fără cloud.","url":"https://www.dhinovatech.com/smart-photos/","image":"https://www.dhinovatech.com/assets/images/smart-photos-icon.png","applicationCategory":"MultimediaApplication","operatingSystem":"Windows 10, Windows 11","installUrl":"https://apps.microsoft.com/detail/9N1J0MC0V89G","publisher":{"@id":"https://www.dhinovatech.com/#organization"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://apps.microsoft.com/detail/9N1J0MC0V89G"}}},{"@type":"ListItem","position":2,"item":{"@type":"SoftwareApplication","name":"KeepOne","alternateName":"KeepOne: Găsește fotografii și fișiere duplicate","description":"Găsește fotografii, videoclipuri și fișiere duplicate sau similare, păstrează-l pe cel mai bun și eliberează spațiu. Orice curățare poate fi anulată.","url":"https://www.dhinovatech.com/KeepOne/","image":"https://www.dhinovatech.com/assets/images/keepone-icon.png","applicationCategory":"UtilitiesApplication","operatingSystem":"Windows 10, Windows 11","installUrl":"https://apps.microsoft.com/detail/9PP2PKFG978L","publisher":{"@id":"https://www.dhinovatech.com/#organization"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://apps.microsoft.com/detail/9PP2PKFG978L"}}},{"@type":"ListItem","position":3,"item":{"@type":"SoftwareApplication","name":"Sortwise","alternateName":"Sortwise: Organizator AI de fotografii și fișiere","description":"Pune ordine în Descărcări, Desktop și ani de fotografii într-un minut. Vezi planul înainte să se mute ceva și anulează orice schimbare.","url":"https://www.dhinovatech.com/Sortwise/","image":"https://www.dhinovatech.com/assets/images/sortwise-icon.png","applicationCategory":"UtilitiesApplication","operatingSystem":"Windows 10, Windows 11","installUrl":"https://apps.microsoft.com/detail/9NSTWXHBQBJ0","publisher":{"@id":"https://www.dhinovatech.com/#organization"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://apps.microsoft.com/detail/9NSTWXHBQBJ0"}}},{"@type":"ListItem","position":4,"item":{"@type":"SoftwareApplication","name":"Stow","alternateName":"Stow: Organizator și curățător de fișiere offline","description":"Organizează, elimină duplicatele și curăță fișierele cu previzualizare înainte de fiecare schimbare și anulare cu un clic. Nimic nu se încarcă.","url":"https://www.dhinovatech.com/stow/","image":"https://www.dhinovatech.com/assets/images/stow-icon.png","applicationCategory":"UtilitiesApplication","operatingSystem":"Windows 10, Windows 11","installUrl":"https://apps.microsoft.com/detail/9NHBR7SW2TZ0","publisher":{"@id":"https://www.dhinovatech.com/#organization"}}},{"@type":"ListItem","position":5,"item":{"@type":"SoftwareApplication","name":"Steptell","alternateName":"Steptell: Înregistrator de pași și ghiduri pas cu pas","description":"Înregistrează orice sarcină ca pași numerotați cu capturi de ecran, estompează datele private și exportă în Word, PDF sau video. Toate funcțiile gratuite.","url":"https://www.dhinovatech.com/steptell/ro/","image":"https://www.dhinovatech.com/assets/images/steptell-icon.png","applicationCategory":"BusinessApplication","operatingSystem":"Windows 10, Windows 11","installUrl":"https://apps.microsoft.com/detail/9MWWT8XPVF5K","publisher":{"@id":"https://www.dhinovatech.com/#organization"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://apps.microsoft.com/detail/9MWWT8XPVF5K"}}},{"@type":"ListItem","position":6,"item":{"@type":"SoftwareApplication","name":"PubMaker","alternateName":"PubMaker: Editor de fișiere pub și DTP","description":"Deschide și editează fișiere .pub și creează pliante, buletine, felicitări și etichete din peste 200 de șabloane. Offline, fără cont.","url":"https://www.dhinovatech.com/pubmaker/ro/","image":"https://www.dhinovatech.com/assets/images/pubmaker-icon.png","applicationCategory":"DesignApplication","operatingSystem":"Windows 10, Windows 11","installUrl":"https://apps.microsoft.com/detail/9NXH5KK1JGTW","publisher":{"@id":"https://www.dhinovatech.com/#organization"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://apps.microsoft.com/detail/9NXH5KK1JGTW"}}},{"@type":"ListItem","position":7,"item":{"@type":"SoftwareApplication","name":"PlanTell","alternateName":"PlanTell: MPP Viewer și diagramă Gantt","description":"Deschide fișiere .mpp din Microsoft Project și .xer din Primavera P6 fără Project: diagramă Gantt, drum critic, export în PDF și Excel.","url":"https://www.dhinovatech.com/plantell/","image":"https://www.dhinovatech.com/assets/images/plantell-icon.png","applicationCategory":"BusinessApplication","operatingSystem":"Windows 10, Windows 11","installUrl":"https://apps.microsoft.com/detail/9NMB4ND1JF0J","publisher":{"@id":"https://www.dhinovatech.com/#organization"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://apps.microsoft.com/detail/9NMB4ND1JF0J"}}},{"@type":"ListItem","position":8,"item":{"@type":"SoftwareApplication","name":"AES Vault","alternateName":"AES Vault: Criptare și blocare fișiere și foldere","description":"Protejează cu parolă orice fișier sau folder cu AES-256, direct din Explorer. 100% offline, fără cont. Probă gratuită de 15 zile.","url":"https://www.dhinovatech.com/aes-vault/ro/","image":"https://www.dhinovatech.com/assets/images/aes-vault-icon.png","applicationCategory":"SecurityApplication","operatingSystem":"Windows 10, Windows 11","installUrl":"https://apps.microsoft.com/detail/9N8XWF00VRNJ","publisher":{"@id":"https://www.dhinovatech.com/#organization"}}},{"@type":"ListItem","position":9,"item":{"@type":"SoftwareApplication","name":"Notelock","alternateName":"Notelock: Notepad protejat cu parolă","description":"Scrie notițe private criptate cu AES-256 și blocate cu propria parolă, pe propriul PC.","url":"https://www.dhinovatech.com/notelock/","image":"https://www.dhinovatech.com/assets/images/notelock-icon.png","applicationCategory":"SecurityApplication","operatingSystem":"Windows 10, Windows 11","installUrl":"https://apps.microsoft.com/detail/9NRQLDJ9ZFCM","publisher":{"@id":"https://www.dhinovatech.com/#organization"}}},{"@type":"ListItem","position":10,"item":{"@type":"SoftwareApplication","name":"Crownwise","alternateName":"Crownwise: Queens Puzzle · Joc de logică zilnic","description":"Pune câte o coroană în fiecare rând, coloană și regiune colorată, fără ca două să se atingă. Un puzzle nou în fiecare zi. Gratuit, fără reclame.","url":"https://www.dhinovatech.com/crownwise/ro/","image":"https://www.dhinovatech.com/assets/images/crownwise-icon.png","applicationCategory":"GameApplication","operatingSystem":"Windows 10, Windows 11","installUrl":"https://apps.microsoft.com/detail/9P8JFJRPF7WK","publisher":{"@id":"https://www.dhinovatech.com/#organization"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://apps.microsoft.com/detail/9P8JFJRPF7WK"}}},{"@type":"ListItem","position":11,"item":{"@type":"SoftwareApplication","name":"Blockzen","alternateName":"Blockzen: 8×8 Block Puzzle clasic","description":"Un joc cu blocuri calm și colorat: golește rânduri și coloane, înlănțuie combo-uri și încearcă Provocarea zilei. Gratuit, fără reclame.","url":"https://www.dhinovatech.com/blockzen/ro/","image":"https://www.dhinovatech.com/assets/images/blockzen-icon.png","applicationCategory":"GameApplication","operatingSystem":"Windows 10, Windows 11","installUrl":"https://apps.microsoft.com/detail/9MVDR0KHMM89","publisher":{"@id":"https://www.dhinovatech.com/#organization"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://apps.microsoft.com/detail/9MVDR0KHMM89"}}},{"@type":"ListItem","position":12,"item":{"@type":"SoftwareApplication","name":"NudgeInward","alternateName":"NudgeInward: Jurnal personal offline cu AI","description":"Un jurnal privat care funcționează 100% offline. Blochează-l cu Windows Hello și lasă un AI opțional de pe PC să-ți pună întrebări blânde.","url":"https://www.dhinovatech.com/nudge/ro/","image":"https://www.dhinovatech.com/assets/images/nudge-icon.png","applicationCategory":"LifestyleApplication","operatingSystem":"Windows 10, Windows 11","installUrl":"https://apps.microsoft.com/detail/9MV92P7RLDGB","publisher":{"@id":"https://www.dhinovatech.com/#organization"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://apps.microsoft.com/detail/9MV92P7RLDGB"}}},{"@type":"ListItem","position":13,"item":{"@type":"SoftwareApplication","name":"Slouch Guard","alternateName":"Slouch Guard: Corector de postură cu AI","description":"Folosește camera web pe PC-ul tău ca să observe în timp real când te cocoșezi și îți amintește să stai drept. Funcționează offline.","url":"https://www.dhinovatech.com/slouch-guard/","image":"https://www.dhinovatech.com/assets/images/slouch-guard-icon.png","applicationCategory":"HealthApplication","operatingSystem":"Windows 10, Windows 11","installUrl":"https://apps.microsoft.com/detail/9NJH1LC3PQ8N","publisher":{"@id":"https://www.dhinovatech.com/#organization"}}},{"@type":"ListItem","position":14,"item":{"@type":"SoftwareApplication","name":"GlowCompare for Windows","alternateName":"GlowCompare for Windows: Jurnal de îngrijire a pielii cu AI","description":"Fă fotografii consecvente ale pielii, compară înainte și după alăturat și urmărește-ți rutina. Blocare Windows Hello, fără reclame.","url":"https://www.dhinovatech.com/glowcompare-windows/","image":"https://www.dhinovatech.com/assets/images/glowcompare-icon.png","applicationCategory":"HealthApplication","operatingSystem":"Windows 10, Windows 11","installUrl":"https://apps.microsoft.com/detail/9N4QM1FDQ1CB","publisher":{"@id":"https://www.dhinovatech.com/#organization"}}},{"@type":"ListItem","position":15,"item":{"@type":"SoftwareApplication","name":"GlowCompare","alternateName":"GlowCompare: Urmărirea progresului pielii","description":"Dovedește că rutina ta funcționează: fotografii aliniate, glisor înainte/după, analiză AI a pielii și mementouri de expirare.","url":"https://www.dhinovatech.com/glowcompare/","image":"https://www.dhinovatech.com/assets/images/glowcompare-icon.png","applicationCategory":"HealthApplication","operatingSystem":"Android","installUrl":"https://play.google.com/store/apps/details?id=com.dhinova.glowcompare","publisher":{"@id":"https://www.dhinovatech.com/#organization"}}},{"@type":"ListItem","position":16,"item":{"@type":"SoftwareApplication","name":"Mortgage Loan EMI Pro","alternateName":"Mortgage Loan EMI Pro: Calculator de credit ipotecar și rate","description":"Vezi cât costă cu adevărat un credit, graficul complet de rambursare și cât economisesc plățile anticipate. Calculatorul de bază gratuit, offline.","url":"https://www.dhinovatech.com/mortgage-loan-emi-pro/","image":"https://www.dhinovatech.com/assets/images/mortgage-emi-icon.png","applicationCategory":"FinanceApplication","operatingSystem":"Windows 10, Windows 11","installUrl":"https://apps.microsoft.com/detail/9PFS2J56BJXR","publisher":{"@id":"https://www.dhinovatech.com/#organization"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://apps.microsoft.com/detail/9PFS2J56BJXR"}}},{"@type":"ListItem","position":17,"item":{"@type":"SoftwareApplication","name":"Milk Monthly Expense Calendar","alternateName":"Milk Monthly Expense Calendar: Jurnal de lapte și calendar de cheltuieli","description":"Notează livrările zilnice de lapte într-un calendar, primește factura lunară calculată și distribuie-o ca PDF.","url":"https://www.dhinovatech.com/milk-monthly-expense-calendar/","image":"https://www.dhinovatech.com/assets/images/milk-calendar-icon.png","applicationCategory":"FinanceApplication","operatingSystem":"Android","installUrl":"https://play.google.com/store/apps/details?id=com.dhinova.milkmonthlyexpensecalendar","publisher":{"@id":"https://www.dhinovatech.com/#organization"}}}]},{"@type":"FAQPage","@id":"https://www.dhinovatech.com/ro/apps/#faq","inLanguage":"ro","mainEntity":[{"@type":"Question","name":"Aplicațiile Dhinovatech sunt gratuite?","acceptedAnswer":{"@type":"Answer","text":"Majoritatea aplicațiilor noastre se descarcă și se folosesc gratuit, iar unele oferă un upgrade Pro opțional, cu plată unică. AES Vault și Notelock încep cu o perioadă de probă gratuită. Pagina fiecărei aplicații arată exact ce este gratuit."}},{"@type":"Question","name":"De unde descarc aplicațiile în siguranță?","acceptedAnswer":{"@type":"Answer","text":"Doar din Microsoft Store și Google Play oficiale. Magazinul instalează și actualizează fiecare aplicație pentru tine și nu îți cerem niciodată să descarci un program de instalare de pe acest site."}},{"@type":"Question","name":"Aplicațiile funcționează offline?","acceptedAnswer":{"@type":"Answer","text":"Majoritatea funcționează complet offline, iar fotografiile, fișierele și notițele rămân pe dispozitiv. Când o funcție are nevoie de internet, pagina aplicației o spune."}},{"@type":"Question","name":"Ce limbi sunt acceptate?","acceptedAnswer":{"@type":"Answer","text":"Majoritatea aplicațiilor noastre pentru Windows sunt traduse în 23 până la 50 de limbi și urmează automat limba de afișare a Windows."}},{"@type":"Question","name":"Cum primesc ajutor pentru o aplicație?","acceptedAnswer":{"@type":"Answer","text":"Scrie la support@dhinovatech.com cu numele aplicației și ce s-a întâmplat. De obicei răspundem în 24 de ore."}}]}]}
+  </script>
+  <!-- END SEO block -->
+  <!-- BEGIN resource hints -->
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap">
+  <link rel="preconnect" href="https://www.googletagmanager.com">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="theme-color" content="#080c14">
+  <meta name="color-scheme" content="dark light">
+  <!-- END resource hints -->
+</head>
+<body class="root-page root-apps">
+<a class="skip-link" href="#main">Treci la conținutul principal</a>
+  <!-- root nav (tools/build-root.py) -->
+  <nav class="navbar navbar-expand-lg navbar-dhin sticky-top py-3">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="/ro/">
+        <img src="/assets/images/LogoWithText.webp" alt="Dhinovatech" class="brand-logo-with-text-img" decoding="async" width="512" height="82">
+      </a>
+      <button class="navbar-toggler border-0 text-white" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Deschide sau închide meniul">
+        <i class="bi bi-list fs-2" aria-hidden="true"></i>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto align-items-lg-center">
+          <li class="nav-item">
+            <a class="nav-link nav-link-custom" href="/ro/">Acasă</a>
+          </li>
+          <!-- BEGIN Apps nav link -->
+                    <li class="nav-item">
+                      <a class="nav-link nav-link-custom active" href="/ro/apps/" aria-current="page"><i class="bi bi-grid-3x3-gap-fill me-1" aria-hidden="true"></i>Aplicații<span class="nav-count" aria-hidden="true">17</span></a>
+                    </li>
+                    <!-- END Apps nav link -->
+          <li class="nav-item">
+            <a class="nav-link nav-link-custom" href="/ro/about.html">Despre noi</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link nav-link-custom" href="/ro/contact.html">Contact</a>
+          </li>
+          <li class="nav-item dropdown ms-lg-1">
+            <button class="nav-link nav-link-custom dropdown-toggle lang-toggle" type="button" id="langMenu" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Limbă: Română">
+              <i class="bi bi-globe2 me-1" aria-hidden="true"></i><span>Română</span>
+            </button>
+            <ul class="dropdown-menu dropdown-menu-dark dropdown-menu-end border-secondary shadow-lg lang-menu" aria-labelledby="langMenu">
+              <li><a class="dropdown-item py-1" href="/apps/" hreflang="en" lang="en">English</a></li>
+              <li><a class="dropdown-item py-1" href="/de/apps/" hreflang="de" lang="de">Deutsch</a></li>
+              <li><a class="dropdown-item py-1" href="/fr/apps/" hreflang="fr" lang="fr">Français</a></li>
+              <li><a class="dropdown-item py-1" href="/es/apps/" hreflang="es" lang="es">Español</a></li>
+              <li><a class="dropdown-item py-1" href="/it/apps/" hreflang="it" lang="it">Italiano</a></li>
+              <li><a class="dropdown-item py-1" href="/pt/apps/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li>
+              <li><a class="dropdown-item py-1" href="/nl/apps/" hreflang="nl" lang="nl">Nederlands</a></li>
+              <li><a class="dropdown-item py-1" href="/pl/apps/" hreflang="pl" lang="pl">Polski</a></li>
+              <li><a class="dropdown-item py-1" href="/cs/apps/" hreflang="cs" lang="cs">Čeština</a></li>
+              <li><a class="dropdown-item py-1 active fw-semibold" href="/ro/apps/" hreflang="ro" lang="ro" aria-current="true">Română</a></li>
+              <li><a class="dropdown-item py-1" href="/hu/apps/" hreflang="hu" lang="hu">Magyar</a></li>
+              <li><a class="dropdown-item py-1" href="/sv/apps/" hreflang="sv" lang="sv">Svenska</a></li>
+              <li><a class="dropdown-item py-1" href="/da/apps/" hreflang="da" lang="da">Dansk</a></li>
+              <li><a class="dropdown-item py-1" href="/nb/apps/" hreflang="nb" lang="nb">Norsk bokmål</a></li>
+              <li><a class="dropdown-item py-1" href="/fi/apps/" hreflang="fi" lang="fi">Suomi</a></li>
+              <li><a class="dropdown-item py-1" href="/uk/apps/" hreflang="uk" lang="uk">Українська</a></li>
+              <li><a class="dropdown-item py-1" href="/ru/apps/" hreflang="ru" lang="ru">Русский</a></li>
+              <li><a class="dropdown-item py-1" href="/tr/apps/" hreflang="tr" lang="tr">Türkçe</a></li>
+              <li><a class="dropdown-item py-1" href="/ja/apps/" hreflang="ja" lang="ja">日本語</a></li>
+              <li><a class="dropdown-item py-1" href="/ko/apps/" hreflang="ko" lang="ko">한국어</a></li>
+              <li><a class="dropdown-item py-1" href="/zh/apps/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li>
+              <li><a class="dropdown-item py-1" href="/zh-tw/apps/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></li>
+              <li><a class="dropdown-item py-1" href="/id/apps/" hreflang="id" lang="id">Bahasa Indonesia</a></li>
+              <li><a class="dropdown-item py-1" href="/ms/apps/" hreflang="ms" lang="ms">Bahasa Melayu</a></li>
+              <li><a class="dropdown-item py-1" href="/fil/apps/" hreflang="fil" lang="fil">Filipino</a></li>
+              <li><a class="dropdown-item py-1" href="/vi/apps/" hreflang="vi" lang="vi">Tiếng Việt</a></li>
+              <li><a class="dropdown-item py-1" href="/th/apps/" hreflang="th" lang="th">ไทย</a></li>
+              <li><a class="dropdown-item py-1" href="/hi/apps/" hreflang="hi" lang="hi">हिन्दी</a></li>
+              <li><a class="dropdown-item py-1" href="/ar/apps/" hreflang="ar" lang="ar">العربية</a></li>
+              <li><a class="dropdown-item py-1" href="/he/apps/" hreflang="he" lang="he">עברית</a></li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+<main id="main">
+
+  <section class="apps-hero">
+    <div class="container text-center">
+          <nav aria-label="breadcrumb" class="root-crumbs">
+            <ol class="breadcrumb justify-content-center mb-3">
+              <li class="breadcrumb-item"><a href="/ro/">Acasă</a></li>
+              <li class="breadcrumb-item active" aria-current="page">Aplicații</li>
+            </ol>
+          </nav>
+      <span class="badge bg-info-subtle text-info border border-info-subtle rounded-pill px-3 py-2 fw-semibold mb-3"><i class="bi bi-grid-3x3-gap me-1" aria-hidden="true"></i> Catalog de aplicații</span>
+      <h1 class="display-5 fw-bold text-white mb-3">Aplicații pentru Windows și Android</h1>
+      <p class="lead text-secondary fs-5 mx-auto root-narrow mb-4">Aplicații care respectă confidențialitatea, de la un singur studio independent. Filtrează după nevoi, apoi instalează în siguranță din Microsoft Store sau Google Play.</p>
+      <ul class="apps-hero-facts">
+        <li><i class="bi bi-grid-3x3-gap-fill" aria-hidden="true"></i>Aplicații: 17</li>
+        <li><i class="bi bi-microsoft" aria-hidden="true"></i>Microsoft Store: 15</li>
+        <li><i class="bi bi-google-play" aria-hidden="true"></i>Google Play: 2</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="apps-toolbar" id="appsToolbar" hidden data-shown-n="Aplicații afișate: {n}" data-shown-one="Aplicație afișată: 1">
+    <div class="container">
+      <div class="apps-toolbar-row">
+        <div class="apps-search">
+          <i class="bi bi-search" aria-hidden="true"></i>
+          <label class="visually-hidden" for="appSearch">Caută aplicații</label>
+          <input type="search" id="appSearch" placeholder="Caută, de ex. fotografii duplicate, PDF, puzzle…" autocomplete="off" spellcheck="false" enterkeyhint="search">
+          <kbd aria-hidden="true">/</kbd>
+        </div>
+        <div class="apps-seg" role="group" aria-label="Platformă"><button type="button" class="apps-seg-btn" data-platform="all" aria-pressed="true">Toate</button><button type="button" class="apps-seg-btn" data-platform="windows" aria-pressed="false"><i class="bi bi-windows me-1" aria-hidden="true"></i>Windows</button><button type="button" class="apps-seg-btn" data-platform="android" aria-pressed="false"><i class="bi bi-android2 me-1" aria-hidden="true"></i>Android</button></div>
+      </div>
+      <div class="apps-chips" role="group" aria-label="Categorie">
+        <button type="button" class="apps-chip" data-cat="all" aria-pressed="true">Toate<span>17</span></button>
+        <button type="button" class="apps-chip" data-cat="photos" aria-pressed="false"><i class="bi bi-images" aria-hidden="true"></i>Fotografii și fișiere<span>4</span></button>
+        <button type="button" class="apps-chip" data-cat="productivity" aria-pressed="false"><i class="bi bi-briefcase" aria-hidden="true"></i>Productivitate și birou<span>3</span></button>
+        <button type="button" class="apps-chip" data-cat="security" aria-pressed="false"><i class="bi bi-shield-lock" aria-hidden="true"></i>Securitate și confidențialitate<span>2</span></button>
+        <button type="button" class="apps-chip" data-cat="games" aria-pressed="false"><i class="bi bi-controller" aria-hidden="true"></i>Jocuri<span>2</span></button>
+        <button type="button" class="apps-chip" data-cat="wellbeing" aria-pressed="false"><i class="bi bi-heart-pulse" aria-hidden="true"></i>Sănătate și stil de viață<span>4</span></button>
+        <button type="button" class="apps-chip" data-cat="finance" aria-pressed="false"><i class="bi bi-calculator" aria-hidden="true"></i>Bani și casă<span>2</span></button>
+      </div>
+    </div>
+  </div>
+
+  <div class="container pb-4" id="catalog">
+    <p class="apps-count" id="appsCount" aria-live="polite"></p>
+    <section class="apps-cat" id="cat-photos" data-cat-section="photos" aria-labelledby="h-photos">
+      <div class="apps-cat-head">
+        <span class="apps-cat-icon"><i class="bi bi-images" aria-hidden="true"></i></span>
+        <div class="flex-grow-1">
+          <h2 class="h3 text-white fw-bold mb-1" id="h-photos">Fotografii și fișiere</h2>
+          <p class="text-secondary mb-0">Organizează, caută și curăță fotografiile și fișierele de pe PC.</p>
+        </div>
+        <span class="apps-cat-count">Aplicații: 4</span>
+      </div>
+      <div class="app-grid">
+          <article class="app-tile" data-cat="photos" data-platform="windows" data-search="smart photos vizualizator și galerie foto cu ai caută fotografii cu propriile cuvinte, vezi fețele grupate și retrăiește călătoriile pe hartă, cu ai care rulează pe pc-ul tău. fără cont, fără cloud. ai photo organizer &amp; gallery fotografii și fișiere photos &amp; files">
+            <div class="app-tile-head">
+              <img class="app-tile-icon" src="/assets/images/smart-photos-icon.webp" alt="" width="256" height="256" loading="lazy" decoding="async">
+              <div class="app-tile-title">
+                <h3 class="app-tile-name"><a href="/smart-photos/">Smart Photos</a></h3>
+                <p class="app-tile-kind">Vizualizator și galerie foto cu AI</p>
+              </div>
+            </div>
+            <p class="app-tile-blurb">Caută fotografii cu propriile cuvinte, vezi fețele grupate și retrăiește călătoriile pe hartă, cu AI care rulează pe PC-ul tău. Fără cont, fără cloud.</p>
+            <ul class="app-tile-meta"><li><i class="bi bi-windows" aria-hidden="true"></i>Windows</li><li class="is-price"><i class="bi bi-tag" aria-hidden="true"></i>Gratuit · Pro opțional</li><li><i class="bi bi-translate" aria-hidden="true"></i>Limbi: 25</li></ul>
+            <div class="app-tile-actions">
+              <a class="btn btn-sm btn-dhin-outline rounded-pill px-3" href="/smart-photos/" aria-label="Detalii: Smart Photos">Detalii<i class="bi bi-arrow-right ms-1 flip-rtl" aria-hidden="true"></i></a>
+              <a class="btn btn-sm app-tile-store" href="https://apps.microsoft.com/detail/9N1J0MC0V89G?ocid=dhinovatech_site&amp;cid=FromDhinoWebsite" target="_blank" rel="noopener" aria-label="Descarcă din Microsoft Store: Smart Photos"><i class="bi bi-microsoft me-1" aria-hidden="true"></i>Descarcă</a>
+            </div>
+          </article>
+          <article class="app-tile" data-cat="photos" data-platform="windows" data-search="keepone găsește fotografii și fișiere duplicate găsește fotografii, videoclipuri și fișiere duplicate sau similare, păstrează-l pe cel mai bun și eliberează spațiu. orice curățare poate fi anulată. duplicate photo &amp; file finder fotografii și fișiere photos &amp; files">
+            <div class="app-tile-head">
+              <img class="app-tile-icon" src="/assets/images/keepone-icon.webp" alt="" width="256" height="256" loading="lazy" decoding="async">
+              <div class="app-tile-title">
+                <h3 class="app-tile-name"><a href="/KeepOne/">KeepOne</a></h3>
+                <p class="app-tile-kind">Găsește fotografii și fișiere duplicate</p>
+              </div>
+            </div>
+            <p class="app-tile-blurb">Găsește fotografii, videoclipuri și fișiere duplicate sau similare, păstrează-l pe cel mai bun și eliberează spațiu. Orice curățare poate fi anulată.</p>
+            <ul class="app-tile-meta"><li><i class="bi bi-windows" aria-hidden="true"></i>Windows</li><li class="is-price"><i class="bi bi-tag" aria-hidden="true"></i>Gratuit</li><li><i class="bi bi-translate" aria-hidden="true"></i>Limbi: 23</li></ul>
+            <div class="app-tile-actions">
+              <a class="btn btn-sm btn-dhin-outline rounded-pill px-3" href="/KeepOne/" aria-label="Detalii: KeepOne">Detalii<i class="bi bi-arrow-right ms-1 flip-rtl" aria-hidden="true"></i></a>
+              <a class="btn btn-sm app-tile-store" href="https://apps.microsoft.com/detail/9PP2PKFG978L?ocid=dhinovatech_site&amp;cid=FromDhinoWebsite" target="_blank" rel="noopener" aria-label="Descarcă din Microsoft Store: KeepOne"><i class="bi bi-microsoft me-1" aria-hidden="true"></i>Descarcă</a>
+            </div>
+          </article>
+          <article class="app-tile" data-cat="photos" data-platform="windows" data-search="sortwise organizator ai de fotografii și fișiere pune ordine în descărcări, desktop și ani de fotografii într-un minut. vezi planul înainte să se mute ceva și anulează orice schimbare. ai photo &amp; file organizer fotografii și fișiere photos &amp; files">
+            <div class="app-tile-head">
+              <img class="app-tile-icon" src="/assets/images/sortwise-icon.webp" alt="" width="256" height="256" loading="lazy" decoding="async">
+              <div class="app-tile-title">
+                <h3 class="app-tile-name"><a href="/Sortwise/">Sortwise</a></h3>
+                <p class="app-tile-kind">Organizator AI de fotografii și fișiere</p>
+              </div>
+            </div>
+            <p class="app-tile-blurb">Pune ordine în Descărcări, Desktop și ani de fotografii într-un minut. Vezi planul înainte să se mute ceva și anulează orice schimbare.</p>
+            <ul class="app-tile-meta"><li><i class="bi bi-windows" aria-hidden="true"></i>Windows</li><li class="is-price"><i class="bi bi-tag" aria-hidden="true"></i>Gratuit · Pro opțional</li><li><i class="bi bi-translate" aria-hidden="true"></i>Limbi: 23</li></ul>
+            <div class="app-tile-actions">
+              <a class="btn btn-sm btn-dhin-outline rounded-pill px-3" href="/Sortwise/" aria-label="Detalii: Sortwise">Detalii<i class="bi bi-arrow-right ms-1 flip-rtl" aria-hidden="true"></i></a>
+              <a class="btn btn-sm app-tile-store" href="https://apps.microsoft.com/detail/9NSTWXHBQBJ0?ocid=dhinovatech_site&amp;cid=FromDhinoWebsite" target="_blank" rel="noopener" aria-label="Descarcă din Microsoft Store: Sortwise"><i class="bi bi-microsoft me-1" aria-hidden="true"></i>Descarcă</a>
+            </div>
+          </article>
+          <article class="app-tile" data-cat="photos" data-platform="windows" data-search="stow organizator și curățător de fișiere offline organizează, elimină duplicatele și curăță fișierele cu previzualizare înainte de fiecare schimbare și anulare cu un clic. nimic nu se încarcă. offline file organizer &amp; cleaner fotografii și fișiere photos &amp; files">
+            <div class="app-tile-head">
+              <img class="app-tile-icon" src="/assets/images/stow-icon.webp" alt="" width="512" height="512" loading="lazy" decoding="async">
+              <div class="app-tile-title">
+                <h3 class="app-tile-name"><a href="/stow/">Stow</a></h3>
+                <p class="app-tile-kind">Organizator și curățător de fișiere offline</p>
+              </div>
+            </div>
+            <p class="app-tile-blurb">Organizează, elimină duplicatele și curăță fișierele cu previzualizare înainte de fiecare schimbare și anulare cu un clic. Nimic nu se încarcă.</p>
+            <ul class="app-tile-meta"><li><i class="bi bi-windows" aria-hidden="true"></i>Windows</li><li><i class="bi bi-translate" aria-hidden="true"></i>Limbi: 23</li></ul>
+            <div class="app-tile-actions">
+              <a class="btn btn-sm btn-dhin-outline rounded-pill px-3" href="/stow/" aria-label="Detalii: Stow">Detalii<i class="bi bi-arrow-right ms-1 flip-rtl" aria-hidden="true"></i></a>
+              <a class="btn btn-sm app-tile-store" href="https://apps.microsoft.com/detail/9NHBR7SW2TZ0?ocid=dhinovatech_site&amp;cid=FromDhinoWebsite" target="_blank" rel="noopener" aria-label="Descarcă din Microsoft Store: Stow"><i class="bi bi-microsoft me-1" aria-hidden="true"></i>Descarcă</a>
+            </div>
+          </article>
+      </div>
+    </section>
+
+    <section class="apps-cat" id="cat-productivity" data-cat-section="productivity" aria-labelledby="h-productivity">
+      <div class="apps-cat-head">
+        <span class="apps-cat-icon"><i class="bi bi-briefcase" aria-hidden="true"></i></span>
+        <div class="flex-grow-1">
+          <h2 class="h3 text-white fw-bold mb-1" id="h-productivity">Productivitate și birou</h2>
+          <p class="text-secondary mb-0">Ghiduri, DTP și planificări de proiect fără suite scumpe.</p>
+        </div>
+        <span class="apps-cat-count">Aplicații: 3</span>
+      </div>
+      <div class="app-grid">
+          <article class="app-tile" data-cat="productivity" data-platform="windows" data-search="steptell înregistrator de pași și ghiduri pas cu pas înregistrează orice sarcină ca pași numerotați cu capturi de ecran, estompează datele private și exportă în word, pdf sau video. toate funcțiile gratuite. steps recorder &amp; guide maker productivitate și birou productivity &amp; office">
+            <div class="app-tile-head">
+              <img class="app-tile-icon" src="/assets/images/steptell-icon.webp" alt="" width="256" height="256" loading="lazy" decoding="async">
+              <div class="app-tile-title">
+                <h3 class="app-tile-name"><a href="/steptell/ro/">Steptell</a></h3>
+                <p class="app-tile-kind">Înregistrator de pași și ghiduri pas cu pas</p>
+              </div>
+            </div>
+            <p class="app-tile-blurb">Înregistrează orice sarcină ca pași numerotați cu capturi de ecran, estompează datele private și exportă în Word, PDF sau video. Toate funcțiile gratuite.</p>
+            <ul class="app-tile-meta"><li><i class="bi bi-windows" aria-hidden="true"></i>Windows</li><li class="is-price"><i class="bi bi-tag" aria-hidden="true"></i>Gratuit</li><li><i class="bi bi-translate" aria-hidden="true"></i>Limbi: 25</li></ul>
+            <div class="app-tile-actions">
+              <a class="btn btn-sm btn-dhin-outline rounded-pill px-3" href="/steptell/ro/" aria-label="Detalii: Steptell">Detalii<i class="bi bi-arrow-right ms-1 flip-rtl" aria-hidden="true"></i></a>
+              <a class="btn btn-sm app-tile-store" href="https://apps.microsoft.com/detail/9MWWT8XPVF5K?ocid=dhinovatech_site&amp;cid=FromDhinoWebsite" target="_blank" rel="noopener" aria-label="Descarcă din Microsoft Store: Steptell"><i class="bi bi-microsoft me-1" aria-hidden="true"></i>Descarcă</a>
+            </div>
+          </article>
+          <article class="app-tile" data-cat="productivity" data-platform="windows" data-search="pubmaker editor de fișiere pub și dtp deschide și editează fișiere .pub și creează pliante, buletine, felicitări și etichete din peste 200 de șabloane. offline, fără cont. pub file editor &amp; desktop publishing productivitate și birou productivity &amp; office">
+            <div class="app-tile-head">
+              <img class="app-tile-icon" src="/assets/images/pubmaker-icon.webp" alt="" width="256" height="256" loading="lazy" decoding="async">
+              <div class="app-tile-title">
+                <h3 class="app-tile-name"><a href="/pubmaker/ro/">PubMaker</a></h3>
+                <p class="app-tile-kind">Editor de fișiere pub și DTP</p>
+              </div>
+            </div>
+            <p class="app-tile-blurb">Deschide și editează fișiere .pub și creează pliante, buletine, felicitări și etichete din peste 200 de șabloane. Offline, fără cont.</p>
+            <ul class="app-tile-meta"><li><i class="bi bi-windows" aria-hidden="true"></i>Windows</li><li class="is-price"><i class="bi bi-tag" aria-hidden="true"></i>Gratuit · Pro opțional</li><li><i class="bi bi-translate" aria-hidden="true"></i>Limbi: 25</li></ul>
+            <div class="app-tile-actions">
+              <a class="btn btn-sm btn-dhin-outline rounded-pill px-3" href="/pubmaker/ro/" aria-label="Detalii: PubMaker">Detalii<i class="bi bi-arrow-right ms-1 flip-rtl" aria-hidden="true"></i></a>
+              <a class="btn btn-sm app-tile-store" href="https://apps.microsoft.com/detail/9NXH5KK1JGTW?ocid=dhinovatech_site&amp;cid=FromDhinoWebsite" target="_blank" rel="noopener" aria-label="Descarcă din Microsoft Store: PubMaker"><i class="bi bi-microsoft me-1" aria-hidden="true"></i>Descarcă</a>
+            </div>
+          </article>
+          <article class="app-tile" data-cat="productivity" data-platform="windows" data-search="plantell mpp viewer și diagramă gantt deschide fișiere .mpp din microsoft project și .xer din primavera p6 fără project: diagramă gantt, drum critic, export în pdf și excel. mpp viewer &amp; gantt chart productivitate și birou productivity &amp; office">
+            <div class="app-tile-head">
+              <img class="app-tile-icon" src="/assets/images/plantell-icon.webp" alt="" width="256" height="256" loading="lazy" decoding="async">
+              <div class="app-tile-title">
+                <h3 class="app-tile-name"><a href="/plantell/">PlanTell</a></h3>
+                <p class="app-tile-kind">MPP Viewer și diagramă Gantt</p>
+              </div>
+            </div>
+            <p class="app-tile-blurb">Deschide fișiere .mpp din Microsoft Project și .xer din Primavera P6 fără Project: diagramă Gantt, drum critic, export în PDF și Excel.</p>
+            <ul class="app-tile-meta"><li><i class="bi bi-windows" aria-hidden="true"></i>Windows</li><li class="is-price"><i class="bi bi-tag" aria-hidden="true"></i>Gratuit · Pro opțional</li><li><i class="bi bi-translate" aria-hidden="true"></i>Limbi: 25</li></ul>
+            <div class="app-tile-actions">
+              <a class="btn btn-sm btn-dhin-outline rounded-pill px-3" href="/plantell/" aria-label="Detalii: PlanTell">Detalii<i class="bi bi-arrow-right ms-1 flip-rtl" aria-hidden="true"></i></a>
+              <a class="btn btn-sm app-tile-store" href="https://apps.microsoft.com/detail/9NMB4ND1JF0J?ocid=dhinovatech_site&amp;cid=FromDhinoWebsite" target="_blank" rel="noopener" aria-label="Descarcă din Microsoft Store: PlanTell"><i class="bi bi-microsoft me-1" aria-hidden="true"></i>Descarcă</a>
+            </div>
+          </article>
+      </div>
+    </section>
+
+    <section class="apps-cat" id="cat-security" data-cat-section="security" aria-labelledby="h-security">
+      <div class="apps-cat-head">
+        <span class="apps-cat-icon"><i class="bi bi-shield-lock" aria-hidden="true"></i></span>
+        <div class="flex-grow-1">
+          <h2 class="h3 text-white fw-bold mb-1" id="h-security">Securitate și confidențialitate</h2>
+          <p class="text-secondary mb-0">Criptează fișiere, blochează foldere și păstrează notițele private.</p>
+        </div>
+        <span class="apps-cat-count">Aplicații: 2</span>
+      </div>
+      <div class="app-grid">
+          <article class="app-tile" data-cat="security" data-platform="windows" data-search="aes vault criptare și blocare fișiere și foldere protejează cu parolă orice fișier sau folder cu aes-256, direct din explorer. 100% offline, fără cont. probă gratuită de 15 zile. file encryption &amp; folder lock securitate și confidențialitate security &amp; privacy">
+            <div class="app-tile-head">
+              <img class="app-tile-icon" src="/assets/images/aes-vault-icon.webp" alt="" width="256" height="256" loading="lazy" decoding="async">
+              <div class="app-tile-title">
+                <h3 class="app-tile-name"><a href="/aes-vault/ro/">AES Vault</a></h3>
+                <p class="app-tile-kind">Criptare și blocare fișiere și foldere</p>
+              </div>
+            </div>
+            <p class="app-tile-blurb">Protejează cu parolă orice fișier sau folder cu AES-256, direct din Explorer. 100% offline, fără cont. Probă gratuită de 15 zile.</p>
+            <ul class="app-tile-meta"><li><i class="bi bi-windows" aria-hidden="true"></i>Windows</li><li class="is-price"><i class="bi bi-tag" aria-hidden="true"></i>Probă gratuită</li><li><i class="bi bi-translate" aria-hidden="true"></i>Limbi: 25</li></ul>
+            <div class="app-tile-actions">
+              <a class="btn btn-sm btn-dhin-outline rounded-pill px-3" href="/aes-vault/ro/" aria-label="Detalii: AES Vault">Detalii<i class="bi bi-arrow-right ms-1 flip-rtl" aria-hidden="true"></i></a>
+              <a class="btn btn-sm app-tile-store" href="https://apps.microsoft.com/detail/9N8XWF00VRNJ?ocid=dhinovatech_site&amp;cid=FromDhinoWebsite" target="_blank" rel="noopener" aria-label="Descarcă din Microsoft Store: AES Vault"><i class="bi bi-microsoft me-1" aria-hidden="true"></i>Descarcă</a>
+            </div>
+          </article>
+          <article class="app-tile" data-cat="security" data-platform="windows" data-search="notelock notepad protejat cu parolă scrie notițe private criptate cu aes-256 și blocate cu propria parolă, pe propriul pc. password-protected notepad securitate și confidențialitate security &amp; privacy">
+            <div class="app-tile-head">
+              <img class="app-tile-icon" src="/assets/images/notelock-icon.webp" alt="" width="256" height="256" loading="lazy" decoding="async">
+              <div class="app-tile-title">
+                <h3 class="app-tile-name"><a href="/notelock/">Notelock</a></h3>
+                <p class="app-tile-kind">Notepad protejat cu parolă</p>
+              </div>
+            </div>
+            <p class="app-tile-blurb">Scrie notițe private criptate cu AES-256 și blocate cu propria parolă, pe propriul PC.</p>
+            <ul class="app-tile-meta"><li><i class="bi bi-windows" aria-hidden="true"></i>Windows</li><li class="is-price"><i class="bi bi-tag" aria-hidden="true"></i>Probă gratuită</li><li><i class="bi bi-translate" aria-hidden="true"></i>Limbi: 41</li></ul>
+            <div class="app-tile-actions">
+              <a class="btn btn-sm btn-dhin-outline rounded-pill px-3" href="/notelock/" aria-label="Detalii: Notelock">Detalii<i class="bi bi-arrow-right ms-1 flip-rtl" aria-hidden="true"></i></a>
+              <a class="btn btn-sm app-tile-store" href="https://apps.microsoft.com/detail/9NRQLDJ9ZFCM?ocid=dhinovatech_site&amp;cid=FromDhinoWebsite" target="_blank" rel="noopener" aria-label="Descarcă din Microsoft Store: Notelock"><i class="bi bi-microsoft me-1" aria-hidden="true"></i>Descarcă</a>
+            </div>
+          </article>
+      </div>
+    </section>
+
+    <section class="apps-cat" id="cat-games" data-cat-section="games" aria-labelledby="h-games">
+      <div class="apps-cat-head">
+        <span class="apps-cat-icon"><i class="bi bi-controller" aria-hidden="true"></i></span>
+        <div class="flex-grow-1">
+          <h2 class="h3 text-white fw-bold mb-1" id="h-games">Jocuri</h2>
+          <p class="text-secondary mb-0">Jocuri de logică relaxante, cu provocări zilnice și fără reclame.</p>
+        </div>
+        <span class="apps-cat-count">Aplicații: 2</span>
+      </div>
+      <div class="app-grid">
+          <article class="app-tile" data-cat="games" data-platform="windows" data-search="crownwise queens puzzle · joc de logică zilnic pune câte o coroană în fiecare rând, coloană și regiune colorată, fără ca două să se atingă. un puzzle nou în fiecare zi. gratuit, fără reclame. queens puzzle · daily logic game jocuri games">
+            <div class="app-tile-head">
+              <img class="app-tile-icon" src="/assets/images/crownwise-icon.webp" alt="" width="256" height="256" loading="lazy" decoding="async">
+              <div class="app-tile-title">
+                <h3 class="app-tile-name"><a href="/crownwise/ro/">Crownwise</a></h3>
+                <p class="app-tile-kind">Queens Puzzle · Joc de logică zilnic</p>
+              </div>
+            </div>
+            <p class="app-tile-blurb">Pune câte o coroană în fiecare rând, coloană și regiune colorată, fără ca două să se atingă. Un puzzle nou în fiecare zi. Gratuit, fără reclame.</p>
+            <ul class="app-tile-meta"><li><i class="bi bi-windows" aria-hidden="true"></i>Windows</li><li class="is-price"><i class="bi bi-tag" aria-hidden="true"></i>Gratuit · Pro opțional</li><li><i class="bi bi-slash-circle" aria-hidden="true"></i>Fără reclame</li><li><i class="bi bi-translate" aria-hidden="true"></i>Limbi: 25</li></ul>
+            <div class="app-tile-actions">
+              <a class="btn btn-sm btn-dhin-outline rounded-pill px-3" href="/crownwise/ro/" aria-label="Detalii: Crownwise">Detalii<i class="bi bi-arrow-right ms-1 flip-rtl" aria-hidden="true"></i></a>
+              <a class="btn btn-sm app-tile-store" href="https://apps.microsoft.com/detail/9P8JFJRPF7WK?ocid=dhinovatech_site&amp;cid=FromDhinoWebsite" target="_blank" rel="noopener" aria-label="Descarcă din Microsoft Store: Crownwise"><i class="bi bi-microsoft me-1" aria-hidden="true"></i>Descarcă</a>
+            </div>
+          </article>
+          <article class="app-tile" data-cat="games" data-platform="windows" data-search="blockzen 8×8 block puzzle clasic un joc cu blocuri calm și colorat: golește rânduri și coloane, înlănțuie combo-uri și încearcă provocarea zilei. gratuit, fără reclame. classic 8×8 block puzzle jocuri games">
+            <div class="app-tile-head">
+              <img class="app-tile-icon" src="/assets/images/blockzen-icon.webp" alt="" width="256" height="256" loading="lazy" decoding="async">
+              <div class="app-tile-title">
+                <h3 class="app-tile-name"><a href="/blockzen/ro/">Blockzen</a></h3>
+                <p class="app-tile-kind">8×8 Block Puzzle clasic</p>
+              </div>
+            </div>
+            <p class="app-tile-blurb">Un joc cu blocuri calm și colorat: golește rânduri și coloane, înlănțuie combo-uri și încearcă Provocarea zilei. Gratuit, fără reclame.</p>
+            <ul class="app-tile-meta"><li><i class="bi bi-windows" aria-hidden="true"></i>Windows</li><li class="is-price"><i class="bi bi-tag" aria-hidden="true"></i>Gratuit · Pro opțional</li><li><i class="bi bi-slash-circle" aria-hidden="true"></i>Fără reclame</li><li><i class="bi bi-translate" aria-hidden="true"></i>Limbi: 25</li></ul>
+            <div class="app-tile-actions">
+              <a class="btn btn-sm btn-dhin-outline rounded-pill px-3" href="/blockzen/ro/" aria-label="Detalii: Blockzen">Detalii<i class="bi bi-arrow-right ms-1 flip-rtl" aria-hidden="true"></i></a>
+              <a class="btn btn-sm app-tile-store" href="https://apps.microsoft.com/detail/9MVDR0KHMM89?ocid=dhinovatech_site&amp;cid=FromDhinoWebsite" target="_blank" rel="noopener" aria-label="Descarcă din Microsoft Store: Blockzen"><i class="bi bi-microsoft me-1" aria-hidden="true"></i>Descarcă</a>
+            </div>
+          </article>
+      </div>
+    </section>
+
+    <section class="apps-cat" id="cat-wellbeing" data-cat-section="wellbeing" aria-labelledby="h-wellbeing">
+      <div class="apps-cat-head">
+        <span class="apps-cat-icon"><i class="bi bi-heart-pulse" aria-hidden="true"></i></span>
+        <div class="flex-grow-1">
+          <h2 class="h3 text-white fw-bold mb-1" id="h-wellbeing">Sănătate și stil de viață</h2>
+          <p class="text-secondary mb-0">Jurnal, postură și îngrijirea pielii, urmărite în privat.</p>
+        </div>
+        <span class="apps-cat-count">Aplicații: 4</span>
+      </div>
+      <div class="app-grid">
+          <article class="app-tile" data-cat="wellbeing" data-platform="windows" data-search="nudgeinward jurnal personal offline cu ai un jurnal privat care funcționează 100% offline. blochează-l cu windows hello și lasă un ai opțional de pe pc să-ți pună întrebări blânde. offline journal &amp; diary with ai sănătate și stil de viață health &amp; lifestyle">
+            <div class="app-tile-head">
+              <img class="app-tile-icon" src="/assets/images/nudge-icon.webp" alt="" width="512" height="512" loading="lazy" decoding="async">
+              <div class="app-tile-title">
+                <h3 class="app-tile-name"><a href="/nudge/ro/">NudgeInward</a></h3>
+                <p class="app-tile-kind">Jurnal personal offline cu AI</p>
+              </div>
+            </div>
+            <p class="app-tile-blurb">Un jurnal privat care funcționează 100% offline. Blochează-l cu Windows Hello și lasă un AI opțional de pe PC să-ți pună întrebări blânde.</p>
+            <ul class="app-tile-meta"><li><i class="bi bi-windows" aria-hidden="true"></i>Windows</li><li class="is-price"><i class="bi bi-tag" aria-hidden="true"></i>Gratuit · Pro opțional</li><li><i class="bi bi-translate" aria-hidden="true"></i>Limbi: 50</li></ul>
+            <div class="app-tile-actions">
+              <a class="btn btn-sm btn-dhin-outline rounded-pill px-3" href="/nudge/ro/" aria-label="Detalii: NudgeInward">Detalii<i class="bi bi-arrow-right ms-1 flip-rtl" aria-hidden="true"></i></a>
+              <a class="btn btn-sm app-tile-store" href="https://apps.microsoft.com/detail/9MV92P7RLDGB?ocid=dhinovatech_site&amp;cid=FromDhinoWebsite" target="_blank" rel="noopener" aria-label="Descarcă din Microsoft Store: NudgeInward"><i class="bi bi-microsoft me-1" aria-hidden="true"></i>Descarcă</a>
+            </div>
+          </article>
+          <article class="app-tile" data-cat="wellbeing" data-platform="windows" data-search="slouch guard corector de postură cu ai folosește camera web pe pc-ul tău ca să observe în timp real când te cocoșezi și îți amintește să stai drept. funcționează offline. ai posture corrector sănătate și stil de viață health &amp; lifestyle">
+            <div class="app-tile-head">
+              <img class="app-tile-icon" src="/assets/images/slouch-guard-icon.webp" alt="" width="256" height="256" loading="lazy" decoding="async">
+              <div class="app-tile-title">
+                <h3 class="app-tile-name"><a href="/slouch-guard/">Slouch Guard</a></h3>
+                <p class="app-tile-kind">Corector de postură cu AI</p>
+              </div>
+            </div>
+            <p class="app-tile-blurb">Folosește camera web pe PC-ul tău ca să observe în timp real când te cocoșezi și îți amintește să stai drept. Funcționează offline.</p>
+            <ul class="app-tile-meta"><li><i class="bi bi-windows" aria-hidden="true"></i>Windows</li><li><i class="bi bi-translate" aria-hidden="true"></i>Limbi: 42</li></ul>
+            <div class="app-tile-actions">
+              <a class="btn btn-sm btn-dhin-outline rounded-pill px-3" href="/slouch-guard/" aria-label="Detalii: Slouch Guard">Detalii<i class="bi bi-arrow-right ms-1 flip-rtl" aria-hidden="true"></i></a>
+              <a class="btn btn-sm app-tile-store" href="https://apps.microsoft.com/detail/9NJH1LC3PQ8N?ocid=dhinovatech_site&amp;cid=FromDhinoWebsite" target="_blank" rel="noopener" aria-label="Descarcă din Microsoft Store: Slouch Guard"><i class="bi bi-microsoft me-1" aria-hidden="true"></i>Descarcă</a>
+            </div>
+          </article>
+          <article class="app-tile" data-cat="wellbeing" data-platform="windows" data-search="glowcompare for windows jurnal de îngrijire a pielii cu ai fă fotografii consecvente ale pielii, compară înainte și după alăturat și urmărește-ți rutina. blocare windows hello, fără reclame. skincare tracker &amp; progress ai sănătate și stil de viață health &amp; lifestyle">
+            <div class="app-tile-head">
+              <img class="app-tile-icon" src="/assets/images/glowcompare-icon.webp" alt="" width="256" height="256" loading="lazy" decoding="async">
+              <div class="app-tile-title">
+                <h3 class="app-tile-name"><a href="/glowcompare-windows/">GlowCompare for Windows</a></h3>
+                <p class="app-tile-kind">Jurnal de îngrijire a pielii cu AI</p>
+              </div>
+            </div>
+            <p class="app-tile-blurb">Fă fotografii consecvente ale pielii, compară înainte și după alăturat și urmărește-ți rutina. Blocare Windows Hello, fără reclame.</p>
+            <ul class="app-tile-meta"><li><i class="bi bi-windows" aria-hidden="true"></i>Windows</li><li><i class="bi bi-translate" aria-hidden="true"></i>Limbi: 28</li></ul>
+            <div class="app-tile-actions">
+              <a class="btn btn-sm btn-dhin-outline rounded-pill px-3" href="/glowcompare-windows/" aria-label="Detalii: GlowCompare for Windows">Detalii<i class="bi bi-arrow-right ms-1 flip-rtl" aria-hidden="true"></i></a>
+              <a class="btn btn-sm app-tile-store" href="https://apps.microsoft.com/detail/9N4QM1FDQ1CB?ocid=dhinovatech_site&amp;cid=FromDhinoWebsite" target="_blank" rel="noopener" aria-label="Descarcă din Microsoft Store: GlowCompare for Windows"><i class="bi bi-microsoft me-1" aria-hidden="true"></i>Descarcă</a>
+            </div>
+          </article>
+          <article class="app-tile" data-cat="wellbeing" data-platform="android" data-search="glowcompare urmărirea progresului pielii dovedește că rutina ta funcționează: fotografii aliniate, glisor înainte/după, analiză ai a pielii și mementouri de expirare. skincare progress tracker sănătate și stil de viață health &amp; lifestyle">
+            <div class="app-tile-head">
+              <img class="app-tile-icon" src="/assets/images/glowcompare-icon.webp" alt="" width="256" height="256" loading="lazy" decoding="async">
+              <div class="app-tile-title">
+                <h3 class="app-tile-name"><a href="/glowcompare/">GlowCompare</a></h3>
+                <p class="app-tile-kind">Urmărirea progresului pielii</p>
+              </div>
+            </div>
+            <p class="app-tile-blurb">Dovedește că rutina ta funcționează: fotografii aliniate, glisor înainte/după, analiză AI a pielii și mementouri de expirare.</p>
+            <ul class="app-tile-meta"><li><i class="bi bi-android2" aria-hidden="true"></i>Android</li><li><i class="bi bi-translate" aria-hidden="true"></i>Limbi: 8</li></ul>
+            <div class="app-tile-actions">
+              <a class="btn btn-sm btn-dhin-outline rounded-pill px-3" href="/glowcompare/" aria-label="Detalii: GlowCompare">Detalii<i class="bi bi-arrow-right ms-1 flip-rtl" aria-hidden="true"></i></a>
+              <a class="btn btn-sm app-tile-store is-play" href="https://play.google.com/store/apps/details?id=com.dhinova.glowcompare&amp;hl=ro&amp;referrer=utm_source%3Ddhinovatech.com%26utm_medium%3Dwebsite%26utm_campaign%3Dsite" target="_blank" rel="noopener" aria-label="Descarcă din Google Play: GlowCompare"><i class="bi bi-google-play me-1" aria-hidden="true"></i>Descarcă</a>
+            </div>
+          </article>
+      </div>
+    </section>
+
+    <section class="apps-cat" id="cat-finance" data-cat-section="finance" aria-labelledby="h-finance">
+      <div class="apps-cat-head">
+        <span class="apps-cat-icon"><i class="bi bi-calculator" aria-hidden="true"></i></span>
+        <div class="flex-grow-1">
+          <h2 class="h3 text-white fw-bold mb-1" id="h-finance">Bani și casă</h2>
+          <p class="text-secondary mb-0">Credite, ipoteci și facturi casnice, calculate pentru tine.</p>
+        </div>
+        <span class="apps-cat-count">Aplicații: 2</span>
+      </div>
+      <div class="app-grid">
+          <article class="app-tile" data-cat="finance" data-platform="windows" data-search="mortgage loan emi pro calculator de credit ipotecar și rate vezi cât costă cu adevărat un credit, graficul complet de rambursare și cât economisesc plățile anticipate. calculatorul de bază gratuit, offline. mortgage &amp; loan emi calculator bani și casă money &amp; home">
+            <div class="app-tile-head">
+              <img class="app-tile-icon" src="/assets/images/mortgage-emi-icon.webp" alt="" width="256" height="256" loading="lazy" decoding="async">
+              <div class="app-tile-title">
+                <h3 class="app-tile-name"><a href="/mortgage-loan-emi-pro/">Mortgage Loan EMI Pro</a></h3>
+                <p class="app-tile-kind">Calculator de credit ipotecar și rate</p>
+              </div>
+            </div>
+            <p class="app-tile-blurb">Vezi cât costă cu adevărat un credit, graficul complet de rambursare și cât economisesc plățile anticipate. Calculatorul de bază gratuit, offline.</p>
+            <ul class="app-tile-meta"><li><i class="bi bi-windows" aria-hidden="true"></i>Windows</li><li class="is-price"><i class="bi bi-tag" aria-hidden="true"></i>Gratuit · Pro opțional</li><li><i class="bi bi-translate" aria-hidden="true"></i>Limbi: 23</li></ul>
+            <div class="app-tile-actions">
+              <a class="btn btn-sm btn-dhin-outline rounded-pill px-3" href="/mortgage-loan-emi-pro/" aria-label="Detalii: Mortgage Loan EMI Pro">Detalii<i class="bi bi-arrow-right ms-1 flip-rtl" aria-hidden="true"></i></a>
+              <a class="btn btn-sm app-tile-store" href="https://apps.microsoft.com/detail/9PFS2J56BJXR?ocid=dhinovatech_site&amp;cid=FromDhinoWebsite" target="_blank" rel="noopener" aria-label="Descarcă din Microsoft Store: Mortgage Loan EMI Pro"><i class="bi bi-microsoft me-1" aria-hidden="true"></i>Descarcă</a>
+            </div>
+          </article>
+          <article class="app-tile" data-cat="finance" data-platform="android" data-search="milk monthly expense calendar jurnal de lapte și calendar de cheltuieli notează livrările zilnice de lapte într-un calendar, primește factura lunară calculată și distribuie-o ca pdf. milk diary &amp; expense calendar bani și casă money &amp; home">
+            <div class="app-tile-head">
+              <img class="app-tile-icon" src="/assets/images/milk-calendar-icon.webp" alt="" width="256" height="256" loading="lazy" decoding="async">
+              <div class="app-tile-title">
+                <h3 class="app-tile-name"><a href="/milk-monthly-expense-calendar/">Milk Monthly Expense Calendar</a></h3>
+                <p class="app-tile-kind">Jurnal de lapte și calendar de cheltuieli</p>
+              </div>
+            </div>
+            <p class="app-tile-blurb">Notează livrările zilnice de lapte într-un calendar, primește factura lunară calculată și distribuie-o ca PDF.</p>
+            <ul class="app-tile-meta"><li><i class="bi bi-android2" aria-hidden="true"></i>Android</li><li><i class="bi bi-translate" aria-hidden="true"></i>Limbi: 19</li></ul>
+            <div class="app-tile-actions">
+              <a class="btn btn-sm btn-dhin-outline rounded-pill px-3" href="/milk-monthly-expense-calendar/" aria-label="Detalii: Milk Monthly Expense Calendar">Detalii<i class="bi bi-arrow-right ms-1 flip-rtl" aria-hidden="true"></i></a>
+              <a class="btn btn-sm app-tile-store is-play" href="https://play.google.com/store/apps/details?id=com.dhinova.milkmonthlyexpensecalendar&amp;hl=ro&amp;referrer=utm_source%3Ddhinovatech.com%26utm_medium%3Dwebsite%26utm_campaign%3Dsite" target="_blank" rel="noopener" aria-label="Descarcă din Google Play: Milk Monthly Expense Calendar"><i class="bi bi-google-play me-1" aria-hidden="true"></i>Descarcă</a>
+            </div>
+          </article>
+      </div>
+    </section>
+    <div class="apps-empty card-glass text-center" id="appsEmpty" hidden>
+      <i class="bi bi-search fs-1 text-secondary d-block mb-3" aria-hidden="true"></i>
+      <p class="fs-5 text-white mb-3">Nicio aplicație nu corespunde căutării.</p>
+      <button type="button" class="btn btn-dhin-outline rounded-pill px-4" id="appsReset">Șterge filtrele</button>
+    </div>
+  </div>
+
+  <section class="py-5 root-band" id="faq">
+    <div class="container py-4">
+      <div class="text-center mx-auto mb-5 root-narrow">
+        <span class="badge bg-info-subtle text-info border border-info-subtle rounded-pill px-3 py-2 fw-semibold mb-3"><i class="bi bi-question-circle me-1" aria-hidden="true"></i> Întrebări</span>
+        <h2 class="display-6 fw-bold text-white">Întrebări frecvente</h2>
+        
+      </div>
+      <div class="accordion accordion-flush root-faq mx-auto" id="appsFaq">
+        <div class="accordion-item">
+          <h3 class="accordion-header">
+            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1" aria-expanded="true" aria-controls="faq1">Aplicațiile Dhinovatech sunt gratuite?</button>
+          </h3>
+          <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#appsFaq">
+            <div class="accordion-body text-secondary">Majoritatea aplicațiilor noastre se descarcă și se folosesc gratuit, iar unele oferă un upgrade Pro opțional, cu plată unică. AES Vault și Notelock încep cu o perioadă de probă gratuită. Pagina fiecărei aplicații arată exact ce este gratuit.</div>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <h3 class="accordion-header">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2" aria-expanded="false" aria-controls="faq2">De unde descarc aplicațiile în siguranță?</button>
+          </h3>
+          <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#appsFaq">
+            <div class="accordion-body text-secondary">Doar din Microsoft Store și Google Play oficiale. Magazinul instalează și actualizează fiecare aplicație pentru tine și nu îți cerem niciodată să descarci un program de instalare de pe acest site.</div>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <h3 class="accordion-header">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3" aria-expanded="false" aria-controls="faq3">Aplicațiile funcționează offline?</button>
+          </h3>
+          <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#appsFaq">
+            <div class="accordion-body text-secondary">Majoritatea funcționează complet offline, iar fotografiile, fișierele și notițele rămân pe dispozitiv. Când o funcție are nevoie de internet, pagina aplicației o spune.</div>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <h3 class="accordion-header">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq4" aria-expanded="false" aria-controls="faq4">Ce limbi sunt acceptate?</button>
+          </h3>
+          <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#appsFaq">
+            <div class="accordion-body text-secondary">Majoritatea aplicațiilor noastre pentru Windows sunt traduse în 23 până la 50 de limbi și urmează automat limba de afișare a Windows.</div>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <h3 class="accordion-header">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq5" aria-expanded="false" aria-controls="faq5">Cum primesc ajutor pentru o aplicație?</button>
+          </h3>
+          <div id="faq5" class="accordion-collapse collapse" data-bs-parent="#appsFaq">
+            <div class="accordion-body text-secondary">Scrie la support@dhinovatech.com cu numele aplicației și ce s-a întâmplat. De obicei răspundem în 24 de ore.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-5">
+    <div class="container py-3">
+      <div class="root-cta card-glass text-center mx-auto">
+        <h2 class="display-6 fw-bold text-white mb-3">Nu găsești ce cauți?</h2>
+        <p class="text-secondary fs-5 mb-4 root-narrow mx-auto">Spune-ne ce cauți. Multe dintre funcțiile noastre au pornit de la mesajul unui utilizator.</p>
+        <div class="d-flex flex-wrap justify-content-center gap-3">
+          <a href="/ro/contact.html" class="btn btn-dhin-primary btn-lg rounded-pill px-4">Contactează-ne</a>
+          
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+<!-- BEGIN root footer -->
+  <footer class="footer-dhin">
+    <div class="container">
+      <div class="row gy-4 mb-5">
+        <div class="col-lg-4">
+          <a class="d-inline-flex align-items-center gap-2 mb-3" href="/ro/">
+            <img src="/assets/images/LogoWithText.webp" alt="Dhinovatech" class="brand-logo-with-text-img" loading="lazy" decoding="async" width="512" height="82">
+          </a>
+          <p class="text-secondary small pe-lg-4">Dhinovatech este un studio independent care creează aplicații ce respectă confidențialitatea, pentru Windows și Android, disponibile în Microsoft Store și Google Play.</p>
+          <div class="d-flex gap-3 fs-5">
+            <a href="/ro/apps/#cat-photos" class="footer-link" aria-label="Microsoft Store"><i class="bi bi-microsoft" aria-hidden="true"></i></a>
+            <a href="/ro/apps/#cat-wellbeing" class="footer-link" aria-label="Google Play"><i class="bi bi-google-play" aria-hidden="true"></i></a>
+            <a href="mailto:support@dhinovatech.com" class="footer-link" aria-label="support@dhinovatech.com"><i class="bi bi-envelope-fill" aria-hidden="true"></i></a>
+          </div>
+        </div>
+        <div class="col-lg-2 col-6">
+          <h2 class="h6 text-white fw-bold mb-3">Studio</h2>
+          <ul class="list-unstyled small d-flex flex-column gap-2 mb-0">
+            <li><a href="/ro/" class="footer-link">Acasă</a></li>
+            <li><a href="/ro/apps/" class="footer-link">Toate aplicațiile</a></li>
+            <li><a href="/ro/about.html" class="footer-link">Despre noi</a></li>
+            <li><a href="/ro/contact.html" class="footer-link">Contact</a></li>
+            <li><a href="/privacy.html" class="footer-link">Politica de confidențialitate</a></li>
+            <li><a href="/terms.html" class="footer-link">Termeni de utilizare</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-3 col-6">
+          <h2 class="h6 text-white fw-bold mb-3">Aplicații</h2>
+          <ul class="list-unstyled small footer-app-list mb-0">
+            <li><a href="/smart-photos/" class="footer-link">Smart Photos</a></li>
+            <li><a href="/KeepOne/" class="footer-link">KeepOne</a></li>
+            <li><a href="/Sortwise/" class="footer-link">Sortwise</a></li>
+            <li><a href="/stow/" class="footer-link">Stow</a></li>
+            <li><a href="/steptell/ro/" class="footer-link">Steptell</a></li>
+            <li><a href="/pubmaker/ro/" class="footer-link">PubMaker</a></li>
+            <li><a href="/plantell/" class="footer-link">PlanTell</a></li>
+            <li><a href="/aes-vault/ro/" class="footer-link">AES Vault</a></li>
+            <li><a href="/notelock/" class="footer-link">Notelock</a></li>
+            <li><a href="/crownwise/ro/" class="footer-link">Crownwise</a></li>
+            <li><a href="/blockzen/ro/" class="footer-link">Blockzen</a></li>
+            <li><a href="/nudge/ro/" class="footer-link">NudgeInward</a></li>
+            <li><a href="/slouch-guard/" class="footer-link">Slouch Guard</a></li>
+            <li><a href="/glowcompare-windows/" class="footer-link">GlowCompare for Windows</a></li>
+            <li><a href="/glowcompare/" class="footer-link">GlowCompare</a></li>
+            <li><a href="/mortgage-loan-emi-pro/" class="footer-link">Mortgage Loan EMI Pro</a></li>
+            <li><a href="/milk-monthly-expense-calendar/" class="footer-link">Milk Monthly Expense Calendar</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-3">
+          <h2 class="h6 text-white fw-bold mb-3">Asistență</h2>
+          <a href="mailto:support@dhinovatech.com" class="text-info fw-semibold text-decoration-none d-block mb-2">support@dhinovatech.com</a>
+          <p class="text-secondary small mb-0">De obicei răspundem în 24 de ore.</p>
+        </div>
+      </div>
+      <div class="pt-4 border-top border-secondary-subtle d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2 small text-secondary">
+        <p class="mb-0">&copy; 2026 Dhinovatech. Toate drepturile rezervate.</p>
+        <p class="mb-0"><i class="bi bi-globe2 me-1" aria-hidden="true"></i>Română</p>
+      </div>
+    </div>
+  </footer>
+<!-- END root footer -->
+  <script type="application/json" id="langHints">{"en":["This page is available in English.","Switch to English","Close","/apps/"],"de":["Diese Seite gibt es auch auf Deutsch.","Auf Deutsch ansehen","Schließen","/de/apps/"],"fr":["Cette page existe aussi en français.","Voir en français","Fermer","/fr/apps/"],"es":["Esta página también está disponible en español.","Ver en español","Cerrar","/es/apps/"],"it":["Questa pagina è disponibile anche in italiano.","Leggi in italiano","Chiudi","/it/apps/"],"pt-BR":["Esta página também está disponível em português.","Ver em português","Fechar","/pt/apps/"],"nl":["Deze pagina is ook beschikbaar in het Nederlands.","Bekijk in het Nederlands","Sluiten","/nl/apps/"],"pl":["Ta strona jest dostępna także po polsku.","Zobacz po polsku","Zamknij","/pl/apps/"],"cs":["Tato stránka je k dispozici i v češtině.","Zobrazit česky","Zavřít","/cs/apps/"],"ro":["Această pagină este disponibilă și în română.","Vezi în română","Închide","/ro/apps/"],"hu":["Ez az oldal magyarul is elérhető.","Megtekintés magyarul","Bezárás","/hu/apps/"],"sv":["Den här sidan finns också på svenska.","Visa på svenska","Stäng","/sv/apps/"],"da":["Denne side findes også på dansk.","Vis på dansk","Luk","/da/apps/"],"nb":["Denne siden finnes også på norsk.","Vis på norsk","Lukk","/nb/apps/"],"fi":["Tämä sivu on saatavilla myös suomeksi.","Näytä suomeksi","Sulje","/fi/apps/"],"uk":["Ця сторінка доступна також українською.","Переглянути українською","Закрити","/uk/apps/"],"ru":["Эта страница доступна и на русском языке.","Открыть на русском","Закрыть","/ru/apps/"],"tr":["Bu sayfanın Türkçesi de var.","Türkçe görüntüle","Kapat","/tr/apps/"],"ja":["このページは日本語でもご覧いただけます。","日本語で見る","閉じる","/ja/apps/"],"ko":["이 페이지는 한국어로도 볼 수 있습니다.","한국어로 보기","닫기","/ko/apps/"],"zh-Hans":["本页面也提供简体中文版本。","查看简体中文版","关闭","/zh/apps/"],"zh-Hant":["本頁也提供繁體中文版本。","查看繁體中文版","關閉","/zh-tw/apps/"],"id":["Halaman ini juga tersedia dalam Bahasa Indonesia.","Lihat dalam Bahasa Indonesia","Tutup","/id/apps/"],"ms":["Halaman ini juga tersedia dalam Bahasa Melayu.","Lihat dalam Bahasa Melayu","Tutup","/ms/apps/"],"fil":["Mayroon ding bersyong Filipino ang pahinang ito.","Tingnan sa Filipino","Isara","/fil/apps/"],"vi":["Trang này cũng có bản tiếng Việt.","Xem bằng tiếng Việt","Đóng","/vi/apps/"],"th":["หน้านี้มีฉบับภาษาไทยด้วย","ดูเป็นภาษาไทย","ปิด","/th/apps/"],"hi":["यह पेज हिन्दी में भी उपलब्ध है।","हिन्दी में देखें","बंद करें","/hi/apps/"],"ar":["هذه الصفحة متاحة أيضًا باللغة العربية.","عرض بالعربية","إغلاق","/ar/apps/"],"he":["הדף הזה זמין גם בעברית.","הצגה בעברית","סגירה","/he/apps/"]}</script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+  <script src="/assets/js/root.js" defer></script>
+<!-- BEGIN generated UX block -->
+<button type="button" class="to-top" aria-label="Înapoi sus" title="Înapoi sus">
+  <i class="bi bi-arrow-up" aria-hidden="true"></i>
+</button>
+<script src="/assets/js/ux.js"></script>
+<!-- END generated UX block -->
+<!-- BEGIN generated consent banner -->
+<div class="consent-bar" id="consentBar" role="region" aria-label="Cookie consent" hidden>
+  <p class="consent-bar-text">Google Analytics tells us how this site is used; Google and Microsoft ad tags measure whether our ads work. Both may set cookies to do it — decline and they stop. Neither is used to build an advertising profile. <a href="/privacy.html" class="consent-bar-link">Privacy Policy</a></p>
+  <div class="consent-bar-actions">
+    <button type="button" class="consent-btn consent-btn-ghost" data-consent="deny">Decline</button>
+    <button type="button" class="consent-btn consent-btn-solid" data-consent="allow">Accept</button>
+  </div>
+</div>
+<script src="/assets/js/consent.js"></script>
+<!-- END generated consent banner -->
+</body>
+</html>

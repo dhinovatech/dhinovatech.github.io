@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="ru" dir="ltr" data-bs-theme="dark">
+<head>
+  <!-- BEGIN generated analytics + consent block -->
+  <!-- Google tag (gtag.js), gated by Consent Mode v2. -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-T0S5ZW1QGM"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+
+    /* Which version of the consent notice this page is showing.
+       assets/js/consent.js draws the banner again when a reader's stored
+       answer was given against an older one, and the block further down
+       refuses to read an older acceptance as consent to advertising. It is
+       declared here rather than in consent.js because the head block needs it
+       before consent.js has loaded, and one value beats two that can drift. */
+    window.DHIN_NOTICE = '2026-09-09b';
+
+    /* Two defaults. Order between them does not matter: Consent Mode applies
+       the most specific region match, and the call without a region key is the
+       catch-all for everyone the first one does not name.
+
+       Google resolves which one applies on its own side, from the request.
+       Nothing here reads, derives or stores a location, and the page itself
+       never learns where the reader is - which is why the banner below is
+       drawn for everyone rather than being hidden by region.
+
+       EEA/UK/CH: everything denied until the reader accepts. This runs before
+       gtag.js has loaded, so there is no window in which anything is granted
+       by default, and it holds even if the banner script never runs at all.
+       wait_for_update gives a returning reader's stored answer time to land
+       before the first hit is sent. */
+    gtag('consent', 'default', {
+      'ad_storage': 'denied',
+      'ad_user_data': 'denied',
+      'ad_personalization': 'denied',
+      'analytics_storage': 'denied',
+      'functionality_storage': 'granted',
+      'security_storage': 'granted',
+      'region': [
+        'AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR',
+        'DE', 'GR', 'HU', 'IE', 'IT', 'LV', 'LT', 'LU', 'MT', 'NL',
+        'PL', 'PT', 'RO', 'SK', 'SI', 'ES', 'SE', 'IS', 'LI', 'NO',
+        'GB', 'CH'
+      ],
+      'wait_for_update': 500
+    });
+    /* Everywhere else the notice is an opt-out rather than a gate, and that
+       now covers ad measurement as well as analytics. Section 2 of
+       /privacy.html says so in as many words.
+
+       ad_personalization stays denied in every region, accepted or not. It is
+       the one that builds remarketing audiences and personalises ads, and
+       none of the campaigns need it: what they need is to know whether a
+       click became a visit to a store listing, which is ad_storage and
+       ad_user_data. Denying the third costs nothing and is the difference
+       between measuring an ad and profiling a reader. */
+    gtag('consent', 'default', {
+      'ad_storage': 'granted',
+      'ad_user_data': 'granted',
+      'ad_personalization': 'denied',
+      'analytics_storage': 'granted',
+      'functionality_storage': 'granted',
+      'security_storage': 'granted'
+    });
+    /* A stored answer overrides the default in either direction. 'denied' has
+       to be re-applied and not just skipped: a reader outside the EEA who
+       declined would otherwise be granted again by the catch-all on their
+       next visit.
+
+       An acceptance only reaches advertising if it was given against the
+       notice currently on the page. Readers who accepted the previous one
+       agreed to analytics at a time when the notice promised no advertising
+       cookie was set; treating that as agreement to advertising would be
+       helping ourselves to consent that was never given. They keep analytics
+       and are asked again. A refusal carries in full either way - nobody who
+       declined meant "except for ads". */
+    (function () {
+      try {
+        var answered = localStorage.getItem('dhin-consent');
+        if (answered !== 'granted' && answered !== 'denied') return;
+        var update = {'analytics_storage': answered};
+        if (answered === 'denied') {
+          update.ad_storage = 'denied';
+          update.ad_user_data = 'denied';
+        } else if (localStorage.getItem('dhin-consent-notice') === window.DHIN_NOTICE) {
+          update.ad_storage = 'granted';
+          update.ad_user_data = 'granted';
+        }
+        gtag('consent', 'update', update);
+      } catch (e) { /* storage blocked - the defaults above stand */ }
+    })();
+    gtag('js', new Date());
+    gtag('config', 'G-T0S5ZW1QGM');
+    gtag('config', 'AW-18122344867');
+  </script>
+  <!-- Microsoft Advertising UET. -->
+  <script>
+    /* UET reads window.uetq as it initialises, so the default is queued
+       before the tag is inserted, exactly as the gtag defaults above are
+       armed before gtag.js loads.
+
+       Denied here for everyone, in every region, which is stricter than the
+       Google side above - not by preference but because UET has no region
+       parameter. Google resolves the reader's region on its own side, so a
+       default can be scoped to the EEA; Microsoft's consent call takes
+       ad_storage and nothing else, and this site deliberately never works out
+       where anyone is. Denying by default everywhere and granting on
+       acceptance is the only version of that which is correct in the EEA, so
+       it is the version everyone gets.
+
+       Microsoft's own guidance is that the tag must load before the reader
+       answers, with the default denied, and be updated to granted once they
+       accept - which is what the block below does on a return visit and
+       consent.js does on the click itself. */
+    window.uetq = window.uetq || [];
+    window.uetq.push('consent', 'default', {'ad_storage': 'denied'});
+    (function () {
+      try {
+        if (localStorage.getItem('dhin-consent') === 'granted' &&
+            localStorage.getItem('dhin-consent-notice') === window.DHIN_NOTICE) {
+          window.uetq.push('consent', 'update', {'ad_storage': 'granted'});
+        }
+      } catch (e) { /* storage blocked - denied stands */ }
+    })();
+  </script>
+  <script>(function(w, d, t, u, o) {w[u] = w[u] || [], o.ts = (new Date).getTime();var n = d.createElement(t);n.src = "https://bat.bing.net/bat.js?ti=" + o.ti + ("uetq" != u ? "&q=" + u : ""),n.async = 1, n.onload = n.onreadystatechange = function() {var s = this.readyState;s && "loaded" !== s && "complete" !== s ||(o.q = w[u], w[u] = new UET(o), w[u].push("pageLoad"),n.onload = n.onreadystatechange = null)};var i = d.getElementsByTagName(t)[0];i.parentNode.insertBefore(n, i);})(window, document, "script", "uetq", {ti:"97267869",enableAutoSpaTracking: true});</script>
+  <!-- END generated analytics + consent block -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Контакты | Поддержка и запросы Dhinovatech</title>
+  <meta name="description" content="Свяжитесь с Dhinovatech по вопросам поддержки приложений, ошибок, предложений функций или сотрудничества. Пишите на support@dhinovatech.com; обычно отвечаем в течение 24 часов.">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" integrity="sha384-XGjxtQfXaH2tnPFa9x+ruJTuLE3Aa6LhHSWRr1XeTyhezb4abCG4ccI5AkVDxqC+" crossorigin="anonymous">
+  <link rel="stylesheet" href="/assets/css/custom.css">
+  <link rel="stylesheet" href="/assets/css/root.css">
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="apple-touch-icon" href="/favicon.png">
+  <!-- BEGIN SEO block (canonical/hreflang/social/schema) -->
+  <link rel="canonical" href="https://www.dhinovatech.com/ru/contact.html">
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+  <link rel="alternate" hreflang="x-default" href="https://www.dhinovatech.com/contact.html">
+  <link rel="alternate" hreflang="en" href="https://www.dhinovatech.com/contact.html">
+  <link rel="alternate" hreflang="de" href="https://www.dhinovatech.com/de/contact.html">
+  <link rel="alternate" hreflang="fr" href="https://www.dhinovatech.com/fr/contact.html">
+  <link rel="alternate" hreflang="es" href="https://www.dhinovatech.com/es/contact.html">
+  <link rel="alternate" hreflang="it" href="https://www.dhinovatech.com/it/contact.html">
+  <link rel="alternate" hreflang="pt-BR" href="https://www.dhinovatech.com/pt/contact.html">
+  <link rel="alternate" hreflang="nl" href="https://www.dhinovatech.com/nl/contact.html">
+  <link rel="alternate" hreflang="pl" href="https://www.dhinovatech.com/pl/contact.html">
+  <link rel="alternate" hreflang="cs" href="https://www.dhinovatech.com/cs/contact.html">
+  <link rel="alternate" hreflang="ro" href="https://www.dhinovatech.com/ro/contact.html">
+  <link rel="alternate" hreflang="hu" href="https://www.dhinovatech.com/hu/contact.html">
+  <link rel="alternate" hreflang="sv" href="https://www.dhinovatech.com/sv/contact.html">
+  <link rel="alternate" hreflang="da" href="https://www.dhinovatech.com/da/contact.html">
+  <link rel="alternate" hreflang="nb" href="https://www.dhinovatech.com/nb/contact.html">
+  <link rel="alternate" hreflang="fi" href="https://www.dhinovatech.com/fi/contact.html">
+  <link rel="alternate" hreflang="uk" href="https://www.dhinovatech.com/uk/contact.html">
+  <link rel="alternate" hreflang="ru" href="https://www.dhinovatech.com/ru/contact.html">
+  <link rel="alternate" hreflang="tr" href="https://www.dhinovatech.com/tr/contact.html">
+  <link rel="alternate" hreflang="ja" href="https://www.dhinovatech.com/ja/contact.html">
+  <link rel="alternate" hreflang="ko" href="https://www.dhinovatech.com/ko/contact.html">
+  <link rel="alternate" hreflang="zh-Hans" href="https://www.dhinovatech.com/zh/contact.html">
+  <link rel="alternate" hreflang="zh-Hant" href="https://www.dhinovatech.com/zh-tw/contact.html">
+  <link rel="alternate" hreflang="id" href="https://www.dhinovatech.com/id/contact.html">
+  <link rel="alternate" hreflang="ms" href="https://www.dhinovatech.com/ms/contact.html">
+  <link rel="alternate" hreflang="fil" href="https://www.dhinovatech.com/fil/contact.html">
+  <link rel="alternate" hreflang="vi" href="https://www.dhinovatech.com/vi/contact.html">
+  <link rel="alternate" hreflang="th" href="https://www.dhinovatech.com/th/contact.html">
+  <link rel="alternate" hreflang="hi" href="https://www.dhinovatech.com/hi/contact.html">
+  <link rel="alternate" hreflang="ar" href="https://www.dhinovatech.com/ar/contact.html">
+  <link rel="alternate" hreflang="he" href="https://www.dhinovatech.com/he/contact.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Dhinovatech">
+  <meta property="og:title" content="Контакты | Поддержка и запросы Dhinovatech">
+  <meta property="og:description" content="Свяжитесь с Dhinovatech по вопросам поддержки приложений, ошибок, предложений функций или сотрудничества. Пишите на support@dhinovatech.com; обычно отвечаем в течение 24 часов.">
+  <meta property="og:url" content="https://www.dhinovatech.com/ru/contact.html">
+  <meta property="og:image" content="https://www.dhinovatech.com/assets/images/dhinovatech-hero.jpg">
+  <meta property="og:image:width" content="1376">
+  <meta property="og:image:height" content="768">
+  <meta property="og:image:alt" content="Приложения на каждый день, которые уважают вашу приватность">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="de_DE">
+  <meta property="og:locale:alternate" content="fr_FR">
+  <meta property="og:locale:alternate" content="es_ES">
+  <meta property="og:locale:alternate" content="it_IT">
+  <meta property="og:locale:alternate" content="pt_BR">
+  <meta property="og:locale:alternate" content="nl_NL">
+  <meta property="og:locale:alternate" content="pl_PL">
+  <meta property="og:locale:alternate" content="cs_CZ">
+  <meta property="og:locale:alternate" content="ro_RO">
+  <meta property="og:locale:alternate" content="hu_HU">
+  <meta property="og:locale:alternate" content="sv_SE">
+  <meta property="og:locale:alternate" content="da_DK">
+  <meta property="og:locale:alternate" content="nb_NO">
+  <meta property="og:locale:alternate" content="fi_FI">
+  <meta property="og:locale:alternate" content="uk_UA">
+  <meta property="og:locale:alternate" content="tr_TR">
+  <meta property="og:locale:alternate" content="ja_JP">
+  <meta property="og:locale:alternate" content="ko_KR">
+  <meta property="og:locale:alternate" content="zh_CN">
+  <meta property="og:locale:alternate" content="zh_TW">
+  <meta property="og:locale:alternate" content="id_ID">
+  <meta property="og:locale:alternate" content="ms_MY">
+  <meta property="og:locale:alternate" content="fil_PH">
+  <meta property="og:locale:alternate" content="vi_VN">
+  <meta property="og:locale:alternate" content="th_TH">
+  <meta property="og:locale:alternate" content="hi_IN">
+  <meta property="og:locale:alternate" content="ar_AR">
+  <meta property="og:locale:alternate" content="he_IL">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Контакты | Поддержка и запросы Dhinovatech">
+  <meta name="twitter:description" content="Свяжитесь с Dhinovatech по вопросам поддержки приложений, ошибок, предложений функций или сотрудничества. Пишите на support@dhinovatech.com; обычно отвечаем в течение 24 часов.">
+  <meta name="twitter:image" content="https://www.dhinovatech.com/assets/images/dhinovatech-hero.jpg">
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://www.dhinovatech.com/#organization","name":"Dhinovatech","url":"https://www.dhinovatech.com/","email":"contact@dhinovatech.com","logo":{"@type":"ImageObject","url":"https://www.dhinovatech.com/assets/images/LogoWithText.png","width":512,"height":82},"description":"Dhinovatech is an independent app studio making privacy-first apps for Windows and Android, available on the Microsoft Store and Google Play.","contactPoint":[{"@type":"ContactPoint","contactType":"customer support","email":"support@dhinovatech.com","availableLanguage":["en","de","fr","es","it","pt-BR","nl","pl","cs","ro","hu","sv","da","nb","fi","uk","ru","tr","ja","ko","zh-Hans","zh-Hant","id","ms","fil","vi","th","hi","ar","he"]}]},{"@type":"WebSite","@id":"https://www.dhinovatech.com/#website","url":"https://www.dhinovatech.com/","name":"Dhinovatech","publisher":{"@id":"https://www.dhinovatech.com/#organization"},"inLanguage":["en","de","fr","es","it","pt-BR","nl","pl","cs","ro","hu","sv","da","nb","fi","uk","ru","tr","ja","ko","zh-Hans","zh-Hant","id","ms","fil","vi","th","hi","ar","he"]},{"@type":"ContactPage","@id":"https://www.dhinovatech.com/ru/contact.html#webpage","url":"https://www.dhinovatech.com/ru/contact.html","name":"Контакты | Поддержка и запросы Dhinovatech","description":"Свяжитесь с Dhinovatech по вопросам поддержки приложений, ошибок, предложений функций или сотрудничества. Пишите на support@dhinovatech.com; обычно отвечаем в течение 24 часов.","inLanguage":"ru","dateModified":"2026-12-01","isPartOf":{"@id":"https://www.dhinovatech.com/#website"},"about":{"@id":"https://www.dhinovatech.com/#organization"},"primaryImageOfPage":"https://www.dhinovatech.com/assets/images/dhinovatech-hero.jpg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://www.dhinovatech.com/ru/"},{"@type":"ListItem","position":2,"name":"Контакты","item":"https://www.dhinovatech.com/ru/contact.html"}]}]}
+  </script>
+  <!-- END SEO block -->
+  <!-- BEGIN resource hints -->
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap">
+  <link rel="preconnect" href="https://www.googletagmanager.com">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="theme-color" content="#080c14">
+  <meta name="color-scheme" content="dark light">
+  <!-- END resource hints -->
+</head>
+<body class="root-page root-contact">
+<a class="skip-link" href="#main">Перейти к основному содержанию</a>
+  <!-- root nav (tools/build-root.py) -->
+  <nav class="navbar navbar-expand-lg navbar-dhin sticky-top py-3">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="/ru/">
+        <img src="/assets/images/LogoWithText.webp" alt="Dhinovatech" class="brand-logo-with-text-img" decoding="async" width="512" height="82">
+      </a>
+      <button class="navbar-toggler border-0 text-white" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Открыть или закрыть меню">
+        <i class="bi bi-list fs-2" aria-hidden="true"></i>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto align-items-lg-center">
+          <li class="nav-item">
+            <a class="nav-link nav-link-custom" href="/ru/">Главная</a>
+          </li>
+          <!-- BEGIN Apps nav link -->
+                    <li class="nav-item">
+                      <a class="nav-link nav-link-custom" href="/ru/apps/"><i class="bi bi-grid-3x3-gap-fill me-1" aria-hidden="true"></i>Приложения<span class="nav-count" aria-hidden="true">17</span></a>
+                    </li>
+                    <!-- END Apps nav link -->
+          <li class="nav-item">
+            <a class="nav-link nav-link-custom" href="/ru/about.html">О нас</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link nav-link-custom active" href="/ru/contact.html" aria-current="page">Контакты</a>
+          </li>
+          <li class="nav-item dropdown ms-lg-1">
+            <button class="nav-link nav-link-custom dropdown-toggle lang-toggle" type="button" id="langMenu" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Язык: Русский">
+              <i class="bi bi-globe2 me-1" aria-hidden="true"></i><span>Русский</span>
+            </button>
+            <ul class="dropdown-menu dropdown-menu-dark dropdown-menu-end border-secondary shadow-lg lang-menu" aria-labelledby="langMenu">
+              <li><a class="dropdown-item py-1" href="/contact.html" hreflang="en" lang="en">English</a></li>
+              <li><a class="dropdown-item py-1" href="/de/contact.html" hreflang="de" lang="de">Deutsch</a></li>
+              <li><a class="dropdown-item py-1" href="/fr/contact.html" hreflang="fr" lang="fr">Français</a></li>
+              <li><a class="dropdown-item py-1" href="/es/contact.html" hreflang="es" lang="es">Español</a></li>
+              <li><a class="dropdown-item py-1" href="/it/contact.html" hreflang="it" lang="it">Italiano</a></li>
+              <li><a class="dropdown-item py-1" href="/pt/contact.html" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li>
+              <li><a class="dropdown-item py-1" href="/nl/contact.html" hreflang="nl" lang="nl">Nederlands</a></li>
+              <li><a class="dropdown-item py-1" href="/pl/contact.html" hreflang="pl" lang="pl">Polski</a></li>
+              <li><a class="dropdown-item py-1" href="/cs/contact.html" hreflang="cs" lang="cs">Čeština</a></li>
+              <li><a class="dropdown-item py-1" href="/ro/contact.html" hreflang="ro" lang="ro">Română</a></li>
+              <li><a class="dropdown-item py-1" href="/hu/contact.html" hreflang="hu" lang="hu">Magyar</a></li>
+              <li><a class="dropdown-item py-1" href="/sv/contact.html" hreflang="sv" lang="sv">Svenska</a></li>
+              <li><a class="dropdown-item py-1" href="/da/contact.html" hreflang="da" lang="da">Dansk</a></li>
+              <li><a class="dropdown-item py-1" href="/nb/contact.html" hreflang="nb" lang="nb">Norsk bokmål</a></li>
+              <li><a class="dropdown-item py-1" href="/fi/contact.html" hreflang="fi" lang="fi">Suomi</a></li>
+              <li><a class="dropdown-item py-1" href="/uk/contact.html" hreflang="uk" lang="uk">Українська</a></li>
+              <li><a class="dropdown-item py-1 active fw-semibold" href="/ru/contact.html" hreflang="ru" lang="ru" aria-current="true">Русский</a></li>
+              <li><a class="dropdown-item py-1" href="/tr/contact.html" hreflang="tr" lang="tr">Türkçe</a></li>
+              <li><a class="dropdown-item py-1" href="/ja/contact.html" hreflang="ja" lang="ja">日本語</a></li>
+              <li><a class="dropdown-item py-1" href="/ko/contact.html" hreflang="ko" lang="ko">한국어</a></li>
+              <li><a class="dropdown-item py-1" href="/zh/contact.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li>
+              <li><a class="dropdown-item py-1" href="/zh-tw/contact.html" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></li>
+              <li><a class="dropdown-item py-1" href="/id/contact.html" hreflang="id" lang="id">Bahasa Indonesia</a></li>
+              <li><a class="dropdown-item py-1" href="/ms/contact.html" hreflang="ms" lang="ms">Bahasa Melayu</a></li>
+              <li><a class="dropdown-item py-1" href="/fil/contact.html" hreflang="fil" lang="fil">Filipino</a></li>
+              <li><a class="dropdown-item py-1" href="/vi/contact.html" hreflang="vi" lang="vi">Tiếng Việt</a></li>
+              <li><a class="dropdown-item py-1" href="/th/contact.html" hreflang="th" lang="th">ไทย</a></li>
+              <li><a class="dropdown-item py-1" href="/hi/contact.html" hreflang="hi" lang="hi">हिन्दी</a></li>
+              <li><a class="dropdown-item py-1" href="/ar/contact.html" hreflang="ar" lang="ar">العربية</a></li>
+              <li><a class="dropdown-item py-1" href="/he/contact.html" hreflang="he" lang="he">עברית</a></li>
+            </ul>
+          </li>
+          <li class="nav-item ms-lg-2 mt-3 mt-lg-0">
+            <a href="/ru/apps/" class="btn btn-dhin-primary btn-sm rounded-pill px-4"><i class="bi bi-grid-3x3-gap-fill me-2" aria-hidden="true"></i>Смотреть приложения</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+<main id="main">
+
+  <section class="hero-section text-center root-hero-sm">
+    <div class="container">
+          <nav aria-label="breadcrumb" class="root-crumbs">
+            <ol class="breadcrumb justify-content-center mb-3">
+              <li class="breadcrumb-item"><a href="/ru/">Главная</a></li>
+              <li class="breadcrumb-item active" aria-current="page">Контакты</li>
+            </ol>
+          </nav>
+      <span class="badge bg-info-subtle text-info border border-info-subtle rounded-pill px-3 py-2 fw-semibold mb-3"><i class="bi bi-envelope-heart me-1" aria-hidden="true"></i> Мы рады помочь</span>
+      <h1 class="display-5 fw-bold text-white mb-3">Свяжитесь с <span class="text-gradient">Dhinovatech</span></h1>
+      <p class="lead text-secondary root-narrow mx-auto fs-5 mb-0">Вопрос о приложении, ошибка или идея новой функции? Напишите нам — ответит живой человек.</p>
+    </div>
+  </section>
+
+  <section class="py-5">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-lg-8">
+          <div class="card card-glass p-4 p-md-5 text-center border border-info-subtle shadow-lg mb-4">
+            <div class="feature-icon-box mx-auto mb-3 contact-icon"><i class="bi bi-envelope-at-fill text-info" aria-hidden="true"></i></div>
+            <h2 class="text-white fw-bold mb-3">Напишите нам напрямую</h2>
+            <p class="text-secondary root-narrow mx-auto mb-4">По вопросам поддержки, отзывов, ошибок или предложений функций присылайте нам письмо. Это самый быстрый способ связаться с нами.</p>
+            <div class="contact-addresses mb-4">
+              <span class="contact-label">Поддержка приложений</span>
+              <a href="mailto:support@dhinovatech.com" class="contact-mail fs-3">support@dhinovatech.com</a>
+              <span class="contact-label mt-4">Общие и деловые запросы</span>
+              <a href="mailto:contact@dhinovatech.com" class="contact-mail fs-5">contact@dhinovatech.com</a>
+            </div>
+            <a href="mailto:support@dhinovatech.com" class="btn btn-dhin-primary btn-lg rounded-pill px-5 fw-bold align-self-center"><i class="bi bi-envelope-fill me-2" aria-hidden="true"></i>Написать письмо</a>
+          </div>
+          <div class="row g-4 mb-4">
+            <div class="col-md-6">
+              <div class="card card-glass p-4 h-100 d-flex flex-row align-items-start gap-3">
+                <div class="feature-icon-box mb-0 flex-shrink-0"><i class="bi bi-clock-history text-success" aria-hidden="true"></i></div>
+                <div><h3 class="h6 text-white fw-bold mb-1">Ответ в течение 24 часов</h3><p class="text-secondary small mb-0">Мы читаем каждое сообщение и стараемся ответить в течение рабочего дня.</p></div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="card card-glass p-4 h-100 d-flex flex-row align-items-start gap-3">
+                <div class="feature-icon-box mb-0 flex-shrink-0"><i class="bi bi-patch-check text-warning" aria-hidden="true"></i></div>
+                <div><h3 class="h6 text-white fw-bold mb-1">Официальный канал поддержки</h3><p class="text-secondary small mb-0">Для всех приложений Dhinovatech в Microsoft Store и Google Play.</p></div>
+              </div>
+            </div>
+          </div>
+          <div class="card card-glass p-4 p-md-5">
+            <h2 class="h5 text-white fw-bold mb-3"><i class="bi bi-lightning-charge text-info me-2" aria-hidden="true"></i>Помогите нам помочь вам быстрее</h2>
+            <ul class="list-unstyled root-checks mb-0">
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Название приложения и его версию (в Настройках или на странице «О программе»).</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Вашу версию Windows или Android.</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Что вы сделали, чего ожидали и, если можно, скриншот.</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-5 root-band">
+    <div class="container py-3">
+      <div class="text-center mx-auto mb-4 root-narrow">
+        <h2 class="h3 text-white fw-bold mb-2">Ищете страницу конкретного приложения?</h2>
+        <p class="text-secondary mb-0">На странице каждого приложения есть скриншоты, возможности и ответы на частые вопросы.</p>
+      </div>
+      <div class="contact-apps">
+          <a class="contact-app" href="/smart-photos/"><img src="/assets/images/smart-photos-icon.webp" alt="" width="44" height="44" loading="lazy" decoding="async"><span>Smart Photos</span></a>
+          <a class="contact-app" href="/KeepOne/ru/"><img src="/assets/images/keepone-icon.webp" alt="" width="44" height="44" loading="lazy" decoding="async"><span>KeepOne</span></a>
+          <a class="contact-app" href="/Sortwise/ru/"><img src="/assets/images/sortwise-icon.webp" alt="" width="44" height="44" loading="lazy" decoding="async"><span>Sortwise</span></a>
+          <a class="contact-app" href="/stow/ru/"><img src="/assets/images/stow-icon.webp" alt="" width="44" height="44" loading="lazy" decoding="async"><span>Stow</span></a>
+          <a class="contact-app" href="/steptell/"><img src="/assets/images/steptell-icon.webp" alt="" width="44" height="44" loading="lazy" decoding="async"><span>Steptell</span></a>
+          <a class="contact-app" href="/pubmaker/"><img src="/assets/images/pubmaker-icon.webp" alt="" width="44" height="44" loading="lazy" decoding="async"><span>PubMaker</span></a>
+          <a class="contact-app" href="/plantell/"><img src="/assets/images/plantell-icon.webp" alt="" width="44" height="44" loading="lazy" decoding="async"><span>PlanTell</span></a>
+          <a class="contact-app" href="/aes-vault/ru/"><img src="/assets/images/aes-vault-icon.webp" alt="" width="44" height="44" loading="lazy" decoding="async"><span>AES Vault</span></a>
+          <a class="contact-app" href="/notelock/ru/"><img src="/assets/images/notelock-icon.webp" alt="" width="44" height="44" loading="lazy" decoding="async"><span>Notelock</span></a>
+          <a class="contact-app" href="/crownwise/"><img src="/assets/images/crownwise-icon.webp" alt="" width="44" height="44" loading="lazy" decoding="async"><span>Crownwise</span></a>
+          <a class="contact-app" href="/blockzen/"><img src="/assets/images/blockzen-icon.webp" alt="" width="44" height="44" loading="lazy" decoding="async"><span>Blockzen</span></a>
+          <a class="contact-app" href="/nudge/ru/"><img src="/assets/images/nudge-icon.webp" alt="" width="44" height="44" loading="lazy" decoding="async"><span>NudgeInward</span></a>
+          <a class="contact-app" href="/slouch-guard/ru/"><img src="/assets/images/slouch-guard-icon.webp" alt="" width="44" height="44" loading="lazy" decoding="async"><span>Slouch Guard</span></a>
+          <a class="contact-app" href="/glowcompare-windows/ru/"><img src="/assets/images/glowcompare-icon.webp" alt="" width="44" height="44" loading="lazy" decoding="async"><span>GlowCompare for Windows</span></a>
+          <a class="contact-app" href="/glowcompare/"><img src="/assets/images/glowcompare-icon.webp" alt="" width="44" height="44" loading="lazy" decoding="async"><span>GlowCompare</span></a>
+          <a class="contact-app" href="/mortgage-loan-emi-pro/ru/"><img src="/assets/images/mortgage-emi-icon.webp" alt="" width="44" height="44" loading="lazy" decoding="async"><span>Mortgage Loan EMI Pro</span></a>
+          <a class="contact-app" href="/milk-monthly-expense-calendar/ru/"><img src="/assets/images/milk-calendar-icon.webp" alt="" width="44" height="44" loading="lazy" decoding="async"><span>Milk Monthly Expense Calendar</span></a>
+      </div>
+      <div class="text-center mt-4">
+        <a href="/ru/apps/" class="btn btn-dhin-outline rounded-pill px-4">Все приложения (17)<i class="bi bi-arrow-right ms-2 flip-rtl" aria-hidden="true"></i></a>
+      </div>
+    </div>
+  </section>
+
+</main>
+<!-- BEGIN root footer -->
+  <footer class="footer-dhin">
+    <div class="container">
+      <div class="row gy-4 mb-5">
+        <div class="col-lg-4">
+          <a class="d-inline-flex align-items-center gap-2 mb-3" href="/ru/">
+            <img src="/assets/images/LogoWithText.webp" alt="Dhinovatech" class="brand-logo-with-text-img" loading="lazy" decoding="async" width="512" height="82">
+          </a>
+          <p class="text-secondary small pe-lg-4">Dhinovatech — независимая студия, создающая приложения с заботой о конфиденциальности для Windows и Android. Они доступны в Microsoft Store и Google Play.</p>
+          <div class="d-flex gap-3 fs-5">
+            <a href="/ru/apps/#cat-photos" class="footer-link" aria-label="Microsoft Store"><i class="bi bi-microsoft" aria-hidden="true"></i></a>
+            <a href="/ru/apps/#cat-wellbeing" class="footer-link" aria-label="Google Play"><i class="bi bi-google-play" aria-hidden="true"></i></a>
+            <a href="mailto:support@dhinovatech.com" class="footer-link" aria-label="support@dhinovatech.com"><i class="bi bi-envelope-fill" aria-hidden="true"></i></a>
+          </div>
+        </div>
+        <div class="col-lg-2 col-6">
+          <h2 class="h6 text-white fw-bold mb-3">Студия</h2>
+          <ul class="list-unstyled small d-flex flex-column gap-2 mb-0">
+            <li><a href="/ru/" class="footer-link">Главная</a></li>
+            <li><a href="/ru/apps/" class="footer-link">Все приложения</a></li>
+            <li><a href="/ru/about.html" class="footer-link">О нас</a></li>
+            <li><a href="/ru/contact.html" class="footer-link">Контакты</a></li>
+            <li><a href="/privacy.html" class="footer-link">Политика конфиденциальности</a></li>
+            <li><a href="/terms.html" class="footer-link">Условия использования</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-3 col-6">
+          <h2 class="h6 text-white fw-bold mb-3">Приложения</h2>
+          <ul class="list-unstyled small footer-app-list mb-0">
+            <li><a href="/smart-photos/" class="footer-link">Smart Photos</a></li>
+            <li><a href="/KeepOne/ru/" class="footer-link">KeepOne</a></li>
+            <li><a href="/Sortwise/ru/" class="footer-link">Sortwise</a></li>
+            <li><a href="/stow/ru/" class="footer-link">Stow</a></li>
+            <li><a href="/steptell/" class="footer-link">Steptell</a></li>
+            <li><a href="/pubmaker/" class="footer-link">PubMaker</a></li>
+            <li><a href="/plantell/" class="footer-link">PlanTell</a></li>
+            <li><a href="/aes-vault/ru/" class="footer-link">AES Vault</a></li>
+            <li><a href="/notelock/ru/" class="footer-link">Notelock</a></li>
+            <li><a href="/crownwise/" class="footer-link">Crownwise</a></li>
+            <li><a href="/blockzen/" class="footer-link">Blockzen</a></li>
+            <li><a href="/nudge/ru/" class="footer-link">NudgeInward</a></li>
+            <li><a href="/slouch-guard/ru/" class="footer-link">Slouch Guard</a></li>
+            <li><a href="/glowcompare-windows/ru/" class="footer-link">GlowCompare for Windows</a></li>
+            <li><a href="/glowcompare/" class="footer-link">GlowCompare</a></li>
+            <li><a href="/mortgage-loan-emi-pro/ru/" class="footer-link">Mortgage Loan EMI Pro</a></li>
+            <li><a href="/milk-monthly-expense-calendar/ru/" class="footer-link">Milk Monthly Expense Calendar</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-3">
+          <h2 class="h6 text-white fw-bold mb-3">Поддержка</h2>
+          <a href="mailto:support@dhinovatech.com" class="text-info fw-semibold text-decoration-none d-block mb-2">support@dhinovatech.com</a>
+          <p class="text-secondary small mb-0">Обычно отвечаем в течение 24 часов.</p>
+        </div>
+      </div>
+      <div class="pt-4 border-top border-secondary-subtle d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2 small text-secondary">
+        <p class="mb-0">&copy; 2026 Dhinovatech. Все права защищены.</p>
+        <p class="mb-0"><i class="bi bi-globe2 me-1" aria-hidden="true"></i>Русский</p>
+      </div>
+    </div>
+  </footer>
+<!-- END root footer -->
+  <script type="application/json" id="langHints">{"en":["This page is available in English.","Switch to English","Close","/contact.html"],"de":["Diese Seite gibt es auch auf Deutsch.","Auf Deutsch ansehen","Schließen","/de/contact.html"],"fr":["Cette page existe aussi en français.","Voir en français","Fermer","/fr/contact.html"],"es":["Esta página también está disponible en español.","Ver en español","Cerrar","/es/contact.html"],"it":["Questa pagina è disponibile anche in italiano.","Leggi in italiano","Chiudi","/it/contact.html"],"pt-BR":["Esta página também está disponível em português.","Ver em português","Fechar","/pt/contact.html"],"nl":["Deze pagina is ook beschikbaar in het Nederlands.","Bekijk in het Nederlands","Sluiten","/nl/contact.html"],"pl":["Ta strona jest dostępna także po polsku.","Zobacz po polsku","Zamknij","/pl/contact.html"],"cs":["Tato stránka je k dispozici i v češtině.","Zobrazit česky","Zavřít","/cs/contact.html"],"ro":["Această pagină este disponibilă și în română.","Vezi în română","Închide","/ro/contact.html"],"hu":["Ez az oldal magyarul is elérhető.","Megtekintés magyarul","Bezárás","/hu/contact.html"],"sv":["Den här sidan finns också på svenska.","Visa på svenska","Stäng","/sv/contact.html"],"da":["Denne side findes også på dansk.","Vis på dansk","Luk","/da/contact.html"],"nb":["Denne siden finnes også på norsk.","Vis på norsk","Lukk","/nb/contact.html"],"fi":["Tämä sivu on saatavilla myös suomeksi.","Näytä suomeksi","Sulje","/fi/contact.html"],"uk":["Ця сторінка доступна також українською.","Переглянути українською","Закрити","/uk/contact.html"],"ru":["Эта страница доступна и на русском языке.","Открыть на русском","Закрыть","/ru/contact.html"],"tr":["Bu sayfanın Türkçesi de var.","Türkçe görüntüle","Kapat","/tr/contact.html"],"ja":["このページは日本語でもご覧いただけます。","日本語で見る","閉じる","/ja/contact.html"],"ko":["이 페이지는 한국어로도 볼 수 있습니다.","한국어로 보기","닫기","/ko/contact.html"],"zh-Hans":["本页面也提供简体中文版本。","查看简体中文版","关闭","/zh/contact.html"],"zh-Hant":["本頁也提供繁體中文版本。","查看繁體中文版","關閉","/zh-tw/contact.html"],"id":["Halaman ini juga tersedia dalam Bahasa Indonesia.","Lihat dalam Bahasa Indonesia","Tutup","/id/contact.html"],"ms":["Halaman ini juga tersedia dalam Bahasa Melayu.","Lihat dalam Bahasa Melayu","Tutup","/ms/contact.html"],"fil":["Mayroon ding bersyong Filipino ang pahinang ito.","Tingnan sa Filipino","Isara","/fil/contact.html"],"vi":["Trang này cũng có bản tiếng Việt.","Xem bằng tiếng Việt","Đóng","/vi/contact.html"],"th":["หน้านี้มีฉบับภาษาไทยด้วย","ดูเป็นภาษาไทย","ปิด","/th/contact.html"],"hi":["यह पेज हिन्दी में भी उपलब्ध है।","हिन्दी में देखें","बंद करें","/hi/contact.html"],"ar":["هذه الصفحة متاحة أيضًا باللغة العربية.","عرض بالعربية","إغلاق","/ar/contact.html"],"he":["הדף הזה זמין גם בעברית.","הצגה בעברית","סגירה","/he/contact.html"]}</script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+  <script src="/assets/js/root.js" defer></script>
+<!-- BEGIN generated UX block -->
+<button type="button" class="to-top" aria-label="Наверх" title="Наверх">
+  <i class="bi bi-arrow-up" aria-hidden="true"></i>
+</button>
+<script src="/assets/js/ux.js"></script>
+<!-- END generated UX block -->
+<!-- BEGIN generated consent banner -->
+<div class="consent-bar" id="consentBar" role="region" aria-label="Согласие на cookie" hidden>
+  <p class="consent-bar-text">Google Analytics показывает, как используется сайт; рекламные теги Google и Microsoft измеряют, работает ли наша реклама. Оба могут ставить для этого файлы cookie — при отказе это прекращается. Рекламный профиль не создаётся. <a href="/privacy.html" class="consent-bar-link">Политика конфиденциальности</a></p>
+  <div class="consent-bar-actions">
+    <button type="button" class="consent-btn consent-btn-ghost" data-consent="deny">Отклонить</button>
+    <button type="button" class="consent-btn consent-btn-solid" data-consent="allow">Принять</button>
+  </div>
+</div>
+<script src="/assets/js/consent.js"></script>
+<!-- END generated consent banner -->
+</body>
+</html>
