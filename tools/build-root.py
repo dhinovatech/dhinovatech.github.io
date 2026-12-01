@@ -372,10 +372,20 @@ def navbar(code, page, t):
                lang_menu(code, page), cta)
 
 
-def footer(code, t):
+def footer(code, t, current=None, privacy=None):
+    """The localized footer. Shared with build-nav-apps.py, which puts it on
+    every app page too: `current` is the app directory to highlight and
+    `privacy` an extra (href, label) for that app's own privacy policy."""
     apps = "\n".join(
-        '            <li><a href="%s" class="footer-link">%s</a></li>' % (app_url(a, code), E(a["name"]))
+        '            <li><a href="%s" class="footer-link%s"%s>%s</a></li>'
+        % (app_url(a, code), " text-primary fw-semibold" if a["dir"] == current else "",
+           ' aria-current="true"' if a["dir"] == current else "", E(a["name"]))
         for a in APPS)
+    extra = ""
+    if privacy:
+        extra = ('\n          <p class="small mt-2 mb-0"><a href="%s" class="footer-link">'
+                 '<i class="bi bi-shield-check me-2 text-info" aria-hidden="true"></i>%s</a></p>'
+                 % (E(privacy[0]), E(privacy[1])))
     studio = "\n".join(
         '            <li><a href="%s" class="footer-link">%s</a></li>' % (href, E(label))
         for href, label in [(page_url(code, "home"), t["nav_home"]),
@@ -414,7 +424,7 @@ def footer(code, t):
         <div class="col-lg-3">
           <h2 class="h6 text-white fw-bold mb-3">%s</h2>
           <a href="mailto:support@dhinovatech.com" class="text-info fw-semibold text-decoration-none d-block mb-2">support@dhinovatech.com</a>
-          <p class="text-secondary small mb-0">%s</p>
+          <p class="text-secondary small mb-0">%s</p>%s
         </div>
       </div>
       <div class="pt-4 border-top border-secondary-subtle d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2 small text-secondary">
@@ -427,7 +437,7 @@ def footer(code, t):
          page_url(code, "apps") + "#cat-photos", E(t["store_ms"]),
          page_url(code, "apps") + "#cat-wellbeing", E(t["store_play"]),
          E(t["footer_studio"]), studio, E(t["footer_apps"]), apps,
-         E(t["footer_support"]), E(t["footer_reply"]), E(t["footer_rights"]),
+         E(t["footer_support"]), E(t["footer_reply"]), extra, E(t["footer_rights"]),
          E(BY_CODE[code][1]), FOOTER_END)
 
 

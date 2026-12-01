@@ -54,6 +54,13 @@ NAV_LINK = re.compile(
     re.S)
 
 
+ROOT_FOOTER = re.compile(re.escape(R.FOOTER_BEGIN) + r".*?" + re.escape(R.FOOTER_END), re.S)
+
+# A studio link whose text is still the English label the templates write.
+FOOTER_LABEL = re.compile(
+    r'(<a\b[^>]*href=")([^"]+)("[^>]*>)(Home|About Us|About|Contact Us|Contact)(</a>)')
+
+
 def html_files():
     for dirpath, dirnames, filenames in os.walk(ROOT):
         dirnames[:] = [d for d in dirnames if d not in SKIP_DIRS]
@@ -131,6 +138,42 @@ def process(path):
         doc = doc[:n0] + nav + doc[n1:]
 
     doc = doc.replace('href="/#apps-showcase"', 'href="%s"' % R.page_url(code, "apps"))
+
+    # Everywhere else on the page - the logo in the navbar and footer, the
+    # footer's Studio column, "back to home" links in the copy - the studio
+    # pages are linked by their English URLs. Send readers to their own
+    # language instead, and translate the footer labels the generators
+    # still write in English.
+    if code != "en":
+        for href, kind in (("/", "home"), ("/index.html", "home"),
+                           ("/about.html", "about"), ("/contact.html", "contact")):
+            doc = doc.replace('href="%s"' % href, 'href="%s"' % R.page_url(code, kind))
+        labels = {R.page_url(code, "home"): t["nav_home"], R.page_url(code, "about"): t["nav_about"],
+                  R.page_url(code, "contact"): t["nav_contact"]}
+        doc = FOOTER_LABEL.sub(
+            lambda mm: (mm.group(1) + mm.group(2) + mm.group(3) + html.escape(labels[mm.group(2)]) + mm.group(5))
+            if mm.group(2) in labels else mm.group(0), doc)
+
+    # App pages get the same localized footer as the studio pages: every
+    # link in the reader's language, the current app highlighted and that
+    # app's own privacy policy kept. The generators' and hand-written
+    # footers were English everywhere and linked the English app pages.
+    top = rel.split("/")[0]
+    if top in R.APP_DIRS:
+        app = next(a for a in R.APPS if a["dir"] == top)
+        priv_href = "/%s/privacy.html" % top
+        privacy = None
+        if os.path.exists(os.path.join(ROOT, top, "privacy.html")):
+            privacy = (priv_href, "%s · %s" % (app["name"], t["footer_privacy"]))
+        new_footer = R.footer(code, t, current=top, privacy=privacy)
+        if R.FOOTER_BEGIN in doc:
+            doc = ROOT_FOOTER.sub(lambda _m: new_footer, doc, count=1)
+        else:
+            f0 = doc.find("<footer")
+            f1 = doc.find("</footer>", f0)
+            if f0 >= 0 and f1 > f0:
+                f0 = doc.rfind("\n", 0, f0) + 1
+                doc = doc[:f0] + new_footer + doc[f1 + len("</footer>"):]
 
     if doc == before:
         return False

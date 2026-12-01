@@ -22,6 +22,7 @@ Run:  python tools/build-all.py
 import os
 import subprocess
 import sys
+import time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -72,7 +73,15 @@ def main():
             print("!! missing: tools/%s" % script)
             return 1
         print("\n=== %s  (%s)" % (script, why))
-        r = subprocess.run([sys.executable, path], cwd=ROOT)
+        # Windows can hold a just-written page for a moment (antivirus, the
+        # search indexer), and open(..., "w") then fails with Errno 22. The
+        # steps are idempotent, so a failed one is simply run again.
+        for attempt in range(3):
+            r = subprocess.run([sys.executable, path], cwd=ROOT)
+            if r.returncode == 0:
+                break
+            print("!! %s failed (attempt %d), retrying" % (script, attempt + 1))
+            time.sleep(2)
         if r.returncode != 0:
             print("!! %s failed with exit code %d" % (script, r.returncode))
             return r.returncode
