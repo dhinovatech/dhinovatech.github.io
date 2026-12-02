@@ -8,6 +8,11 @@
    Extracted from the inline <style> of the original GlowCompare policy so
    every policy page shares one source. */
 
+/* Icon font only (no Bootstrap layout or theme): the shared studio footer and
+   the back-to-top button use Bootstrap Icons glyphs. Same version as the rest
+   of the site. @import has to come before every other rule. */
+@import url("https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css");
+
 *, *::before, *::after {
   margin: 0;
   padding: 0;
@@ -354,6 +359,236 @@ kbd {
 
 .footer p + p {
   margin-top: 8px;
+}
+
+/* ----------------------------------------------------------------------------
+   Shared site chrome on policy pages.
+
+   The generators add the same skip link, back-to-top button, consent notice
+   and studio footer (tools/build-root.py footer(), stamped by
+   build-nav-apps.py) to these pages as to the rest of the site, but their
+   styles live in custom.css and the footer is written in Bootstrap classes,
+   neither of which these pages load. Without this block the skip link sat
+   permanently in the corner, the consent notice rendered as loose text at the
+   end of the page and the footer collapsed into bare bullet lists.
+
+   Everything below is scoped to those components, so the document styles
+   above are untouched. The skip link, back-to-top and consent rules are
+   copied from custom.css; keep them in step if those change.
+   ---------------------------------------------------------------------------- */
+
+.skip-link {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%) translateY(-200%);
+  top: 0.5rem;
+  z-index: 2000;
+  padding: 0.75rem 1.5rem;
+  background: #00f2fe;
+  color: #080c14;
+  font-weight: 700;
+  border-radius: 999px;
+  text-decoration: none;
+  transition: transform 0.2s ease;
+}
+
+.skip-link:focus {
+  transform: translateX(-50%) translateY(0);
+  color: #080c14;
+}
+
+.to-top {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 1020;
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(17, 24, 39, 0.9);
+  backdrop-filter: blur(10px);
+  color: #fff;
+  font-size: 18px;
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.25s ease, visibility 0.25s ease, transform 0.2s ease;
+}
+
+.to-top.is-visible { opacity: 1; visibility: visible; }
+.to-top:hover, .to-top:focus-visible { color: #00f2fe; transform: translateY(-3px); }
+[dir="rtl"] .to-top { right: auto; left: 1rem; }
+
+.consent-bar {
+  position: fixed;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: 1090;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem 1.25rem;
+  padding: 1rem 1.25rem;
+  background: rgba(8, 12, 20, 0.97);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-top: 1px solid rgba(0, 242, 254, 0.3);
+  box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.consent-bar[hidden] { display: none; }
+
+.consent-bar-text {
+  margin: 0;
+  max-width: 62ch;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: #cbd5e1;
+}
+
+.consent-bar-link { color: #00f2fe; }
+
+.consent-bar-actions {
+  display: flex;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+.consent-btn {
+  border-radius: 50rem;
+  padding: 0.45rem 1.35rem;
+  font-family: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: filter 0.2s ease, background-color 0.2s ease;
+}
+
+.consent-btn-solid {
+  border: 1px solid transparent;
+  background: linear-gradient(135deg, #00f2fe 0%, #4facfe 100%);
+  color: #04121c;
+}
+
+.consent-btn-solid:hover { filter: brightness(1.1); }
+
+.consent-btn-ghost {
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: transparent;
+  color: #e2e8f0;
+}
+
+.consent-btn-ghost:hover { background: rgba(255, 255, 255, 0.08); }
+
+body:has(.consent-bar:not([hidden])) .to-top { bottom: 7.5rem; }
+
+/* Studio footer. It sits inside the 720px reading column, so it is laid out
+   for that width rather than for Bootstrap's viewport breakpoints: the blurb
+   on its own row, then Studio, Apps and Support side by side. The background
+   and rule run the full width of the window without widening the page. */
+.footer-dhin {
+  margin-top: 48px;
+  padding: 48px 0 8px;
+  border-top: 1px solid var(--border);
+  background: #08080b;
+  box-shadow: 0 0 0 100vmax #08080b;
+  clip-path: inset(0 -100vmax -100vmax);
+  color: var(--text-secondary);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.footer-dhin .row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px 24px;
+  margin-bottom: 40px;
+}
+
+.footer-dhin .col-lg-4,
+.footer-dhin .col-lg-3:not(.col-6) {
+  grid-column: 1 / -1;
+}
+
+@media (min-width: 640px) {
+  .footer-dhin .row { grid-template-columns: 0.8fr 1.6fr 1.1fr; }
+  .footer-dhin .col-lg-3:not(.col-6) { grid-column: auto; }
+}
+
+.footer-dhin p { margin-bottom: 16px; }
+.footer-dhin .mb-0 { margin-bottom: 0; }
+.footer-dhin ul { list-style: none; }
+.footer-dhin .flex-column { display: flex; flex-direction: column; }
+.footer-dhin .d-flex { display: flex; }
+.footer-dhin .d-inline-flex { display: inline-flex; }
+.footer-dhin .d-block { display: block; }
+.footer-dhin .align-items-center { align-items: center; }
+.footer-dhin .gap-2 { gap: 8px; }
+.footer-dhin .gap-3 { gap: 16px; }
+.footer-dhin .mb-2 { margin-bottom: 8px; }
+.footer-dhin .mb-3 { margin-bottom: 16px; }
+.footer-dhin .mt-2 { margin-top: 8px; }
+.footer-dhin .me-1 { margin-inline-end: 4px; }
+.footer-dhin .me-2 { margin-inline-end: 8px; }
+.footer-dhin .small { font-size: 13px; }
+.footer-dhin .fs-5 { font-size: 20px; }
+.footer-dhin .fw-semibold { font-weight: 600; }
+.footer-dhin .text-secondary { color: var(--text-muted); }
+.footer-dhin .text-info { color: #0dcaf0; }
+.footer-dhin .text-decoration-none { text-decoration: none; }
+
+.footer-dhin .brand-logo-with-text-img {
+  display: block;
+  height: 26px;
+  width: auto;
+  max-width: 160px;
+}
+
+.footer-dhin h2 {
+  margin-bottom: 12px;
+  color: var(--text-primary);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.footer-dhin .footer-link {
+  color: var(--text-secondary);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.footer-dhin .footer-link:hover { color: #00f2fe; }
+
+.footer-dhin .footer-link:focus-visible {
+  outline: 3px solid #00f2fe;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* The current app, on pages that highlight it. */
+.footer-dhin .footer-link.text-primary { color: var(--accent); }
+
+.footer-dhin .footer-app-list { columns: 2; column-gap: 16px; }
+.footer-dhin .footer-app-list li { margin-bottom: 8px; break-inside: avoid; }
+
+.footer-dhin .border-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+@media print {
+  .skip-link, .to-top, .consent-bar, .footer-dhin { display: none !important; }
 }
 
 /* Responsive */
