@@ -405,6 +405,7 @@ FOOTER = """  <footer class="footer-dhin">
             <li><a href="/smart-photos/" class="footer-link">Smart Photos</a></li>
             <li><a href="/KeepOne/" class="footer-link">KeepOne Duplicate Finder</a></li>
             <li><a href="/steptell/" class="footer-link">Steptell Steps Recorder</a></li>
+            <li><a href="/datewise/" class="footer-link">Datewise Photo Date Changer</a></li>
             <li><a href="/Sortwise/" class="footer-link">Sortwise File Organizer</a></li>
             <li><a href="/pubmaker/" class="footer-link text-primary fw-semibold">PubMaker Pub File Editor</a></li>
             <li><a href="/plantell/" class="footer-link">PlanTell MPP Viewer</a></li>

@@ -152,6 +152,12 @@ APPS = {
     icon="/assets/images/blockzen-icon.png",
     og="/assets/images/blockzen-og.png", ogw=1200, ogh=630,
     ogalt="Blockzen - free block puzzle game for Windows, no ads", large=True),
+ 'datewise': dict(
+    name="Datewise: Photo Date Changer & EXIF Date Fixer", os="Windows", cat="UtilitiesApplication",
+    store="https://apps.microsoft.com/detail/9P8L8MCC99LB",
+    icon="/assets/images/datewise-icon.png",
+    og="/assets/images/datewise-og.png", ogw=1200, ogh=630,
+    ogalt="Datewise - free photo date changer and EXIF date fixer for Windows", large=True),
  'crownwise': dict(
     name="Crownwise: Queens Puzzle - Daily Logic Game", os="Windows", cat="GameApplication",
     store="https://apps.microsoft.com/detail/9P8JFJRPF7WK",

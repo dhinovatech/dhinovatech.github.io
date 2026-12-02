@@ -65,6 +65,8 @@ APPS = {
     store="https://apps.microsoft.com/detail/9NMB4ND1JF0J", kind='ms'),
  'blockzen': dict(name="Blockzen", icon="/assets/images/blockzen-icon.png",
     store="https://apps.microsoft.com/detail/9MVDR0KHMM89", kind='ms'),
+ 'datewise': dict(name="Datewise", icon="/assets/images/datewise-icon.png",
+    store="https://apps.microsoft.com/detail/9P8L8MCC99LB", kind='ms'),
  'crownwise': dict(name="Crownwise", icon="/assets/images/crownwise-icon.png",
     store="https://apps.microsoft.com/detail/9P8JFJRPF7WK", kind='ms'),
 }

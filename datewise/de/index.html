@@ -1,0 +1,1377 @@
+<!DOCTYPE html>
+<html lang="de" dir="ltr" data-bs-theme="dark">
+<head>
+  <!-- BEGIN generated analytics + consent block -->
+  <!-- Google tag (gtag.js), gated by Consent Mode v2. -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-T0S5ZW1QGM"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+
+    /* Which version of the consent notice this page is showing.
+       assets/js/consent.js draws the banner again when a reader's stored
+       answer was given against an older one, and the block further down
+       refuses to read an older acceptance as consent to advertising. It is
+       declared here rather than in consent.js because the head block needs it
+       before consent.js has loaded, and one value beats two that can drift. */
+    window.DHIN_NOTICE = '2026-09-09b';
+
+    /* Two defaults. Order between them does not matter: Consent Mode applies
+       the most specific region match, and the call without a region key is the
+       catch-all for everyone the first one does not name.
+
+       Google resolves which one applies on its own side, from the request.
+       Nothing here reads, derives or stores a location, and the page itself
+       never learns where the reader is - which is why the banner below is
+       drawn for everyone rather than being hidden by region.
+
+       EEA/UK/CH: everything denied until the reader accepts. This runs before
+       gtag.js has loaded, so there is no window in which anything is granted
+       by default, and it holds even if the banner script never runs at all.
+       wait_for_update gives a returning reader's stored answer time to land
+       before the first hit is sent. */
+    gtag('consent', 'default', {
+      'ad_storage': 'denied',
+      'ad_user_data': 'denied',
+      'ad_personalization': 'denied',
+      'analytics_storage': 'denied',
+      'functionality_storage': 'granted',
+      'security_storage': 'granted',
+      'region': [
+        'AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR',
+        'DE', 'GR', 'HU', 'IE', 'IT', 'LV', 'LT', 'LU', 'MT', 'NL',
+        'PL', 'PT', 'RO', 'SK', 'SI', 'ES', 'SE', 'IS', 'LI', 'NO',
+        'GB', 'CH'
+      ],
+      'wait_for_update': 500
+    });
+    /* Everywhere else the notice is an opt-out rather than a gate, and that
+       now covers ad measurement as well as analytics. Section 2 of
+       /privacy.html says so in as many words.
+
+       ad_personalization stays denied in every region, accepted or not. It is
+       the one that builds remarketing audiences and personalises ads, and
+       none of the campaigns need it: what they need is to know whether a
+       click became a visit to a store listing, which is ad_storage and
+       ad_user_data. Denying the third costs nothing and is the difference
+       between measuring an ad and profiling a reader. */
+    gtag('consent', 'default', {
+      'ad_storage': 'granted',
+      'ad_user_data': 'granted',
+      'ad_personalization': 'denied',
+      'analytics_storage': 'granted',
+      'functionality_storage': 'granted',
+      'security_storage': 'granted'
+    });
+    /* A stored answer overrides the default in either direction. 'denied' has
+       to be re-applied and not just skipped: a reader outside the EEA who
+       declined would otherwise be granted again by the catch-all on their
+       next visit.
+
+       An acceptance only reaches advertising if it was given against the
+       notice currently on the page. Readers who accepted the previous one
+       agreed to analytics at a time when the notice promised no advertising
+       cookie was set; treating that as agreement to advertising would be
+       helping ourselves to consent that was never given. They keep analytics
+       and are asked again. A refusal carries in full either way - nobody who
+       declined meant "except for ads". */
+    (function () {
+      try {
+        var answered = localStorage.getItem('dhin-consent');
+        if (answered !== 'granted' && answered !== 'denied') return;
+        var update = {'analytics_storage': answered};
+        if (answered === 'denied') {
+          update.ad_storage = 'denied';
+          update.ad_user_data = 'denied';
+        } else if (localStorage.getItem('dhin-consent-notice') === window.DHIN_NOTICE) {
+          update.ad_storage = 'granted';
+          update.ad_user_data = 'granted';
+        }
+        gtag('consent', 'update', update);
+      } catch (e) { /* storage blocked - the defaults above stand */ }
+    })();
+    gtag('js', new Date());
+    gtag('config', 'G-T0S5ZW1QGM');
+    gtag('config', 'AW-18122344867');
+  </script>
+  <!-- Microsoft Advertising UET. -->
+  <script>
+    /* UET reads window.uetq as it initialises, so the default is queued
+       before the tag is inserted, exactly as the gtag defaults above are
+       armed before gtag.js loads.
+
+       Denied here for everyone, in every region, which is stricter than the
+       Google side above - not by preference but because UET has no region
+       parameter. Google resolves the reader's region on its own side, so a
+       default can be scoped to the EEA; Microsoft's consent call takes
+       ad_storage and nothing else, and this site deliberately never works out
+       where anyone is. Denying by default everywhere and granting on
+       acceptance is the only version of that which is correct in the EEA, so
+       it is the version everyone gets.
+
+       Microsoft's own guidance is that the tag must load before the reader
+       answers, with the default denied, and be updated to granted once they
+       accept - which is what the block below does on a return visit and
+       consent.js does on the click itself. */
+    window.uetq = window.uetq || [];
+    window.uetq.push('consent', 'default', {'ad_storage': 'denied'});
+    (function () {
+      try {
+        if (localStorage.getItem('dhin-consent') === 'granted' &&
+            localStorage.getItem('dhin-consent-notice') === window.DHIN_NOTICE) {
+          window.uetq.push('consent', 'update', {'ad_storage': 'granted'});
+        }
+      } catch (e) { /* storage blocked - denied stands */ }
+    })();
+  </script>
+  <script>(function(w, d, t, u, o) {w[u] = w[u] || [], o.ts = (new Date).getTime();var n = d.createElement(t);n.src = "https://bat.bing.net/bat.js?ti=" + o.ti + ("uetq" != u ? "&q=" + u : ""),n.async = 1, n.onload = n.onreadystatechange = function() {var s = this.readyState;s && "loaded" !== s && "complete" !== s ||(o.q = w[u], w[u] = new UET(o), w[u].push("pageLoad"),n.onload = n.onreadystatechange = null)};var i = d.getElementsByTagName(t)[0];i.parentNode.insertBefore(n, i);})(window, document, "script", "uetq", {ti:"97267869",enableAutoSpaTracking: true});</script>
+  <!-- END generated analytics + consent block -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Datewise: Foto-Datum ändern &amp; EXIF-Datum korrigieren</title>
+  <meta name="description" content="Aufnahmedatum von Fotos kostenlos ändern: nach Google Takeout, WhatsApp, Handywechsel oder falscher Kamerauhr. Offline unter Windows, alles rückgängig machbar.">
+
+  <!-- Bootstrap 5.3 CDN & Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="/assets/css/custom.css">
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="apple-touch-icon" href="/favicon.png">
+
+  <style>
+    :root {
+      --dhin-accent-blue: #a9acff;
+      --dhin-border-glow: rgba(169, 172, 255, 0.32);
+      --dhin-shadow-glow: 0 0 25px rgba(169, 172, 255, 0.18);
+      --dhin-gradient-primary: linear-gradient(135deg, #a9acff 0%, #4448d0 100%);
+      --dw-accent: #a9acff;
+      --dw-deep: #4448d0;
+      --dw-amber: #ffd366;
+      --dw-ink: #0c0c3a;
+    }
+    :root, [data-bs-theme="dark"] {
+      --bs-primary-rgb: 169, 172, 255;
+      --bs-primary-bg-subtle: rgba(169, 172, 255, 0.12);
+      --bs-primary-border-subtle: rgba(169, 172, 255, 0.32);
+      --bs-primary-text-emphasis: #c9cbff;
+    }
+    .text-gradient {
+      background: linear-gradient(135deg, #e2e3ff 0%, #a9acff 55%, #ffd366 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .btn-dhin-primary { box-shadow: 0 4px 15px rgba(169, 172, 255, 0.24); }
+    .btn-dhin-primary:hover { box-shadow: 0 8px 25px rgba(169, 172, 255, 0.38); }
+    .btn-dhin-outline:hover { background: rgba(169, 172, 255, 0.1); }
+    .hero-section {
+      padding: 56px 0 64px;
+      background: radial-gradient(circle at 22% 18%, rgba(68, 72, 208, 0.34) 0%, rgba(8, 12, 20, 0) 62%);
+    }
+    @media (max-width: 991.98px) { .hero-section { padding: 32px 0 48px; } }
+    .hero-title { overflow-wrap: anywhere; }
+
+    .glow-aura-indigo { box-shadow: 0 0 45px rgba(68, 72, 208, 0.35); }
+    .dw-icon-box {
+      width: 52px; height: 52px; border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem; flex-shrink: 0;
+      background: linear-gradient(135deg, rgba(169,172,255,0.16), rgba(255,211,102,0.12));
+      color: var(--dw-accent); border: 1px solid rgba(169,172,255,0.3);
+    }
+    .dw-icon-box-sm { width: 38px; height: 38px; font-size: 1.1rem; border-radius: 10px; }
+    .dw-badge-row { display: flex; flex-wrap: wrap; gap: .5rem; }
+    .dw-step {
+      width: 42px; height: 42px; border-radius: 50%; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 1.1rem;
+      background: rgba(169,172,255,0.16); color: var(--dw-accent);
+      border: 1px solid rgba(169,172,255,0.4);
+    }
+
+    /* Hero */
+    .dw-hero-icon { width: 60px; height: 60px; flex-shrink: 0; }
+    .dw-hero-icon img { width: 100%; height: 100%; object-fit: contain; display: block; }
+    .dw-hero-kind { font-weight: 600; color: #e2e8f0; font-size: .95rem; line-height: 1.3; }
+    .dw-hero-tagline {
+      font-size: clamp(1.15rem, 1rem + 0.8vw, 1.6rem); font-weight: 500;
+      line-height: 1.35; letter-spacing: 0; color: #c9cbff; margin-top: .6rem;
+    }
+    .dw-cta-strip .dw-price { margin: 0; }
+    .dw-price {
+      display: flex; align-items: center; gap: .5rem; flex-wrap: wrap;
+      font-size: .92rem; color: #cbd5e1;
+    }
+    .dw-price-tag {
+      background: var(--dw-amber); color: var(--dw-ink);
+      border-radius: 20px; padding: 3px 14px; font-size: .95rem; font-weight: 800;
+      white-space: nowrap; text-decoration: none;
+      box-shadow: 0 0 18px rgba(255, 211, 102, .3);
+    }
+    .dw-price-tag:hover { color: var(--dw-ink); background: #ffe08f; }
+    .dw-window {
+      border-radius: 14px; overflow: hidden; background: #1c1a66;
+      border: 1px solid rgba(255,255,255,.12);
+      box-shadow: 0 30px 70px -25px rgba(0,0,0,.9);
+    }
+    .dw-window img { display: block; width: 100%; height: auto; }
+
+    .dw-narrow { max-width: 760px; }
+
+    /* At a glance */
+    .dw-glance-def { font-size: 1.1rem; color: #e2e8f0; line-height: 1.6; }
+    .dw-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0; margin: 0; }
+    .dw-fact { padding: 1rem 1.1rem; border-top: 1px solid rgba(255,255,255,.08); }
+    .dw-fact dt { font-size: .75rem; text-transform: uppercase; letter-spacing: .06em; color: var(--dw-accent); font-weight: 700; margin-bottom: .3rem; }
+    .dw-fact dd { margin: 0; font-size: .92rem; color: #cbd5e1; }
+
+    /* Screenshot gallery */
+    .dw-shot { overflow: hidden; margin: 0; }
+    .dw-shot img { display: block; width: 100%; height: auto; border-bottom: 1px solid rgba(255,255,255,.07); }
+    .dw-shot figcaption { padding: 1rem 1.1rem 1.1rem; }
+    .dw-shot-kicker { font-size: .72rem; letter-spacing: .08em; font-weight: 700; color: var(--dw-accent); text-transform: uppercase; }
+    .dw-shot-title { font-size: 1.02rem; font-weight: 700; color: #fff; margin: .25rem 0 .6rem; }
+    .dw-shot ul { margin: 0; padding: 0; list-style: none; }
+    .dw-shot li { font-size: .86rem; color: #cbd5e1; display: flex; gap: .5rem; margin-bottom: .25rem; }
+    .dw-shot li i { color: var(--dw-accent); flex-shrink: 0; }
+
+    /* Cards */
+    .invariant-card { border-left: 3px solid var(--dw-accent) !important; transition: transform .2s ease, box-shadow .2s ease; }
+    [dir="rtl"] .invariant-card { border-left: 0 !important; border-right: 3px solid var(--dw-accent) !important; }
+    .invariant-card:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(169, 172, 255, 0.1); }
+    .pillar-card { transition: transform .2s ease, border-color .2s ease; }
+    .pillar-card:hover { transform: translateY(-3px); border-color: rgba(169, 172, 255, 0.4) !important; }
+    .dw-check-list li { display: flex; gap: .6rem; margin-bottom: .6rem; font-size: .9rem; color: #cbd5e1; }
+    .dw-check-list li i { color: var(--dw-accent); flex-shrink: 0; margin-top: .1rem; }
+    .dw-detail-head { font-size: .78rem; letter-spacing: .07em; font-weight: 700; color: var(--dw-amber); text-transform: uppercase; }
+    .hero-section .lead { color: #cbd5e1 !important; font-weight: 400; }
+    main .text-secondary { color: #aab4c5 !important; }
+    .dw-example { color: #c9cbff; }
+    .dw-oneapp { background: rgba(255, 211, 102, .07); border: 1px solid rgba(255, 211, 102, .28) !important; }
+
+    /* Datewise vs by hand */
+    .peer-table { font-size: .9rem; border-collapse: separate; border-spacing: 0; }
+    .peer-table th, .peer-table td { padding: .8rem .85rem; border-bottom: 1px solid rgba(255,255,255,.07); vertical-align: top; min-width: 150px; }
+    .peer-table thead th { background: rgba(17, 24, 39, .95); color: #94a3b8; font-weight: 600; }
+    .peer-table th.dw-col, .peer-table td.dw-col { background: rgba(169, 172, 255, .07); border-left: 1px solid rgba(169,172,255,.25); border-right: 1px solid rgba(169,172,255,.25); }
+    .peer-table thead th.dw-col { color: var(--dw-accent); border-top: 2px solid var(--dw-accent); }
+    .peer-table tbody th { min-width: 170px; font-weight: 600; }
+    .peer-cell { display: flex; gap: .45rem; align-items: flex-start; }
+    .peer-cell i { flex-shrink: 0; margin-top: .15rem; }
+    .peer-y { color: #34d399; }
+    .peer-p { color: var(--dw-amber); }
+    .peer-n { color: #f87171; }
+
+    /* Pricing */
+    .dw-plan { display: flex; flex-direction: column; border: 1px solid rgba(255,255,255,.1) !important; }
+    .dw-plan-free { border: 2px solid var(--dw-accent) !important; box-shadow: 0 0 40px rgba(169, 172, 255, .14); }
+    .dw-plan-price { font-size: 2.6rem; font-weight: 800; line-height: 1.1; color: var(--dw-accent); }
+    .dw-plan-price-sm { font-size: 1.15rem; font-weight: 600; color: #e2e8f0; line-height: 1.4; min-height: 2.6rem; display: flex; align-items: center; }
+    .dw-plan-opt { background: rgba(255,255,255,.08); color: #cbd5e1; font-size: .72rem; font-weight: 600; }
+    .dw-quota {
+      display: flex; align-items: center; gap: .9rem;
+      padding: .9rem 1.1rem; border-radius: 14px;
+      background: rgba(255, 211, 102, .1); border: 1px solid rgba(255, 211, 102, .38);
+    }
+    .dw-quota-num { font-size: 2.2rem; font-weight: 800; line-height: 1; color: var(--dw-amber); flex-shrink: 0; }
+    .dw-quota-label { font-weight: 700; color: #fff; line-height: 1.3; }
+    .dw-quota-pro { background: rgba(169, 172, 255, .1); border-color: rgba(169, 172, 255, .38); }
+    .dw-quota-pro .dw-quota-num { color: var(--dw-accent); }
+
+    /* FAQ */
+    .accordion-button:not(.collapsed) { background: rgba(169, 172, 255, 0.08); color: var(--dw-accent); box-shadow: none; }
+    .accordion-button:focus { box-shadow: 0 0 0 0.2rem rgba(169, 172, 255, 0.25); }
+    .accordion-button::after { filter: invert(1) grayscale(100%) brightness(200%); }
+    [dir="rtl"] .accordion-button::after { margin-left: 0; margin-right: auto; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .invariant-card, .pillar-card { transition: none; }
+    }
+  </style>
+
+  <!-- BEGIN SEO block (canonical/hreflang/social/schema) -->
+  <link rel="canonical" href="https://www.dhinovatech.com/datewise/de/">
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+  <link rel="alternate" hreflang="x-default" href="https://www.dhinovatech.com/datewise/">
+  <link rel="alternate" hreflang="en" href="https://www.dhinovatech.com/datewise/">
+  <link rel="alternate" hreflang="de" href="https://www.dhinovatech.com/datewise/de/">
+  <link rel="alternate" hreflang="fr" href="https://www.dhinovatech.com/datewise/fr/">
+  <link rel="alternate" hreflang="es" href="https://www.dhinovatech.com/datewise/es/">
+  <link rel="alternate" hreflang="it" href="https://www.dhinovatech.com/datewise/it/">
+  <link rel="alternate" hreflang="pt-BR" href="https://www.dhinovatech.com/datewise/pt/">
+  <link rel="alternate" hreflang="nl" href="https://www.dhinovatech.com/datewise/nl/">
+  <link rel="alternate" hreflang="pl" href="https://www.dhinovatech.com/datewise/pl/">
+  <link rel="alternate" hreflang="cs" href="https://www.dhinovatech.com/datewise/cs/">
+  <link rel="alternate" hreflang="hu" href="https://www.dhinovatech.com/datewise/hu/">
+  <link rel="alternate" hreflang="da" href="https://www.dhinovatech.com/datewise/da/">
+  <link rel="alternate" hreflang="sv" href="https://www.dhinovatech.com/datewise/sv/">
+  <link rel="alternate" hreflang="nb" href="https://www.dhinovatech.com/datewise/nb/">
+  <link rel="alternate" hreflang="fi" href="https://www.dhinovatech.com/datewise/fi/">
+  <link rel="alternate" hreflang="ru" href="https://www.dhinovatech.com/datewise/ru/">
+  <link rel="alternate" hreflang="uk" href="https://www.dhinovatech.com/datewise/uk/">
+  <link rel="alternate" hreflang="tr" href="https://www.dhinovatech.com/datewise/tr/">
+  <link rel="alternate" hreflang="ja" href="https://www.dhinovatech.com/datewise/ja/">
+  <link rel="alternate" hreflang="ko" href="https://www.dhinovatech.com/datewise/ko/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://www.dhinovatech.com/datewise/zh/">
+  <link rel="alternate" hreflang="th" href="https://www.dhinovatech.com/datewise/th/">
+  <link rel="alternate" hreflang="ar" href="https://www.dhinovatech.com/datewise/ar/">
+  <link rel="alternate" hreflang="he" href="https://www.dhinovatech.com/datewise/he/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Dhinovatech">
+  <meta property="og:title" content="Datewise: Foto-Datum ändern &amp; EXIF-Datum korrigieren">
+  <meta property="og:description" content="Aufnahmedatum von Fotos kostenlos ändern: nach Google Takeout, WhatsApp, Handywechsel oder falscher Kamerauhr. Offline unter Windows, alles rückgängig machbar.">
+  <meta property="og:url" content="https://www.dhinovatech.com/datewise/de/">
+  <meta property="og:image" content="https://www.dhinovatech.com/assets/images/datewise-og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Datewise - free photo date changer and EXIF date fixer for Windows: Google Takeout, WhatsApp, scans, camera clock">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="fr_FR">
+  <meta property="og:locale:alternate" content="es_ES">
+  <meta property="og:locale:alternate" content="it_IT">
+  <meta property="og:locale:alternate" content="pt_BR">
+  <meta property="og:locale:alternate" content="nl_NL">
+  <meta property="og:locale:alternate" content="pl_PL">
+  <meta property="og:locale:alternate" content="cs_CZ">
+  <meta property="og:locale:alternate" content="hu_HU">
+  <meta property="og:locale:alternate" content="da_DK">
+  <meta property="og:locale:alternate" content="sv_SE">
+  <meta property="og:locale:alternate" content="nb_NO">
+  <meta property="og:locale:alternate" content="fi_FI">
+  <meta property="og:locale:alternate" content="ru_RU">
+  <meta property="og:locale:alternate" content="uk_UA">
+  <meta property="og:locale:alternate" content="tr_TR">
+  <meta property="og:locale:alternate" content="ja_JP">
+  <meta property="og:locale:alternate" content="ko_KR">
+  <meta property="og:locale:alternate" content="zh_CN">
+  <meta property="og:locale:alternate" content="th_TH">
+  <meta property="og:locale:alternate" content="ar_AR">
+  <meta property="og:locale:alternate" content="he_IL">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Datewise: Foto-Datum ändern &amp; EXIF-Datum korrigieren">
+  <meta name="twitter:description" content="Aufnahmedatum von Fotos kostenlos ändern: nach Google Takeout, WhatsApp, Handywechsel oder falscher Kamerauhr. Offline unter Windows, alles rückgängig machbar.">
+  <meta name="twitter:image" content="https://www.dhinovatech.com/assets/images/datewise-og.png">
+  <meta name="twitter:image:alt" content="Datewise - free photo date changer and EXIF date fixer for Windows: Google Takeout, WhatsApp, scans, camera clock">
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://www.dhinovatech.com/#organization","name":"Dhinovatech","url":"https://www.dhinovatech.com/"},{"@type":"SoftwareApplication","@id":"https://www.dhinovatech.com/datewise/#software","name":"Datewise","alternateName":"Datewise: Foto-Datum ändern & EXIF-Datum korrigieren","operatingSystem":"Windows 10 version 2004 (build 19041) and later, Windows 11","applicationCategory":"UtilitiesApplication","applicationSubCategory":"Photo date changer, EXIF date editor and date taken fixer","description":"Aufnahmedatum von Fotos kostenlos ändern: nach Google Takeout, WhatsApp, Handywechsel oder falscher Kamerauhr. Offline unter Windows, alles rückgängig machbar.","abstract":"Datewise ändert das Foto-Datum und korrigiert das EXIF-Datum unter Windows. Du hast deine Fotos auf ein neues Handy oder einen neuen PC übertragen, aus einem Chat gespeichert oder einen Cloud-Export heruntergeladen, und jetzt zeigen alle denselben Tag? Datewise findet das echte Aufnahmedatum jedes Fotos und schreibt es zurück, damit jede App sie wieder richtig sortiert. Kostenloser Download: alle Funktionen sind kostenlos.","url":"https://www.dhinovatech.com/datewise/de/","inLanguage":["en","de","fr","es","it","pt-BR","nl","pl","cs","hu","da","sv","nb","fi","ru","uk","tr","ja","ko","zh-Hans","th","ar","he"],"image":"https://www.dhinovatech.com/assets/images/datewise-icon.png","downloadUrl":"https://apps.microsoft.com/detail/9P8L8MCC99LB","installUrl":"https://apps.microsoft.com/detail/9P8L8MCC99LB","featureList":["Foto-Datum ändern: Fotos und Videos bekommen ihr echtes Datum zurück","EXIF-Datum korrigieren: schreibt das Aufnahmedatum in jedes Foto und Video","Korrigiert Fotos nach einem Handywechsel oder aus einem Messenger, die alle den Tag des Kopierens zeigen","Liest die echten Daten aus einem Cloud-Export, auch in ZIP-Dateien","Die Fotos einer Kamera verschieben oder zwei Kameras angleichen, wenn eine Uhr falsch ging","Eingescannten Abzügen ein Datum geben, auch wenn du nur Monat oder Jahr kennst","Den Plan sehen, und wie sicher Datewise ist, bevor sich etwas ändert","Jedes Foto öffnen, um es zu prüfen, oder im Explorer anzeigen","Setzt das Erstellungs- und Änderungsdatum, das der Explorer zeigt","Dateien nach Datum umbenennen und in Jahres- und Monatsordner sortieren","Nur das Datum ändert sich: Bilder werden nie neu gespeichert","Jede Datei wird nach dem Schreiben zur Kontrolle erneut gelesen","Jede Änderung jederzeit exakt rückgängig machen, im Verlauf","Funktioniert offline: kein Konto, keine Werbung, kein Tracking","Alle Funktionen kostenlos, mit 500 Dateiänderungen pro Monat"],"isAccessibleForFree":true,"processorRequirements":"x64 or ARM64","offers":{"@type":"Offer","price":"0","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://apps.microsoft.com/detail/9P8L8MCC99LB"},"screenshot":["https://www.dhinovatech.com/assets/images/datewise/de/photo-date-changer.webp","https://www.dhinovatech.com/assets/images/datewise/de/fix-photo-dates.webp","https://www.dhinovatech.com/assets/images/datewise/de/change-date-taken-preview.webp","https://www.dhinovatech.com/assets/images/datewise/de/exif-date-taken-evidence.webp","https://www.dhinovatech.com/assets/images/datewise/de/fix-camera-clock-wrong-date.webp","https://www.dhinovatech.com/assets/images/datewise/de/rename-photos-by-date.webp","https://www.dhinovatech.com/assets/images/datewise/de/exif-date-fixer-verified.webp","https://www.dhinovatech.com/assets/images/datewise/de/undo-photo-date-changes.webp"],"publisher":{"@id":"https://www.dhinovatech.com/#organization"},"author":{"@id":"https://www.dhinovatech.com/#organization"}},{"@type":"WebPage","@id":"https://www.dhinovatech.com/datewise/de/#webpage","url":"https://www.dhinovatech.com/datewise/de/","name":"Datewise: Foto-Datum ändern & EXIF-Datum korrigieren","description":"Aufnahmedatum von Fotos kostenlos ändern: nach Google Takeout, WhatsApp, Handywechsel oder falscher Kamerauhr. Offline unter Windows, alles rückgängig machbar.","inLanguage":"de","dateModified":"2026-12-02","about":{"@id":"https://www.dhinovatech.com/datewise/#software"},"mainEntity":{"@id":"https://www.dhinovatech.com/datewise/#software"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.dhinovatech.com/"},{"@type":"ListItem","position":2,"name":"Datewise","item":"https://www.dhinovatech.com/datewise/"},{"@type":"ListItem","position":3,"name":"Datewise (de)","item":"https://www.dhinovatech.com/datewise/de/"}]},{"@type":"FAQPage","@id":"https://www.dhinovatech.com/datewise/de/#faq","inLanguage":"de","mainEntity":[{"@type":"Question","name":"Wie ändere ich das Aufnahmedatum mehrerer Fotos auf einmal?","acceptedAnswer":{"@type":"Answer","text":"Füge den Ordner hinzu, öffne die Prüfung, wähle die Fotos aus und nimm „Datum setzen“ oder „Verschieben“. Beim Setzen eines Datums bleibt die Reihenfolge erhalten, beim Verschieben rücken alle um denselben Betrag. Datewise schreibt das neue Aufnahmedatum in jedes Foto und kann auch Erstell- und Änderungsdatum setzen."}},{"@type":"Question","name":"Wie korrigiere ich falsche Daten nach einem Google-Takeout-Export?","acceptedAnswer":{"@type":"Answer","text":"Google Takeout legt die Daten in einer .json-Datei neben jedem Foto ab, deshalb zeigen die Fotos oft den Tag des Downloads. Wähle „Cloud-Export“ und füge die Ordner oder die ZIP-Dateien hinzu, so wie sie sind. Datewise ordnet jedem Foto seine .json-Datei zu, auch bei gekürzten Namen, und schreibt korrigierte Kopien."}},{"@type":"Question","name":"Wie stelle ich die Daten von iCloud-, Facebook- oder Instagram-Downloads wieder her?","acceptedAnswer":{"@type":"Answer","text":"iCloud führt die echten Daten in seinen „Photo Details“-CSV-Dateien auf, Facebook und Instagram in den .json-Dateien deines Datendownloads. Füge den ganzen Download unter „Cloud-Export“ hinzu: Datewise liest diese Listen und gibt jedem Foto sein Datum zurück."}},{"@type":"Question","name":"Wie stelle ich das Datum von WhatsApp-Fotos wieder her?","acceptedAnswer":{"@type":"Answer","text":"WhatsApp-Bilder kommen ohne Aufnahmedatum an, doch der Dateiname enthält oft noch den Tag, etwa IMG-20230415-WA0012. Wähle „Handy oder Messenger“: Datewise liest diesen Tag, behält die Reihenfolge bei und lässt dich bestätigen, bevor etwas geschrieben wird. Auch Namen von Signal und Telegram werden erkannt."}},{"@type":"Question","name":"Wie korrigiere ich Fotos von einer Kamera mit falschem Datum oder falscher Uhrzeit?","acceptedAnswer":{"@type":"Answer","text":"Wähle „Kamerauhr war falsch“ und nutze „Verschieben“: Rücke alle Fotos um Stunden, Tage oder Jahre, oder gib die echte Zeit eines Fotos ein, und die übrigen folgen. „Kameras angleichen“ bringt zwei Kameras auf dieselbe Zeit, mit je einem Foto vom selben Moment."}},{"@type":"Question","name":"Wie ändere ich das Datum eingescannter Fotos?","acceptedAnswer":{"@type":"Answer","text":"Wähle „Gescannte Fotos“, markiere die Scans und setze das Datum, das du kennst, auch wenn es nur Monat oder Jahr ist. Die Reihenfolge bleibt erhalten, und Foto-Apps zeigen alte Abzüge im Jahr der Aufnahme statt am Tag des Scans."}},{"@type":"Question","name":"Wie ändere ich Erstelldatum oder Änderungsdatum einer Datei?","acceptedAnswer":{"@type":"Answer","text":"Wähle „Dateidaten (beliebige Dateien)“ für Dokumente oder beliebige andere Dateien, oder lass sie bei einer Fotokorrektur zusammen mit dem Aufnahmedatum setzen. Du bestimmst, welche der drei Daten geschrieben werden, und der Verlauf kann alle zurückholen."}},{"@type":"Question","name":"Wie funktioniert Datewise?","acceptedAnswer":{"@type":"Answer","text":"1. Wähle auf der Startseite die Karte, die zu dem passt, was mit deinen Daten passiert ist.\n2. Füge die Ordner oder Dateien hinzu.\n3. Datewise liest jedes Datum, das es finden kann, und zeigt dir einen Plan. Noch ist nichts geändert.\n4. Brauchen manche Dateien eine Entscheidung, wähle in „Prüfen“ für sie aus oder lass sie, wie sie sind.\n5. Wähle, wohin die korrigierten Dateien kommen, und bestätige.\n\nJede Datei wird nach dem Schreiben geprüft, und der Verlauf kann den ganzen Lauf rückgängig machen."}},{"@type":"Question","name":"Welche Daten ändert Datewise?","acceptedAnswer":{"@type":"Answer","text":"Bis zu drei. Nach dem Aufnahmedatum, das in jedem Foto oder Video gespeichert ist, sortieren Foto-Apps und Cloud-Dienste. Das Erstellungs- und Änderungsdatum der Datei zeigt der Explorer.\n\nIm Plan legst du unter „Was korrigiert wird“ fest, welche davon geschrieben werden. Das Bild oder Video selbst wird nie neu gespeichert."}},{"@type":"Question","name":"Ist das sicher? Kann es meine Fotos beschädigen?","acceptedAnswer":{"@type":"Answer","text":"Datewise ändert nur die Datumsfelder. Das Bild oder Video selbst wird nie neu gespeichert, es gibt also keinen Qualitätsverlust. Jede Datei wird nach dem Schreiben zurückgelesen, und würde sich außer den Daten etwas ändern, wird die Datei wiederhergestellt.\n\nBevor etwas geschrieben wird, siehst du den Plan und bestätigst ihn. Auch das Schließen von Datewise mitten im Lauf ist sicher: Jede Datei bleibt entweder, wie sie war, oder ist vollständig korrigiert."}},{"@type":"Question","name":"Wie mache ich eine Änderung rückgängig?","acceptedAnswer":{"@type":"Answer","text":"Öffne den Verlauf und wähle „Rückgängig“ neben dem Lauf. Jede Datei wird Byte für Byte so wiederhergestellt, wie sie war, egal wie lange es her ist. Eine Datei, die eine andere App seitdem geändert hat, bleibt unberührt, damit diese Änderung erhalten bleibt.\n\nRückgängig ist immer kostenlos und zählt nie zu deinen kostenlosen Dateien."}},{"@type":"Question","name":"Lädt Datewise meine Fotos hoch?","acceptedAnswer":{"@type":"Answer","text":"Nein. Datewise arbeitet vollständig auf diesem PC. Es verbindet sich nie mit dem Internet, lädt nie eine Datei hoch oder herunter und sammelt nichts über dich."}},{"@type":"Question","name":"Was sind kostenlose Dateien, und was bringt Pro?","acceptedAnswer":{"@type":"Answer","text":"Jede Funktion ist kostenlos. Jeden Monat können bis zu 500 Dateien kostenlos geändert werden. Prüfen, Pläne, Berichte und Rückgängig zählen nie.\n\nPro hebt die Grenze für immer auf, mit einer einzigen Zahlung. Was du korrigiert hast, bleibt so oder so korrigiert."}},{"@type":"Question","name":"Welche Dateiarten unterstützt Datewise?","acceptedAnswer":{"@type":"Answer","text":"Datewise schreibt das Datum in JPEG-, HEIC-, PNG-, WebP- und TIFF-Fotos sowie MP4- und MOV-Videos. Für RAW-Fotos schreibt es eine kleine .xmp-Datei neben das Foto, die Bildbearbeitungen lesen, und rührt die RAW-Datei selbst nie an. Bei allen anderen Dateien werden Erstellungs- und Änderungsdatum gesetzt."}},{"@type":"Question","name":"Warum zeigt der Explorer oder meine Foto-App noch das alte Datum?","acceptedAnswer":{"@type":"Answer","text":"Foto-Apps sortieren nach dem Aufnahmedatum in der Datei. Der Explorer zeigt standardmäßig das Änderungsdatum. Hast du unter „Was korrigiert wird“ eines davon abgewählt, wurde dieses Datum nicht geändert.\n\nManche Apps speichern ihre eigene Kopie jedes Datums: Aktualisiere die App oder entferne den Ordner und füge ihn erneut hinzu. Bereits in einen Cloud-Dienst hochgeladene Fotos behalten das dort gespeicherte Datum; lade die korrigierten Dateien erneut hoch, damit er das neue Datum sieht."}},{"@type":"Question","name":"Was bedeutet „95 % sicher“?","acceptedAnswer":{"@type":"Answer","text":"So stark stützen die Hinweise dieses Datum. Ein Datum, das die Kamera mit Zeitzone geschrieben hat, zählt am meisten. Ein Datum aus Dateiname, Ordnername oder benachbarten Fotos zählt weniger, und der Tag, an dem eine Datei kopiert wurde, am wenigsten.\n\nDateien unter der Schwelle aus den Einstellungen (anfangs 70 %) warten in „Prüfen“ auf deine Entscheidung. Erhöhe die Schwelle, wenn du mehr Dateien selbst prüfen möchtest."}},{"@type":"Question","name":"Was bedeuten „Wird korrigiert“, „Schon richtig“ und „Brauchen eine Entscheidung“?","acceptedAnswer":{"@type":"Answer","text":"Wird korrigiert: Datewise kennt das echte Datum sicher, und es weicht von dem ab, das die Datei jetzt zeigt.\n\nSchon richtig: Die Daten stimmen bereits. Nichts wird geschrieben.\n\nBrauchen eine Entscheidung: Die Hinweise widersprechen sich oder sind zu schwach. Diese Dateien warten in „Prüfen“ auf dich und werden nie ohne dein Okay geändert.\n\nKein Datum gefunden: Nichts verrät, wann die Datei entstanden ist, also bleibt sie unberührt.\n\nNicht lesbar: Die Datei ist beschädigt oder keine Art, die Datewise lesen kann."}},{"@type":"Question","name":"Kann ich meine Originale unberührt lassen?","acceptedAnswer":{"@type":"Answer","text":"Ja. Wähle in dem Schritt, in dem du das Ziel der korrigierten Dateien festlegst, „Korrigierte Kopien in einem anderen Ordner anlegen“. Deine Originale werden nur gelesen. Wähle einen Ordner außerhalb der hinzugefügten.\n\nAuf derselben Seite kannst du jede Datei auch nach ihrem Datum umbenennen und in Datumsordner wie 2023\\2023-05 sortieren."}},{"@type":"Question","name":"Warum wurden manche Dateien ausgelassen oder nicht geändert?","acceptedAnswer":{"@type":"Answer","text":"Reine Online-Dateien aus der Cloud werden übersprungen, damit nichts heruntergeladen wird. Mach sie zuerst offline verfügbar.\n\nSchreibgeschützte Dateien werden nur geändert, wenn du beim Bestätigen das Kästchen ankreuzt.\n\nDateien, die eine Entscheidung brauchen, warten in „Prüfen“ auf dich.\n\nEine Datei, die eine andere App geändert hat, nachdem Datewise sie geprüft hat, bleibt sicherheitshalber unberührt. Prüfe erneut, um sie einzubeziehen.\n\nDie Liste auf der letzten Seite nennt den Grund für jede Datei."}},{"@type":"Question","name":"Datewise hat das falsche Datum gewählt. Was kann ich tun?","acceptedAnswer":{"@type":"Answer","text":"Vor dem Korrigieren: Öffne „Prüfen“, markiere die Datei und klick bei dem Datum, dem du vertraust, auf „Verwenden“, oder gib das richtige ein.\n\nNach dem Korrigieren: Öffne den Verlauf und wähle „Rückgängig“, prüfe den Ordner dann erneut und entscheide in „Prüfen“.\n\nIst Datewise bei deiner Sammlung oft unsicher, erhöhe in den Einstellungen, wie sicher es sein muss; dann warten mehr Dateien auf deine Entscheidung."}},{"@type":"Question","name":"Welche Karte soll ich wählen?","acceptedAnswer":{"@type":"Answer","text":"Handy oder Messenger: Fotos, die vom Handy kopiert oder aus WhatsApp und ähnlichen Apps gespeichert wurden und alle den Tag des Kopierens zeigen.\n\nCloud-Export: ein Download von einem Cloud-Fotodienst mit .json- oder .csv-Dateien neben den Fotos, etwa Google Takeout.\n\nGescannte Fotos: Scans, die alle den Tag des Scannens zeigen. Du gibst das Datum an, das du kennst, auch nur ein Jahr.\n\nKamerauhr war falsch: eine Kamera mit falscher Uhrzeit, Zeitzone oder falschem Jahr.\n\nDateidaten: jede Art von Datei, nicht nur Fotos, deren Erstellungs- oder Änderungsdatum zurückgesetzt wurde.\n\nWenn du unsicher bist, wähle „Handy oder Messenger“."}}]},{"@type":"HowTo","@id":"https://www.dhinovatech.com/datewise/de/#howto","name":"So korrigierst du Fotodaten unter Windows","inLanguage":"de","step":[{"@type":"HowToStep","position":1,"text":"Wähle, was passiert ist, und füge deine Ordner hinzu."},{"@type":"HowToStep","position":2,"text":"Datewise liest jeden Hinweis: das Aufnahmedatum im Foto, das Datum im Dateinamen, den Ordnernamen, die Angaben des Exports, benachbarte Fotos derselben Serie und die Dateidaten. Es wählt für jede Datei das richtige Datum und sagt, wie sicher es ist."},{"@type":"HowToStep","position":3,"text":"Du siehst den Plan, bevor sich etwas ändert: welche Dateien korrigiert werden, welche schon stimmen und wo du entscheidest. Öffne jedes Foto, um es zu prüfen."},{"@type":"HowToStep","position":4,"text":"Datewise schreibt das Aufnahmedatum in jedes Foto und Video, setzt das Erstellungs- und Änderungsdatum, das der Explorer zeigt, und liest danach jede Datei zur Kontrolle erneut."}]}]}
+  </script>
+  <!-- END SEO block -->
+  <!-- BEGIN resource hints -->
+  <link rel="preload" as="image" href="/assets/images/datewise/de/photo-date-changer.webp" fetchpriority="high">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
+  <link rel="preconnect" href="https://www.googletagmanager.com">
+  <link rel="dns-prefetch" href="https://www.googletagmanager.com">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="theme-color" content="#080c14">
+  <meta name="color-scheme" content="dark light">
+  <!-- END resource hints -->
+</head>
+<body>
+<a class="skip-link" href="#main">Zum Hauptinhalt springen</a>
+<!-- Navigation Bar (independent Datewise tree) -->
+  <nav class="navbar navbar-expand-lg navbar-dhin sticky-top py-3">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="/de/">
+        <img src="/assets/images/LogoWithText.webp" alt="Dhinovatech" class="brand-logo-with-text-img" decoding="async" width="512" height="82">
+      </a>
+      <button class="navbar-toggler border-0 text-white" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <i class="bi bi-list fs-2" aria-hidden="true"></i>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto align-items-lg-center">
+          <li class="nav-item">
+            <a class="nav-link nav-link-custom" href="/de/">Start</a>
+          </li>
+
+          <!-- Our Apps - Datewise owns its own language tree; build-nav-apps.py
+               adds Smart Photos, KeepOne, Steptell and Mortgage above it -->
+          <!-- BEGIN Apps nav link -->
+          <li class="nav-item">
+            <a class="nav-link nav-link-custom active" href="/de/apps/" aria-current="true"><i class="bi bi-grid-3x3-gap-fill me-1" aria-hidden="true"></i>Apps<span class="nav-count" aria-hidden="true">18</span></a>
+          </li>
+          <!-- END Apps nav link -->
+
+          <li class="nav-item">
+            <a class="nav-link nav-link-custom" href="/de/about.html">Über uns</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link nav-link-custom" href="/de/contact.html">Kontakt</a>
+          </li>
+
+          <!-- Language Selector - Datewise only -->
+          <li class="nav-item dropdown ms-lg-2 mt-2 mt-lg-0">
+            <button class="btn btn-outline-primary dropdown-toggle fw-semibold px-3 py-2 rounded-3 shadow d-flex align-items-center gap-2" type="button" id="langSelector" data-bs-toggle="dropdown" aria-expanded="false">
+              <i class="bi bi-translate fs-5" aria-hidden="true"></i> <span>Deutsch (German)</span>
+            </button>
+            <ul class="dropdown-menu dropdown-menu-dark dropdown-menu-end border-secondary shadow-lg mt-2 scrollable-menu" style="max-height: 380px; overflow-y: auto;" aria-labelledby="langSelector">
+              <li><a class="dropdown-item py-1 small" href="/datewise/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>English</a></li><li><a class="dropdown-item py-1 small active fw-bold" href="/datewise/de/" aria-current="true"><i class="bi bi-translate me-2" aria-hidden="true"></i>Deutsch (German)</a></li><li><a class="dropdown-item py-1 small" href="/datewise/fr/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>Français (French)</a></li><li><a class="dropdown-item py-1 small" href="/datewise/es/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>Español (Spanish)</a></li><li><a class="dropdown-item py-1 small" href="/datewise/it/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>Italiano (Italian)</a></li><li><a class="dropdown-item py-1 small" href="/datewise/pt/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>Português (Brasil)</a></li><li><a class="dropdown-item py-1 small" href="/datewise/nl/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>Nederlands (Dutch)</a></li><li><a class="dropdown-item py-1 small" href="/datewise/pl/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>Polski (Polish)</a></li><li><a class="dropdown-item py-1 small" href="/datewise/cs/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>Čeština (Czech)</a></li><li><a class="dropdown-item py-1 small" href="/datewise/hu/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>Magyar (Hungarian)</a></li><li><a class="dropdown-item py-1 small" href="/datewise/da/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>Dansk (Danish)</a></li><li><a class="dropdown-item py-1 small" href="/datewise/sv/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>Svenska (Swedish)</a></li><li><a class="dropdown-item py-1 small" href="/datewise/nb/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>Norsk (Norwegian)</a></li><li><a class="dropdown-item py-1 small" href="/datewise/fi/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>Suomi (Finnish)</a></li><li><a class="dropdown-item py-1 small" href="/datewise/ru/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>Русский (Russian)</a></li><li><a class="dropdown-item py-1 small" href="/datewise/uk/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>Українська (Ukrainian)</a></li><li><a class="dropdown-item py-1 small" href="/datewise/tr/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>Türkçe (Turkish)</a></li><li><a class="dropdown-item py-1 small" href="/datewise/ja/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>日本語 (Japanese)</a></li><li><a class="dropdown-item py-1 small" href="/datewise/ko/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>한국어 (Korean)</a></li><li><a class="dropdown-item py-1 small" href="/datewise/zh/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>简体中文 (Simplified Chinese)</a></li><li><a class="dropdown-item py-1 small" href="/datewise/th/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>ไทย (Thai)</a></li><li><a class="dropdown-item py-1 small" href="/datewise/ar/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>العربية (Arabic)</a></li><li><a class="dropdown-item py-1 small" href="/datewise/he/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>עברית (Hebrew)</a></li>
+            </ul>
+          </li>
+
+          <!-- Microsoft Store CTA -->
+          <li class="nav-item ms-lg-2 mt-3 mt-lg-0">
+            <a href="https://apps.microsoft.com/detail/9P8L8MCC99LB?ocid=dhinovatech_datewise&amp;cid=FromDhinoWebsite" target="_blank" rel="noopener" class="btn btn-primary fw-bold px-3 py-2 rounded-3 shadow d-flex align-items-center gap-2">
+              <i class="bi bi-microsoft fs-5" aria-hidden="true"></i> Kostenlos laden
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+<main id="main">
+
+  <section class="hero-section position-relative overflow-hidden">
+    <div class="container">
+      <div class="row align-items-center gy-5">
+        <div class="col-lg-6">
+          <div class="d-flex align-items-center gap-3 mb-4">
+            <span class="dw-hero-icon">
+              <img src="/assets/images/datewise-icon.webp" alt="" decoding="async" width="256" height="256">
+            </span>
+            <span>
+              <span class="d-block dw-hero-kind">Foto-Datum ändern &amp; EXIF-Datum korrigieren</span>
+              <span class="d-block small text-secondary">
+                <i class="bi bi-microsoft me-1" aria-hidden="true"></i>Microsoft Store &middot; Windows 10 &amp; 11
+              </span>
+            </span>
+          </div>
+
+          <h1 class="hero-title mb-3"><span class="d-block">Datewise</span> <span class="d-block dw-hero-tagline">Gib deinen Fotos ihr echtes Datum zurück</span></h1>
+          <p class="lead text-secondary mb-4 pe-lg-4 fs-5">Foto-Datum ändern und EXIF-Datum korrigieren. Zeigen alle deine Fotos den Tag, an dem du sie kopiert hast? Datewise findet das echte Datum jedes Fotos und schreibt es zurück. Erst den Plan sehen, alles rückgängig machen. Offline. Alle Funktionen kostenlos, 500 Dateiänderungen pro Monat.</p>
+
+          <div class="d-flex flex-wrap gap-3 align-items-center">
+            <a href="https://apps.microsoft.com/detail/9P8L8MCC99LB?ocid=dhinovatech_datewise&amp;cid=FromDhinoWebsite" target="_blank" rel="noopener" class="btn btn-store btn-store-ms shadow-lg">
+              <i class="bi bi-microsoft" aria-hidden="true"></i>
+              <span class="btn-store-copy">
+                <span class="btn-store-pre">Erhältlich im</span>
+                <span class="btn-store-name">Microsoft Store</span>
+              </span>
+            </a>
+            <a href="#screenshots" class="btn btn-dhin-outline btn-lg rounded-pill px-4">
+              <i class="bi bi-images me-2" aria-hidden="true"></i> Screenshots ansehen
+            </a>
+          </div>
+          <p class="dw-price mt-3 mb-0"><a class="dw-price-tag" href="#pricing"><i class="bi bi-gift-fill me-1" aria-hidden="true"></i>Alle Funktionen kostenlos</a><span>500 Dateiänderungen pro Monat</span></p>
+
+          <div class="dw-badge-row pt-4 mt-2">
+            <span class="badge bg-dark border border-secondary text-white-50 px-3 py-2 rounded-pill"><i class="bi bi-eye text-info me-1" aria-hidden="true"></i> Erst den Plan sehen, dann ändern</span>
+            <span class="badge bg-dark border border-secondary text-white-50 px-3 py-2 rounded-pill"><i class="bi bi-arrow-counterclockwise text-warning me-1" aria-hidden="true"></i> Alles exakt rückgängig machen</span>
+            <span class="badge bg-dark border border-secondary text-white-50 px-3 py-2 rounded-pill"><i class="bi bi-cloud-slash text-success me-1" aria-hidden="true"></i> Offline, ohne Konto</span>
+          </div>
+        </div>
+
+        <div class="col-lg-6">
+          <div class="position-relative">
+            <div class="position-absolute top-50 start-50 translate-middle w-100 h-100 rounded-circle bg-primary opacity-25 blur-3xl glow-aura-indigo" aria-hidden="true"></div>
+            <div class="dw-window position-relative">
+              <img src="/assets/images/datewise/de/photo-date-changer.webp" alt="Gib deinen Fotos ihr echtes Datum zurück. Alle Funktionen kostenlos." decoding="async" fetchpriority="high" width="1200" height="675">
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- At a glance -->
+  <section class="py-5 border-top border-secondary-subtle" id="at-a-glance">
+    <div class="container py-3">
+      <div class="row justify-content-center">
+        <div class="col-lg-10">
+          <h2 class="h3 text-white fw-bold mb-3"><i class="bi bi-info-circle text-primary me-2" aria-hidden="true"></i>Datewise auf einen Blick</h2>
+          <p class="dw-glance-def mb-4">Datewise ändert das Foto-Datum und korrigiert das EXIF-Datum unter Windows. Du hast deine Fotos auf ein neues Handy oder einen neuen PC übertragen, aus einem Chat gespeichert oder einen Cloud-Export heruntergeladen, und jetzt zeigen alle denselben Tag? Datewise findet das echte Aufnahmedatum jedes Fotos und schreibt es zurück, damit jede App sie wieder richtig sortiert. Kostenloser Download: alle Funktionen sind kostenlos.</p>
+          <dl class="dw-facts card card-glass border border-secondary-subtle overflow-hidden">
+            <div class="dw-fact"><dt>Was es ist</dt><dd>Ein Programm für Windows 10 und 11, um das Aufnahmedatum (EXIF) von Fotos, Videos und Dateidaten zu ändern</dd></div>
+            <div class="dw-fact"><dt>Preis</dt><dd>Kostenlos, mit allen Funktionen und 500 Dateiänderungen pro Monat. Eine optionale Zahlung für Pro hebt das Limit auf</dd></div>
+            <div class="dw-fact"><dt>Zählt nie</dt><dd>Prüfen, Vorschau, Berichte und Rückgängig, so oft du willst</dd></div>
+            <div class="dw-fact"><dt>WAS ES KORRIGIERT</dt><dd>Handykopien, WhatsApp-Bilder, Google-Takeout- und iCloud-Downloads, Scans, falsche Kamerauhren, zurückgesetzte Dateidaten</dd></div>
+            <div class="dw-fact"><dt>Formate</dt><dd>JPEG, HEIC, PNG, WebP, TIFF, MP4, MOV, RAW (.xmp)</dd></div>
+            <div class="dw-fact"><dt>Sicherheit</dt><dd>Erst den Plan sehen, dann ändern · Nur das Datum ändert sich · Alles exakt rückgängig machen</dd></div>
+            <div class="dw-fact"><dt>Datenschutz</dt><dd>Funktioniert offline. Kein Konto, keine Werbung, keine Telemetrie, kein Upload</dd></div>
+            <div class="dw-fact"><dt>Läuft auf</dt><dd>Windows 10 ab Version 2004 und Windows 11, x64 und ARM64, in 23 Sprachen</dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- What it fixes -->
+  <section class="py-5 bg-dark border-top border-bottom border-secondary-subtle" id="what-it-fixes">
+    <div class="container py-4">
+      <div class="text-center mx-auto mb-5 dw-narrow">
+        <span class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill px-3 py-2 fw-semibold mb-2"><i class="bi bi-grid-3x3-gap me-1" aria-hidden="true"></i> ALLES IN EINER APP</span>
+        <h2 class="display-5 fw-bold text-white">Alles, um Foto-Daten zu korrigieren</h2>
+        <p class="text-secondary fs-5 mb-0">Nach einem Handywechsel, einem Chat-Download, einem Cloud-Export oder einem Scan</p>
+      </div>
+      <div class="row g-4 justify-content-center">
+        <div class="col-lg-4 col-md-6">
+          <div class="card card-glass h-100 p-4 pillar-card border border-secondary-subtle">
+            <div class="d-flex align-items-center gap-3 mb-2">
+              <span class="dw-icon-box dw-icon-box-sm"><i class="bi bi-phone" aria-hidden="true"></i></span>
+              <h3 class="h6 text-white fw-bold mb-0">Handy oder Messenger</h3>
+            </div>
+            <p class="text-secondary small mb-0">Fotos vom Handy übertragen oder aus einem Chat gespeichert zeigen alle den Tag, an dem sie kopiert wurden.</p>
+            <p class="small dw-example mt-2 mb-0">Zum Beispiel: WhatsApp-Bilder, ein auf den PC kopiertes Handy</p>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-6">
+          <div class="card card-glass h-100 p-4 pillar-card border border-secondary-subtle">
+            <div class="d-flex align-items-center gap-3 mb-2">
+              <span class="dw-icon-box dw-icon-box-sm"><i class="bi bi-cloud-arrow-down" aria-hidden="true"></i></span>
+              <h3 class="h6 text-white fw-bold mb-0">Cloud-Export</h3>
+            </div>
+            <p class="text-secondary small mb-0">Aus einem Cloud-Fotodienst heruntergeladen, mit den echten Daten in Dateien neben den Fotos.</p>
+            <p class="small dw-example mt-2 mb-0">Zum Beispiel: Google Takeout, ein iCloud-Download</p>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-6">
+          <div class="card card-glass h-100 p-4 pillar-card border border-secondary-subtle">
+            <div class="d-flex align-items-center gap-3 mb-2">
+              <span class="dw-icon-box dw-icon-box-sm"><i class="bi bi-upc-scan" aria-hidden="true"></i></span>
+              <h3 class="h6 text-white fw-bold mb-0">Gescannte Fotos</h3>
+            </div>
+            <p class="text-secondary small mb-0">Eingescannte Abzüge, alle mit dem Tag des Scans datiert.</p>
+            <p class="small dw-example mt-2 mb-0">Zum Beispiel: eine Kiste Abzüge, alte Alben</p>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-6">
+          <div class="card card-glass h-100 p-4 pillar-card border border-secondary-subtle">
+            <div class="d-flex align-items-center gap-3 mb-2">
+              <span class="dw-icon-box dw-icon-box-sm"><i class="bi bi-clock-history" aria-hidden="true"></i></span>
+              <h3 class="h6 text-white fw-bold mb-0">Kamerauhr war falsch</h3>
+            </div>
+            <p class="text-secondary small mb-0">Eine Kamera mit falscher Uhrzeit, Zeitzone oder falschem Jahr.</p>
+            <p class="small dw-example mt-2 mb-0">Zum Beispiel: eine Auslandsreise, eine nie gestellte Kamera</p>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-6">
+          <div class="card card-glass h-100 p-4 pillar-card border border-secondary-subtle">
+            <div class="d-flex align-items-center gap-3 mb-2">
+              <span class="dw-icon-box dw-icon-box-sm"><i class="bi bi-file-earmark-text" aria-hidden="true"></i></span>
+              <h3 class="h6 text-white fw-bold mb-0">Dateidaten (beliebige Dateien)</h3>
+            </div>
+            <p class="text-secondary small mb-0">Dokumente und andere Dateien, deren Erstellungs- oder Änderungsdatum zurückgesetzt wurde.</p>
+            <p class="small dw-example mt-2 mb-0">Zum Beispiel: aus einer Sicherung wiederhergestellte Dokumente</p>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-6">
+          <div class="card card-glass h-100 p-4 pillar-card border border-secondary-subtle">
+            <div class="d-flex align-items-center gap-3 mb-2">
+              <span class="dw-icon-box dw-icon-box-sm"><i class="bi bi-list-check" aria-hidden="true"></i></span>
+              <h3 class="h6 text-white fw-bold mb-0">Erst der Plan</h3>
+            </div>
+            <p class="text-secondary small mb-0">Nichts ändert sich ohne dich</p>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-6">
+          <div class="card card-glass h-100 p-4 pillar-card border border-secondary-subtle">
+            <div class="d-flex align-items-center gap-3 mb-2">
+              <span class="dw-icon-box dw-icon-box-sm"><i class="bi bi-shield-check" aria-hidden="true"></i></span>
+              <h3 class="h6 text-white fw-bold mb-0">Nie neu gespeichert</h3>
+            </div>
+            <p class="text-secondary small mb-0">Nur das Datum ändert sich</p>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-6">
+          <div class="card card-glass h-100 p-4 pillar-card border border-secondary-subtle">
+            <div class="d-flex align-items-center gap-3 mb-2">
+              <span class="dw-icon-box dw-icon-box-sm"><i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i></span>
+              <h3 class="h6 text-white fw-bold mb-0">Alles rückgängig</h3>
+            </div>
+            <p class="text-secondary small mb-0">Jede Änderung im Verlauf</p>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-6">
+          <div class="card card-glass h-100 p-4 pillar-card border border-secondary-subtle">
+            <div class="d-flex align-items-center gap-3 mb-2">
+              <span class="dw-icon-box dw-icon-box-sm"><i class="bi bi-lock" aria-hidden="true"></i></span>
+              <h3 class="h6 text-white fw-bold mb-0">Privat</h3>
+            </div>
+            <p class="text-secondary small mb-0">Läuft auf deinem PC, kein Upload</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Screenshots -->
+  <section class="py-5" id="screenshots">
+    <div class="container py-4">
+      <div class="text-center mx-auto mb-5 dw-narrow">
+        <span class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill px-3 py-2 fw-semibold mb-2"><i class="bi bi-images me-1" aria-hidden="true"></i> Screenshots ansehen</span>
+        <h2 class="display-5 fw-bold text-white">Datewise in Aktion</h2>
+        
+      </div>
+      <div class="row g-4 justify-content-center">
+        <div class="col-md-6">
+          <figure class="card card-glass dw-shot h-100">
+            <img src="/assets/images/datewise/de/fix-photo-dates.webp" alt="Wähle, was passiert ist: Handy oder Chat, Cloud-Export, Scans, Kamera-Uhr" loading="lazy" decoding="async" width="1200" height="675">
+            <figcaption>
+              <div class="dw-shot-kicker"><i class="bi bi-ui-checks-grid me-1" aria-hidden="true"></i>JEDES PROBLEM</div>
+              <h3 class="dw-shot-title">Wähle, was mit deinen Daten passiert ist</h3>
+              <ul><li><i class="bi bi-check2" aria-hidden="true"></i><span>Fotos vom Handy oder aus einem Chat</span></li><li><i class="bi bi-check2" aria-hidden="true"></i><span>Cloud-Exporte, auch gezippt</span></li><li><i class="bi bi-check2" aria-hidden="true"></i><span>Scans und falsche Kamera-Uhren</span></li></ul>
+            </figcaption>
+          </figure>
+        </div>
+        <div class="col-md-6">
+          <figure class="card card-glass dw-shot h-100">
+            <img src="/assets/images/datewise/de/change-date-taken-preview.webp" alt="Sieh den Plan, bevor sich etwas ändert" loading="lazy" decoding="async" width="1200" height="675">
+            <figcaption>
+              <div class="dw-shot-kicker"><i class="bi bi-list-check me-1" aria-hidden="true"></i>ERST DER PLAN</div>
+              <h3 class="dw-shot-title">Sieh den Plan, bevor sich etwas ändert</h3>
+              <ul><li><i class="bi bi-check2" aria-hidden="true"></i><span>Jede Datei auf einer Zeitleiste, vorher und nachher</span></li><li><i class="bi bi-check2" aria-hidden="true"></i><span>Sichere Daten werden korrigiert, unsichere warten auf dich</span></li><li><i class="bi bi-check2" aria-hidden="true"></i><span>Nichts ändert sich, bis du bestätigst</span></li></ul>
+            </figcaption>
+          </figure>
+        </div>
+        <div class="col-md-6">
+          <figure class="card card-glass dw-shot h-100">
+            <img src="/assets/images/datewise/de/exif-date-taken-evidence.webp" alt="Jedes gefundene Datum, wie sicher es ist, und ein Foto zum Öffnen und Prüfen" loading="lazy" decoding="async" width="1200" height="675">
+            <figcaption>
+              <div class="dw-shot-kicker"><i class="bi bi-search me-1" aria-hidden="true"></i>JEDER HINWEIS</div>
+              <h3 class="dw-shot-title">Jedes gefundene Datum, und wie sicher</h3>
+              <ul><li><i class="bi bi-check2" aria-hidden="true"></i><span>Aufnahmedatum, Dateiname, Ordner und mehr</span></li><li><i class="bi bi-check2" aria-hidden="true"></i><span>Das richtige mit einem Klick übernehmen</span></li><li><i class="bi bi-check2" aria-hidden="true"></i><span>Jedes Foto zum Prüfen öffnen</span></li></ul>
+            </figcaption>
+          </figure>
+        </div>
+        <div class="col-md-6">
+          <figure class="card card-glass dw-shot h-100">
+            <img src="/assets/images/datewise/de/fix-camera-clock-wrong-date.webp" alt="Kamera-Uhr falsch? Verschiebe alle Fotos um denselben Betrag" loading="lazy" decoding="async" width="1200" height="675">
+            <figcaption>
+              <div class="dw-shot-kicker"><i class="bi bi-clock-history me-1" aria-hidden="true"></i>KAMERA-UHR</div>
+              <h3 class="dw-shot-title">Eine falsch gestellte Kamera korrigieren</h3>
+              <ul><li><i class="bi bi-check2" aria-hidden="true"></i><span>Um einen Betrag oder anhand einer bekannten Uhrzeit verschieben</span></li><li><i class="bi bi-check2" aria-hidden="true"></i><span>Zwei Kameras angleichen</span></li><li><i class="bi bi-check2" aria-hidden="true"></i><span>Zeitzonen, mit Sommerzeit</span></li></ul>
+            </figcaption>
+          </figure>
+        </div>
+        <div class="col-md-6">
+          <figure class="card card-glass dw-shot h-100">
+            <img src="/assets/images/datewise/de/rename-photos-by-date.webp" alt="Nach Datum umbenennen und in Jahres- und Monatsordner sortieren" loading="lazy" decoding="async" width="1200" height="675">
+            <figcaption>
+              <div class="dw-shot-kicker"><i class="bi bi-folder-check me-1" aria-hidden="true"></i>NACH DATUM ORDNEN</div>
+              <h3 class="dw-shot-title">Nach Datum umbenennen, in Ordner sortieren</h3>
+              <ul><li><i class="bi bi-check2" aria-hidden="true"></i><span>Jede Datei heißt nach ihrem echten Datum</span></li><li><i class="bi bi-check2" aria-hidden="true"></i><span>Jahres- und Monatsordner</span></li><li><i class="bi bi-check2" aria-hidden="true"></i><span>Oder korrigierte Kopien, Originale bleiben unberührt</span></li></ul>
+            </figcaption>
+          </figure>
+        </div>
+        <div class="col-md-6">
+          <figure class="card card-glass dw-shot h-100">
+            <img src="/assets/images/datewise/de/exif-date-fixer-verified.webp" alt="Jede Datei wird nach dem Schreiben geprüft" loading="lazy" decoding="async" width="1200" height="675">
+            <figcaption>
+              <div class="dw-shot-kicker"><i class="bi bi-check2-circle me-1" aria-hidden="true"></i>GEPRÜFT</div>
+              <h3 class="dw-shot-title">Jede Datei nach dem Schreiben geprüft</h3>
+              <ul><li><i class="bi bi-check2" aria-hidden="true"></i><span>Nur das Datum ändert sich, nie das Bild</span></li><li><i class="bi bi-check2" aria-hidden="true"></i><span>Foto-Apps sortieren sie wieder richtig</span></li><li><i class="bi bi-check2" aria-hidden="true"></i><span>Die Liste der Änderungen exportieren</span></li></ul>
+            </figcaption>
+          </figure>
+        </div>
+        <div class="col-md-6">
+          <figure class="card card-glass dw-shot h-100">
+            <img src="/assets/images/datewise/de/undo-photo-date-changes.webp" alt="Doch anders entschieden? Rückgängig stellt jede Datei exakt wieder her" loading="lazy" decoding="async" width="1200" height="675">
+            <figcaption>
+              <div class="dw-shot-kicker"><i class="bi bi-arrow-counterclockwise me-1" aria-hidden="true"></i>RÜCKGÄNGIG</div>
+              <h3 class="dw-shot-title">Doch anders entschieden? Rückgängig</h3>
+              <ul><li><i class="bi bi-check2" aria-hidden="true"></i><span>Jede Änderung bleibt im Verlauf</span></li><li><i class="bi bi-check2" aria-hidden="true"></i><span>Jede Datei wird exakt wiederhergestellt</span></li><li><i class="bi bi-check2" aria-hidden="true"></i><span>Rückgängig ist immer kostenlos</span></li></ul>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+      <div class="dw-cta-strip d-flex flex-column flex-md-row align-items-center justify-content-center gap-3 mt-5">
+        <a href="https://apps.microsoft.com/detail/9P8L8MCC99LB?ocid=dhinovatech_datewise&amp;cid=FromDhinoWebsite" target="_blank" rel="noopener" class="btn btn-store btn-store-ms shadow-lg">
+              <i class="bi bi-microsoft" aria-hidden="true"></i>
+              <span class="btn-store-copy">
+                <span class="btn-store-pre">Erhältlich im</span>
+                <span class="btn-store-name">Microsoft Store</span>
+              </span>
+            </a>
+        <p class="dw-price mb-0"><a class="dw-price-tag" href="#pricing"><i class="bi bi-gift-fill me-1" aria-hidden="true"></i>Alle Funktionen kostenlos</a><span>500 Dateiänderungen pro Monat</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Guides -->
+  <section class="py-5 bg-dark border-top border-bottom border-secondary-subtle" id="guides">
+    <div class="container py-4">
+      <div class="text-center mx-auto mb-5 dw-narrow">
+        <span class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill px-3 py-2 fw-semibold mb-2"><i class="bi bi-journal-check me-1" aria-hidden="true"></i> So funktioniert es</span>
+        <h2 class="display-5 fw-bold text-white">So korrigierst du Fotodaten unter Windows</h2>
+        
+      </div>
+      <div class="row g-4 justify-content-center">
+        <div class="col-lg-6">
+          <article class="card card-glass h-100 p-4 invariant-card" id="change-date-taken">
+            <div class="d-flex align-items-center gap-3 mb-3">
+              <span class="dw-icon-box dw-icon-box-sm"><i class="bi bi-calendar2-check" aria-hidden="true"></i></span>
+              <h3 class="h5 text-white fw-bold mb-0">Wie ändere ich das Aufnahmedatum mehrerer Fotos auf einmal?</h3>
+            </div>
+            <p class="text-secondary mb-0">Füge den Ordner hinzu, öffne die Prüfung, wähle die Fotos aus und nimm „Datum setzen“ oder „Verschieben“. Beim Setzen eines Datums bleibt die Reihenfolge erhalten, beim Verschieben rücken alle um denselben Betrag. Datewise schreibt das neue Aufnahmedatum in jedes Foto und kann auch Erstell- und Änderungsdatum setzen.</p>
+          </article>
+        </div>
+        <div class="col-lg-6">
+          <article class="card card-glass h-100 p-4 invariant-card" id="google-takeout">
+            <div class="d-flex align-items-center gap-3 mb-3">
+              <span class="dw-icon-box dw-icon-box-sm"><i class="bi bi-google" aria-hidden="true"></i></span>
+              <h3 class="h5 text-white fw-bold mb-0">Wie korrigiere ich falsche Daten nach einem Google-Takeout-Export?</h3>
+            </div>
+            <p class="text-secondary mb-0">Google Takeout legt die Daten in einer .json-Datei neben jedem Foto ab, deshalb zeigen die Fotos oft den Tag des Downloads. Wähle „Cloud-Export“ und füge die Ordner oder die ZIP-Dateien hinzu, so wie sie sind. Datewise ordnet jedem Foto seine .json-Datei zu, auch bei gekürzten Namen, und schreibt korrigierte Kopien.</p>
+          </article>
+        </div>
+        <div class="col-lg-6">
+          <article class="card card-glass h-100 p-4 invariant-card" id="icloud-facebook-instagram">
+            <div class="d-flex align-items-center gap-3 mb-3">
+              <span class="dw-icon-box dw-icon-box-sm"><i class="bi bi-cloud-download" aria-hidden="true"></i></span>
+              <h3 class="h5 text-white fw-bold mb-0">Wie stelle ich die Daten von iCloud-, Facebook- oder Instagram-Downloads wieder her?</h3>
+            </div>
+            <p class="text-secondary mb-0">iCloud führt die echten Daten in seinen „Photo Details“-CSV-Dateien auf, Facebook und Instagram in den .json-Dateien deines Datendownloads. Füge den ganzen Download unter „Cloud-Export“ hinzu: Datewise liest diese Listen und gibt jedem Foto sein Datum zurück.</p>
+          </article>
+        </div>
+        <div class="col-lg-6">
+          <article class="card card-glass h-100 p-4 invariant-card" id="whatsapp">
+            <div class="d-flex align-items-center gap-3 mb-3">
+              <span class="dw-icon-box dw-icon-box-sm"><i class="bi bi-chat-dots" aria-hidden="true"></i></span>
+              <h3 class="h5 text-white fw-bold mb-0">Wie stelle ich das Datum von WhatsApp-Fotos wieder her?</h3>
+            </div>
+            <p class="text-secondary mb-0">WhatsApp-Bilder kommen ohne Aufnahmedatum an, doch der Dateiname enthält oft noch den Tag, etwa IMG-20230415-WA0012. Wähle „Handy oder Messenger“: Datewise liest diesen Tag, behält die Reihenfolge bei und lässt dich bestätigen, bevor etwas geschrieben wird. Auch Namen von Signal und Telegram werden erkannt.</p>
+          </article>
+        </div>
+        <div class="col-lg-6">
+          <article class="card card-glass h-100 p-4 invariant-card" id="camera-clock">
+            <div class="d-flex align-items-center gap-3 mb-3">
+              <span class="dw-icon-box dw-icon-box-sm"><i class="bi bi-camera" aria-hidden="true"></i></span>
+              <h3 class="h5 text-white fw-bold mb-0">Wie korrigiere ich Fotos von einer Kamera mit falschem Datum oder falscher Uhrzeit?</h3>
+            </div>
+            <p class="text-secondary mb-0">Wähle „Kamerauhr war falsch“ und nutze „Verschieben“: Rücke alle Fotos um Stunden, Tage oder Jahre, oder gib die echte Zeit eines Fotos ein, und die übrigen folgen. „Kameras angleichen“ bringt zwei Kameras auf dieselbe Zeit, mit je einem Foto vom selben Moment.</p>
+          </article>
+        </div>
+        <div class="col-lg-6">
+          <article class="card card-glass h-100 p-4 invariant-card" id="scanned-photos">
+            <div class="d-flex align-items-center gap-3 mb-3">
+              <span class="dw-icon-box dw-icon-box-sm"><i class="bi bi-upc-scan" aria-hidden="true"></i></span>
+              <h3 class="h5 text-white fw-bold mb-0">Wie ändere ich das Datum eingescannter Fotos?</h3>
+            </div>
+            <p class="text-secondary mb-0">Wähle „Gescannte Fotos“, markiere die Scans und setze das Datum, das du kennst, auch wenn es nur Monat oder Jahr ist. Die Reihenfolge bleibt erhalten, und Foto-Apps zeigen alte Abzüge im Jahr der Aufnahme statt am Tag des Scans.</p>
+          </article>
+        </div>
+        <div class="col-lg-6">
+          <article class="card card-glass h-100 p-4 invariant-card" id="created-modified-date">
+            <div class="d-flex align-items-center gap-3 mb-3">
+              <span class="dw-icon-box dw-icon-box-sm"><i class="bi bi-file-earmark-text" aria-hidden="true"></i></span>
+              <h3 class="h5 text-white fw-bold mb-0">Wie ändere ich Erstelldatum oder Änderungsdatum einer Datei?</h3>
+            </div>
+            <p class="text-secondary mb-0">Wähle „Dateidaten (beliebige Dateien)“ für Dokumente oder beliebige andere Dateien, oder lass sie bei einer Fotokorrektur zusammen mit dem Aufnahmedatum setzen. Du bestimmst, welche der drei Daten geschrieben werden, und der Verlauf kann alle zurückholen.</p>
+          </article>
+        </div>
+      </div>
+      <div class="dw-cta-strip d-flex flex-column flex-md-row align-items-center justify-content-center gap-3 mt-5">
+        <a href="https://apps.microsoft.com/detail/9P8L8MCC99LB?ocid=dhinovatech_datewise&amp;cid=FromDhinoWebsite" target="_blank" rel="noopener" class="btn btn-store btn-store-ms shadow-lg">
+              <i class="bi bi-microsoft" aria-hidden="true"></i>
+              <span class="btn-store-copy">
+                <span class="btn-store-pre">Erhältlich im</span>
+                <span class="btn-store-name">Microsoft Store</span>
+              </span>
+            </a>
+        <p class="dw-price mb-0"><a class="dw-price-tag" href="#pricing"><i class="bi bi-gift-fill me-1" aria-hidden="true"></i>Alle Funktionen kostenlos</a><span>500 Dateiänderungen pro Monat</span></p>
+      </div>
+      <p class="text-secondary small text-center mx-auto mt-4 mb-0 dw-narrow">Google Takeout, WhatsApp, iCloud, Facebook, Instagram, Signal und Telegram sind Marken ihrer Inhaber. Datewise ist eine unabhängige App und steht in keiner Verbindung zu ihnen.</p>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section class="py-5" id="how-it-works">
+    <div class="container py-4">
+      <div class="text-center mx-auto mb-5 dw-narrow">
+        <span class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill px-3 py-2 fw-semibold mb-2"><i class="bi bi-signpost-split me-1" aria-hidden="true"></i> So funktioniert es</span>
+        <h2 class="display-5 fw-bold text-white">Wie funktioniert Datewise?</h2>
+        
+      </div>
+      <div class="row g-4">
+        <div class="col-md-6">
+          <div class="card card-glass h-100 p-4">
+            <div class="d-flex align-items-start gap-3">
+              <div class="dw-step">1</div>
+              <p class="text-white mb-0">Wähle, was passiert ist, und füge deine Ordner hinzu.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="card card-glass h-100 p-4">
+            <div class="d-flex align-items-start gap-3">
+              <div class="dw-step">2</div>
+              <p class="text-white mb-0">Datewise liest jeden Hinweis: das Aufnahmedatum im Foto, das Datum im Dateinamen, den Ordnernamen, die Angaben des Exports, benachbarte Fotos derselben Serie und die Dateidaten. Es wählt für jede Datei das richtige Datum und sagt, wie sicher es ist.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="card card-glass h-100 p-4">
+            <div class="d-flex align-items-start gap-3">
+              <div class="dw-step">3</div>
+              <p class="text-white mb-0">Du siehst den Plan, bevor sich etwas ändert: welche Dateien korrigiert werden, welche schon stimmen und wo du entscheidest. Öffne jedes Foto, um es zu prüfen.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="card card-glass h-100 p-4">
+            <div class="d-flex align-items-start gap-3">
+              <div class="dw-step">4</div>
+              <p class="text-white mb-0">Datewise schreibt das Aufnahmedatum in jedes Foto und Video, setzt das Erstellungs- und Änderungsdatum, das der Explorer zeigt, und liest danach jede Datei zur Kontrolle erneut.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Where the dates come from -->
+  <section class="py-5 bg-dark border-top border-bottom border-secondary-subtle" id="evidence">
+    <div class="container py-4">
+      <div class="text-center mx-auto mb-5 dw-narrow">
+        <span class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill px-3 py-2 fw-semibold mb-2"><i class="bi bi-search me-1" aria-hidden="true"></i> JEDER HINWEIS</span>
+        <h2 class="display-5 fw-bold text-white">Woher kommen die Daten?</h2>
+        
+      </div>
+      <div class="card card-glass p-4 p-md-5 invariant-card">
+        <ul class="list-unstyled dw-check-list mb-0">
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Aufnahmedatum: von der Kamera ins Foto geschrieben.</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Dateiname: Viele Handys und Apps schreiben das Datum in den Namen, etwa IMG_20230502_071500.</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Ordnername: Ein Ordner wie „Sommer 2019“ ergibt ein ungefähres Datum.</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Benachbarte Fotos: Ein Foto zwischen zwei datierten erhält ein Datum dazwischen.</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Exportdaten: die .json- oder .csv-Dateien, die ein Cloud-Export neben die Fotos legt.</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Erstellungs- und Änderungsdatum: die eigenen Daten der Datei, oft nur der Tag des Kopierens.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tools -->
+  <section class="py-5" id="tools">
+    <div class="container py-4">
+      <div class="text-center mx-auto mb-5 dw-narrow">
+        <span class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill px-3 py-2 fw-semibold mb-2"><i class="bi bi-tools me-1" aria-hidden="true"></i> KAMERA-UHR</span>
+        <h2 class="display-5 fw-bold text-white">WERKZEUGE FÜR SCHWIERIGE FÄLLE</h2>
+        <p class="text-secondary fs-5 mb-0">Eine falsch gestellte Kamera korrigieren</p>
+      </div>
+      <div class="row g-4">
+        <div class="col-lg-4 col-md-6">
+          <div class="card card-glass h-100 p-4 pillar-card border border-secondary-subtle">
+            <span class="dw-icon-box mb-3"><i class="bi bi-calendar-date" aria-hidden="true"></i></span>
+            <h3 class="h6 text-white fw-bold mb-2">Datum setzen</h3>
+            <p class="text-secondary small mb-0">Den markierten Dateien ein bekanntes Datum geben, auch nur ein Jahr. Ihre Reihenfolge bleibt erhalten.</p>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-6">
+          <div class="card card-glass h-100 p-4 pillar-card border border-secondary-subtle">
+            <span class="dw-icon-box mb-3"><i class="bi bi-arrow-left-right" aria-hidden="true"></i></span>
+            <h3 class="h6 text-white fw-bold mb-2">Verschieben</h3>
+            <p class="text-secondary small mb-0">Die markierten Dateien um denselben Betrag verschieben, für eine Kamera, die Stunden, Tage oder Jahre danebenlag.</p>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-6">
+          <div class="card card-glass h-100 p-4 pillar-card border border-secondary-subtle">
+            <span class="dw-icon-box mb-3"><i class="bi bi-symmetry-vertical" aria-hidden="true"></i></span>
+            <h3 class="h6 text-white fw-bold mb-2">Kameras angleichen</h3>
+            <p class="text-secondary small mb-0">Zwei Kameras auf dieselbe Zeit bringen, mit je einem Foto, das im selben Moment entstand.</p>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-6">
+          <div class="card card-glass h-100 p-4 pillar-card border border-secondary-subtle">
+            <span class="dw-icon-box mb-3"><i class="bi bi-globe" aria-hidden="true"></i></span>
+            <h3 class="h6 text-white fw-bold mb-2">Zeitzone</h3>
+            <p class="text-secondary small mb-0">Die Uhrzeiten behalten und die Zeitzone der Aufnahme festhalten, für Fotos von einer Reise.</p>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-6">
+          <div class="card card-glass h-100 p-4 pillar-card border border-secondary-subtle">
+            <span class="dw-icon-box mb-3"><i class="bi bi-geo-alt" aria-hidden="true"></i></span>
+            <h3 class="h6 text-white fw-bold mb-2">Ort</h3>
+            <p class="text-secondary small mb-0">Einen Ort hinzufügen, übernommen von einem zeitnah aufgenommenen Foto oder eingegeben.</p>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-6">
+          <div class="card card-glass h-100 p-4 pillar-card border border-secondary-subtle">
+            <span class="dw-icon-box mb-3"><i class="bi bi-check2" aria-hidden="true"></i></span>
+            <h3 class="h6 text-white fw-bold mb-2">Übernehmen</h3>
+            <p class="text-secondary small mb-0">Das von Datewise vorgeschlagene Datum für die markierten Dateien verwenden.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Datewise or by hand -->
+  <section class="py-5 bg-dark border-top border-bottom border-secondary-subtle" id="compare">
+    <div class="container py-4">
+      <div class="text-center mx-auto mb-5 dw-narrow">
+        <span class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill px-3 py-2 fw-semibold mb-2"><i class="bi bi-arrow-left-right me-1" aria-hidden="true"></i> Warum Datewise</span>
+        <h2 class="display-5 fw-bold text-white">Datewise oder Datei-Explorer?</h2>
+        <p class="text-secondary fs-5 mb-0">Der Datei-Explorer trägt ein einziges Datum in die markierten Dateien ein. Datewise findet das eigene Datum jeder Datei, zeigt zuerst den Plan und kann alles zurücksetzen.</p>
+      </div>
+      <div class="card card-glass p-2 p-md-3 border border-secondary-subtle shadow-lg">
+        <div class="table-responsive">
+          <table class="table table-dark table-borderless mb-0 peer-table">
+            <thead>
+              <tr class="border-bottom border-secondary">
+                <th scope="col">Aufgabe</th>
+                <th scope="col" class="dw-col">Datewise</th>
+                <th scope="col">Von Hand im Datei-Explorer</th>
+              </tr>
+            </thead>
+            <tbody>
+                <tr>
+                  <th scope="row" class="text-white">Aufnahmedatum vieler Fotos ändern</th>
+                  <td class="dw-col"><span class="peer-cell"><i class="bi bi-check-circle-fill peer-y" aria-hidden="true"></i><span class="text-white fw-semibold">Jedes Foto bekommt sein eigenes Datum</span></span></td>
+                  <td><span class="peer-cell"><i class="bi bi-dash-circle-fill peer-p" aria-hidden="true"></i><span class="text-secondary">Ein Datum für die ganze Auswahl</span></span></td>
+                </tr>
+                <tr>
+                  <th scope="row" class="text-white">Das echte Datum finden</th>
+                  <td class="dw-col"><span class="peer-cell"><i class="bi bi-check-circle-fill peer-y" aria-hidden="true"></i><span class="text-white fw-semibold">Aus Dateinamen, Ordnern, Exporten und benachbarten Fotos</span></span></td>
+                  <td><span class="peer-cell"><i class="bi bi-x-circle-fill peer-n" aria-hidden="true"></i><span class="text-secondary">Selbst nachsehen und eintippen</span></span></td>
+                </tr>
+                <tr>
+                  <th scope="row" class="text-white">Daten aus Google Takeout nutzen</th>
+                  <td class="dw-col"><span class="peer-cell"><i class="bi bi-check-circle-fill peer-y" aria-hidden="true"></i><span class="text-white fw-semibold">Jedem Foto zugeordnet, auch in ZIP-Dateien</span></span></td>
+                  <td><span class="peer-cell"><i class="bi bi-x-circle-fill peer-n" aria-hidden="true"></i><span class="text-secondary">Die .json-Dateien bleiben ungenutzt</span></span></td>
+                </tr>
+                <tr>
+                  <th scope="row" class="text-white">Falsche Kamerauhr korrigieren</th>
+                  <td class="dw-col"><span class="peer-cell"><i class="bi bi-check-circle-fill peer-y" aria-hidden="true"></i><span class="text-white fw-semibold">Alle Fotos um denselben Betrag verschoben</span></span></td>
+                  <td><span class="peer-cell"><i class="bi bi-dash-circle-fill peer-p" aria-hidden="true"></i><span class="text-secondary">Ein Foto nach dem anderen</span></span></td>
+                </tr>
+                <tr>
+                  <th scope="row" class="text-white">Erstell- und Änderungsdatum ändern</th>
+                  <td class="dw-col"><span class="peer-cell"><i class="bi bi-check-circle-fill peer-y" aria-hidden="true"></i><span class="text-white fw-semibold">Ja, bei jeder Datei</span></span></td>
+                  <td><span class="peer-cell"><i class="bi bi-x-circle-fill peer-n" aria-hidden="true"></i><span class="text-secondary">Wird angezeigt, ist aber nicht änderbar</span></span></td>
+                </tr>
+                <tr>
+                  <th scope="row" class="text-white">Jede Änderung vorher sehen</th>
+                  <td class="dw-col"><span class="peer-cell"><i class="bi bi-check-circle-fill peer-y" aria-hidden="true"></i><span class="text-white fw-semibold">Vollständiger Plan, jedes Foto lässt sich öffnen</span></span></td>
+                  <td><span class="peer-cell"><i class="bi bi-x-circle-fill peer-n" aria-hidden="true"></i><span class="text-secondary">Die Änderung gilt sofort</span></span></td>
+                </tr>
+                <tr>
+                  <th scope="row" class="text-white">Alte Daten zurückholen</th>
+                  <td class="dw-col"><span class="peer-cell"><i class="bi bi-check-circle-fill peer-y" aria-hidden="true"></i><span class="text-white fw-semibold">Jeder Lauf im Verlauf, exakt rückgängig</span></span></td>
+                  <td><span class="peer-cell"><i class="bi bi-x-circle-fill peer-n" aria-hidden="true"></i><span class="text-secondary">Alte Daten werden nicht gespeichert</span></span></td>
+                </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section class="py-5" id="pricing">
+    <div class="container py-4">
+      <div class="text-center mx-auto mb-5 dw-narrow">
+        <span class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill px-3 py-2 fw-semibold mb-2"><i class="bi bi-gift me-1" aria-hidden="true"></i> Preise</span>
+        <h2 class="display-5 fw-bold text-white">Alle Funktionen sind kostenlos</h2>
+        <p class="text-secondary fs-5 mb-0">Keine Testphase, keine Frist, keine Werbung. Der kostenlose Plan hat jede Funktion; begrenzt ist nur die Zahl der Dateien, die pro Monat geändert werden.</p>
+      </div>
+      <div class="row justify-content-center g-4">
+        <div class="col-md-6 col-lg-5">
+          <div class="card card-glass h-100 p-4 p-lg-5 dw-plan dw-plan-free">
+            <h3 class="h5 text-white fw-bold mb-1">Datewise Free</h3>
+            <p class="dw-plan-price mb-3">Kostenlos</p>
+            <div class="dw-quota mb-4">
+              <span class="dw-quota-num">500</span>
+              <span class="dw-quota-label">Dateiänderungen pro Monat, mit allen Funktionen</span>
+            </div>
+            <ul class="list-unstyled dw-check-list mb-4">
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Alle Funktionen kostenlos, mit 500 Dateiänderungen pro Monat</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Zählt nie: Prüfen, Vorschau, Berichte und Rückgängig, so oft du willst</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Am 1. jedes Monats beginnt die Zählung von vorn</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Jede Funktion bleibt so oder so gratis. Was korrigiert ist, bleibt korrigiert, und Rückgängig ist immer gratis.</span></li>
+            </ul>
+            <div class="mt-auto"><a href="https://apps.microsoft.com/detail/9P8L8MCC99LB?ocid=dhinovatech_datewise&amp;cid=FromDhinoWebsite" target="_blank" rel="noopener" class="btn btn-store btn-store-ms shadow-lg">
+              <i class="bi bi-microsoft" aria-hidden="true"></i>
+              <span class="btn-store-copy">
+                <span class="btn-store-pre">Erhältlich im</span>
+                <span class="btn-store-name">Microsoft Store</span>
+              </span>
+            </a></div>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-5">
+          <div class="card card-glass h-100 p-4 p-lg-5 dw-plan">
+            <h3 class="h5 text-white fw-bold mb-1">Datewise Pro <span class="badge rounded-pill dw-plan-opt align-middle ms-1">Optional</span></h3>
+            <p class="dw-plan-price dw-plan-price-sm mb-3">Pro für immer</p>
+            <div class="dw-quota dw-quota-pro mb-4">
+              <span class="dw-quota-num"><i class="bi bi-infinity" aria-hidden="true"></i></span>
+              <span class="dw-quota-label">Kein Limit bei Dateiänderungen</span>
+            </div>
+            <ul class="list-unstyled dw-check-list mb-0">
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Ohne Limit, für immer. Einmal zahlen, kein Abo.</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Gekauft im Microsoft Store. Kein Abo, kein Konto bei uns</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Safe and private -->
+  <section class="py-5 bg-dark border-top border-bottom border-secondary-subtle" id="privacy">
+    <div class="container py-4">
+      <div class="text-center mx-auto mb-5 dw-narrow">
+        <span class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill px-3 py-2 fw-semibold mb-2"><i class="bi bi-shield-lock me-1" aria-hidden="true"></i> Privat von Grund auf</span>
+        <h2 class="display-5 fw-bold text-white">Läuft auf deinem PC, kein Upload</h2>
+        
+      </div>
+      <div class="card card-glass p-4 p-md-5 invariant-card">
+        <h3 class="dw-detail-head mb-3">SICHER GEBAUT</h3>
+        <ul class="list-unstyled dw-check-list mb-4">
+          <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Nur das Datum ändert sich. Bilder und Videos werden nie neu gespeichert, die Qualität bleibt unberührt.</span></li>
+          <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Jede Änderung landet im Verlauf und lässt sich exakt rückgängig machen, egal wie lange es her ist.</span></li>
+          <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>RAW-Dateien werden nie beschrieben: ihr Datum kommt in eine Sidecar-Datei.</span></li>
+          <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Lieber Kopien? Schreibe korrigierte Kopien in einen neuen Ordner und lass die Originale, wie sie sind.</span></li>
+        </ul>
+        <p class="text-white mb-4">Datewise läuft komplett auf deinem PC. Kein Konto, keine Werbung, kein Tracking, nichts wird hochgeladen.</p>
+        <a class="small" href="/datewise/privacy.html"><i class="bi bi-shield-check me-1" aria-hidden="true"></i>Datenschutz</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Every feature -->
+  <section class="py-5" id="features">
+    <div class="container py-4">
+      <div class="card card-glass p-4 p-md-5 border border-primary border-opacity-25">
+        <h2 class="h4 text-white fw-bold mb-4"><i class="bi bi-list-check text-primary me-2" aria-hidden="true"></i>Funktionsliste</h2>
+        <div class="row g-3">
+          <div class="col-md-6">
+            <ul class="list-unstyled dw-check-list mb-0">
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Foto-Datum ändern: Fotos und Videos bekommen ihr echtes Datum zurück</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>EXIF-Datum korrigieren: schreibt das Aufnahmedatum in jedes Foto und Video</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Korrigiert Fotos nach einem Handywechsel oder aus einem Messenger, die alle den Tag des Kopierens zeigen</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Liest die echten Daten aus einem Cloud-Export, auch in ZIP-Dateien</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Die Fotos einer Kamera verschieben oder zwei Kameras angleichen, wenn eine Uhr falsch ging</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Eingescannten Abzügen ein Datum geben, auch wenn du nur Monat oder Jahr kennst</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Den Plan sehen, und wie sicher Datewise ist, bevor sich etwas ändert</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Jedes Foto öffnen, um es zu prüfen, oder im Explorer anzeigen</span></li>
+            </ul>
+          </div>
+          <div class="col-md-6">
+            <ul class="list-unstyled dw-check-list mb-0">
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Setzt das Erstellungs- und Änderungsdatum, das der Explorer zeigt</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Dateien nach Datum umbenennen und in Jahres- und Monatsordner sortieren</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Nur das Datum ändert sich: Bilder werden nie neu gespeichert</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Jede Datei wird nach dem Schreiben zur Kontrolle erneut gelesen</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Jede Änderung jederzeit exakt rückgängig machen, im Verlauf</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Funktioniert offline: kein Konto, keine Werbung, kein Tracking</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Alle Funktionen kostenlos, mit 500 Dateiänderungen pro Monat</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="py-5 bg-dark border-top border-bottom border-secondary-subtle" id="faq">
+    <div class="container py-4">
+      <div class="text-center mx-auto mb-5 dw-narrow">
+        <span class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill px-3 py-2 fw-semibold mb-2"><i class="bi bi-question-circle me-1" aria-hidden="true"></i> FAQ</span>
+        <h2 class="display-5 fw-bold text-white">Häufige Fragen</h2>
+        
+      </div>
+      <div class="row justify-content-center">
+        <div class="col-lg-9">
+          <div class="accordion accordion-flush" id="datewiseFaqAccordion">
+            <div class="accordion-item bg-transparent border-bottom border-secondary">
+              <h3 class="accordion-header" id="faq1Heading">
+                <button class="accordion-button bg-transparent text-white fw-semibold py-4" type="button" data-bs-toggle="collapse" data-bs-target="#faq1" aria-expanded="true" aria-controls="faq1">
+                  Wie funktioniert Datewise?
+                </button>
+              </h3>
+              <div id="faq1" class="accordion-collapse collapse show" aria-labelledby="faq1Heading" data-bs-parent="#datewiseFaqAccordion">
+                <div class="accordion-body text-secondary small pb-4">
+                  1. Wähle auf der Startseite die Karte, die zu dem passt, was mit deinen Daten passiert ist.<br>2. Füge die Ordner oder Dateien hinzu.<br>3. Datewise liest jedes Datum, das es finden kann, und zeigt dir einen Plan. Noch ist nichts geändert.<br>4. Brauchen manche Dateien eine Entscheidung, wähle in „Prüfen“ für sie aus oder lass sie, wie sie sind.<br>5. Wähle, wohin die korrigierten Dateien kommen, und bestätige.<br><br>Jede Datei wird nach dem Schreiben geprüft, und der Verlauf kann den ganzen Lauf rückgängig machen.
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item bg-transparent border-bottom border-secondary">
+              <h3 class="accordion-header" id="faq2Heading">
+                <button class="accordion-button collapsed bg-transparent text-white fw-semibold py-4" type="button" data-bs-toggle="collapse" data-bs-target="#faq2" aria-expanded="false" aria-controls="faq2">
+                  Welche Daten ändert Datewise?
+                </button>
+              </h3>
+              <div id="faq2" class="accordion-collapse collapse" aria-labelledby="faq2Heading" data-bs-parent="#datewiseFaqAccordion">
+                <div class="accordion-body text-secondary small pb-4">
+                  Bis zu drei. Nach dem Aufnahmedatum, das in jedem Foto oder Video gespeichert ist, sortieren Foto-Apps und Cloud-Dienste. Das Erstellungs- und Änderungsdatum der Datei zeigt der Explorer.<br><br>Im Plan legst du unter „Was korrigiert wird“ fest, welche davon geschrieben werden. Das Bild oder Video selbst wird nie neu gespeichert.
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item bg-transparent border-bottom border-secondary">
+              <h3 class="accordion-header" id="faq3Heading">
+                <button class="accordion-button collapsed bg-transparent text-white fw-semibold py-4" type="button" data-bs-toggle="collapse" data-bs-target="#faq3" aria-expanded="false" aria-controls="faq3">
+                  Ist das sicher? Kann es meine Fotos beschädigen?
+                </button>
+              </h3>
+              <div id="faq3" class="accordion-collapse collapse" aria-labelledby="faq3Heading" data-bs-parent="#datewiseFaqAccordion">
+                <div class="accordion-body text-secondary small pb-4">
+                  Datewise ändert nur die Datumsfelder. Das Bild oder Video selbst wird nie neu gespeichert, es gibt also keinen Qualitätsverlust. Jede Datei wird nach dem Schreiben zurückgelesen, und würde sich außer den Daten etwas ändern, wird die Datei wiederhergestellt.<br><br>Bevor etwas geschrieben wird, siehst du den Plan und bestätigst ihn. Auch das Schließen von Datewise mitten im Lauf ist sicher: Jede Datei bleibt entweder, wie sie war, oder ist vollständig korrigiert.
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item bg-transparent border-bottom border-secondary">
+              <h3 class="accordion-header" id="faq4Heading">
+                <button class="accordion-button collapsed bg-transparent text-white fw-semibold py-4" type="button" data-bs-toggle="collapse" data-bs-target="#faq4" aria-expanded="false" aria-controls="faq4">
+                  Wie mache ich eine Änderung rückgängig?
+                </button>
+              </h3>
+              <div id="faq4" class="accordion-collapse collapse" aria-labelledby="faq4Heading" data-bs-parent="#datewiseFaqAccordion">
+                <div class="accordion-body text-secondary small pb-4">
+                  Öffne den Verlauf und wähle „Rückgängig“ neben dem Lauf. Jede Datei wird Byte für Byte so wiederhergestellt, wie sie war, egal wie lange es her ist. Eine Datei, die eine andere App seitdem geändert hat, bleibt unberührt, damit diese Änderung erhalten bleibt.<br><br>Rückgängig ist immer kostenlos und zählt nie zu deinen kostenlosen Dateien.
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item bg-transparent border-bottom border-secondary">
+              <h3 class="accordion-header" id="faq5Heading">
+                <button class="accordion-button collapsed bg-transparent text-white fw-semibold py-4" type="button" data-bs-toggle="collapse" data-bs-target="#faq5" aria-expanded="false" aria-controls="faq5">
+                  Lädt Datewise meine Fotos hoch?
+                </button>
+              </h3>
+              <div id="faq5" class="accordion-collapse collapse" aria-labelledby="faq5Heading" data-bs-parent="#datewiseFaqAccordion">
+                <div class="accordion-body text-secondary small pb-4">
+                  Nein. Datewise arbeitet vollständig auf diesem PC. Es verbindet sich nie mit dem Internet, lädt nie eine Datei hoch oder herunter und sammelt nichts über dich.
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item bg-transparent border-bottom border-secondary">
+              <h3 class="accordion-header" id="faq6Heading">
+                <button class="accordion-button collapsed bg-transparent text-white fw-semibold py-4" type="button" data-bs-toggle="collapse" data-bs-target="#faq6" aria-expanded="false" aria-controls="faq6">
+                  Was sind kostenlose Dateien, und was bringt Pro?
+                </button>
+              </h3>
+              <div id="faq6" class="accordion-collapse collapse" aria-labelledby="faq6Heading" data-bs-parent="#datewiseFaqAccordion">
+                <div class="accordion-body text-secondary small pb-4">
+                  Jede Funktion ist kostenlos. Jeden Monat können bis zu 500 Dateien kostenlos geändert werden. Prüfen, Pläne, Berichte und Rückgängig zählen nie.<br><br>Pro hebt die Grenze für immer auf, mit einer einzigen Zahlung. Was du korrigiert hast, bleibt so oder so korrigiert.
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item bg-transparent border-bottom border-secondary">
+              <h3 class="accordion-header" id="faq7Heading">
+                <button class="accordion-button collapsed bg-transparent text-white fw-semibold py-4" type="button" data-bs-toggle="collapse" data-bs-target="#faq7" aria-expanded="false" aria-controls="faq7">
+                  Welche Dateiarten unterstützt Datewise?
+                </button>
+              </h3>
+              <div id="faq7" class="accordion-collapse collapse" aria-labelledby="faq7Heading" data-bs-parent="#datewiseFaqAccordion">
+                <div class="accordion-body text-secondary small pb-4">
+                  Datewise schreibt das Datum in JPEG-, HEIC-, PNG-, WebP- und TIFF-Fotos sowie MP4- und MOV-Videos. Für RAW-Fotos schreibt es eine kleine .xmp-Datei neben das Foto, die Bildbearbeitungen lesen, und rührt die RAW-Datei selbst nie an. Bei allen anderen Dateien werden Erstellungs- und Änderungsdatum gesetzt.
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item bg-transparent border-bottom border-secondary">
+              <h3 class="accordion-header" id="faq8Heading">
+                <button class="accordion-button collapsed bg-transparent text-white fw-semibold py-4" type="button" data-bs-toggle="collapse" data-bs-target="#faq8" aria-expanded="false" aria-controls="faq8">
+                  Warum zeigt der Explorer oder meine Foto-App noch das alte Datum?
+                </button>
+              </h3>
+              <div id="faq8" class="accordion-collapse collapse" aria-labelledby="faq8Heading" data-bs-parent="#datewiseFaqAccordion">
+                <div class="accordion-body text-secondary small pb-4">
+                  Foto-Apps sortieren nach dem Aufnahmedatum in der Datei. Der Explorer zeigt standardmäßig das Änderungsdatum. Hast du unter „Was korrigiert wird“ eines davon abgewählt, wurde dieses Datum nicht geändert.<br><br>Manche Apps speichern ihre eigene Kopie jedes Datums: Aktualisiere die App oder entferne den Ordner und füge ihn erneut hinzu. Bereits in einen Cloud-Dienst hochgeladene Fotos behalten das dort gespeicherte Datum; lade die korrigierten Dateien erneut hoch, damit er das neue Datum sieht.
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item bg-transparent border-bottom border-secondary">
+              <h3 class="accordion-header" id="faq9Heading">
+                <button class="accordion-button collapsed bg-transparent text-white fw-semibold py-4" type="button" data-bs-toggle="collapse" data-bs-target="#faq9" aria-expanded="false" aria-controls="faq9">
+                  Was bedeutet „95 % sicher“?
+                </button>
+              </h3>
+              <div id="faq9" class="accordion-collapse collapse" aria-labelledby="faq9Heading" data-bs-parent="#datewiseFaqAccordion">
+                <div class="accordion-body text-secondary small pb-4">
+                  So stark stützen die Hinweise dieses Datum. Ein Datum, das die Kamera mit Zeitzone geschrieben hat, zählt am meisten. Ein Datum aus Dateiname, Ordnername oder benachbarten Fotos zählt weniger, und der Tag, an dem eine Datei kopiert wurde, am wenigsten.<br><br>Dateien unter der Schwelle aus den Einstellungen (anfangs 70 %) warten in „Prüfen“ auf deine Entscheidung. Erhöhe die Schwelle, wenn du mehr Dateien selbst prüfen möchtest.
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item bg-transparent border-bottom border-secondary">
+              <h3 class="accordion-header" id="faq10Heading">
+                <button class="accordion-button collapsed bg-transparent text-white fw-semibold py-4" type="button" data-bs-toggle="collapse" data-bs-target="#faq10" aria-expanded="false" aria-controls="faq10">
+                  Was bedeuten „Wird korrigiert“, „Schon richtig“ und „Brauchen eine Entscheidung“?
+                </button>
+              </h3>
+              <div id="faq10" class="accordion-collapse collapse" aria-labelledby="faq10Heading" data-bs-parent="#datewiseFaqAccordion">
+                <div class="accordion-body text-secondary small pb-4">
+                  Wird korrigiert: Datewise kennt das echte Datum sicher, und es weicht von dem ab, das die Datei jetzt zeigt.<br><br>Schon richtig: Die Daten stimmen bereits. Nichts wird geschrieben.<br><br>Brauchen eine Entscheidung: Die Hinweise widersprechen sich oder sind zu schwach. Diese Dateien warten in „Prüfen“ auf dich und werden nie ohne dein Okay geändert.<br><br>Kein Datum gefunden: Nichts verrät, wann die Datei entstanden ist, also bleibt sie unberührt.<br><br>Nicht lesbar: Die Datei ist beschädigt oder keine Art, die Datewise lesen kann.
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item bg-transparent border-bottom border-secondary">
+              <h3 class="accordion-header" id="faq11Heading">
+                <button class="accordion-button collapsed bg-transparent text-white fw-semibold py-4" type="button" data-bs-toggle="collapse" data-bs-target="#faq11" aria-expanded="false" aria-controls="faq11">
+                  Kann ich meine Originale unberührt lassen?
+                </button>
+              </h3>
+              <div id="faq11" class="accordion-collapse collapse" aria-labelledby="faq11Heading" data-bs-parent="#datewiseFaqAccordion">
+                <div class="accordion-body text-secondary small pb-4">
+                  Ja. Wähle in dem Schritt, in dem du das Ziel der korrigierten Dateien festlegst, „Korrigierte Kopien in einem anderen Ordner anlegen“. Deine Originale werden nur gelesen. Wähle einen Ordner außerhalb der hinzugefügten.<br><br>Auf derselben Seite kannst du jede Datei auch nach ihrem Datum umbenennen und in Datumsordner wie 2023\2023-05 sortieren.
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item bg-transparent border-bottom border-secondary">
+              <h3 class="accordion-header" id="faq12Heading">
+                <button class="accordion-button collapsed bg-transparent text-white fw-semibold py-4" type="button" data-bs-toggle="collapse" data-bs-target="#faq12" aria-expanded="false" aria-controls="faq12">
+                  Warum wurden manche Dateien ausgelassen oder nicht geändert?
+                </button>
+              </h3>
+              <div id="faq12" class="accordion-collapse collapse" aria-labelledby="faq12Heading" data-bs-parent="#datewiseFaqAccordion">
+                <div class="accordion-body text-secondary small pb-4">
+                  Reine Online-Dateien aus der Cloud werden übersprungen, damit nichts heruntergeladen wird. Mach sie zuerst offline verfügbar.<br><br>Schreibgeschützte Dateien werden nur geändert, wenn du beim Bestätigen das Kästchen ankreuzt.<br><br>Dateien, die eine Entscheidung brauchen, warten in „Prüfen“ auf dich.<br><br>Eine Datei, die eine andere App geändert hat, nachdem Datewise sie geprüft hat, bleibt sicherheitshalber unberührt. Prüfe erneut, um sie einzubeziehen.<br><br>Die Liste auf der letzten Seite nennt den Grund für jede Datei.
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item bg-transparent border-bottom border-secondary">
+              <h3 class="accordion-header" id="faq13Heading">
+                <button class="accordion-button collapsed bg-transparent text-white fw-semibold py-4" type="button" data-bs-toggle="collapse" data-bs-target="#faq13" aria-expanded="false" aria-controls="faq13">
+                  Datewise hat das falsche Datum gewählt. Was kann ich tun?
+                </button>
+              </h3>
+              <div id="faq13" class="accordion-collapse collapse" aria-labelledby="faq13Heading" data-bs-parent="#datewiseFaqAccordion">
+                <div class="accordion-body text-secondary small pb-4">
+                  Vor dem Korrigieren: Öffne „Prüfen“, markiere die Datei und klick bei dem Datum, dem du vertraust, auf „Verwenden“, oder gib das richtige ein.<br><br>Nach dem Korrigieren: Öffne den Verlauf und wähle „Rückgängig“, prüfe den Ordner dann erneut und entscheide in „Prüfen“.<br><br>Ist Datewise bei deiner Sammlung oft unsicher, erhöhe in den Einstellungen, wie sicher es sein muss; dann warten mehr Dateien auf deine Entscheidung.
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item bg-transparent border-bottom border-secondary">
+              <h3 class="accordion-header" id="faq14Heading">
+                <button class="accordion-button collapsed bg-transparent text-white fw-semibold py-4" type="button" data-bs-toggle="collapse" data-bs-target="#faq14" aria-expanded="false" aria-controls="faq14">
+                  Welche Karte soll ich wählen?
+                </button>
+              </h3>
+              <div id="faq14" class="accordion-collapse collapse" aria-labelledby="faq14Heading" data-bs-parent="#datewiseFaqAccordion">
+                <div class="accordion-body text-secondary small pb-4">
+                  Handy oder Messenger: Fotos, die vom Handy kopiert oder aus WhatsApp und ähnlichen Apps gespeichert wurden und alle den Tag des Kopierens zeigen.<br><br>Cloud-Export: ein Download von einem Cloud-Fotodienst mit .json- oder .csv-Dateien neben den Fotos, etwa Google Takeout.<br><br>Gescannte Fotos: Scans, die alle den Tag des Scannens zeigen. Du gibst das Datum an, das du kennst, auch nur ein Jahr.<br><br>Kamerauhr war falsch: eine Kamera mit falscher Uhrzeit, Zeitzone oder falschem Jahr.<br><br>Dateidaten: jede Art von Datei, nicht nur Fotos, deren Erstellungs- oder Änderungsdatum zurückgesetzt wurde.<br><br>Wenn du unsicher bist, wähle „Handy oder Messenger“.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Final CTA -->
+  <section class="py-5">
+    <div class="container py-4">
+      <div class="card card-glass p-5 text-center border-0 position-relative overflow-hidden" style="background: linear-gradient(135deg, rgba(68,72,208,0.22) 0%, rgba(255,211,102,0.08) 100%);">
+        <div class="dw-narrow mx-auto position-relative" style="z-index: 2;">
+          <div class="mx-auto mb-3" style="width: 90px; height: 90px;">
+            <img src="/assets/images/datewise-icon.webp" alt="Datewise Icon" class="w-100 h-100 object-fit-contain" loading="lazy" decoding="async" width="256" height="256">
+          </div>
+          <h2 class="display-6 fw-bold text-white mb-3">Gib deinen Fotos ihr echtes Datum zurück</h2>
+          <p class="text-secondary fs-5 mb-2">Nach einem Handywechsel, einem Chat-Download, einem Cloud-Export oder einem Scan</p>
+          <p class="text-white fs-5 mb-4">Alles exakt rückgängig machen</p>
+          <div class="d-flex justify-content-center">
+            <a href="https://apps.microsoft.com/detail/9P8L8MCC99LB?ocid=dhinovatech_datewise&amp;cid=FromDhinoWebsite" target="_blank" rel="noopener" class="btn btn-store btn-store-ms shadow-lg">
+              <i class="bi bi-microsoft" aria-hidden="true"></i>
+              <span class="btn-store-copy">
+                <span class="btn-store-pre">Erhältlich im</span>
+                <span class="btn-store-name">Microsoft Store</span>
+              </span>
+            </a>
+          </div>
+          <p class="dw-price mt-3 mb-0 justify-content-center"><a class="dw-price-tag" href="#pricing"><i class="bi bi-gift-fill me-1" aria-hidden="true"></i>Alle Funktionen kostenlos</a><span>500 Dateiänderungen pro Monat</span></p>
+          <p class="small mt-4 mb-0"><a href="/datewise/privacy.html"><i class="bi bi-shield-check me-1" aria-hidden="true"></i>Datenschutz</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+<!-- BEGIN root footer -->
+  <footer class="footer-dhin">
+    <div class="container">
+      <div class="row gy-4 mb-5">
+        <div class="col-lg-4">
+          <a class="d-inline-flex align-items-center gap-2 mb-3" href="/de/">
+            <img src="/assets/images/LogoWithText.webp" alt="Dhinovatech" class="brand-logo-with-text-img" loading="lazy" decoding="async" width="512" height="82">
+          </a>
+          <p class="text-secondary small pe-lg-4">Dhinovatech ist ein unabhängiges App-Studio für datenschutzfreundliche Apps für Windows und Android, erhältlich im Microsoft Store und bei Google Play.</p>
+          <div class="d-flex gap-3 fs-5">
+            <a href="/de/apps/#cat-photos" class="footer-link" aria-label="Microsoft Store"><i class="bi bi-microsoft" aria-hidden="true"></i></a>
+            <a href="/de/apps/#cat-wellbeing" class="footer-link" aria-label="Google Play"><i class="bi bi-google-play" aria-hidden="true"></i></a>
+            <a href="mailto:support@dhinovatech.com" class="footer-link" aria-label="support@dhinovatech.com"><i class="bi bi-envelope-fill" aria-hidden="true"></i></a>
+          </div>
+        </div>
+        <div class="col-lg-2 col-6">
+          <h2 class="h6 text-white fw-bold mb-3">Studio</h2>
+          <ul class="list-unstyled small d-flex flex-column gap-2 mb-0">
+            <li><a href="/de/" class="footer-link">Start</a></li>
+            <li><a href="/de/apps/" class="footer-link">Alle Apps</a></li>
+            <li><a href="/de/about.html" class="footer-link">Über uns</a></li>
+            <li><a href="/de/contact.html" class="footer-link">Kontakt</a></li>
+            <li><a href="/privacy.html" class="footer-link">Datenschutzerklärung</a></li>
+            <li><a href="/terms.html" class="footer-link">Nutzungsbedingungen</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-3 col-6">
+          <h2 class="h6 text-white fw-bold mb-3">Apps</h2>
+          <ul class="list-unstyled small footer-app-list mb-0">
+            <li><a href="/smart-photos/de/" class="footer-link">Smart Photos</a></li>
+            <li><a href="/KeepOne/de/" class="footer-link">KeepOne</a></li>
+            <li><a href="/datewise/de/" class="footer-link text-primary fw-semibold" aria-current="true">Datewise</a></li>
+            <li><a href="/Sortwise/de/" class="footer-link">Sortwise</a></li>
+            <li><a href="/stow/de/" class="footer-link">Stow</a></li>
+            <li><a href="/steptell/de/" class="footer-link">Steptell</a></li>
+            <li><a href="/pubmaker/de/" class="footer-link">PubMaker</a></li>
+            <li><a href="/plantell/de/" class="footer-link">PlanTell</a></li>
+            <li><a href="/aes-vault/de/" class="footer-link">AES Vault</a></li>
+            <li><a href="/notelock/de/" class="footer-link">Notelock</a></li>
+            <li><a href="/crownwise/de/" class="footer-link">Crownwise</a></li>
+            <li><a href="/blockzen/de/" class="footer-link">Blockzen</a></li>
+            <li><a href="/nudge/de/" class="footer-link">NudgeInward</a></li>
+            <li><a href="/slouch-guard/de/" class="footer-link">Slouch Guard</a></li>
+            <li><a href="/glowcompare-windows/de/" class="footer-link">GlowCompare for Windows</a></li>
+            <li><a href="/glowcompare/" class="footer-link">GlowCompare</a></li>
+            <li><a href="/mortgage-loan-emi-pro/de/" class="footer-link">Mortgage Loan EMI Pro</a></li>
+            <li><a href="/milk-monthly-expense-calendar/" class="footer-link">Milk Monthly Expense Calendar</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-3">
+          <h2 class="h6 text-white fw-bold mb-3">Support</h2>
+          <a href="mailto:support@dhinovatech.com" class="text-info fw-semibold text-decoration-none d-block mb-2">support@dhinovatech.com</a>
+          <p class="text-secondary small mb-0">Wir antworten in der Regel innerhalb von 24 Stunden.</p>
+          <p class="small mt-2 mb-0"><a href="/datewise/privacy.html" class="footer-link"><i class="bi bi-shield-check me-2 text-info" aria-hidden="true"></i>Datewise · Datenschutzerklärung</a></p>
+        </div>
+      </div>
+      <div class="pt-4 border-top border-secondary-subtle d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2 small text-secondary">
+        <p class="mb-0">&copy; 2026 Dhinovatech. Alle Rechte vorbehalten.</p>
+        <p class="mb-0"><i class="bi bi-globe2 me-1" aria-hidden="true"></i>Deutsch</p>
+      </div>
+    </div>
+  </footer>
+<!-- END root footer -->
+
+  <!-- Bootstrap 5.3 JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+  <script src="/assets/js/nav.js"></script>
+
+  <!-- BEGIN generated UX block -->
+<div class="install-bar" role="complementary" aria-label="Datewise">
+  <img src="/assets/images/datewise-icon.png" alt="" width="42" height="42" loading="lazy" decoding="async">
+  <div class="install-bar-text">
+    <div class="install-bar-title">Datewise</div>
+    <div class="install-bar-sub"><i class="bi bi-microsoft" aria-hidden="true"></i> Microsoft Store</div>
+  </div>
+  <a href="https://apps.microsoft.com/detail/9P8L8MCC99LB?ocid=dhinovatech_datewise&amp;cid=FromDhinoWebsite" target="_blank" rel="noopener"
+     class="btn btn-dhin-primary btn-sm rounded-pill px-3">Installieren</a>
+</div>
+<button type="button" class="to-top" aria-label="Nach oben" title="Nach oben">
+  <i class="bi bi-arrow-up" aria-hidden="true"></i>
+</button>
+<script src="/assets/js/ux.js"></script>
+<!-- END generated UX block -->
+<!-- BEGIN generated consent banner -->
+<div class="consent-bar" id="consentBar" role="region" aria-label="Cookie-Einwilligung" hidden>
+  <p class="consent-bar-text">Google Analytics zeigt uns, wie diese Website genutzt wird; Werbe-Tags von Google und Microsoft messen, ob unsere Anzeigen wirken. Beide können dafür Cookies setzen — bei Ablehnung hört das auf. Ein Werbeprofil entsteht daraus nie. <a href="/privacy.html" class="consent-bar-link">Datenschutz</a></p>
+  <div class="consent-bar-actions">
+    <button type="button" class="consent-btn consent-btn-ghost" data-consent="deny">Ablehnen</button>
+    <button type="button" class="consent-btn consent-btn-solid" data-consent="allow">Akzeptieren</button>
+  </div>
+</div>
+<script src="/assets/js/consent.js"></script>
+<!-- END generated consent banner -->
+</body>
+</html>

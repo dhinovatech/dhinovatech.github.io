@@ -77,6 +77,7 @@ SPEC = {
     "steptell-icon.png":                  dict(max_dim=256,  webp=True,  q=90, keep=True),
     # Sortwise's unplated icon (rounded, transparent corners), copied from the
     # app package by tools/build-sortwise-shots.py; largest render is 90px.
+    "datewise-icon.png":                  dict(max_dim=256,  webp=True,  q=90, keep=True),
     "sortwise-icon.png":                  dict(max_dim=256,  webp=True,  q=90, keep=True),
     # PubMaker's unplated icon, copied from the app package by
     # tools/build-pubmaker-shots.py; largest render is the 90px final CTA.
@@ -112,6 +113,7 @@ SPEC = {
     # Drawn by tools/build-mortgage-shots.py, for the same reason.
     "mortgage-emi-og.png":                dict(max_dim=1200, webp=False),
     # Drawn by tools/build-sortwise-shots.py, for the same reason.
+    "datewise-og.png":                    dict(max_dim=1200, webp=False),
     "sortwise-og.png":                    dict(max_dim=1200, webp=False),
     # Drawn by tools/build-pubmaker-shots.py, for the same reason.
     "pubmaker-og.png":                    dict(max_dim=1200, webp=False),

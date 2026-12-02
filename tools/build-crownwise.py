@@ -367,6 +367,7 @@ FOOTER_APPS = [
     ("/smart-photos/", "Smart Photos"),
     ("/KeepOne/", "KeepOne Duplicate Finder"),
     ("/steptell/", "Steptell Steps Recorder"),
+    ("/datewise/", "Datewise Photo Date Changer"),
     ("/Sortwise/", "Sortwise File Organizer"),
     ("/pubmaker/", "PubMaker Pub File Editor"),
     ("/plantell/", "PlanTell MPP Viewer"),

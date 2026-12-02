@@ -1,0 +1,1377 @@
+<!DOCTYPE html>
+<html lang="cs" dir="ltr" data-bs-theme="dark">
+<head>
+  <!-- BEGIN generated analytics + consent block -->
+  <!-- Google tag (gtag.js), gated by Consent Mode v2. -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-T0S5ZW1QGM"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+
+    /* Which version of the consent notice this page is showing.
+       assets/js/consent.js draws the banner again when a reader's stored
+       answer was given against an older one, and the block further down
+       refuses to read an older acceptance as consent to advertising. It is
+       declared here rather than in consent.js because the head block needs it
+       before consent.js has loaded, and one value beats two that can drift. */
+    window.DHIN_NOTICE = '2026-09-09b';
+
+    /* Two defaults. Order between them does not matter: Consent Mode applies
+       the most specific region match, and the call without a region key is the
+       catch-all for everyone the first one does not name.
+
+       Google resolves which one applies on its own side, from the request.
+       Nothing here reads, derives or stores a location, and the page itself
+       never learns where the reader is - which is why the banner below is
+       drawn for everyone rather than being hidden by region.
+
+       EEA/UK/CH: everything denied until the reader accepts. This runs before
+       gtag.js has loaded, so there is no window in which anything is granted
+       by default, and it holds even if the banner script never runs at all.
+       wait_for_update gives a returning reader's stored answer time to land
+       before the first hit is sent. */
+    gtag('consent', 'default', {
+      'ad_storage': 'denied',
+      'ad_user_data': 'denied',
+      'ad_personalization': 'denied',
+      'analytics_storage': 'denied',
+      'functionality_storage': 'granted',
+      'security_storage': 'granted',
+      'region': [
+        'AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR',
+        'DE', 'GR', 'HU', 'IE', 'IT', 'LV', 'LT', 'LU', 'MT', 'NL',
+        'PL', 'PT', 'RO', 'SK', 'SI', 'ES', 'SE', 'IS', 'LI', 'NO',
+        'GB', 'CH'
+      ],
+      'wait_for_update': 500
+    });
+    /* Everywhere else the notice is an opt-out rather than a gate, and that
+       now covers ad measurement as well as analytics. Section 2 of
+       /privacy.html says so in as many words.
+
+       ad_personalization stays denied in every region, accepted or not. It is
+       the one that builds remarketing audiences and personalises ads, and
+       none of the campaigns need it: what they need is to know whether a
+       click became a visit to a store listing, which is ad_storage and
+       ad_user_data. Denying the third costs nothing and is the difference
+       between measuring an ad and profiling a reader. */
+    gtag('consent', 'default', {
+      'ad_storage': 'granted',
+      'ad_user_data': 'granted',
+      'ad_personalization': 'denied',
+      'analytics_storage': 'granted',
+      'functionality_storage': 'granted',
+      'security_storage': 'granted'
+    });
+    /* A stored answer overrides the default in either direction. 'denied' has
+       to be re-applied and not just skipped: a reader outside the EEA who
+       declined would otherwise be granted again by the catch-all on their
+       next visit.
+
+       An acceptance only reaches advertising if it was given against the
+       notice currently on the page. Readers who accepted the previous one
+       agreed to analytics at a time when the notice promised no advertising
+       cookie was set; treating that as agreement to advertising would be
+       helping ourselves to consent that was never given. They keep analytics
+       and are asked again. A refusal carries in full either way - nobody who
+       declined meant "except for ads". */
+    (function () {
+      try {
+        var answered = localStorage.getItem('dhin-consent');
+        if (answered !== 'granted' && answered !== 'denied') return;
+        var update = {'analytics_storage': answered};
+        if (answered === 'denied') {
+          update.ad_storage = 'denied';
+          update.ad_user_data = 'denied';
+        } else if (localStorage.getItem('dhin-consent-notice') === window.DHIN_NOTICE) {
+          update.ad_storage = 'granted';
+          update.ad_user_data = 'granted';
+        }
+        gtag('consent', 'update', update);
+      } catch (e) { /* storage blocked - the defaults above stand */ }
+    })();
+    gtag('js', new Date());
+    gtag('config', 'G-T0S5ZW1QGM');
+    gtag('config', 'AW-18122344867');
+  </script>
+  <!-- Microsoft Advertising UET. -->
+  <script>
+    /* UET reads window.uetq as it initialises, so the default is queued
+       before the tag is inserted, exactly as the gtag defaults above are
+       armed before gtag.js loads.
+
+       Denied here for everyone, in every region, which is stricter than the
+       Google side above - not by preference but because UET has no region
+       parameter. Google resolves the reader's region on its own side, so a
+       default can be scoped to the EEA; Microsoft's consent call takes
+       ad_storage and nothing else, and this site deliberately never works out
+       where anyone is. Denying by default everywhere and granting on
+       acceptance is the only version of that which is correct in the EEA, so
+       it is the version everyone gets.
+
+       Microsoft's own guidance is that the tag must load before the reader
+       answers, with the default denied, and be updated to granted once they
+       accept - which is what the block below does on a return visit and
+       consent.js does on the click itself. */
+    window.uetq = window.uetq || [];
+    window.uetq.push('consent', 'default', {'ad_storage': 'denied'});
+    (function () {
+      try {
+        if (localStorage.getItem('dhin-consent') === 'granted' &&
+            localStorage.getItem('dhin-consent-notice') === window.DHIN_NOTICE) {
+          window.uetq.push('consent', 'update', {'ad_storage': 'granted'});
+        }
+      } catch (e) { /* storage blocked - denied stands */ }
+    })();
+  </script>
+  <script>(function(w, d, t, u, o) {w[u] = w[u] || [], o.ts = (new Date).getTime();var n = d.createElement(t);n.src = "https://bat.bing.net/bat.js?ti=" + o.ti + ("uetq" != u ? "&q=" + u : ""),n.async = 1, n.onload = n.onreadystatechange = function() {var s = this.readyState;s && "loaded" !== s && "complete" !== s ||(o.q = w[u], w[u] = new UET(o), w[u].push("pageLoad"),n.onload = n.onreadystatechange = null)};var i = d.getElementsByTagName(t)[0];i.parentNode.insertBefore(n, i);})(window, document, "script", "uetq", {ti:"97267869",enableAutoSpaTracking: true});</script>
+  <!-- END generated analytics + consent block -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Datewise: změna data fotek, datum pořízení a EXIF</title>
+  <meta name="description" content="Změň zdarma datum fotek ve Windows: po Google Takeout, WhatsAppu, výměně telefonu nebo špatných hodinách fotoaparátu. Offline a vše jde vrátit zpět.">
+
+  <!-- Bootstrap 5.3 CDN & Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="/assets/css/custom.css">
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="apple-touch-icon" href="/favicon.png">
+
+  <style>
+    :root {
+      --dhin-accent-blue: #a9acff;
+      --dhin-border-glow: rgba(169, 172, 255, 0.32);
+      --dhin-shadow-glow: 0 0 25px rgba(169, 172, 255, 0.18);
+      --dhin-gradient-primary: linear-gradient(135deg, #a9acff 0%, #4448d0 100%);
+      --dw-accent: #a9acff;
+      --dw-deep: #4448d0;
+      --dw-amber: #ffd366;
+      --dw-ink: #0c0c3a;
+    }
+    :root, [data-bs-theme="dark"] {
+      --bs-primary-rgb: 169, 172, 255;
+      --bs-primary-bg-subtle: rgba(169, 172, 255, 0.12);
+      --bs-primary-border-subtle: rgba(169, 172, 255, 0.32);
+      --bs-primary-text-emphasis: #c9cbff;
+    }
+    .text-gradient {
+      background: linear-gradient(135deg, #e2e3ff 0%, #a9acff 55%, #ffd366 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .btn-dhin-primary { box-shadow: 0 4px 15px rgba(169, 172, 255, 0.24); }
+    .btn-dhin-primary:hover { box-shadow: 0 8px 25px rgba(169, 172, 255, 0.38); }
+    .btn-dhin-outline:hover { background: rgba(169, 172, 255, 0.1); }
+    .hero-section {
+      padding: 56px 0 64px;
+      background: radial-gradient(circle at 22% 18%, rgba(68, 72, 208, 0.34) 0%, rgba(8, 12, 20, 0) 62%);
+    }
+    @media (max-width: 991.98px) { .hero-section { padding: 32px 0 48px; } }
+    .hero-title { overflow-wrap: anywhere; }
+
+    .glow-aura-indigo { box-shadow: 0 0 45px rgba(68, 72, 208, 0.35); }
+    .dw-icon-box {
+      width: 52px; height: 52px; border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem; flex-shrink: 0;
+      background: linear-gradient(135deg, rgba(169,172,255,0.16), rgba(255,211,102,0.12));
+      color: var(--dw-accent); border: 1px solid rgba(169,172,255,0.3);
+    }
+    .dw-icon-box-sm { width: 38px; height: 38px; font-size: 1.1rem; border-radius: 10px; }
+    .dw-badge-row { display: flex; flex-wrap: wrap; gap: .5rem; }
+    .dw-step {
+      width: 42px; height: 42px; border-radius: 50%; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 1.1rem;
+      background: rgba(169,172,255,0.16); color: var(--dw-accent);
+      border: 1px solid rgba(169,172,255,0.4);
+    }
+
+    /* Hero */
+    .dw-hero-icon { width: 60px; height: 60px; flex-shrink: 0; }
+    .dw-hero-icon img { width: 100%; height: 100%; object-fit: contain; display: block; }
+    .dw-hero-kind { font-weight: 600; color: #e2e8f0; font-size: .95rem; line-height: 1.3; }
+    .dw-hero-tagline {
+      font-size: clamp(1.15rem, 1rem + 0.8vw, 1.6rem); font-weight: 500;
+      line-height: 1.35; letter-spacing: 0; color: #c9cbff; margin-top: .6rem;
+    }
+    .dw-cta-strip .dw-price { margin: 0; }
+    .dw-price {
+      display: flex; align-items: center; gap: .5rem; flex-wrap: wrap;
+      font-size: .92rem; color: #cbd5e1;
+    }
+    .dw-price-tag {
+      background: var(--dw-amber); color: var(--dw-ink);
+      border-radius: 20px; padding: 3px 14px; font-size: .95rem; font-weight: 800;
+      white-space: nowrap; text-decoration: none;
+      box-shadow: 0 0 18px rgba(255, 211, 102, .3);
+    }
+    .dw-price-tag:hover { color: var(--dw-ink); background: #ffe08f; }
+    .dw-window {
+      border-radius: 14px; overflow: hidden; background: #1c1a66;
+      border: 1px solid rgba(255,255,255,.12);
+      box-shadow: 0 30px 70px -25px rgba(0,0,0,.9);
+    }
+    .dw-window img { display: block; width: 100%; height: auto; }
+
+    .dw-narrow { max-width: 760px; }
+
+    /* At a glance */
+    .dw-glance-def { font-size: 1.1rem; color: #e2e8f0; line-height: 1.6; }
+    .dw-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0; margin: 0; }
+    .dw-fact { padding: 1rem 1.1rem; border-top: 1px solid rgba(255,255,255,.08); }
+    .dw-fact dt { font-size: .75rem; text-transform: uppercase; letter-spacing: .06em; color: var(--dw-accent); font-weight: 700; margin-bottom: .3rem; }
+    .dw-fact dd { margin: 0; font-size: .92rem; color: #cbd5e1; }
+
+    /* Screenshot gallery */
+    .dw-shot { overflow: hidden; margin: 0; }
+    .dw-shot img { display: block; width: 100%; height: auto; border-bottom: 1px solid rgba(255,255,255,.07); }
+    .dw-shot figcaption { padding: 1rem 1.1rem 1.1rem; }
+    .dw-shot-kicker { font-size: .72rem; letter-spacing: .08em; font-weight: 700; color: var(--dw-accent); text-transform: uppercase; }
+    .dw-shot-title { font-size: 1.02rem; font-weight: 700; color: #fff; margin: .25rem 0 .6rem; }
+    .dw-shot ul { margin: 0; padding: 0; list-style: none; }
+    .dw-shot li { font-size: .86rem; color: #cbd5e1; display: flex; gap: .5rem; margin-bottom: .25rem; }
+    .dw-shot li i { color: var(--dw-accent); flex-shrink: 0; }
+
+    /* Cards */
+    .invariant-card { border-left: 3px solid var(--dw-accent) !important; transition: transform .2s ease, box-shadow .2s ease; }
+    [dir="rtl"] .invariant-card { border-left: 0 !important; border-right: 3px solid var(--dw-accent) !important; }
+    .invariant-card:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(169, 172, 255, 0.1); }
+    .pillar-card { transition: transform .2s ease, border-color .2s ease; }
+    .pillar-card:hover { transform: translateY(-3px); border-color: rgba(169, 172, 255, 0.4) !important; }
+    .dw-check-list li { display: flex; gap: .6rem; margin-bottom: .6rem; font-size: .9rem; color: #cbd5e1; }
+    .dw-check-list li i { color: var(--dw-accent); flex-shrink: 0; margin-top: .1rem; }
+    .dw-detail-head { font-size: .78rem; letter-spacing: .07em; font-weight: 700; color: var(--dw-amber); text-transform: uppercase; }
+    .hero-section .lead { color: #cbd5e1 !important; font-weight: 400; }
+    main .text-secondary { color: #aab4c5 !important; }
+    .dw-example { color: #c9cbff; }
+    .dw-oneapp { background: rgba(255, 211, 102, .07); border: 1px solid rgba(255, 211, 102, .28) !important; }
+
+    /* Datewise vs by hand */
+    .peer-table { font-size: .9rem; border-collapse: separate; border-spacing: 0; }
+    .peer-table th, .peer-table td { padding: .8rem .85rem; border-bottom: 1px solid rgba(255,255,255,.07); vertical-align: top; min-width: 150px; }
+    .peer-table thead th { background: rgba(17, 24, 39, .95); color: #94a3b8; font-weight: 600; }
+    .peer-table th.dw-col, .peer-table td.dw-col { background: rgba(169, 172, 255, .07); border-left: 1px solid rgba(169,172,255,.25); border-right: 1px solid rgba(169,172,255,.25); }
+    .peer-table thead th.dw-col { color: var(--dw-accent); border-top: 2px solid var(--dw-accent); }
+    .peer-table tbody th { min-width: 170px; font-weight: 600; }
+    .peer-cell { display: flex; gap: .45rem; align-items: flex-start; }
+    .peer-cell i { flex-shrink: 0; margin-top: .15rem; }
+    .peer-y { color: #34d399; }
+    .peer-p { color: var(--dw-amber); }
+    .peer-n { color: #f87171; }
+
+    /* Pricing */
+    .dw-plan { display: flex; flex-direction: column; border: 1px solid rgba(255,255,255,.1) !important; }
+    .dw-plan-free { border: 2px solid var(--dw-accent) !important; box-shadow: 0 0 40px rgba(169, 172, 255, .14); }
+    .dw-plan-price { font-size: 2.6rem; font-weight: 800; line-height: 1.1; color: var(--dw-accent); }
+    .dw-plan-price-sm { font-size: 1.15rem; font-weight: 600; color: #e2e8f0; line-height: 1.4; min-height: 2.6rem; display: flex; align-items: center; }
+    .dw-plan-opt { background: rgba(255,255,255,.08); color: #cbd5e1; font-size: .72rem; font-weight: 600; }
+    .dw-quota {
+      display: flex; align-items: center; gap: .9rem;
+      padding: .9rem 1.1rem; border-radius: 14px;
+      background: rgba(255, 211, 102, .1); border: 1px solid rgba(255, 211, 102, .38);
+    }
+    .dw-quota-num { font-size: 2.2rem; font-weight: 800; line-height: 1; color: var(--dw-amber); flex-shrink: 0; }
+    .dw-quota-label { font-weight: 700; color: #fff; line-height: 1.3; }
+    .dw-quota-pro { background: rgba(169, 172, 255, .1); border-color: rgba(169, 172, 255, .38); }
+    .dw-quota-pro .dw-quota-num { color: var(--dw-accent); }
+
+    /* FAQ */
+    .accordion-button:not(.collapsed) { background: rgba(169, 172, 255, 0.08); color: var(--dw-accent); box-shadow: none; }
+    .accordion-button:focus { box-shadow: 0 0 0 0.2rem rgba(169, 172, 255, 0.25); }
+    .accordion-button::after { filter: invert(1) grayscale(100%) brightness(200%); }
+    [dir="rtl"] .accordion-button::after { margin-left: 0; margin-right: auto; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .invariant-card, .pillar-card { transition: none; }
+    }
+  </style>
+
+  <!-- BEGIN SEO block (canonical/hreflang/social/schema) -->
+  <link rel="canonical" href="https://www.dhinovatech.com/datewise/cs/">
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+  <link rel="alternate" hreflang="x-default" href="https://www.dhinovatech.com/datewise/">
+  <link rel="alternate" hreflang="en" href="https://www.dhinovatech.com/datewise/">
+  <link rel="alternate" hreflang="de" href="https://www.dhinovatech.com/datewise/de/">
+  <link rel="alternate" hreflang="fr" href="https://www.dhinovatech.com/datewise/fr/">
+  <link rel="alternate" hreflang="es" href="https://www.dhinovatech.com/datewise/es/">
+  <link rel="alternate" hreflang="it" href="https://www.dhinovatech.com/datewise/it/">
+  <link rel="alternate" hreflang="pt-BR" href="https://www.dhinovatech.com/datewise/pt/">
+  <link rel="alternate" hreflang="nl" href="https://www.dhinovatech.com/datewise/nl/">
+  <link rel="alternate" hreflang="pl" href="https://www.dhinovatech.com/datewise/pl/">
+  <link rel="alternate" hreflang="cs" href="https://www.dhinovatech.com/datewise/cs/">
+  <link rel="alternate" hreflang="hu" href="https://www.dhinovatech.com/datewise/hu/">
+  <link rel="alternate" hreflang="da" href="https://www.dhinovatech.com/datewise/da/">
+  <link rel="alternate" hreflang="sv" href="https://www.dhinovatech.com/datewise/sv/">
+  <link rel="alternate" hreflang="nb" href="https://www.dhinovatech.com/datewise/nb/">
+  <link rel="alternate" hreflang="fi" href="https://www.dhinovatech.com/datewise/fi/">
+  <link rel="alternate" hreflang="ru" href="https://www.dhinovatech.com/datewise/ru/">
+  <link rel="alternate" hreflang="uk" href="https://www.dhinovatech.com/datewise/uk/">
+  <link rel="alternate" hreflang="tr" href="https://www.dhinovatech.com/datewise/tr/">
+  <link rel="alternate" hreflang="ja" href="https://www.dhinovatech.com/datewise/ja/">
+  <link rel="alternate" hreflang="ko" href="https://www.dhinovatech.com/datewise/ko/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://www.dhinovatech.com/datewise/zh/">
+  <link rel="alternate" hreflang="th" href="https://www.dhinovatech.com/datewise/th/">
+  <link rel="alternate" hreflang="ar" href="https://www.dhinovatech.com/datewise/ar/">
+  <link rel="alternate" hreflang="he" href="https://www.dhinovatech.com/datewise/he/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Dhinovatech">
+  <meta property="og:title" content="Datewise: změna data fotek, datum pořízení a EXIF">
+  <meta property="og:description" content="Změň zdarma datum fotek ve Windows: po Google Takeout, WhatsAppu, výměně telefonu nebo špatných hodinách fotoaparátu. Offline a vše jde vrátit zpět.">
+  <meta property="og:url" content="https://www.dhinovatech.com/datewise/cs/">
+  <meta property="og:image" content="https://www.dhinovatech.com/assets/images/datewise-og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Datewise - free photo date changer and EXIF date fixer for Windows: Google Takeout, WhatsApp, scans, camera clock">
+  <meta property="og:locale" content="cs_CZ">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="de_DE">
+  <meta property="og:locale:alternate" content="fr_FR">
+  <meta property="og:locale:alternate" content="es_ES">
+  <meta property="og:locale:alternate" content="it_IT">
+  <meta property="og:locale:alternate" content="pt_BR">
+  <meta property="og:locale:alternate" content="nl_NL">
+  <meta property="og:locale:alternate" content="pl_PL">
+  <meta property="og:locale:alternate" content="hu_HU">
+  <meta property="og:locale:alternate" content="da_DK">
+  <meta property="og:locale:alternate" content="sv_SE">
+  <meta property="og:locale:alternate" content="nb_NO">
+  <meta property="og:locale:alternate" content="fi_FI">
+  <meta property="og:locale:alternate" content="ru_RU">
+  <meta property="og:locale:alternate" content="uk_UA">
+  <meta property="og:locale:alternate" content="tr_TR">
+  <meta property="og:locale:alternate" content="ja_JP">
+  <meta property="og:locale:alternate" content="ko_KR">
+  <meta property="og:locale:alternate" content="zh_CN">
+  <meta property="og:locale:alternate" content="th_TH">
+  <meta property="og:locale:alternate" content="ar_AR">
+  <meta property="og:locale:alternate" content="he_IL">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Datewise: změna data fotek, datum pořízení a EXIF">
+  <meta name="twitter:description" content="Změň zdarma datum fotek ve Windows: po Google Takeout, WhatsAppu, výměně telefonu nebo špatných hodinách fotoaparátu. Offline a vše jde vrátit zpět.">
+  <meta name="twitter:image" content="https://www.dhinovatech.com/assets/images/datewise-og.png">
+  <meta name="twitter:image:alt" content="Datewise - free photo date changer and EXIF date fixer for Windows: Google Takeout, WhatsApp, scans, camera clock">
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://www.dhinovatech.com/#organization","name":"Dhinovatech","url":"https://www.dhinovatech.com/"},{"@type":"SoftwareApplication","@id":"https://www.dhinovatech.com/datewise/#software","name":"Datewise","alternateName":"Datewise: Změna data fotek – datum pořízení a EXIF","operatingSystem":"Windows 10 version 2004 (build 19041) and later, Windows 11","applicationCategory":"UtilitiesApplication","applicationSubCategory":"Photo date changer, EXIF date editor and date taken fixer","description":"Změň zdarma datum fotek ve Windows: po Google Takeout, WhatsAppu, výměně telefonu nebo špatných hodinách fotoaparátu. Offline a vše jde vrátit zpět.","abstract":"Datewise mění datum fotek a opravuje datum pořízení EXIF ve Windows. Přenesl jsi fotky do nového telefonu nebo počítače, uložil je z chatu nebo stáhl export z cloudu a teď všechny ukazují stejný den? Datewise najde skutečné datum každé fotky a vrátí ho, aby je každá aplikace znovu správně seřadila. Stažení zdarma: všechny funkce jsou zdarma.","url":"https://www.dhinovatech.com/datewise/cs/","inLanguage":["en","de","fr","es","it","pt-BR","nl","pl","cs","hu","da","sv","nb","fi","ru","uk","tr","ja","ko","zh-Hans","th","ar","he"],"image":"https://www.dhinovatech.com/assets/images/datewise-icon.png","downloadUrl":"https://apps.microsoft.com/detail/9P8L8MCC99LB","installUrl":"https://apps.microsoft.com/detail/9P8L8MCC99LB","featureList":["Změna data fotek: vrať fotkám a videím jejich skutečné datum","Oprava data EXIF: zapíše datum pořízení do každé fotky a videa","Opraví fotky po výměně telefonu nebo z chatu, které všechny ukazují den zkopírování","Přečte skutečná data z exportu z cloudu, i ze souborů zip","Posuň fotky z fotoaparátu nebo slaď dva fotoaparáty, když hodiny šly špatně","Dej datum naskenovaným fotkám, i když znáš jen měsíc nebo rok","Uvidíš plán a jak si je Datewise jistý dřív, než se cokoli změní","Otevři libovolnou fotku a zkontroluj ji, nebo ji zobraz v Průzkumníku souborů","Nastaví datum vytvoření a změny, které ukazuje Průzkumník souborů","Přejmenuj soubory podle data a seřaď je do složek podle roku a měsíce","Mění se jen datum: obrázky se nikdy znovu neukládají","Každý soubor se po zápisu znovu přečte a zkontroluje","Vrať jakoukoli změnu přesně, kdykoli, z Historie","Funguje offline: žádný účet, žádné reklamy, žádné sledování","Všechny funkce zdarma, 500 změn souborů měsíčně"],"isAccessibleForFree":true,"processorRequirements":"x64 or ARM64","offers":{"@type":"Offer","price":"0","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://apps.microsoft.com/detail/9P8L8MCC99LB"},"screenshot":["https://www.dhinovatech.com/assets/images/datewise/cs/photo-date-changer.webp","https://www.dhinovatech.com/assets/images/datewise/cs/fix-photo-dates.webp","https://www.dhinovatech.com/assets/images/datewise/cs/change-date-taken-preview.webp","https://www.dhinovatech.com/assets/images/datewise/cs/exif-date-taken-evidence.webp","https://www.dhinovatech.com/assets/images/datewise/cs/fix-camera-clock-wrong-date.webp","https://www.dhinovatech.com/assets/images/datewise/cs/rename-photos-by-date.webp","https://www.dhinovatech.com/assets/images/datewise/cs/exif-date-fixer-verified.webp","https://www.dhinovatech.com/assets/images/datewise/cs/undo-photo-date-changes.webp"],"publisher":{"@id":"https://www.dhinovatech.com/#organization"},"author":{"@id":"https://www.dhinovatech.com/#organization"}},{"@type":"WebPage","@id":"https://www.dhinovatech.com/datewise/cs/#webpage","url":"https://www.dhinovatech.com/datewise/cs/","name":"Datewise: změna data fotek, datum pořízení a EXIF","description":"Změň zdarma datum fotek ve Windows: po Google Takeout, WhatsAppu, výměně telefonu nebo špatných hodinách fotoaparátu. Offline a vše jde vrátit zpět.","inLanguage":"cs","dateModified":"2026-12-02","about":{"@id":"https://www.dhinovatech.com/datewise/#software"},"mainEntity":{"@id":"https://www.dhinovatech.com/datewise/#software"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.dhinovatech.com/"},{"@type":"ListItem","position":2,"name":"Datewise","item":"https://www.dhinovatech.com/datewise/"},{"@type":"ListItem","position":3,"name":"Datewise (cs)","item":"https://www.dhinovatech.com/datewise/cs/"}]},{"@type":"FAQPage","@id":"https://www.dhinovatech.com/datewise/cs/#faq","inLanguage":"cs","mainEntity":[{"@type":"Question","name":"Jak změnit datum pořízení více fotek najednou?","acceptedAnswer":{"@type":"Answer","text":"Přidej složku, otevři kontrolu, vyber fotky a zvol „Nastavit datum“ nebo „Posunout“. Nastavení data zachová pořadí, posun změní všechny o stejnou dobu. Datewise zapíše nové datum pořízení do každé fotky a umí nastavit i data vytvoření a změny."}},{"@type":"Question","name":"Jak opravit data po exportu z Google Takeout?","acceptedAnswer":{"@type":"Answer","text":"Google Takeout ukládá data do souboru .json vedle každé fotky, takže fotky často ukazují den stažení. Zvol „Export z cloudu“ a přidej složky, nebo soubory zip bez rozbalení. Datewise přiřadí každé fotce její .json, i když byl název zkrácen, a zapíše opravené kopie."}},{"@type":"Question","name":"Jak obnovit data fotek stažených z iCloudu, Facebooku nebo Instagramu?","acceptedAnswer":{"@type":"Answer","text":"iCloud uvádí skutečná data v souborech .csv „Photo Details“, Facebook a Instagram v souborech .json ze stažených dat. Přidej celé stažení pod „Export z cloudu“: Datewise tyto seznamy přečte a vrátí každé fotce její datum."}},{"@type":"Question","name":"Jak obnovit datum fotek z WhatsAppu?","acceptedAnswer":{"@type":"Answer","text":"Obrázky z WhatsAppu přicházejí bez data pořízení, ale název souboru často obsahuje den, třeba IMG-20230415-WA0012. Zvol „Telefon nebo chatovací aplikace“: Datewise tento den přečte, zachová pořadí a nechá tě vše potvrdit před zápisem. Čte i názvy ze Signalu a Telegramu."}},{"@type":"Question","name":"Jak opravit fotky z fotoaparátu se špatným datem nebo časem?","acceptedAnswer":{"@type":"Answer","text":"Zvol „Hodiny fotoaparátu byly špatně“ a použij „Posunout“: změň všechny fotky o hodiny, dny či roky, nebo zadej skutečný čas jedné a ostatní se přizpůsobí. „Sladit fotoaparáty“ dá dva fotoaparáty na stejný čas podle jedné fotky z každého, pořízené ve stejnou chvíli."}},{"@type":"Question","name":"Jak změnit datum naskenovaných fotek?","acceptedAnswer":{"@type":"Answer","text":"Zvol „Naskenované fotky“, vyber skeny a nastav datum, které znáš, třeba jen měsíc nebo rok. Pořadí zůstane a aplikace ukážou staré fotky v roce pořízení, ne v den skenování."}},{"@type":"Question","name":"Jak změnit datum vytvoření nebo změny souboru?","acceptedAnswer":{"@type":"Answer","text":"Zvol „Data souborů (všechny soubory)“ pro dokumenty nebo jakékoli soubory, nebo je nech nastavit u fotek spolu s datem pořízení. Vybíráš, která ze tří dat se zapíšou, a historie je může všechna vrátit."}},{"@type":"Question","name":"Jak Datewise funguje?","acceptedAnswer":{"@type":"Answer","text":"1. Na obrazovce Domů vyber kartu, která odpovídá tomu, co se stalo s tvými daty.\n2. Přidej složky nebo soubory.\n3. Datewise přečte každé datum, které najde, a ukáže ti plán. Zatím se nic nezměnilo.\n4. Pokud některé soubory potřebují rozhodnutí, vyber za ně v „Kontrola“, nebo je nech, jak jsou.\n5. Vyber, kam půjdou opravené soubory, a potvrď.\n\nKaždý soubor se po zápisu zkontroluje a historie umí vrátit celé spuštění."}},{"@type":"Question","name":"Která data Datewise mění?","acceptedAnswer":{"@type":"Answer","text":"Až tři. Datum pořízení, uložené v každé fotce nebo videu, je to, podle kterého řadí aplikace na fotky a cloudové služby. Datum vytvoření a změny souboru jsou ta, která ukazuje Průzkumník.\n\nV plánu v „Co se opraví“ vybereš, která z nich se zapíšou. Samotná fotka nebo video se nikdy znovu neukládá."}},{"@type":"Question","name":"Je to bezpečné? Může to poškodit moje fotky?","acceptedAnswer":{"@type":"Answer","text":"Datewise mění jen pole s datem. Samotná fotka nebo video se nikdy znovu neukládá, takže se kvalita nezhorší. Každý soubor se po zápisu znovu přečte, a kdyby se měnilo něco jiného než data, soubor se vrátí do původního stavu.\n\nNež se cokoli zapíše, uvidíš plán a potvrdíš ho. Zavřít Datewise uprostřed práce je také bezpečné: každý soubor je buď jako dřív, nebo úplně opravený."}},{"@type":"Question","name":"Jak vrátím změnu?","acceptedAnswer":{"@type":"Answer","text":"Otevři historii a u spuštění zvol „Vrátit zpět“. Každý soubor se vrátí přesně do původního stavu, bajt po bajtu, ať je to jakkoli dávno. Soubor, který mezitím změnila jiná aplikace, zůstane, jak je, aby se ta změna neztratila.\n\nVrácení je vždy zdarma a nikdy se nepočítá do tvých souborů zdarma."}},{"@type":"Question","name":"Nahrává Datewise moje fotky na internet?","acceptedAnswer":{"@type":"Answer","text":"Ne. Datewise funguje celý na tomto počítači. Nikdy se nepřipojuje k internetu, nikdy nenahrává ani nestahuje soubory a nesbírá o tobě nic."}},{"@type":"Question","name":"Co jsou soubory zdarma a co přináší Pro?","acceptedAnswer":{"@type":"Answer","text":"Všechny funkce jsou zdarma. Každý měsíc můžeš zdarma změnit až 500 souborů. Kontrola, plány, zprávy a vrácení se nikdy nepočítají.\n\nPro limit zruší navždy, jednou platbou. Co jsi opravil, zůstane opravené tak či tak."}},{"@type":"Question","name":"Jaké typy souborů Datewise podporuje?","acceptedAnswer":{"@type":"Answer","text":"Datewise zapisuje datum do fotek JPEG, HEIC, PNG, WebP a TIFF a do videí MP4 a MOV. U fotek RAW zapíše vedle fotky malý soubor .xmp, který čtou fotoeditory, a samotného souboru RAW se nikdy nedotkne. Všem ostatním souborům nastaví datum vytvoření a změny."}},{"@type":"Question","name":"Proč Průzkumník nebo moje aplikace na fotky pořád ukazuje staré datum?","acceptedAnswer":{"@type":"Answer","text":"Aplikace na fotky řadí podle data pořízení uloženého v souboru. Průzkumník ve výchozím stavu ukazuje datum změny. Pokud jsi v „Co se opraví“ některé z nich odškrtl, to datum se nezměnilo.\n\nNěkteré aplikace si drží vlastní kopii každého data: obnov aplikaci, nebo složku odeber a přidej znovu. Fotky už nahrané do cloudové služby si drží datum, které uložila; nahraj opravené soubory znovu, aby viděla nové."}},{"@type":"Question","name":"Co znamená „jistota 95 %“?","acceptedAnswer":{"@type":"Answer","text":"Jak silně stopy podporují dané datum. Datum, které zapsal fotoaparát i s časovým pásmem, váží nejvíc. Datum z názvu souboru, názvu složky nebo ze sousedních fotek váží méně a den, kdy byl soubor zkopírován, nejméně.\n\nSoubory pod úrovní nastavenou v Nastavení (na začátku 70 %) čekají na tvé rozhodnutí v „Kontrola“. Zvyš úroveň, pokud chceš víc souborů kontrolovat sám."}},{"@type":"Question","name":"Co znamená „Opraví se“, „Už v pořádku“ a „Potřebuje rozhodnutí“?","acceptedAnswer":{"@type":"Answer","text":"Opraví se: Datewise si je jistý skutečným datem a liší se od toho, které soubor ukazuje teď.\n\nUž v pořádku: data už sedí. Nic se nezapisuje.\n\nPotřebuje rozhodnutí: stopy si odporují nebo jsou příliš slabé. Tyto soubory na tebe čekají v „Kontrola“ a nikdy se nezmění bez tvého souhlasu.\n\nDatum nenalezeno: nic neříká, kdy soubor vznikl, takže zůstane, jak je.\n\nNešlo přečíst: soubor je poškozený nebo je to typ, který Datewise neumí přečíst."}},{"@type":"Question","name":"Můžu nechat původní soubory nedotčené?","acceptedAnswer":{"@type":"Answer","text":"Ano. V kroku, kde vybíráš, kam půjdou opravené soubory, zvol „Vytvořit opravené kopie v jiné složce“. Originály se jen čtou. Vyber složku mimo ty, které jsi přidal.\n\nNa stejné obrazovce můžeš také přejmenovat každý soubor podle jeho data a roztřídit je do složek podle data, třeba 2023\\2023-05."}},{"@type":"Question","name":"Proč se některé soubory vynechaly nebo nezměnily?","acceptedAnswer":{"@type":"Answer","text":"Soubory z cloudu, které jsou jen online, se přeskočí, aby se nic nestahovalo. Nejdřív je zpřístupni offline.\n\nSoubory jen pro čtení se změní, jen když při potvrzení zaškrtneš políčko.\n\nSoubory, které potřebují rozhodnutí, na tebe čekají v „Kontrola“.\n\nSoubor, který jiná aplikace změnila poté, co ho Datewise zkontroloval, zůstane pro jistotu, jak je. Zkontroluj znovu, aby se zahrnul.\n\nSeznam na poslední obrazovce uvádí důvod u každého souboru."}},{"@type":"Question","name":"Datewise vybral špatné datum. Co můžu dělat?","acceptedAnswer":{"@type":"Answer","text":"Před opravou: otevři „Kontrola“, označ soubor a u data, kterému věříš, zvol „Použít toto“, nebo zadej správné.\n\nPo opravě: otevři historii a zvol „Vrátit zpět“, pak složku zkontroluj znovu a rozhodni v „Kontrola“.\n\nPokud si Datewise u tvé sbírky často není jistý, zvyš v Nastavení, jak jistý si musí být, a víc souborů počká na tvé rozhodnutí."}},{"@type":"Question","name":"Kterou kartu vybrat?","acceptedAnswer":{"@type":"Answer","text":"Telefon nebo chatovací aplikace: fotky zkopírované z telefonu nebo uložené z WhatsAppu a podobných aplikací, které všechny ukazují den kopírování.\n\nExport z cloudu: stažená data z online fotoslužby se soubory .json nebo .csv vedle fotek, třeba Google Takeout.\n\nNaskenované fotky: skeny, které všechny ukazují den skenování. Zadáš datum, které znáš, třeba jen rok.\n\nHodiny fotoaparátu byly špatně: fotoaparát se špatným časem, časovým pásmem nebo rokem.\n\nData souborů: jakýkoli soubor, nejen fotky, kterému se vynulovalo datum vytvoření nebo změny.\n\nKdyž si nejsi jistý, vyber „Telefon nebo chatovací aplikace“."}}]},{"@type":"HowTo","@id":"https://www.dhinovatech.com/datewise/cs/#howto","name":"Jak opravit data fotek ve Windows","inLanguage":"cs","step":[{"@type":"HowToStep","position":1,"text":"Vyber, co se stalo, a přidej složky."},{"@type":"HowToStep","position":2,"text":"Datewise přečte každou stopu: datum pořízení ve fotce, datum v názvu souboru, název složky, údaje exportu, sousední fotky ze stejné série a data souboru. Pro každý soubor vybere správné datum a řekne, jak si je jistý."},{"@type":"HowToStep","position":3,"text":"Uvidíš plán dřív, než se cokoli změní: které soubory se opraví, které už sedí a o kterých rozhodneš ty. Otevři libovolnou fotku a zkontroluj ji."},{"@type":"HowToStep","position":4,"text":"Datewise zapíše datum pořízení do každé fotky a videa, nastaví datum vytvoření a změny, které ukazuje Průzkumník souborů, a pak každý soubor znovu přečte a zkontroluje."}]}]}
+  </script>
+  <!-- END SEO block -->
+  <!-- BEGIN resource hints -->
+  <link rel="preload" as="image" href="/assets/images/datewise/cs/photo-date-changer.webp" fetchpriority="high">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
+  <link rel="preconnect" href="https://www.googletagmanager.com">
+  <link rel="dns-prefetch" href="https://www.googletagmanager.com">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="theme-color" content="#080c14">
+  <meta name="color-scheme" content="dark light">
+  <!-- END resource hints -->
+</head>
+<body>
+<a class="skip-link" href="#main">Přejít na hlavní obsah</a>
+<!-- Navigation Bar (independent Datewise tree) -->
+  <nav class="navbar navbar-expand-lg navbar-dhin sticky-top py-3">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="/cs/">
+        <img src="/assets/images/LogoWithText.webp" alt="Dhinovatech" class="brand-logo-with-text-img" decoding="async" width="512" height="82">
+      </a>
+      <button class="navbar-toggler border-0 text-white" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <i class="bi bi-list fs-2" aria-hidden="true"></i>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto align-items-lg-center">
+          <li class="nav-item">
+            <a class="nav-link nav-link-custom" href="/cs/">Úvod</a>
+          </li>
+
+          <!-- Our Apps - Datewise owns its own language tree; build-nav-apps.py
+               adds Smart Photos, KeepOne, Steptell and Mortgage above it -->
+          <!-- BEGIN Apps nav link -->
+          <li class="nav-item">
+            <a class="nav-link nav-link-custom active" href="/cs/apps/" aria-current="true"><i class="bi bi-grid-3x3-gap-fill me-1" aria-hidden="true"></i>Aplikace<span class="nav-count" aria-hidden="true">18</span></a>
+          </li>
+          <!-- END Apps nav link -->
+
+          <li class="nav-item">
+            <a class="nav-link nav-link-custom" href="/cs/about.html">O nás</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link nav-link-custom" href="/cs/contact.html">Kontakt</a>
+          </li>
+
+          <!-- Language Selector - Datewise only -->
+          <li class="nav-item dropdown ms-lg-2 mt-2 mt-lg-0">
+            <button class="btn btn-outline-primary dropdown-toggle fw-semibold px-3 py-2 rounded-3 shadow d-flex align-items-center gap-2" type="button" id="langSelector" data-bs-toggle="dropdown" aria-expanded="false">
+              <i class="bi bi-translate fs-5" aria-hidden="true"></i> <span>Čeština (Czech)</span>
+            </button>
+            <ul class="dropdown-menu dropdown-menu-dark dropdown-menu-end border-secondary shadow-lg mt-2 scrollable-menu" style="max-height: 380px; overflow-y: auto;" aria-labelledby="langSelector">
+              <li><a class="dropdown-item py-1 small" href="/datewise/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>English</a></li><li><a class="dropdown-item py-1 small" href="/datewise/de/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>Deutsch (German)</a></li><li><a class="dropdown-item py-1 small" href="/datewise/fr/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>Français (French)</a></li><li><a class="dropdown-item py-1 small" href="/datewise/es/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>Español (Spanish)</a></li><li><a class="dropdown-item py-1 small" href="/datewise/it/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>Italiano (Italian)</a></li><li><a class="dropdown-item py-1 small" href="/datewise/pt/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>Português (Brasil)</a></li><li><a class="dropdown-item py-1 small" href="/datewise/nl/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>Nederlands (Dutch)</a></li><li><a class="dropdown-item py-1 small" href="/datewise/pl/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>Polski (Polish)</a></li><li><a class="dropdown-item py-1 small active fw-bold" href="/datewise/cs/" aria-current="true"><i class="bi bi-translate me-2" aria-hidden="true"></i>Čeština (Czech)</a></li><li><a class="dropdown-item py-1 small" href="/datewise/hu/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>Magyar (Hungarian)</a></li><li><a class="dropdown-item py-1 small" href="/datewise/da/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>Dansk (Danish)</a></li><li><a class="dropdown-item py-1 small" href="/datewise/sv/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>Svenska (Swedish)</a></li><li><a class="dropdown-item py-1 small" href="/datewise/nb/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>Norsk (Norwegian)</a></li><li><a class="dropdown-item py-1 small" href="/datewise/fi/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>Suomi (Finnish)</a></li><li><a class="dropdown-item py-1 small" href="/datewise/ru/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>Русский (Russian)</a></li><li><a class="dropdown-item py-1 small" href="/datewise/uk/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>Українська (Ukrainian)</a></li><li><a class="dropdown-item py-1 small" href="/datewise/tr/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>Türkçe (Turkish)</a></li><li><a class="dropdown-item py-1 small" href="/datewise/ja/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>日本語 (Japanese)</a></li><li><a class="dropdown-item py-1 small" href="/datewise/ko/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>한국어 (Korean)</a></li><li><a class="dropdown-item py-1 small" href="/datewise/zh/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>简体中文 (Simplified Chinese)</a></li><li><a class="dropdown-item py-1 small" href="/datewise/th/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>ไทย (Thai)</a></li><li><a class="dropdown-item py-1 small" href="/datewise/ar/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>العربية (Arabic)</a></li><li><a class="dropdown-item py-1 small" href="/datewise/he/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>עברית (Hebrew)</a></li>
+            </ul>
+          </li>
+
+          <!-- Microsoft Store CTA -->
+          <li class="nav-item ms-lg-2 mt-3 mt-lg-0">
+            <a href="https://apps.microsoft.com/detail/9P8L8MCC99LB?ocid=dhinovatech_datewise&amp;cid=FromDhinoWebsite" target="_blank" rel="noopener" class="btn btn-primary fw-bold px-3 py-2 rounded-3 shadow d-flex align-items-center gap-2">
+              <i class="bi bi-microsoft fs-5" aria-hidden="true"></i> Získat zdarma
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+<main id="main">
+
+  <section class="hero-section position-relative overflow-hidden">
+    <div class="container">
+      <div class="row align-items-center gy-5">
+        <div class="col-lg-6">
+          <div class="d-flex align-items-center gap-3 mb-4">
+            <span class="dw-hero-icon">
+              <img src="/assets/images/datewise-icon.webp" alt="" decoding="async" width="256" height="256">
+            </span>
+            <span>
+              <span class="d-block dw-hero-kind">Změna data fotek – datum pořízení a EXIF</span>
+              <span class="d-block small text-secondary">
+                <i class="bi bi-microsoft me-1" aria-hidden="true"></i>Microsoft Store &middot; Windows 10 &amp; 11
+              </span>
+            </span>
+          </div>
+
+          <h1 class="hero-title mb-3"><span class="d-block">Datewise</span> <span class="d-block dw-hero-tagline">Vrať fotkám jejich skutečné datum</span></h1>
+          <p class="lead text-secondary mb-4 pe-lg-4 fs-5">Změna data fotek a oprava data pořízení EXIF. Ukazují všechny tvoje fotky den, kdy jsi je zkopíroval? Datewise najde skutečné datum každé fotky a vrátí ho. Nejdřív uvidíš plán, vrátit jde cokoli. Offline. Všechny funkce zdarma, 500 změn souborů měsíčně.</p>
+
+          <div class="d-flex flex-wrap gap-3 align-items-center">
+            <a href="https://apps.microsoft.com/detail/9P8L8MCC99LB?ocid=dhinovatech_datewise&amp;cid=FromDhinoWebsite" target="_blank" rel="noopener" class="btn btn-store btn-store-ms shadow-lg">
+              <i class="bi bi-microsoft" aria-hidden="true"></i>
+              <span class="btn-store-copy">
+                <span class="btn-store-pre">Stáhněte z</span>
+                <span class="btn-store-name">Microsoft Store</span>
+              </span>
+            </a>
+            <a href="#screenshots" class="btn btn-dhin-outline btn-lg rounded-pill px-4">
+              <i class="bi bi-images me-2" aria-hidden="true"></i> Zobrazit snímky obrazovky
+            </a>
+          </div>
+          <p class="dw-price mt-3 mb-0"><a class="dw-price-tag" href="#pricing"><i class="bi bi-gift-fill me-1" aria-hidden="true"></i>Všechny funkce zdarma</a><span>500 změn souborů měsíčně</span></p>
+
+          <div class="dw-badge-row pt-4 mt-2">
+            <span class="badge bg-dark border border-secondary text-white-50 px-3 py-2 rounded-pill"><i class="bi bi-eye text-info me-1" aria-hidden="true"></i> Nejdřív plán, pak změny</span>
+            <span class="badge bg-dark border border-secondary text-white-50 px-3 py-2 rounded-pill"><i class="bi bi-arrow-counterclockwise text-warning me-1" aria-hidden="true"></i> Vrátit jde vše, přesně</span>
+            <span class="badge bg-dark border border-secondary text-white-50 px-3 py-2 rounded-pill"><i class="bi bi-cloud-slash text-success me-1" aria-hidden="true"></i> Offline, bez účtu</span>
+          </div>
+        </div>
+
+        <div class="col-lg-6">
+          <div class="position-relative">
+            <div class="position-absolute top-50 start-50 translate-middle w-100 h-100 rounded-circle bg-primary opacity-25 blur-3xl glow-aura-indigo" aria-hidden="true"></div>
+            <div class="dw-window position-relative">
+              <img src="/assets/images/datewise/cs/photo-date-changer.webp" alt="Vrať fotkám jejich skutečné datum. Všechny funkce zdarma." decoding="async" fetchpriority="high" width="1200" height="675">
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- At a glance -->
+  <section class="py-5 border-top border-secondary-subtle" id="at-a-glance">
+    <div class="container py-3">
+      <div class="row justify-content-center">
+        <div class="col-lg-10">
+          <h2 class="h3 text-white fw-bold mb-3"><i class="bi bi-info-circle text-primary me-2" aria-hidden="true"></i>Datewise v kostce</h2>
+          <p class="dw-glance-def mb-4">Datewise mění datum fotek a opravuje datum pořízení EXIF ve Windows. Přenesl jsi fotky do nového telefonu nebo počítače, uložil je z chatu nebo stáhl export z cloudu a teď všechny ukazují stejný den? Datewise najde skutečné datum každé fotky a vrátí ho, aby je každá aplikace znovu správně seřadila. Stažení zdarma: všechny funkce jsou zdarma.</p>
+          <dl class="dw-facts card card-glass border border-secondary-subtle overflow-hidden">
+            <div class="dw-fact"><dt>Co to je</dt><dd>Aplikace pro Windows 10 a 11 ke změně data pořízení (EXIF) fotek a videí i dat souborů</dd></div>
+            <div class="dw-fact"><dt>Cena</dt><dd>Zdarma, se všemi funkcemi a 500 změnami souborů měsíčně. Jedna nepovinná platba za Pro limit zruší</dd></div>
+            <div class="dw-fact"><dt>Nikdy se nepočítá</dt><dd>Kontrola, náhledy, přehledy a vracení zpět, kolikrát chceš</dd></div>
+            <div class="dw-fact"><dt>CO OPRAVÍ</dt><dd>Kopie z telefonu, obrázky z WhatsAppu, stažená data z Google Takeout a iCloudu, skeny, špatné hodiny fotoaparátu, ztracená data souborů</dd></div>
+            <div class="dw-fact"><dt>Formáty</dt><dd>JPEG, HEIC, PNG, WebP, TIFF, MP4, MOV, RAW (.xmp)</dd></div>
+            <div class="dw-fact"><dt>Bezpečnost</dt><dd>Nejdřív plán, pak změny · Mění se jen datum · Vrátit jde vše, přesně</dd></div>
+            <div class="dw-fact"><dt>Soukromí</dt><dd>Funguje offline. Bez účtu, bez reklam, bez telemetrie, nic se nenahrává</dd></div>
+            <div class="dw-fact"><dt>Běží na</dt><dd>Windows 10 verze 2004 nebo novější a Windows 11, x64 a ARM64, ve 23 jazycích</dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- What it fixes -->
+  <section class="py-5 bg-dark border-top border-bottom border-secondary-subtle" id="what-it-fixes">
+    <div class="container py-4">
+      <div class="text-center mx-auto mb-5 dw-narrow">
+        <span class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill px-3 py-2 fw-semibold mb-2"><i class="bi bi-grid-3x3-gap me-1" aria-hidden="true"></i> VŠE V JEDNÉ APLIKACI</span>
+        <h2 class="display-5 fw-bold text-white">Vše pro opravu data fotek</h2>
+        <p class="text-secondary fs-5 mb-0">Po výměně telefonu, z chatu, z exportu z cloudu nebo ze skenu</p>
+      </div>
+      <div class="row g-4 justify-content-center">
+        <div class="col-lg-4 col-md-6">
+          <div class="card card-glass h-100 p-4 pillar-card border border-secondary-subtle">
+            <div class="d-flex align-items-center gap-3 mb-2">
+              <span class="dw-icon-box dw-icon-box-sm"><i class="bi bi-phone" aria-hidden="true"></i></span>
+              <h3 class="h6 text-white fw-bold mb-0">Telefon nebo chatovací aplikace</h3>
+            </div>
+            <p class="text-secondary small mb-0">Fotky přesunuté z telefonu nebo uložené z chatu všechny ukazují den, kdy byly zkopírovány.</p>
+            <p class="small dw-example mt-2 mb-0">Například: obrázky z WhatsAppu, telefon zkopírovaný do počítače</p>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-6">
+          <div class="card card-glass h-100 p-4 pillar-card border border-secondary-subtle">
+            <div class="d-flex align-items-center gap-3 mb-2">
+              <span class="dw-icon-box dw-icon-box-sm"><i class="bi bi-cloud-arrow-down" aria-hidden="true"></i></span>
+              <h3 class="h6 text-white fw-bold mb-0">Export z cloudu</h3>
+            </div>
+            <p class="text-secondary small mb-0">Stažené z fotoslužby v cloudu, se skutečnými daty v souborech vedle fotek.</p>
+            <p class="small dw-example mt-2 mb-0">Například: Google Takeout, stažená data z iCloudu</p>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-6">
+          <div class="card card-glass h-100 p-4 pillar-card border border-secondary-subtle">
+            <div class="d-flex align-items-center gap-3 mb-2">
+              <span class="dw-icon-box dw-icon-box-sm"><i class="bi bi-upc-scan" aria-hidden="true"></i></span>
+              <h3 class="h6 text-white fw-bold mb-0">Naskenované fotky</h3>
+            </div>
+            <p class="text-secondary small mb-0">Naskenované papírové fotky, všechny s datem skenování.</p>
+            <p class="small dw-example mt-2 mb-0">Například: krabice fotek, staré alba</p>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-6">
+          <div class="card card-glass h-100 p-4 pillar-card border border-secondary-subtle">
+            <div class="d-flex align-items-center gap-3 mb-2">
+              <span class="dw-icon-box dw-icon-box-sm"><i class="bi bi-clock-history" aria-hidden="true"></i></span>
+              <h3 class="h6 text-white fw-bold mb-0">Hodiny fotoaparátu byly špatně</h3>
+            </div>
+            <p class="text-secondary small mb-0">Fotoaparát nastavený na špatný čas, časové pásmo nebo rok.</p>
+            <p class="small dw-example mt-2 mb-0">Například: cesta do zahraničí, nikdy nenastavený fotoaparát</p>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-6">
+          <div class="card card-glass h-100 p-4 pillar-card border border-secondary-subtle">
+            <div class="d-flex align-items-center gap-3 mb-2">
+              <span class="dw-icon-box dw-icon-box-sm"><i class="bi bi-file-earmark-text" aria-hidden="true"></i></span>
+              <h3 class="h6 text-white fw-bold mb-0">Data souborů (všechny soubory)</h3>
+            </div>
+            <p class="text-secondary small mb-0">Dokumenty a jiné soubory, kterým se vynulovalo datum vytvoření nebo změny.</p>
+            <p class="small dw-example mt-2 mb-0">Například: dokumenty obnovené ze zálohy</p>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-6">
+          <div class="card card-glass h-100 p-4 pillar-card border border-secondary-subtle">
+            <div class="d-flex align-items-center gap-3 mb-2">
+              <span class="dw-icon-box dw-icon-box-sm"><i class="bi bi-list-check" aria-hidden="true"></i></span>
+              <h3 class="h6 text-white fw-bold mb-0">Nejdřív plán</h3>
+            </div>
+            <p class="text-secondary small mb-0">Bez tebe se nic nezmění</p>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-6">
+          <div class="card card-glass h-100 p-4 pillar-card border border-secondary-subtle">
+            <div class="d-flex align-items-center gap-3 mb-2">
+              <span class="dw-icon-box dw-icon-box-sm"><i class="bi bi-shield-check" aria-hidden="true"></i></span>
+              <h3 class="h6 text-white fw-bold mb-0">Nikdy znovu neuloženo</h3>
+            </div>
+            <p class="text-secondary small mb-0">Mění se jen datum</p>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-6">
+          <div class="card card-glass h-100 p-4 pillar-card border border-secondary-subtle">
+            <div class="d-flex align-items-center gap-3 mb-2">
+              <span class="dw-icon-box dw-icon-box-sm"><i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i></span>
+              <h3 class="h6 text-white fw-bold mb-0">Vrátit lze cokoli</h3>
+            </div>
+            <p class="text-secondary small mb-0">Každá změna v Historii</p>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-6">
+          <div class="card card-glass h-100 p-4 pillar-card border border-secondary-subtle">
+            <div class="d-flex align-items-center gap-3 mb-2">
+              <span class="dw-icon-box dw-icon-box-sm"><i class="bi bi-lock" aria-hidden="true"></i></span>
+              <h3 class="h6 text-white fw-bold mb-0">Soukromě</h3>
+            </div>
+            <p class="text-secondary small mb-0">Na tvém PC, nic se nenahrává</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Screenshots -->
+  <section class="py-5" id="screenshots">
+    <div class="container py-4">
+      <div class="text-center mx-auto mb-5 dw-narrow">
+        <span class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill px-3 py-2 fw-semibold mb-2"><i class="bi bi-images me-1" aria-hidden="true"></i> Zobrazit snímky obrazovky</span>
+        <h2 class="display-5 fw-bold text-white">Datewise v akci</h2>
+        
+      </div>
+      <div class="row g-4 justify-content-center">
+        <div class="col-md-6">
+          <figure class="card card-glass dw-shot h-100">
+            <img src="/assets/images/datewise/cs/fix-photo-dates.webp" alt="Vyber, co se stalo: telefon nebo chat, export z cloudu, skeny, hodiny fotoaparátu" loading="lazy" decoding="async" width="1200" height="675">
+            <figcaption>
+              <div class="dw-shot-kicker"><i class="bi bi-ui-checks-grid me-1" aria-hidden="true"></i>KAŽDÝ PŘÍPAD</div>
+              <h3 class="dw-shot-title">Vyber, co se stalo s tvými daty</h3>
+              <ul><li><i class="bi bi-check2" aria-hidden="true"></i><span>Fotky z telefonu nebo z chatu</span></li><li><i class="bi bi-check2" aria-hidden="true"></i><span>Exporty z cloudu, i v zipu</span></li><li><i class="bi bi-check2" aria-hidden="true"></i><span>Skeny a špatné hodiny fotoaparátu</span></li></ul>
+            </figcaption>
+          </figure>
+        </div>
+        <div class="col-md-6">
+          <figure class="card card-glass dw-shot h-100">
+            <img src="/assets/images/datewise/cs/change-date-taken-preview.webp" alt="Uvidíš plán dřív, než se cokoli změní" loading="lazy" decoding="async" width="1200" height="675">
+            <figcaption>
+              <div class="dw-shot-kicker"><i class="bi bi-list-check me-1" aria-hidden="true"></i>NEJDŘÍV PLÁN</div>
+              <h3 class="dw-shot-title">Uvidíš plán dřív, než se cokoli změní</h3>
+              <ul><li><i class="bi bi-check2" aria-hidden="true"></i><span>Každý soubor na časové ose, před a po</span></li><li><i class="bi bi-check2" aria-hidden="true"></i><span>Jistá data se opraví, nejistá čekají na tebe</span></li><li><i class="bi bi-check2" aria-hidden="true"></i><span>Nic se nezmění, dokud nepotvrdíš</span></li></ul>
+            </figcaption>
+          </figure>
+        </div>
+        <div class="col-md-6">
+          <figure class="card card-glass dw-shot h-100">
+            <img src="/assets/images/datewise/cs/exif-date-taken-evidence.webp" alt="Každé nalezené datum, jak je jisté, a fotka, kterou otevřeš a zkontroluješ" loading="lazy" decoding="async" width="1200" height="675">
+            <figcaption>
+              <div class="dw-shot-kicker"><i class="bi bi-search me-1" aria-hidden="true"></i>KAŽDÁ STOPA</div>
+              <h3 class="dw-shot-title">Každé nalezené datum a jak je jisté</h3>
+              <ul><li><i class="bi bi-check2" aria-hidden="true"></i><span>Datum pořízení, název souboru, složka a další</span></li><li><i class="bi bi-check2" aria-hidden="true"></i><span>Použij to správné jedním kliknutím</span></li><li><i class="bi bi-check2" aria-hidden="true"></i><span>Otevři libovolnou fotku a zkontroluj ji</span></li></ul>
+            </figcaption>
+          </figure>
+        </div>
+        <div class="col-md-6">
+          <figure class="card card-glass dw-shot h-100">
+            <img src="/assets/images/datewise/cs/fix-camera-clock-wrong-date.webp" alt="Špatné hodiny fotoaparátu? Posuň všechny fotky o stejnou dobu" loading="lazy" decoding="async" width="1200" height="675">
+            <figcaption>
+              <div class="dw-shot-kicker"><i class="bi bi-clock-history me-1" aria-hidden="true"></i>HODINY FOTOAPARÁTU</div>
+              <h3 class="dw-shot-title">Oprav špatně nastavený fotoaparát</h3>
+              <ul><li><i class="bi bi-check2" aria-hidden="true"></i><span>Posuň o dobu nebo podle známého času</span></li><li><i class="bi bi-check2" aria-hidden="true"></i><span>Slaď dva fotoaparáty</span></li><li><i class="bi bi-check2" aria-hidden="true"></i><span>Časová pásma i letní čas</span></li></ul>
+            </figcaption>
+          </figure>
+        </div>
+        <div class="col-md-6">
+          <figure class="card card-glass dw-shot h-100">
+            <img src="/assets/images/datewise/cs/rename-photos-by-date.webp" alt="Přejmenuj podle data a seřaď do složek podle roku a měsíce" loading="lazy" decoding="async" width="1200" height="675">
+            <figcaption>
+              <div class="dw-shot-kicker"><i class="bi bi-folder-check me-1" aria-hidden="true"></i>PODLE DATA</div>
+              <h3 class="dw-shot-title">Přejmenuj podle data, seřaď do složek</h3>
+              <ul><li><i class="bi bi-check2" aria-hidden="true"></i><span>Každý soubor pojmenovaný podle skutečného data</span></li><li><i class="bi bi-check2" aria-hidden="true"></i><span>Složky podle roku a měsíce</span></li><li><i class="bi bi-check2" aria-hidden="true"></i><span>Nebo opravené kopie, originály nedotčené</span></li></ul>
+            </figcaption>
+          </figure>
+        </div>
+        <div class="col-md-6">
+          <figure class="card card-glass dw-shot h-100">
+            <img src="/assets/images/datewise/cs/exif-date-fixer-verified.webp" alt="Každý soubor se po zápisu zkontroluje" loading="lazy" decoding="async" width="1200" height="675">
+            <figcaption>
+              <div class="dw-shot-kicker"><i class="bi bi-check2-circle me-1" aria-hidden="true"></i>ZKONTROLOVÁNO</div>
+              <h3 class="dw-shot-title">Každý soubor zkontrolovaný po zápisu</h3>
+              <ul><li><i class="bi bi-check2" aria-hidden="true"></i><span>Mění se jen datum, nikdy obrázek</span></li><li><i class="bi bi-check2" aria-hidden="true"></i><span>Aplikace na fotky je znovu správně seřadí</span></li><li><i class="bi bi-check2" aria-hidden="true"></i><span>Vyexportuj seznam změn</span></li></ul>
+            </figcaption>
+          </figure>
+        </div>
+        <div class="col-md-6">
+          <figure class="card card-glass dw-shot h-100">
+            <img src="/assets/images/datewise/cs/undo-photo-date-changes.webp" alt="Rozmyslel sis to? Vrácení dá každý soubor přesně zpět" loading="lazy" decoding="async" width="1200" height="675">
+            <figcaption>
+              <div class="dw-shot-kicker"><i class="bi bi-arrow-counterclockwise me-1" aria-hidden="true"></i>VRÁTIT ZPĚT</div>
+              <h3 class="dw-shot-title">Rozmyslel sis to? Vrať to</h3>
+              <ul><li><i class="bi bi-check2" aria-hidden="true"></i><span>Každá změna zůstává v Historii</span></li><li><i class="bi bi-check2" aria-hidden="true"></i><span>Každý soubor se vrátí přesně, jak byl</span></li><li><i class="bi bi-check2" aria-hidden="true"></i><span>Vrácení je vždy zdarma</span></li></ul>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+      <div class="dw-cta-strip d-flex flex-column flex-md-row align-items-center justify-content-center gap-3 mt-5">
+        <a href="https://apps.microsoft.com/detail/9P8L8MCC99LB?ocid=dhinovatech_datewise&amp;cid=FromDhinoWebsite" target="_blank" rel="noopener" class="btn btn-store btn-store-ms shadow-lg">
+              <i class="bi bi-microsoft" aria-hidden="true"></i>
+              <span class="btn-store-copy">
+                <span class="btn-store-pre">Stáhněte z</span>
+                <span class="btn-store-name">Microsoft Store</span>
+              </span>
+            </a>
+        <p class="dw-price mb-0"><a class="dw-price-tag" href="#pricing"><i class="bi bi-gift-fill me-1" aria-hidden="true"></i>Všechny funkce zdarma</a><span>500 změn souborů měsíčně</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Guides -->
+  <section class="py-5 bg-dark border-top border-bottom border-secondary-subtle" id="guides">
+    <div class="container py-4">
+      <div class="text-center mx-auto mb-5 dw-narrow">
+        <span class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill px-3 py-2 fw-semibold mb-2"><i class="bi bi-journal-check me-1" aria-hidden="true"></i> Jak to funguje</span>
+        <h2 class="display-5 fw-bold text-white">Jak opravit data fotek ve Windows</h2>
+        
+      </div>
+      <div class="row g-4 justify-content-center">
+        <div class="col-lg-6">
+          <article class="card card-glass h-100 p-4 invariant-card" id="change-date-taken">
+            <div class="d-flex align-items-center gap-3 mb-3">
+              <span class="dw-icon-box dw-icon-box-sm"><i class="bi bi-calendar2-check" aria-hidden="true"></i></span>
+              <h3 class="h5 text-white fw-bold mb-0">Jak změnit datum pořízení více fotek najednou?</h3>
+            </div>
+            <p class="text-secondary mb-0">Přidej složku, otevři kontrolu, vyber fotky a zvol „Nastavit datum“ nebo „Posunout“. Nastavení data zachová pořadí, posun změní všechny o stejnou dobu. Datewise zapíše nové datum pořízení do každé fotky a umí nastavit i data vytvoření a změny.</p>
+          </article>
+        </div>
+        <div class="col-lg-6">
+          <article class="card card-glass h-100 p-4 invariant-card" id="google-takeout">
+            <div class="d-flex align-items-center gap-3 mb-3">
+              <span class="dw-icon-box dw-icon-box-sm"><i class="bi bi-google" aria-hidden="true"></i></span>
+              <h3 class="h5 text-white fw-bold mb-0">Jak opravit data po exportu z Google Takeout?</h3>
+            </div>
+            <p class="text-secondary mb-0">Google Takeout ukládá data do souboru .json vedle každé fotky, takže fotky často ukazují den stažení. Zvol „Export z cloudu“ a přidej složky, nebo soubory zip bez rozbalení. Datewise přiřadí každé fotce její .json, i když byl název zkrácen, a zapíše opravené kopie.</p>
+          </article>
+        </div>
+        <div class="col-lg-6">
+          <article class="card card-glass h-100 p-4 invariant-card" id="icloud-facebook-instagram">
+            <div class="d-flex align-items-center gap-3 mb-3">
+              <span class="dw-icon-box dw-icon-box-sm"><i class="bi bi-cloud-download" aria-hidden="true"></i></span>
+              <h3 class="h5 text-white fw-bold mb-0">Jak obnovit data fotek stažených z iCloudu, Facebooku nebo Instagramu?</h3>
+            </div>
+            <p class="text-secondary mb-0">iCloud uvádí skutečná data v souborech .csv „Photo Details“, Facebook a Instagram v souborech .json ze stažených dat. Přidej celé stažení pod „Export z cloudu“: Datewise tyto seznamy přečte a vrátí každé fotce její datum.</p>
+          </article>
+        </div>
+        <div class="col-lg-6">
+          <article class="card card-glass h-100 p-4 invariant-card" id="whatsapp">
+            <div class="d-flex align-items-center gap-3 mb-3">
+              <span class="dw-icon-box dw-icon-box-sm"><i class="bi bi-chat-dots" aria-hidden="true"></i></span>
+              <h3 class="h5 text-white fw-bold mb-0">Jak obnovit datum fotek z WhatsAppu?</h3>
+            </div>
+            <p class="text-secondary mb-0">Obrázky z WhatsAppu přicházejí bez data pořízení, ale název souboru často obsahuje den, třeba IMG-20230415-WA0012. Zvol „Telefon nebo chatovací aplikace“: Datewise tento den přečte, zachová pořadí a nechá tě vše potvrdit před zápisem. Čte i názvy ze Signalu a Telegramu.</p>
+          </article>
+        </div>
+        <div class="col-lg-6">
+          <article class="card card-glass h-100 p-4 invariant-card" id="camera-clock">
+            <div class="d-flex align-items-center gap-3 mb-3">
+              <span class="dw-icon-box dw-icon-box-sm"><i class="bi bi-camera" aria-hidden="true"></i></span>
+              <h3 class="h5 text-white fw-bold mb-0">Jak opravit fotky z fotoaparátu se špatným datem nebo časem?</h3>
+            </div>
+            <p class="text-secondary mb-0">Zvol „Hodiny fotoaparátu byly špatně“ a použij „Posunout“: změň všechny fotky o hodiny, dny či roky, nebo zadej skutečný čas jedné a ostatní se přizpůsobí. „Sladit fotoaparáty“ dá dva fotoaparáty na stejný čas podle jedné fotky z každého, pořízené ve stejnou chvíli.</p>
+          </article>
+        </div>
+        <div class="col-lg-6">
+          <article class="card card-glass h-100 p-4 invariant-card" id="scanned-photos">
+            <div class="d-flex align-items-center gap-3 mb-3">
+              <span class="dw-icon-box dw-icon-box-sm"><i class="bi bi-upc-scan" aria-hidden="true"></i></span>
+              <h3 class="h5 text-white fw-bold mb-0">Jak změnit datum naskenovaných fotek?</h3>
+            </div>
+            <p class="text-secondary mb-0">Zvol „Naskenované fotky“, vyber skeny a nastav datum, které znáš, třeba jen měsíc nebo rok. Pořadí zůstane a aplikace ukážou staré fotky v roce pořízení, ne v den skenování.</p>
+          </article>
+        </div>
+        <div class="col-lg-6">
+          <article class="card card-glass h-100 p-4 invariant-card" id="created-modified-date">
+            <div class="d-flex align-items-center gap-3 mb-3">
+              <span class="dw-icon-box dw-icon-box-sm"><i class="bi bi-file-earmark-text" aria-hidden="true"></i></span>
+              <h3 class="h5 text-white fw-bold mb-0">Jak změnit datum vytvoření nebo změny souboru?</h3>
+            </div>
+            <p class="text-secondary mb-0">Zvol „Data souborů (všechny soubory)“ pro dokumenty nebo jakékoli soubory, nebo je nech nastavit u fotek spolu s datem pořízení. Vybíráš, která ze tří dat se zapíšou, a historie je může všechna vrátit.</p>
+          </article>
+        </div>
+      </div>
+      <div class="dw-cta-strip d-flex flex-column flex-md-row align-items-center justify-content-center gap-3 mt-5">
+        <a href="https://apps.microsoft.com/detail/9P8L8MCC99LB?ocid=dhinovatech_datewise&amp;cid=FromDhinoWebsite" target="_blank" rel="noopener" class="btn btn-store btn-store-ms shadow-lg">
+              <i class="bi bi-microsoft" aria-hidden="true"></i>
+              <span class="btn-store-copy">
+                <span class="btn-store-pre">Stáhněte z</span>
+                <span class="btn-store-name">Microsoft Store</span>
+              </span>
+            </a>
+        <p class="dw-price mb-0"><a class="dw-price-tag" href="#pricing"><i class="bi bi-gift-fill me-1" aria-hidden="true"></i>Všechny funkce zdarma</a><span>500 změn souborů měsíčně</span></p>
+      </div>
+      <p class="text-secondary small text-center mx-auto mt-4 mb-0 dw-narrow">Google Takeout, WhatsApp, iCloud, Facebook, Instagram, Signal a Telegram jsou ochranné známky svých vlastníků. Datewise je nezávislá aplikace a není s nimi spojena.</p>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section class="py-5" id="how-it-works">
+    <div class="container py-4">
+      <div class="text-center mx-auto mb-5 dw-narrow">
+        <span class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill px-3 py-2 fw-semibold mb-2"><i class="bi bi-signpost-split me-1" aria-hidden="true"></i> Jak to funguje</span>
+        <h2 class="display-5 fw-bold text-white">Jak Datewise funguje?</h2>
+        
+      </div>
+      <div class="row g-4">
+        <div class="col-md-6">
+          <div class="card card-glass h-100 p-4">
+            <div class="d-flex align-items-start gap-3">
+              <div class="dw-step">1</div>
+              <p class="text-white mb-0">Vyber, co se stalo, a přidej složky.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="card card-glass h-100 p-4">
+            <div class="d-flex align-items-start gap-3">
+              <div class="dw-step">2</div>
+              <p class="text-white mb-0">Datewise přečte každou stopu: datum pořízení ve fotce, datum v názvu souboru, název složky, údaje exportu, sousední fotky ze stejné série a data souboru. Pro každý soubor vybere správné datum a řekne, jak si je jistý.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="card card-glass h-100 p-4">
+            <div class="d-flex align-items-start gap-3">
+              <div class="dw-step">3</div>
+              <p class="text-white mb-0">Uvidíš plán dřív, než se cokoli změní: které soubory se opraví, které už sedí a o kterých rozhodneš ty. Otevři libovolnou fotku a zkontroluj ji.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="card card-glass h-100 p-4">
+            <div class="d-flex align-items-start gap-3">
+              <div class="dw-step">4</div>
+              <p class="text-white mb-0">Datewise zapíše datum pořízení do každé fotky a videa, nastaví datum vytvoření a změny, které ukazuje Průzkumník souborů, a pak každý soubor znovu přečte a zkontroluje.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Where the dates come from -->
+  <section class="py-5 bg-dark border-top border-bottom border-secondary-subtle" id="evidence">
+    <div class="container py-4">
+      <div class="text-center mx-auto mb-5 dw-narrow">
+        <span class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill px-3 py-2 fw-semibold mb-2"><i class="bi bi-search me-1" aria-hidden="true"></i> KAŽDÁ STOPA</span>
+        <h2 class="display-5 fw-bold text-white">Odkud se data berou?</h2>
+        
+      </div>
+      <div class="card card-glass p-4 p-md-5 invariant-card">
+        <ul class="list-unstyled dw-check-list mb-0">
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Datum pořízení: zapsané fotoaparátem dovnitř fotky.</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Název souboru: mnoho telefonů a aplikací dává datum do názvu, třeba IMG_20230502_071500.</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Název složky: složka jako „Léto 2019“ dá přibližné datum.</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Sousední fotky: fotka mezi dvěma datovanými dostane datum mezi nimi.</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Údaje z exportu: soubory .json nebo .csv, které export z cloudu dává vedle fotek.</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Datum vytvoření a Datum změny: vlastní data souboru, často jen den kopírování.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tools -->
+  <section class="py-5" id="tools">
+    <div class="container py-4">
+      <div class="text-center mx-auto mb-5 dw-narrow">
+        <span class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill px-3 py-2 fw-semibold mb-2"><i class="bi bi-tools me-1" aria-hidden="true"></i> HODINY FOTOAPARÁTU</span>
+        <h2 class="display-5 fw-bold text-white">NÁSTROJE PRO TĚŽKÉ PŘÍPADY</h2>
+        <p class="text-secondary fs-5 mb-0">Oprav špatně nastavený fotoaparát</p>
+      </div>
+      <div class="row g-4">
+        <div class="col-lg-4 col-md-6">
+          <div class="card card-glass h-100 p-4 pillar-card border border-secondary-subtle">
+            <span class="dw-icon-box mb-3"><i class="bi bi-calendar-date" aria-hidden="true"></i></span>
+            <h3 class="h6 text-white fw-bold mb-2">Nastavit datum</h3>
+            <p class="text-secondary small mb-0">Dát označeným souborům datum, které znáš, třeba jen rok. Jejich pořadí se zachová.</p>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-6">
+          <div class="card card-glass h-100 p-4 pillar-card border border-secondary-subtle">
+            <span class="dw-icon-box mb-3"><i class="bi bi-arrow-left-right" aria-hidden="true"></i></span>
+            <h3 class="h6 text-white fw-bold mb-2">Posunout</h3>
+            <p class="text-secondary small mb-0">Posunout označené soubory o stejnou hodnotu, když se fotoaparát mýlil o hodiny, dny nebo roky.</p>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-6">
+          <div class="card card-glass h-100 p-4 pillar-card border border-secondary-subtle">
+            <span class="dw-icon-box mb-3"><i class="bi bi-symmetry-vertical" aria-hidden="true"></i></span>
+            <h3 class="h6 text-white fw-bold mb-2">Sladit fotoaparáty</h3>
+            <p class="text-secondary small mb-0">Srovnat dva fotoaparáty na stejný čas pomocí jedné fotky z každého pořízené ve stejnou chvíli.</p>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-6">
+          <div class="card card-glass h-100 p-4 pillar-card border border-secondary-subtle">
+            <span class="dw-icon-box mb-3"><i class="bi bi-globe" aria-hidden="true"></i></span>
+            <h3 class="h6 text-white fw-bold mb-2">Časové pásmo</h3>
+            <p class="text-secondary small mb-0">Zachovat časy a zaznamenat časové pásmo, kde vznikly, pro fotky z cesty.</p>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-6">
+          <div class="card card-glass h-100 p-4 pillar-card border border-secondary-subtle">
+            <span class="dw-icon-box mb-3"><i class="bi bi-geo-alt" aria-hidden="true"></i></span>
+            <h3 class="h6 text-white fw-bold mb-2">Poloha</h3>
+            <p class="text-secondary small mb-0">Přidat místo, převzaté z fotky pořízené krátce předtím nebo potom, nebo zadané ručně.</p>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-6">
+          <div class="card card-glass h-100 p-4 pillar-card border border-secondary-subtle">
+            <span class="dw-icon-box mb-3"><i class="bi bi-check2" aria-hidden="true"></i></span>
+            <h3 class="h6 text-white fw-bold mb-2">Přijmout</h3>
+            <p class="text-secondary small mb-0">Použít datum, které Datewise navrhuje pro označené soubory.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Datewise or by hand -->
+  <section class="py-5 bg-dark border-top border-bottom border-secondary-subtle" id="compare">
+    <div class="container py-4">
+      <div class="text-center mx-auto mb-5 dw-narrow">
+        <span class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill px-3 py-2 fw-semibold mb-2"><i class="bi bi-arrow-left-right me-1" aria-hidden="true"></i> Proč Datewise</span>
+        <h2 class="display-5 fw-bold text-white">Datewise, nebo Průzkumník souborů?</h2>
+        <p class="text-secondary fs-5 mb-0">Průzkumník zapíše do vybraných souborů jedno datum. Datewise najde vlastní datum každého souboru, nejdřív ukáže plán a vše umí vrátit.</p>
+      </div>
+      <div class="card card-glass p-2 p-md-3 border border-secondary-subtle shadow-lg">
+        <div class="table-responsive">
+          <table class="table table-dark table-borderless mb-0 peer-table">
+            <thead>
+              <tr class="border-bottom border-secondary">
+                <th scope="col">Úkol</th>
+                <th scope="col" class="dw-col">Datewise</th>
+                <th scope="col">Ručně v Průzkumníku souborů</th>
+              </tr>
+            </thead>
+            <tbody>
+                <tr>
+                  <th scope="row" class="text-white">Změnit datum pořízení mnoha fotek</th>
+                  <td class="dw-col"><span class="peer-cell"><i class="bi bi-check-circle-fill peer-y" aria-hidden="true"></i><span class="text-white fw-semibold">Každá fotka dostane své datum</span></span></td>
+                  <td><span class="peer-cell"><i class="bi bi-dash-circle-fill peer-p" aria-hidden="true"></i><span class="text-secondary">Jedno datum pro celý výběr</span></span></td>
+                </tr>
+                <tr>
+                  <th scope="row" class="text-white">Najít skutečné datum</th>
+                  <td class="dw-col"><span class="peer-cell"><i class="bi bi-check-circle-fill peer-y" aria-hidden="true"></i><span class="text-white fw-semibold">Z názvů, složek, exportů a sousedních fotek</span></span></td>
+                  <td><span class="peer-cell"><i class="bi bi-x-circle-fill peer-n" aria-hidden="true"></i><span class="text-secondary">Hledáš a píšeš ručně</span></span></td>
+                </tr>
+                <tr>
+                  <th scope="row" class="text-white">Použít data z Google Takeout</th>
+                  <td class="dw-col"><span class="peer-cell"><i class="bi bi-check-circle-fill peer-y" aria-hidden="true"></i><span class="text-white fw-semibold">Přiřazená ke každé fotce, i v souborech zip</span></span></td>
+                  <td><span class="peer-cell"><i class="bi bi-x-circle-fill peer-n" aria-hidden="true"></i><span class="text-secondary">Soubory .json se nepoužijí</span></span></td>
+                </tr>
+                <tr>
+                  <th scope="row" class="text-white">Opravit hodiny fotoaparátu</th>
+                  <td class="dw-col"><span class="peer-cell"><i class="bi bi-check-circle-fill peer-y" aria-hidden="true"></i><span class="text-white fw-semibold">Všechny fotky posunuté o stejnou dobu</span></span></td>
+                  <td><span class="peer-cell"><i class="bi bi-dash-circle-fill peer-p" aria-hidden="true"></i><span class="text-secondary">Jedna fotka po druhé</span></span></td>
+                </tr>
+                <tr>
+                  <th scope="row" class="text-white">Změnit data vytvoření a změny</th>
+                  <td class="dw-col"><span class="peer-cell"><i class="bi bi-check-circle-fill peer-y" aria-hidden="true"></i><span class="text-white fw-semibold">Ano, u každého souboru</span></span></td>
+                  <td><span class="peer-cell"><i class="bi bi-x-circle-fill peer-n" aria-hidden="true"></i><span class="text-secondary">Zobrazí se, ale nejdou upravit</span></span></td>
+                </tr>
+                <tr>
+                  <th scope="row" class="text-white">Vidět každou změnu předem</th>
+                  <td class="dw-col"><span class="peer-cell"><i class="bi bi-check-circle-fill peer-y" aria-hidden="true"></i><span class="text-white fw-semibold">Celý plán a každou fotku lze otevřít</span></span></td>
+                  <td><span class="peer-cell"><i class="bi bi-x-circle-fill peer-n" aria-hidden="true"></i><span class="text-secondary">Změna platí hned</span></span></td>
+                </tr>
+                <tr>
+                  <th scope="row" class="text-white">Vrátit původní data</th>
+                  <td class="dw-col"><span class="peer-cell"><i class="bi bi-check-circle-fill peer-y" aria-hidden="true"></i><span class="text-white fw-semibold">Každý průchod v historii, přesně vratný</span></span></td>
+                  <td><span class="peer-cell"><i class="bi bi-x-circle-fill peer-n" aria-hidden="true"></i><span class="text-secondary">Původní data se neuchovají</span></span></td>
+                </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section class="py-5" id="pricing">
+    <div class="container py-4">
+      <div class="text-center mx-auto mb-5 dw-narrow">
+        <span class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill px-3 py-2 fw-semibold mb-2"><i class="bi bi-gift me-1" aria-hidden="true"></i> Ceny</span>
+        <h2 class="display-5 fw-bold text-white">Všechny funkce jsou zdarma</h2>
+        <p class="text-secondary fs-5 mb-0">Žádná zkušební doba, žádný časový limit, žádné reklamy. Bezplatná verze má všechny funkce; omezený je jen počet souborů změněných za měsíc.</p>
+      </div>
+      <div class="row justify-content-center g-4">
+        <div class="col-md-6 col-lg-5">
+          <div class="card card-glass h-100 p-4 p-lg-5 dw-plan dw-plan-free">
+            <h3 class="h5 text-white fw-bold mb-1">Datewise Free</h3>
+            <p class="dw-plan-price mb-3">Zdarma</p>
+            <div class="dw-quota mb-4">
+              <span class="dw-quota-num">500</span>
+              <span class="dw-quota-label">změn souborů každý měsíc, se všemi funkcemi</span>
+            </div>
+            <ul class="list-unstyled dw-check-list mb-4">
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Všechny funkce zdarma, 500 změn souborů měsíčně</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Nikdy se nepočítá: Kontrola, náhledy, přehledy a vracení zpět, kolikrát chceš</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Počítání začíná znovu 1. dne každého měsíce</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Všechny funkce zůstanou zdarma tak jako tak. Co je opravené, zůstane opravené, a vrácení zpět je vždy zdarma.</span></li>
+            </ul>
+            <div class="mt-auto"><a href="https://apps.microsoft.com/detail/9P8L8MCC99LB?ocid=dhinovatech_datewise&amp;cid=FromDhinoWebsite" target="_blank" rel="noopener" class="btn btn-store btn-store-ms shadow-lg">
+              <i class="bi bi-microsoft" aria-hidden="true"></i>
+              <span class="btn-store-copy">
+                <span class="btn-store-pre">Stáhněte z</span>
+                <span class="btn-store-name">Microsoft Store</span>
+              </span>
+            </a></div>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-5">
+          <div class="card card-glass h-100 p-4 p-lg-5 dw-plan">
+            <h3 class="h5 text-white fw-bold mb-1">Datewise Pro <span class="badge rounded-pill dw-plan-opt align-middle ms-1">Volitelné</span></h3>
+            <p class="dw-plan-price dw-plan-price-sm mb-3">Pro navždy</p>
+            <div class="dw-quota dw-quota-pro mb-4">
+              <span class="dw-quota-num"><i class="bi bi-infinity" aria-hidden="true"></i></span>
+              <span class="dw-quota-label">Bez limitu změn souborů</span>
+            </div>
+            <ul class="list-unstyled dw-check-list mb-0">
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Bez omezení, navždy. Jedna platba, žádné předplatné.</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Kupuje se v Microsoft Storu. Bez předplatného, bez účtu u nás</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Safe and private -->
+  <section class="py-5 bg-dark border-top border-bottom border-secondary-subtle" id="privacy">
+    <div class="container py-4">
+      <div class="text-center mx-auto mb-5 dw-narrow">
+        <span class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill px-3 py-2 fw-semibold mb-2"><i class="bi bi-shield-lock me-1" aria-hidden="true"></i> Soukromí od základu</span>
+        <h2 class="display-5 fw-bold text-white">Na tvém PC, nic se nenahrává</h2>
+        
+      </div>
+      <div class="card card-glass p-4 p-md-5 invariant-card">
+        <h3 class="dw-detail-head mb-3">BEZPEČNÝ OD ZÁKLADU</h3>
+        <ul class="list-unstyled dw-check-list mb-4">
+          <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Mění se jen datum. Fotky a videa se nikdy znovu neukládají, takže kvalita zůstane nedotčená.</span></li>
+          <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Každá změna jde do Historie a jde přesně vrátit, ať je to jakkoli dávno.</span></li>
+          <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Soubory RAW se nikdy nezapisují: jejich datum jde do doplňkového souboru.</span></li>
+          <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Chceš raději kopie? Zapiš opravené kopie do nové složky a originály nech, jak jsou.</span></li>
+        </ul>
+        <p class="text-white mb-4">Datewise běží celý na tvém počítači. Žádný účet, žádné reklamy, žádné sledování a nic se nenahrává.</p>
+        <a class="small" href="/datewise/privacy.html"><i class="bi bi-shield-check me-1" aria-hidden="true"></i>Privacy Policy</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Every feature -->
+  <section class="py-5" id="features">
+    <div class="container py-4">
+      <div class="card card-glass p-4 p-md-5 border border-primary border-opacity-25">
+        <h2 class="h4 text-white fw-bold mb-4"><i class="bi bi-list-check text-primary me-2" aria-hidden="true"></i>Seznam funkcí</h2>
+        <div class="row g-3">
+          <div class="col-md-6">
+            <ul class="list-unstyled dw-check-list mb-0">
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Změna data fotek: vrať fotkám a videím jejich skutečné datum</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Oprava data EXIF: zapíše datum pořízení do každé fotky a videa</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Opraví fotky po výměně telefonu nebo z chatu, které všechny ukazují den zkopírování</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Přečte skutečná data z exportu z cloudu, i ze souborů zip</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Posuň fotky z fotoaparátu nebo slaď dva fotoaparáty, když hodiny šly špatně</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Dej datum naskenovaným fotkám, i když znáš jen měsíc nebo rok</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Uvidíš plán a jak si je Datewise jistý dřív, než se cokoli změní</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Otevři libovolnou fotku a zkontroluj ji, nebo ji zobraz v Průzkumníku souborů</span></li>
+            </ul>
+          </div>
+          <div class="col-md-6">
+            <ul class="list-unstyled dw-check-list mb-0">
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Nastaví datum vytvoření a změny, které ukazuje Průzkumník souborů</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Přejmenuj soubory podle data a seřaď je do složek podle roku a měsíce</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Mění se jen datum: obrázky se nikdy znovu neukládají</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Každý soubor se po zápisu znovu přečte a zkontroluje</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Vrať jakoukoli změnu přesně, kdykoli, z Historie</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Funguje offline: žádný účet, žádné reklamy, žádné sledování</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Všechny funkce zdarma, 500 změn souborů měsíčně</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="py-5 bg-dark border-top border-bottom border-secondary-subtle" id="faq">
+    <div class="container py-4">
+      <div class="text-center mx-auto mb-5 dw-narrow">
+        <span class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill px-3 py-2 fw-semibold mb-2"><i class="bi bi-question-circle me-1" aria-hidden="true"></i> Časté dotazy</span>
+        <h2 class="display-5 fw-bold text-white">Časté dotazy</h2>
+        
+      </div>
+      <div class="row justify-content-center">
+        <div class="col-lg-9">
+          <div class="accordion accordion-flush" id="datewiseFaqAccordion">
+            <div class="accordion-item bg-transparent border-bottom border-secondary">
+              <h3 class="accordion-header" id="faq1Heading">
+                <button class="accordion-button bg-transparent text-white fw-semibold py-4" type="button" data-bs-toggle="collapse" data-bs-target="#faq1" aria-expanded="true" aria-controls="faq1">
+                  Jak Datewise funguje?
+                </button>
+              </h3>
+              <div id="faq1" class="accordion-collapse collapse show" aria-labelledby="faq1Heading" data-bs-parent="#datewiseFaqAccordion">
+                <div class="accordion-body text-secondary small pb-4">
+                  1. Na obrazovce Domů vyber kartu, která odpovídá tomu, co se stalo s tvými daty.<br>2. Přidej složky nebo soubory.<br>3. Datewise přečte každé datum, které najde, a ukáže ti plán. Zatím se nic nezměnilo.<br>4. Pokud některé soubory potřebují rozhodnutí, vyber za ně v „Kontrola“, nebo je nech, jak jsou.<br>5. Vyber, kam půjdou opravené soubory, a potvrď.<br><br>Každý soubor se po zápisu zkontroluje a historie umí vrátit celé spuštění.
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item bg-transparent border-bottom border-secondary">
+              <h3 class="accordion-header" id="faq2Heading">
+                <button class="accordion-button collapsed bg-transparent text-white fw-semibold py-4" type="button" data-bs-toggle="collapse" data-bs-target="#faq2" aria-expanded="false" aria-controls="faq2">
+                  Která data Datewise mění?
+                </button>
+              </h3>
+              <div id="faq2" class="accordion-collapse collapse" aria-labelledby="faq2Heading" data-bs-parent="#datewiseFaqAccordion">
+                <div class="accordion-body text-secondary small pb-4">
+                  Až tři. Datum pořízení, uložené v každé fotce nebo videu, je to, podle kterého řadí aplikace na fotky a cloudové služby. Datum vytvoření a změny souboru jsou ta, která ukazuje Průzkumník.<br><br>V plánu v „Co se opraví“ vybereš, která z nich se zapíšou. Samotná fotka nebo video se nikdy znovu neukládá.
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item bg-transparent border-bottom border-secondary">
+              <h3 class="accordion-header" id="faq3Heading">
+                <button class="accordion-button collapsed bg-transparent text-white fw-semibold py-4" type="button" data-bs-toggle="collapse" data-bs-target="#faq3" aria-expanded="false" aria-controls="faq3">
+                  Je to bezpečné? Může to poškodit moje fotky?
+                </button>
+              </h3>
+              <div id="faq3" class="accordion-collapse collapse" aria-labelledby="faq3Heading" data-bs-parent="#datewiseFaqAccordion">
+                <div class="accordion-body text-secondary small pb-4">
+                  Datewise mění jen pole s datem. Samotná fotka nebo video se nikdy znovu neukládá, takže se kvalita nezhorší. Každý soubor se po zápisu znovu přečte, a kdyby se měnilo něco jiného než data, soubor se vrátí do původního stavu.<br><br>Než se cokoli zapíše, uvidíš plán a potvrdíš ho. Zavřít Datewise uprostřed práce je také bezpečné: každý soubor je buď jako dřív, nebo úplně opravený.
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item bg-transparent border-bottom border-secondary">
+              <h3 class="accordion-header" id="faq4Heading">
+                <button class="accordion-button collapsed bg-transparent text-white fw-semibold py-4" type="button" data-bs-toggle="collapse" data-bs-target="#faq4" aria-expanded="false" aria-controls="faq4">
+                  Jak vrátím změnu?
+                </button>
+              </h3>
+              <div id="faq4" class="accordion-collapse collapse" aria-labelledby="faq4Heading" data-bs-parent="#datewiseFaqAccordion">
+                <div class="accordion-body text-secondary small pb-4">
+                  Otevři historii a u spuštění zvol „Vrátit zpět“. Každý soubor se vrátí přesně do původního stavu, bajt po bajtu, ať je to jakkoli dávno. Soubor, který mezitím změnila jiná aplikace, zůstane, jak je, aby se ta změna neztratila.<br><br>Vrácení je vždy zdarma a nikdy se nepočítá do tvých souborů zdarma.
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item bg-transparent border-bottom border-secondary">
+              <h3 class="accordion-header" id="faq5Heading">
+                <button class="accordion-button collapsed bg-transparent text-white fw-semibold py-4" type="button" data-bs-toggle="collapse" data-bs-target="#faq5" aria-expanded="false" aria-controls="faq5">
+                  Nahrává Datewise moje fotky na internet?
+                </button>
+              </h3>
+              <div id="faq5" class="accordion-collapse collapse" aria-labelledby="faq5Heading" data-bs-parent="#datewiseFaqAccordion">
+                <div class="accordion-body text-secondary small pb-4">
+                  Ne. Datewise funguje celý na tomto počítači. Nikdy se nepřipojuje k internetu, nikdy nenahrává ani nestahuje soubory a nesbírá o tobě nic.
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item bg-transparent border-bottom border-secondary">
+              <h3 class="accordion-header" id="faq6Heading">
+                <button class="accordion-button collapsed bg-transparent text-white fw-semibold py-4" type="button" data-bs-toggle="collapse" data-bs-target="#faq6" aria-expanded="false" aria-controls="faq6">
+                  Co jsou soubory zdarma a co přináší Pro?
+                </button>
+              </h3>
+              <div id="faq6" class="accordion-collapse collapse" aria-labelledby="faq6Heading" data-bs-parent="#datewiseFaqAccordion">
+                <div class="accordion-body text-secondary small pb-4">
+                  Všechny funkce jsou zdarma. Každý měsíc můžeš zdarma změnit až 500 souborů. Kontrola, plány, zprávy a vrácení se nikdy nepočítají.<br><br>Pro limit zruší navždy, jednou platbou. Co jsi opravil, zůstane opravené tak či tak.
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item bg-transparent border-bottom border-secondary">
+              <h3 class="accordion-header" id="faq7Heading">
+                <button class="accordion-button collapsed bg-transparent text-white fw-semibold py-4" type="button" data-bs-toggle="collapse" data-bs-target="#faq7" aria-expanded="false" aria-controls="faq7">
+                  Jaké typy souborů Datewise podporuje?
+                </button>
+              </h3>
+              <div id="faq7" class="accordion-collapse collapse" aria-labelledby="faq7Heading" data-bs-parent="#datewiseFaqAccordion">
+                <div class="accordion-body text-secondary small pb-4">
+                  Datewise zapisuje datum do fotek JPEG, HEIC, PNG, WebP a TIFF a do videí MP4 a MOV. U fotek RAW zapíše vedle fotky malý soubor .xmp, který čtou fotoeditory, a samotného souboru RAW se nikdy nedotkne. Všem ostatním souborům nastaví datum vytvoření a změny.
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item bg-transparent border-bottom border-secondary">
+              <h3 class="accordion-header" id="faq8Heading">
+                <button class="accordion-button collapsed bg-transparent text-white fw-semibold py-4" type="button" data-bs-toggle="collapse" data-bs-target="#faq8" aria-expanded="false" aria-controls="faq8">
+                  Proč Průzkumník nebo moje aplikace na fotky pořád ukazuje staré datum?
+                </button>
+              </h3>
+              <div id="faq8" class="accordion-collapse collapse" aria-labelledby="faq8Heading" data-bs-parent="#datewiseFaqAccordion">
+                <div class="accordion-body text-secondary small pb-4">
+                  Aplikace na fotky řadí podle data pořízení uloženého v souboru. Průzkumník ve výchozím stavu ukazuje datum změny. Pokud jsi v „Co se opraví“ některé z nich odškrtl, to datum se nezměnilo.<br><br>Některé aplikace si drží vlastní kopii každého data: obnov aplikaci, nebo složku odeber a přidej znovu. Fotky už nahrané do cloudové služby si drží datum, které uložila; nahraj opravené soubory znovu, aby viděla nové.
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item bg-transparent border-bottom border-secondary">
+              <h3 class="accordion-header" id="faq9Heading">
+                <button class="accordion-button collapsed bg-transparent text-white fw-semibold py-4" type="button" data-bs-toggle="collapse" data-bs-target="#faq9" aria-expanded="false" aria-controls="faq9">
+                  Co znamená „jistota 95 %“?
+                </button>
+              </h3>
+              <div id="faq9" class="accordion-collapse collapse" aria-labelledby="faq9Heading" data-bs-parent="#datewiseFaqAccordion">
+                <div class="accordion-body text-secondary small pb-4">
+                  Jak silně stopy podporují dané datum. Datum, které zapsal fotoaparát i s časovým pásmem, váží nejvíc. Datum z názvu souboru, názvu složky nebo ze sousedních fotek váží méně a den, kdy byl soubor zkopírován, nejméně.<br><br>Soubory pod úrovní nastavenou v Nastavení (na začátku 70 %) čekají na tvé rozhodnutí v „Kontrola“. Zvyš úroveň, pokud chceš víc souborů kontrolovat sám.
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item bg-transparent border-bottom border-secondary">
+              <h3 class="accordion-header" id="faq10Heading">
+                <button class="accordion-button collapsed bg-transparent text-white fw-semibold py-4" type="button" data-bs-toggle="collapse" data-bs-target="#faq10" aria-expanded="false" aria-controls="faq10">
+                  Co znamená „Opraví se“, „Už v pořádku“ a „Potřebuje rozhodnutí“?
+                </button>
+              </h3>
+              <div id="faq10" class="accordion-collapse collapse" aria-labelledby="faq10Heading" data-bs-parent="#datewiseFaqAccordion">
+                <div class="accordion-body text-secondary small pb-4">
+                  Opraví se: Datewise si je jistý skutečným datem a liší se od toho, které soubor ukazuje teď.<br><br>Už v pořádku: data už sedí. Nic se nezapisuje.<br><br>Potřebuje rozhodnutí: stopy si odporují nebo jsou příliš slabé. Tyto soubory na tebe čekají v „Kontrola“ a nikdy se nezmění bez tvého souhlasu.<br><br>Datum nenalezeno: nic neříká, kdy soubor vznikl, takže zůstane, jak je.<br><br>Nešlo přečíst: soubor je poškozený nebo je to typ, který Datewise neumí přečíst.
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item bg-transparent border-bottom border-secondary">
+              <h3 class="accordion-header" id="faq11Heading">
+                <button class="accordion-button collapsed bg-transparent text-white fw-semibold py-4" type="button" data-bs-toggle="collapse" data-bs-target="#faq11" aria-expanded="false" aria-controls="faq11">
+                  Můžu nechat původní soubory nedotčené?
+                </button>
+              </h3>
+              <div id="faq11" class="accordion-collapse collapse" aria-labelledby="faq11Heading" data-bs-parent="#datewiseFaqAccordion">
+                <div class="accordion-body text-secondary small pb-4">
+                  Ano. V kroku, kde vybíráš, kam půjdou opravené soubory, zvol „Vytvořit opravené kopie v jiné složce“. Originály se jen čtou. Vyber složku mimo ty, které jsi přidal.<br><br>Na stejné obrazovce můžeš také přejmenovat každý soubor podle jeho data a roztřídit je do složek podle data, třeba 2023\2023-05.
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item bg-transparent border-bottom border-secondary">
+              <h3 class="accordion-header" id="faq12Heading">
+                <button class="accordion-button collapsed bg-transparent text-white fw-semibold py-4" type="button" data-bs-toggle="collapse" data-bs-target="#faq12" aria-expanded="false" aria-controls="faq12">
+                  Proč se některé soubory vynechaly nebo nezměnily?
+                </button>
+              </h3>
+              <div id="faq12" class="accordion-collapse collapse" aria-labelledby="faq12Heading" data-bs-parent="#datewiseFaqAccordion">
+                <div class="accordion-body text-secondary small pb-4">
+                  Soubory z cloudu, které jsou jen online, se přeskočí, aby se nic nestahovalo. Nejdřív je zpřístupni offline.<br><br>Soubory jen pro čtení se změní, jen když při potvrzení zaškrtneš políčko.<br><br>Soubory, které potřebují rozhodnutí, na tebe čekají v „Kontrola“.<br><br>Soubor, který jiná aplikace změnila poté, co ho Datewise zkontroloval, zůstane pro jistotu, jak je. Zkontroluj znovu, aby se zahrnul.<br><br>Seznam na poslední obrazovce uvádí důvod u každého souboru.
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item bg-transparent border-bottom border-secondary">
+              <h3 class="accordion-header" id="faq13Heading">
+                <button class="accordion-button collapsed bg-transparent text-white fw-semibold py-4" type="button" data-bs-toggle="collapse" data-bs-target="#faq13" aria-expanded="false" aria-controls="faq13">
+                  Datewise vybral špatné datum. Co můžu dělat?
+                </button>
+              </h3>
+              <div id="faq13" class="accordion-collapse collapse" aria-labelledby="faq13Heading" data-bs-parent="#datewiseFaqAccordion">
+                <div class="accordion-body text-secondary small pb-4">
+                  Před opravou: otevři „Kontrola“, označ soubor a u data, kterému věříš, zvol „Použít toto“, nebo zadej správné.<br><br>Po opravě: otevři historii a zvol „Vrátit zpět“, pak složku zkontroluj znovu a rozhodni v „Kontrola“.<br><br>Pokud si Datewise u tvé sbírky často není jistý, zvyš v Nastavení, jak jistý si musí být, a víc souborů počká na tvé rozhodnutí.
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item bg-transparent border-bottom border-secondary">
+              <h3 class="accordion-header" id="faq14Heading">
+                <button class="accordion-button collapsed bg-transparent text-white fw-semibold py-4" type="button" data-bs-toggle="collapse" data-bs-target="#faq14" aria-expanded="false" aria-controls="faq14">
+                  Kterou kartu vybrat?
+                </button>
+              </h3>
+              <div id="faq14" class="accordion-collapse collapse" aria-labelledby="faq14Heading" data-bs-parent="#datewiseFaqAccordion">
+                <div class="accordion-body text-secondary small pb-4">
+                  Telefon nebo chatovací aplikace: fotky zkopírované z telefonu nebo uložené z WhatsAppu a podobných aplikací, které všechny ukazují den kopírování.<br><br>Export z cloudu: stažená data z online fotoslužby se soubory .json nebo .csv vedle fotek, třeba Google Takeout.<br><br>Naskenované fotky: skeny, které všechny ukazují den skenování. Zadáš datum, které znáš, třeba jen rok.<br><br>Hodiny fotoaparátu byly špatně: fotoaparát se špatným časem, časovým pásmem nebo rokem.<br><br>Data souborů: jakýkoli soubor, nejen fotky, kterému se vynulovalo datum vytvoření nebo změny.<br><br>Když si nejsi jistý, vyber „Telefon nebo chatovací aplikace“.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Final CTA -->
+  <section class="py-5">
+    <div class="container py-4">
+      <div class="card card-glass p-5 text-center border-0 position-relative overflow-hidden" style="background: linear-gradient(135deg, rgba(68,72,208,0.22) 0%, rgba(255,211,102,0.08) 100%);">
+        <div class="dw-narrow mx-auto position-relative" style="z-index: 2;">
+          <div class="mx-auto mb-3" style="width: 90px; height: 90px;">
+            <img src="/assets/images/datewise-icon.webp" alt="Datewise Icon" class="w-100 h-100 object-fit-contain" loading="lazy" decoding="async" width="256" height="256">
+          </div>
+          <h2 class="display-6 fw-bold text-white mb-3">Vrať fotkám jejich skutečné datum</h2>
+          <p class="text-secondary fs-5 mb-2">Po výměně telefonu, z chatu, z exportu z cloudu nebo ze skenu</p>
+          <p class="text-white fs-5 mb-4">Vrátit jde vše, přesně</p>
+          <div class="d-flex justify-content-center">
+            <a href="https://apps.microsoft.com/detail/9P8L8MCC99LB?ocid=dhinovatech_datewise&amp;cid=FromDhinoWebsite" target="_blank" rel="noopener" class="btn btn-store btn-store-ms shadow-lg">
+              <i class="bi bi-microsoft" aria-hidden="true"></i>
+              <span class="btn-store-copy">
+                <span class="btn-store-pre">Stáhněte z</span>
+                <span class="btn-store-name">Microsoft Store</span>
+              </span>
+            </a>
+          </div>
+          <p class="dw-price mt-3 mb-0 justify-content-center"><a class="dw-price-tag" href="#pricing"><i class="bi bi-gift-fill me-1" aria-hidden="true"></i>Všechny funkce zdarma</a><span>500 změn souborů měsíčně</span></p>
+          <p class="small mt-4 mb-0"><a href="/datewise/privacy.html"><i class="bi bi-shield-check me-1" aria-hidden="true"></i>Privacy Policy</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+<!-- BEGIN root footer -->
+  <footer class="footer-dhin">
+    <div class="container">
+      <div class="row gy-4 mb-5">
+        <div class="col-lg-4">
+          <a class="d-inline-flex align-items-center gap-2 mb-3" href="/cs/">
+            <img src="/assets/images/LogoWithText.webp" alt="Dhinovatech" class="brand-logo-with-text-img" loading="lazy" decoding="async" width="512" height="82">
+          </a>
+          <p class="text-secondary small pe-lg-4">Dhinovatech je nezávislé studio, které vyvíjí aplikace s ohledem na soukromí pro Windows a Android, dostupné v Microsoft Store a na Google Play.</p>
+          <div class="d-flex gap-3 fs-5">
+            <a href="/cs/apps/#cat-photos" class="footer-link" aria-label="Microsoft Store"><i class="bi bi-microsoft" aria-hidden="true"></i></a>
+            <a href="/cs/apps/#cat-wellbeing" class="footer-link" aria-label="Google Play"><i class="bi bi-google-play" aria-hidden="true"></i></a>
+            <a href="mailto:support@dhinovatech.com" class="footer-link" aria-label="support@dhinovatech.com"><i class="bi bi-envelope-fill" aria-hidden="true"></i></a>
+          </div>
+        </div>
+        <div class="col-lg-2 col-6">
+          <h2 class="h6 text-white fw-bold mb-3">Studio</h2>
+          <ul class="list-unstyled small d-flex flex-column gap-2 mb-0">
+            <li><a href="/cs/" class="footer-link">Úvod</a></li>
+            <li><a href="/cs/apps/" class="footer-link">Všechny aplikace</a></li>
+            <li><a href="/cs/about.html" class="footer-link">O nás</a></li>
+            <li><a href="/cs/contact.html" class="footer-link">Kontakt</a></li>
+            <li><a href="/privacy.html" class="footer-link">Zásady ochrany osobních údajů</a></li>
+            <li><a href="/terms.html" class="footer-link">Podmínky služby</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-3 col-6">
+          <h2 class="h6 text-white fw-bold mb-3">Aplikace</h2>
+          <ul class="list-unstyled small footer-app-list mb-0">
+            <li><a href="/smart-photos/cs/" class="footer-link">Smart Photos</a></li>
+            <li><a href="/KeepOne/cs/" class="footer-link">KeepOne</a></li>
+            <li><a href="/datewise/cs/" class="footer-link text-primary fw-semibold" aria-current="true">Datewise</a></li>
+            <li><a href="/Sortwise/cs/" class="footer-link">Sortwise</a></li>
+            <li><a href="/stow/cs/" class="footer-link">Stow</a></li>
+            <li><a href="/steptell/cs/" class="footer-link">Steptell</a></li>
+            <li><a href="/pubmaker/cs/" class="footer-link">PubMaker</a></li>
+            <li><a href="/plantell/cs/" class="footer-link">PlanTell</a></li>
+            <li><a href="/aes-vault/cs/" class="footer-link">AES Vault</a></li>
+            <li><a href="/notelock/" class="footer-link">Notelock</a></li>
+            <li><a href="/crownwise/cs/" class="footer-link">Crownwise</a></li>
+            <li><a href="/blockzen/cs/" class="footer-link">Blockzen</a></li>
+            <li><a href="/nudge/cs/" class="footer-link">NudgeInward</a></li>
+            <li><a href="/slouch-guard/" class="footer-link">Slouch Guard</a></li>
+            <li><a href="/glowcompare-windows/" class="footer-link">GlowCompare for Windows</a></li>
+            <li><a href="/glowcompare/" class="footer-link">GlowCompare</a></li>
+            <li><a href="/mortgage-loan-emi-pro/cs/" class="footer-link">Mortgage Loan EMI Pro</a></li>
+            <li><a href="/milk-monthly-expense-calendar/" class="footer-link">Milk Monthly Expense Calendar</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-3">
+          <h2 class="h6 text-white fw-bold mb-3">Podpora</h2>
+          <a href="mailto:support@dhinovatech.com" class="text-info fw-semibold text-decoration-none d-block mb-2">support@dhinovatech.com</a>
+          <p class="text-secondary small mb-0">Obvykle odpovídáme do 24 hodin.</p>
+          <p class="small mt-2 mb-0"><a href="/datewise/privacy.html" class="footer-link"><i class="bi bi-shield-check me-2 text-info" aria-hidden="true"></i>Datewise · Zásady ochrany osobních údajů</a></p>
+        </div>
+      </div>
+      <div class="pt-4 border-top border-secondary-subtle d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2 small text-secondary">
+        <p class="mb-0">&copy; 2026 Dhinovatech. Všechna práva vyhrazena.</p>
+        <p class="mb-0"><i class="bi bi-globe2 me-1" aria-hidden="true"></i>Čeština</p>
+      </div>
+    </div>
+  </footer>
+<!-- END root footer -->
+
+  <!-- Bootstrap 5.3 JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+  <script src="/assets/js/nav.js"></script>
+
+  <!-- BEGIN generated UX block -->
+<div class="install-bar" role="complementary" aria-label="Datewise">
+  <img src="/assets/images/datewise-icon.png" alt="" width="42" height="42" loading="lazy" decoding="async">
+  <div class="install-bar-text">
+    <div class="install-bar-title">Datewise</div>
+    <div class="install-bar-sub"><i class="bi bi-microsoft" aria-hidden="true"></i> Microsoft Store</div>
+  </div>
+  <a href="https://apps.microsoft.com/detail/9P8L8MCC99LB?ocid=dhinovatech_datewise&amp;cid=FromDhinoWebsite" target="_blank" rel="noopener"
+     class="btn btn-dhin-primary btn-sm rounded-pill px-3">Instalovat</a>
+</div>
+<button type="button" class="to-top" aria-label="Zpět nahoru" title="Zpět nahoru">
+  <i class="bi bi-arrow-up" aria-hidden="true"></i>
+</button>
+<script src="/assets/js/ux.js"></script>
+<!-- END generated UX block -->
+<!-- BEGIN generated consent banner -->
+<div class="consent-bar" id="consentBar" role="region" aria-label="Cookie consent" hidden>
+  <p class="consent-bar-text">Google Analytics tells us how this site is used; Google and Microsoft ad tags measure whether our ads work. Both may set cookies to do it — decline and they stop. Neither is used to build an advertising profile. <a href="/privacy.html" class="consent-bar-link">Privacy Policy</a></p>
+  <div class="consent-bar-actions">
+    <button type="button" class="consent-btn consent-btn-ghost" data-consent="deny">Decline</button>
+    <button type="button" class="consent-btn consent-btn-solid" data-consent="allow">Accept</button>
+  </div>
+</div>
+<script src="/assets/js/consent.js"></script>
+<!-- END generated consent banner -->
+</body>
+</html>
