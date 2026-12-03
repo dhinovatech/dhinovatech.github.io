@@ -423,6 +423,8 @@ def site_privacy_page():
     # in the index a reader uses to find one.
     rows.append('        <li><a href="/glowcompare-windows/privacy.html">'
                 'GlowCompare Skincare Tracker</a> — Windows</li>')
+    rows.append('        <li><a href="/slouch-guard/privacy.html">'
+                'SlouchGuard</a> — Windows</li>')
     links += ("      <ul>\n" + "\n".join(rows)
               + "\n      </ul>\n")
     add("app-policies", "Policies for the apps", links)

@@ -34,7 +34,7 @@ APPS = {
     kind='play'),
  'notelock': dict(name="Notelock", icon="/assets/images/notelock-icon.png",
     store="https://apps.microsoft.com/detail/9NRQLDJ9ZFCM", kind='ms'),
- 'slouch-guard': dict(name="Slouch Guard", icon="/assets/images/slouch-guard-icon.png",
+ 'slouch-guard': dict(name="SlouchGuard", icon="/assets/images/slouch-guard-icon.png",
     store="https://apps.microsoft.com/detail/9NJH1LC3PQ8N", kind='ms'),
  'mortgage-loan-emi-pro': dict(name="Mortgage Loan EMI Pro Insights",
     icon="/assets/images/mortgage-emi-icon.png",

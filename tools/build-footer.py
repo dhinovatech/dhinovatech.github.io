@@ -42,7 +42,7 @@ APP_ORDER = [
     ("/glowcompare/",                     "GlowCompare"),
     ("/glowcompare-windows/",             "GlowCompare for Windows"),
     ("/milk-monthly-expense-calendar/",   "Milk Calendar"),
-    ("/slouch-guard/",                    "Slouch Guard AI"),
+    ("/slouch-guard/",                    "SlouchGuard Posture Reminder"),
     ("/notelock/",                        "Notelock"),
     ("/mortgage-loan-emi-pro/",           "Mortgage EMI Pro"),
     ("/aes-vault/",                       "AES Vault"),

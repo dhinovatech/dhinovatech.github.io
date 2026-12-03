@@ -128,135 +128,241 @@
   <!-- END generated analytics + consent block -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Slouch Guard - Gerçek Zamanlı AI Duruş Düzeltici | Dhinovatech</title>
-  <meta name="description" content="Boyun ağrısını ortadan kaldırmak, omurga yorgunluğunu azaltmak ve ergonomik sağlığı desteklemek için tasarlandı.">
-  
+  <title>SlouchGuard: PC için duruş düzeltme ve duruş hatırlatıcı</title>
+  <meta name="description" content="Windows için ücretsiz duruş hatırlatıcı: kamera kamburluğu ve öne eğik başı fark eder, dik oturmanızı hatırlatır. Video kaydedilmez, süre sınırı yok.">
+
+  <!-- Bootstrap 5.3 CDN & Icons -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" integrity="sha384-XGjxtQfXaH2tnPFa9x+ruJTuLE3Aa6LhHSWRr1XeTyhezb4abCG4ccI5AkVDxqC+" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+  <!-- Custom CSS -->
   <link rel="stylesheet" href="/assets/css/custom.css">
   <link rel="icon" type="image/x-icon" href="/favicon.ico">
   <link rel="icon" type="image/png" href="/favicon.png">
   <link rel="apple-touch-icon" href="/favicon.png">
-  <!-- BEGIN generated SEO block (canonical/hreflang/social/schema) -->
+
+  <style>
+    :root {
+      --dhin-accent-blue: #67e8f9;
+      --dhin-border-glow: rgba(103, 232, 249, 0.32);
+      --dhin-shadow-glow: 0 0 25px rgba(103, 232, 249, 0.18);
+      --dhin-gradient-primary: linear-gradient(135deg, #67e8f9 0%, #1458d8 100%);
+      --sg-accent: #67e8f9;
+      --sg-deep: #1458d8;
+      --sg-amber: #ffd166;
+      --sg-ink: #07203f;
+    }
+    :root, [data-bs-theme="dark"] {
+      --bs-primary-rgb: 103, 232, 249;
+      --bs-primary-bg-subtle: rgba(103, 232, 249, 0.12);
+      --bs-primary-border-subtle: rgba(103, 232, 249, 0.32);
+      --bs-primary-text-emphasis: #bfefff;
+    }
+    .text-gradient {
+      background: linear-gradient(135deg, #e6fbff 0%, #67e8f9 55%, #ffd166 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .btn-dhin-primary { box-shadow: 0 4px 15px rgba(103, 232, 249, 0.24); }
+    .btn-dhin-primary:hover { box-shadow: 0 8px 25px rgba(103, 232, 249, 0.38); }
+    .btn-dhin-outline:hover { background: rgba(103, 232, 249, 0.1); }
+    .hero-section {
+      padding: 56px 0 64px;
+      background: radial-gradient(circle at 22% 18%, rgba(20, 88, 216, 0.34) 0%, rgba(8, 12, 20, 0) 62%);
+    }
+    @media (max-width: 991.98px) { .hero-section { padding: 32px 0 48px; } }
+    .hero-title { overflow-wrap: anywhere; }
+
+    .glow-aura-blue { box-shadow: 0 0 45px rgba(20, 88, 216, 0.35); }
+    .sg-icon-box {
+      width: 52px; height: 52px; border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem; flex-shrink: 0;
+      background: linear-gradient(135deg, rgba(103,232,249,0.16), rgba(255,209,102,0.12));
+      color: var(--sg-accent); border: 1px solid rgba(103,232,249,0.3);
+    }
+    .sg-icon-box-sm { width: 38px; height: 38px; font-size: 1.1rem; border-radius: 10px; }
+    .sg-badge-row { display: flex; flex-wrap: wrap; gap: .5rem; }
+    .sg-step {
+      width: 42px; height: 42px; border-radius: 50%; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 1.1rem;
+      background: rgba(103,232,249,0.16); color: var(--sg-accent);
+      border: 1px solid rgba(103,232,249,0.4);
+    }
+
+    /* Hero */
+    .sg-hero-icon { width: 60px; height: 60px; flex-shrink: 0; }
+    .sg-hero-icon img { width: 100%; height: 100%; object-fit: contain; display: block; border-radius: 14px; }
+    .sg-final-icon { width: 90px; height: 90px; }
+    .sg-final-icon img { border-radius: 20px; }
+    .sg-hero-kind { font-weight: 600; color: #e2e8f0; font-size: .95rem; line-height: 1.3; }
+    .sg-hero-tagline {
+      font-size: clamp(1.15rem, 1rem + 0.8vw, 1.6rem); font-weight: 500;
+      line-height: 1.35; letter-spacing: 0; color: #bfefff; margin-top: .6rem;
+    }
+    .sg-cta-strip .sg-price { margin: 0; }
+    .sg-price {
+      display: flex; align-items: center; gap: .5rem; flex-wrap: wrap;
+      font-size: .92rem; color: #cbd5e1;
+    }
+    .sg-price-tag {
+      background: var(--sg-amber); color: var(--sg-ink);
+      border-radius: 20px; padding: 3px 14px; font-size: .95rem; font-weight: 800;
+      max-width: 100%; text-decoration: none;
+      box-shadow: 0 0 18px rgba(255, 209, 102, .3);
+    }
+    .sg-price-tag:hover { color: var(--sg-ink); background: #ffe08f; }
+    .sg-window {
+      border-radius: 14px; overflow: hidden; background: #0b2a5c;
+      border: 1px solid rgba(255,255,255,.12);
+      box-shadow: 0 30px 70px -25px rgba(0,0,0,.9);
+    }
+    .sg-window img { display: block; width: 100%; height: auto; }
+
+    .sg-narrow { max-width: 760px; }
+
+    /* At a glance */
+    .sg-glance-def { font-size: 1.1rem; color: #e2e8f0; line-height: 1.6; }
+    .sg-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0; margin: 0; }
+    .sg-fact { padding: 1rem 1.1rem; border-top: 1px solid rgba(255,255,255,.08); }
+    .sg-fact dt { font-size: .75rem; text-transform: uppercase; letter-spacing: .06em; color: var(--sg-accent); font-weight: 700; margin-bottom: .3rem; }
+    .sg-fact dd { margin: 0; font-size: .92rem; color: #cbd5e1; }
+
+    /* Screenshot gallery */
+    .sg-shot { overflow: hidden; margin: 0; }
+    .sg-shot img { display: block; width: 100%; height: auto; border-bottom: 1px solid rgba(255,255,255,.07); }
+    .sg-shot figcaption { padding: 1rem 1.1rem 1.1rem; }
+    .sg-shot-kicker { font-size: .72rem; letter-spacing: .08em; font-weight: 700; color: var(--sg-accent); text-transform: uppercase; }
+    .sg-shot-title { font-size: 1.02rem; font-weight: 700; color: #fff; margin: .25rem 0 .6rem; }
+    .sg-shot ul { margin: 0; padding: 0; list-style: none; }
+    .sg-shot li { font-size: .86rem; color: #cbd5e1; display: flex; gap: .5rem; margin-bottom: .25rem; }
+    .sg-shot li i { color: var(--sg-accent); flex-shrink: 0; }
+
+    /* Cards */
+    .invariant-card { border-left: 3px solid var(--sg-accent) !important; transition: transform .2s ease, box-shadow .2s ease; }
+    [dir="rtl"] .invariant-card { border-left: 0 !important; border-right: 3px solid var(--sg-accent) !important; }
+    .invariant-card:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(103, 232, 249, 0.1); }
+    .pillar-card { transition: transform .2s ease, border-color .2s ease; }
+    .pillar-card:hover { transform: translateY(-3px); border-color: rgba(103, 232, 249, 0.4) !important; }
+    .sg-check-list li { display: flex; gap: .6rem; margin-bottom: .6rem; font-size: .9rem; color: #cbd5e1; }
+    .sg-check-list li i { color: var(--sg-accent); flex-shrink: 0; margin-top: .1rem; }
+    .sg-detail-head { font-size: .78rem; letter-spacing: .07em; font-weight: 700; color: var(--sg-amber); text-transform: uppercase; }
+    .hero-section .lead { color: #cbd5e1 !important; font-weight: 400; }
+    main .text-secondary { color: #aab4c5 !important; }
+    .sg-example { color: #bfefff; }
+    .sg-oneapp { background: rgba(255, 209, 102, .07); border: 1px solid rgba(255, 209, 102, .28) !important; }
+
+    /* SlouchGuard vs by hand */
+    .peer-table { font-size: .9rem; border-collapse: separate; border-spacing: 0; }
+    .peer-table th, .peer-table td { padding: .8rem .85rem; border-bottom: 1px solid rgba(255,255,255,.07); vertical-align: top; min-width: 150px; }
+    .peer-table thead th { background: rgba(17, 24, 39, .95); color: #94a3b8; font-weight: 600; }
+    .peer-table th.sg-col, .peer-table td.sg-col { background: rgba(103, 232, 249, .07); border-left: 1px solid rgba(103,232,249,.25); border-right: 1px solid rgba(103,232,249,.25); }
+    .peer-table thead th.sg-col { color: var(--sg-accent); border-top: 2px solid var(--sg-accent); }
+    .peer-table tbody th { min-width: 170px; font-weight: 600; }
+    .peer-cell { display: flex; gap: .45rem; align-items: flex-start; }
+    .peer-cell i { flex-shrink: 0; margin-top: .15rem; }
+    .peer-y { color: #34d399; }
+    .peer-p { color: var(--sg-amber); }
+    .peer-n { color: #f87171; }
+
+    /* Pricing */
+    .sg-plan { display: flex; flex-direction: column; border: 1px solid rgba(255,255,255,.1) !important; }
+    .sg-plan-free { border: 2px solid var(--sg-accent) !important; box-shadow: 0 0 40px rgba(103, 232, 249, .14); }
+    .sg-plan-price { font-size: 2.6rem; font-weight: 800; line-height: 1.1; color: var(--sg-accent); }
+    .sg-plan-price-sm { font-size: 1.15rem; font-weight: 600; color: #e2e8f0; line-height: 1.4; min-height: 2.6rem; display: flex; align-items: center; }
+    .sg-plan-opt { background: rgba(255,255,255,.08); color: #cbd5e1; font-size: .72rem; font-weight: 600; }
+    .sg-trial { padding: .9rem 1.1rem; border-radius: 14px; font-size: .9rem; color: #e2e8f0; background: rgba(255, 209, 102, .1); border: 1px solid rgba(255, 209, 102, .38); }
+    .sg-tag-free { background: var(--sg-amber); color: var(--sg-ink); font-weight: 800; }
+    .sg-tag-pro { background: rgba(103, 232, 249, .16); color: var(--sg-accent); border: 1px solid rgba(103, 232, 249, .4); }
+    .sg-hold { color: #bfefff; }
+
+    /* FAQ */
+    .accordion-button:not(.collapsed) { background: rgba(103, 232, 249, 0.08); color: var(--sg-accent); box-shadow: none; }
+    .accordion-button:focus { box-shadow: 0 0 0 0.2rem rgba(103, 232, 249, 0.25); }
+    .accordion-button::after { filter: invert(1) grayscale(100%) brightness(200%); }
+    [dir="rtl"] .accordion-button::after { margin-left: 0; margin-right: auto; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .invariant-card, .pillar-card { transition: none; }
+    }
+  </style>
+
+  <!-- BEGIN SEO block (canonical/hreflang/social/schema) -->
   <link rel="canonical" href="https://www.dhinovatech.com/slouch-guard/tr/">
   <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
   <link rel="alternate" hreflang="x-default" href="https://www.dhinovatech.com/slouch-guard/">
   <link rel="alternate" hreflang="en" href="https://www.dhinovatech.com/slouch-guard/">
-  <link rel="alternate" hreflang="am" href="https://www.dhinovatech.com/slouch-guard/am/">
-  <link rel="alternate" hreflang="ar" href="https://www.dhinovatech.com/slouch-guard/ar/">
-  <link rel="alternate" hreflang="ar-EG" href="https://www.dhinovatech.com/slouch-guard/arz/">
-  <link rel="alternate" hreflang="bho" href="https://www.dhinovatech.com/slouch-guard/bho/">
-  <link rel="alternate" hreflang="bn" href="https://www.dhinovatech.com/slouch-guard/bn/">
   <link rel="alternate" hreflang="de" href="https://www.dhinovatech.com/slouch-guard/de/">
-  <link rel="alternate" hreflang="es" href="https://www.dhinovatech.com/slouch-guard/es/">
-  <link rel="alternate" hreflang="fa" href="https://www.dhinovatech.com/slouch-guard/fa/">
   <link rel="alternate" hreflang="fr" href="https://www.dhinovatech.com/slouch-guard/fr/">
-  <link rel="alternate" hreflang="gu" href="https://www.dhinovatech.com/slouch-guard/gu/">
-  <link rel="alternate" hreflang="ha" href="https://www.dhinovatech.com/slouch-guard/ha/">
-  <link rel="alternate" hreflang="hi" href="https://www.dhinovatech.com/slouch-guard/hi/">
-  <link rel="alternate" hreflang="id" href="https://www.dhinovatech.com/slouch-guard/id/">
+  <link rel="alternate" hreflang="es" href="https://www.dhinovatech.com/slouch-guard/es/">
   <link rel="alternate" hreflang="it" href="https://www.dhinovatech.com/slouch-guard/it/">
-  <link rel="alternate" hreflang="ja" href="https://www.dhinovatech.com/slouch-guard/ja/">
-  <link rel="alternate" hreflang="jv" href="https://www.dhinovatech.com/slouch-guard/jv/">
-  <link rel="alternate" hreflang="kn" href="https://www.dhinovatech.com/slouch-guard/kn/">
-  <link rel="alternate" hreflang="ko" href="https://www.dhinovatech.com/slouch-guard/ko/">
-  <link rel="alternate" hreflang="ml" href="https://www.dhinovatech.com/slouch-guard/ml/">
-  <link rel="alternate" hreflang="mr" href="https://www.dhinovatech.com/slouch-guard/mr/">
-  <link rel="alternate" hreflang="zh-TW" href="https://www.dhinovatech.com/slouch-guard/nan/">
+  <link rel="alternate" hreflang="pt-BR" href="https://www.dhinovatech.com/slouch-guard/pt/">
   <link rel="alternate" hreflang="nl" href="https://www.dhinovatech.com/slouch-guard/nl/">
-  <link rel="alternate" hreflang="or" href="https://www.dhinovatech.com/slouch-guard/or/">
-  <link rel="alternate" hreflang="pa" href="https://www.dhinovatech.com/slouch-guard/pa/">
-  <link rel="alternate" hreflang="en-NG" href="https://www.dhinovatech.com/slouch-guard/pcm/">
   <link rel="alternate" hreflang="pl" href="https://www.dhinovatech.com/slouch-guard/pl/">
-  <link rel="alternate" hreflang="ps" href="https://www.dhinovatech.com/slouch-guard/ps/">
-  <link rel="alternate" hreflang="pt" href="https://www.dhinovatech.com/slouch-guard/pt/">
   <link rel="alternate" hreflang="ru" href="https://www.dhinovatech.com/slouch-guard/ru/">
-  <link rel="alternate" hreflang="sw" href="https://www.dhinovatech.com/slouch-guard/sw/">
-  <link rel="alternate" hreflang="ta" href="https://www.dhinovatech.com/slouch-guard/ta/">
-  <link rel="alternate" hreflang="te" href="https://www.dhinovatech.com/slouch-guard/te/">
-  <link rel="alternate" hreflang="th" href="https://www.dhinovatech.com/slouch-guard/th/">
-  <link rel="alternate" hreflang="tl" href="https://www.dhinovatech.com/slouch-guard/tl/">
   <link rel="alternate" hreflang="tr" href="https://www.dhinovatech.com/slouch-guard/tr/">
-  <link rel="alternate" hreflang="ur" href="https://www.dhinovatech.com/slouch-guard/ur/">
-  <link rel="alternate" hreflang="vi" href="https://www.dhinovatech.com/slouch-guard/vi/">
-  <link rel="alternate" hreflang="wuu" href="https://www.dhinovatech.com/slouch-guard/wuu/">
-  <link rel="alternate" hreflang="yo" href="https://www.dhinovatech.com/slouch-guard/yo/">
-  <link rel="alternate" hreflang="zh-HK" href="https://www.dhinovatech.com/slouch-guard/yue/">
+  <link rel="alternate" hreflang="ja" href="https://www.dhinovatech.com/slouch-guard/ja/">
+  <link rel="alternate" hreflang="ko" href="https://www.dhinovatech.com/slouch-guard/ko/">
   <link rel="alternate" hreflang="zh-Hans" href="https://www.dhinovatech.com/slouch-guard/zh/">
+  <link rel="alternate" hreflang="th" href="https://www.dhinovatech.com/slouch-guard/th/">
+  <link rel="alternate" hreflang="id" href="https://www.dhinovatech.com/slouch-guard/id/">
+  <link rel="alternate" hreflang="hi" href="https://www.dhinovatech.com/slouch-guard/hi/">
+  <link rel="alternate" hreflang="ta" href="https://www.dhinovatech.com/slouch-guard/ta/">
+  <link rel="alternate" hreflang="ur" href="https://www.dhinovatech.com/slouch-guard/ur/">
+  <link rel="alternate" hreflang="ar" href="https://www.dhinovatech.com/slouch-guard/ar/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Dhinovatech">
-  <meta property="og:title" content="Slouch Guard - Gerçek Zamanlı AI Duruş Düzeltici | Dhinovatech">
-  <meta property="og:description" content="Boyun ağrısını ortadan kaldırmak, omurga yorgunluğunu azaltmak ve ergonomik sağlığı desteklemek için tasarlandı.">
+  <meta property="og:title" content="SlouchGuard: PC için duruş düzeltme ve duruş hatırlatıcı">
+  <meta property="og:description" content="Windows için ücretsiz duruş hatırlatıcı: kamera kamburluğu ve öne eğik başı fark eder, dik oturmanızı hatırlatır. Video kaydedilmez, süre sınırı yok.">
   <meta property="og:url" content="https://www.dhinovatech.com/slouch-guard/tr/">
-  <meta property="og:image" content="https://www.dhinovatech.com/assets/images/slouch-guard-ui-preview.jpg">
+  <meta property="og:image" content="https://www.dhinovatech.com/assets/images/slouch-guard-og.png">
   <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="670">
-  <meta property="og:image:alt" content="Slouch Guard real-time posture monitoring interface">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="SlouchGuard - free posture reminder and posture corrector for Windows, no video saved or sent">
   <meta property="og:locale" content="tr_TR">
   <meta property="og:locale:alternate" content="en_US">
-  <meta property="og:locale:alternate" content="am_ET">
-  <meta property="og:locale:alternate" content="ar_AR">
-  <meta property="og:locale:alternate" content="ar_EG">
-  <meta property="og:locale:alternate" content="bn_IN">
   <meta property="og:locale:alternate" content="de_DE">
-  <meta property="og:locale:alternate" content="es_ES">
-  <meta property="og:locale:alternate" content="fa_IR">
   <meta property="og:locale:alternate" content="fr_FR">
-  <meta property="og:locale:alternate" content="gu_IN">
-  <meta property="og:locale:alternate" content="ha_NG">
-  <meta property="og:locale:alternate" content="hi_IN">
-  <meta property="og:locale:alternate" content="id_ID">
+  <meta property="og:locale:alternate" content="es_ES">
   <meta property="og:locale:alternate" content="it_IT">
-  <meta property="og:locale:alternate" content="ja_JP">
-  <meta property="og:locale:alternate" content="jv_ID">
-  <meta property="og:locale:alternate" content="kn_IN">
-  <meta property="og:locale:alternate" content="ko_KR">
-  <meta property="og:locale:alternate" content="ml_IN">
-  <meta property="og:locale:alternate" content="mr_IN">
-  <meta property="og:locale:alternate" content="zh_TW">
-  <meta property="og:locale:alternate" content="nl_NL">
-  <meta property="og:locale:alternate" content="or_IN">
-  <meta property="og:locale:alternate" content="pa_IN">
-  <meta property="og:locale:alternate" content="en_NG">
-  <meta property="og:locale:alternate" content="pl_PL">
-  <meta property="og:locale:alternate" content="ps_AF">
   <meta property="og:locale:alternate" content="pt_BR">
+  <meta property="og:locale:alternate" content="nl_NL">
+  <meta property="og:locale:alternate" content="pl_PL">
   <meta property="og:locale:alternate" content="ru_RU">
-  <meta property="og:locale:alternate" content="sw_KE">
-  <meta property="og:locale:alternate" content="ta_IN">
-  <meta property="og:locale:alternate" content="te_IN">
-  <meta property="og:locale:alternate" content="th_TH">
-  <meta property="og:locale:alternate" content="tl_PH">
-  <meta property="og:locale:alternate" content="ur_PK">
-  <meta property="og:locale:alternate" content="vi_VN">
-  <meta property="og:locale:alternate" content="yo_NG">
-  <meta property="og:locale:alternate" content="zh_HK">
+  <meta property="og:locale:alternate" content="ja_JP">
+  <meta property="og:locale:alternate" content="ko_KR">
   <meta property="og:locale:alternate" content="zh_CN">
+  <meta property="og:locale:alternate" content="th_TH">
+  <meta property="og:locale:alternate" content="id_ID">
+  <meta property="og:locale:alternate" content="hi_IN">
+  <meta property="og:locale:alternate" content="ta_IN">
+  <meta property="og:locale:alternate" content="ur_PK">
+  <meta property="og:locale:alternate" content="ar_AR">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Slouch Guard - Gerçek Zamanlı AI Duruş Düzeltici | Dhinovatech">
-  <meta name="twitter:description" content="Boyun ağrısını ortadan kaldırmak, omurga yorgunluğunu azaltmak ve ergonomik sağlığı desteklemek için tasarlandı.">
-  <meta name="twitter:image" content="https://www.dhinovatech.com/assets/images/slouch-guard-ui-preview.jpg">
-  <meta name="twitter:image:alt" content="Slouch Guard real-time posture monitoring interface">
+  <meta name="twitter:title" content="SlouchGuard: PC için duruş düzeltme ve duruş hatırlatıcı">
+  <meta name="twitter:description" content="Windows için ücretsiz duruş hatırlatıcı: kamera kamburluğu ve öne eğik başı fark eder, dik oturmanızı hatırlatır. Video kaydedilmez, süre sınırı yok.">
+  <meta name="twitter:image" content="https://www.dhinovatech.com/assets/images/slouch-guard-og.png">
+  <meta name="twitter:image:alt" content="SlouchGuard - free posture reminder and posture corrector for Windows, no video saved or sent">
   <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://www.dhinovatech.com/#organization","name":"Dhinovatech","url":"https://www.dhinovatech.com/"},{"@type":"SoftwareApplication","@id":"https://www.dhinovatech.com/slouch-guard/#software","name":"Slouch Guard","operatingSystem":"Windows","applicationCategory":"HealthApplication","description":"Boyun ağrısını ortadan kaldırmak, omurga yorgunluğunu azaltmak ve ergonomik sağlığı desteklemek için tasarlandı.","url":"https://www.dhinovatech.com/slouch-guard/","inLanguage":["en","am","ar","ar-EG","bho","bn","de","es","fa","fr","gu","ha","hi","id","it","ja","jv","kn","ko","ml","mr","zh-TW","nl","or","pa","en-NG","pl","ps","pt","ru","sw","ta","te","th","tl","tr","ur","vi","wuu","yo","zh-HK","zh-Hans"],"image":"https://www.dhinovatech.com/assets/images/slouch-guard-icon.png","downloadUrl":"https://apps.microsoft.com/detail/9NJH1LC3PQ8N","installUrl":"https://apps.microsoft.com/detail/9NJH1LC3PQ8N","offers":{"@type":"Offer","price":"0","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://apps.microsoft.com/detail/9NJH1LC3PQ8N"},"publisher":{"@id":"https://www.dhinovatech.com/#organization"},"author":{"@id":"https://www.dhinovatech.com/#organization"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.dhinovatech.com/"},{"@type":"ListItem","position":2,"name":"Slouch Guard","item":"https://www.dhinovatech.com/slouch-guard/"},{"@type":"ListItem","position":3,"name":"Slouch Guard (tr)","item":"https://www.dhinovatech.com/slouch-guard/tr/"}]}]}
+{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://www.dhinovatech.com/#organization","name":"Dhinovatech","url":"https://www.dhinovatech.com/"},{"@type":"SoftwareApplication","@id":"https://www.dhinovatech.com/slouch-guard/#software","name":"SlouchGuard","alternateName":["SlouchGuard: Duruş Düzeltme ve Duruş Hatırlatıcı","Slouch Guard"],"operatingSystem":"Windows 10 version 1809 (build 17763) and later, Windows 11","applicationCategory":"HealthApplication","applicationSubCategory":"Posture reminder and posture corrector","description":"Windows için ücretsiz duruş hatırlatıcı: kamera kamburluğu ve öne eğik başı fark eder, dik oturmanızı hatırlatır. Video kaydedilmez, süre sınırı yok.","abstract":"SlouchGuard, Windows için duruş düzeltme ve duruş hatırlatıcı uygulamasıdır. Kameranızla kamburlaştığınızı veya ekrana eğildiğinizi fark eder ve dik oturmanızı hatırlatır.","url":"https://www.dhinovatech.com/slouch-guard/tr/","inLanguage":["en","de","fr","es","it","pt-BR","nl","pl","ru","tr","ja","ko","zh-Hans","th","id","hi","ta","ur","ar"],"image":"https://www.dhinovatech.com/assets/images/slouch-guard-icon.png","downloadUrl":"https://apps.microsoft.com/detail/9NJH1LC3PQ8N","installUrl":"https://apps.microsoft.com/detail/9NJH1LC3PQ8N","featureList":["Temel işlevler her zaman ücretsiz – Süre sınırı yok","Canlı duruş kontrolü: Kamera kamburlaştığınızı fark eder","Öne eğik baş uyarısı: Ekrana yaklaşınca uyarır","Üç tür uyarı: Bildirim, ses veya ekran kenarı parıltısı","3 saniyede hazır: Kendi duruşunuza göre ayarlanır","Geçmiş ve seriler: Günlük ve saatlik puanınız","Esneme hatırlatıcıları: Boyun, omuz ve çene","Hafif: Bilgisayara ve pile en az yük","Gizli: Hesap, bulut ve video kaydı yok","Windows ile başlar, bildirim alanında sessizce çalışır","19 dil"],"isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://apps.microsoft.com/detail/9NJH1LC3PQ8N"},"screenshot":["https://www.dhinovatech.com/assets/images/slouch-guard/tr/posture-reminder-app.webp","https://www.dhinovatech.com/assets/images/slouch-guard/tr/slouch-detection-webcam.webp","https://www.dhinovatech.com/assets/images/slouch-guard/tr/posture-alert-screen-glow.webp","https://www.dhinovatech.com/assets/images/slouch-guard/tr/lightweight-posture-app.webp","https://www.dhinovatech.com/assets/images/slouch-guard/tr/private-posture-corrector.webp","https://www.dhinovatech.com/assets/images/slouch-guard/tr/posture-calibration-setup.webp","https://www.dhinovatech.com/assets/images/slouch-guard/tr/posture-history-streaks.webp","https://www.dhinovatech.com/assets/images/slouch-guard/tr/desk-stretch-reminder.webp"],"publisher":{"@id":"https://www.dhinovatech.com/#organization"},"author":{"@id":"https://www.dhinovatech.com/#organization"}},{"@type":"WebPage","@id":"https://www.dhinovatech.com/slouch-guard/tr/#webpage","url":"https://www.dhinovatech.com/slouch-guard/tr/","name":"SlouchGuard: PC için duruş düzeltme ve duruş hatırlatıcı","description":"Windows için ücretsiz duruş hatırlatıcı: kamera kamburluğu ve öne eğik başı fark eder, dik oturmanızı hatırlatır. Video kaydedilmez, süre sınırı yok.","inLanguage":"tr","dateModified":"2026-12-03","about":{"@id":"https://www.dhinovatech.com/slouch-guard/#software"},"mainEntity":{"@id":"https://www.dhinovatech.com/slouch-guard/#software"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.dhinovatech.com/"},{"@type":"ListItem","position":2,"name":"SlouchGuard","item":"https://www.dhinovatech.com/slouch-guard/"},{"@type":"ListItem","position":3,"name":"SlouchGuard (tr)","item":"https://www.dhinovatech.com/slouch-guard/tr/"}]},{"@type":"FAQPage","@id":"https://www.dhinovatech.com/slouch-guard/tr/#faq","inLanguage":"tr","mainEntity":[{"@type":"Question","name":"Masa başında kamburluk nasıl önlenir?","acceptedAnswer":{"@type":"Answer","text":"Çoğumuz fark etmeden kamburlaşırız, bu yüzden doğru anda uyarılmak işe yarar. SlouchGuard dik duruşunuzu üç saniyede öğrenir ve duruşunuz 15 saniye bozuk kalırsa uyarır. Bu süreyi 2 ile 60 saniye arasında ayarlayabilirsiniz."}},{"@type":"Question","name":"Bilgisayarda öne eğik baş (text neck) nasıl fark edilir?","acceptedAnswer":{"@type":"Answer","text":"Baş ekrana azar azar yaklaşır. SlouchGuard mesafeyi kendi referansınızla karşılaştırır, canlı gösterir ve öne eğildiğinizde uyarır."}},{"@type":"Question","name":"Bilgisayar başında doğru oturuş nasıl olmalı?","acceptedAnswer":{"@type":"Answer","text":"Ayaklar yerde, sırt destekli, omuzlar rahat, baş omuzların üzerinde, ekranın üst kenarı göz hizasında ve bir kol boyu uzakta. Böyle oturup referans olarak kaydedin; uzaklaştığınızda SlouchGuard hatırlatır."}},{"@type":"Question","name":"Bilgisayarım dik oturmamı hatırlatabilir mi?","acceptedAnswer":{"@type":"Answer","text":"Evet. SlouchGuard Windows ile başlayabilir, sistem tepsisinde durur ve yalnızca duruşunuz bozulunca uyarır. Uyarıyı 15 dakika erteleyin, bugünlük susturun veya Ctrl+Alt+P ile duraklatın."}},{"@type":"Question","name":"Web kamerası duruşu nasıl kontrol eder?","acceptedAnswer":{"@type":"Answer","text":"Birkaç saniyede bir SlouchGuard, Windows’un yerleşik algılayıcısıyla yüzünüzü bulur, yüksekliğini ve mesafesini referansla karşılaştırır. Omuzları ve omurgayı göremez; sandalyeyi veya kamerayı değiştirirseniz Ctrl+Alt+B ile yeniden kalibre edin."}},{"@type":"Question","name":"Windows’ta esneme hatırlatıcısı nasıl kurulur?","acceptedAnswer":{"@type":"Answer","text":"15 dakikada, 30 dakikada, saatte veya 2 saatte bir seçin. Her hatırlatma masada yapılacak bir hareketi ve süresini gösterir. Boyun eğme, omuz çevirme ve çene çekme ücretsizdir."}},{"@type":"Question","name":"SlouchGuard gerçekten ücretsiz mi?","acceptedAnswer":{"@type":"Answer","text":"Evet. Duruş takibi, üç uyarı türü, kalibrasyon, 7 günlük geçmiş, üç esneme hareketi ve 19 dilin tümü süre sınırı olmadan ücretsizdir. Pro, Microsoft Store’da isteğe bağlı tek seferlik satın almadır."}},{"@type":"Question","name":"SlouchGuard Pro ne ekler?","acceptedAnswer":{"@type":"Answer","text":"Birden çok profil (dizüstü, dok, ayakta çalışma masası), 30 günlük özet, günlük içgörü, en iyi seri, parıltı renkleri, on esneme hareketi ve CSV dışa aktarma."}},{"@type":"Question","name":"SlouchGuard’ı ücretsiz olmadan önce almıştım. Ne olacak?","acceptedAnswer":{"@type":"Answer","text":"Pro sizde kalır. Eklentiyi satın almanız gerekmez."}},{"@type":"Question","name":"SlouchGuard beni kaydeder mi?","acceptedAnswer":{"@type":"Answer","text":"Hayır. Her görüntü bellekte incelenir ve hemen silinir. Video veya fotoğraf kaydedilmez, gönderilmez; uygulama yüzün nerede olduğunu bulur, kime ait olduğunu bilmez."}},{"@type":"Question","name":"İnternetsiz çalışır mı?","acceptedAnswer":{"@type":"Answer","text":"Evet. Duruş bilgisayarınızda ölçülür, hesap yoktur. Tek otomatik ağ kullanımı Microsoft Store lisans denetimidir."}},{"@type":"Question","name":"Bilgisayarı yavaşlatır mı, pili tüketir mi?","acceptedAnswer":{"@type":"Answer","text":"Hafif olacak şekilde yapıldı: 2 ila 10 saniyede bir küçük bir gri görüntü inceler, önizleme gizliyken denetimler arasında kamerayı bırakır. PC kilitlenince, ekran kapanınca veya tam ekran uygulamada duraklar."}},{"@type":"Question","name":"Görüntülü görüşmede kullanabilir miyim?","acceptedAnswer":{"@type":"Answer","text":"Görüşme kamerayı kullanıyorsa SlouchGuard bekler, kamera boşalınca yeniden bağlanır. 15, 30 veya 60 dakika da duraklatabilirsiniz."}},{"@type":"Question","name":"Yapay zekâlı duruş düzeltici mi?","acceptedAnswer":{"@type":"Answer","text":"Windows’un yerleşik yüz algılamasını kendi bilgisayarınızda kullanır; bulut yapay zekâsı veya indirilecek büyük model yoktur. Fark eder ve hatırlatır, doğrulmak size kalır."}},{"@type":"Question","name":"Sırt veya boyun ağrısını tedavi eder mi?","acceptedAnswer":{"@type":"Answer","text":"Hayır. SlouchGuard bir sağlıklı yaşam aracıdır, tıbbi cihaz değildir. Bir alışkanlığı fark etmenize yardım eder. Ağrınız varsa doktora danışın."}}]},{"@type":"HowTo","@id":"https://www.dhinovatech.com/slouch-guard/tr/#howto","name":"Bilgisayar başında daha iyi oturmak","inLanguage":"tr","step":[{"@type":"HowToStep","position":1,"name":"Kendinizi çerçeveye alın","text":"Normalde nasıl çalışıyorsanız öyle oturun. Başınız çerçevenin üst orta kısmında olmalı, aşağı inebilmesi için altında boşluk kalmalı."},{"@type":"HowToStep","position":2,"name":"Referans duruşunuzu belirleyin","text":"Oturmak istediğiniz gibi dik oturun ve SlouchGuard ölçerken üç saniye hareketsiz kalın."},{"@type":"HowToStep","position":3,"name":"Gözden kaçmayan bir uyarı","text":"Bildirim, ses veya ekran kenarı parıltısı. Erteleyin ya da bugünlük susturun. 15, 30 veya 60 dakika duraklatın"}]}]}
   </script>
-  <!-- END generated SEO block -->
-  <!-- BEGIN generated resource hints -->
+  <!-- END SEO block -->
+  <!-- BEGIN resource hints -->
+  <link rel="preload" as="image" href="/assets/images/slouch-guard/tr/posture-reminder-app.webp" fetchpriority="high">
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap">
   <link rel="preconnect" href="https://www.googletagmanager.com">
   <link rel="dns-prefetch" href="https://www.googletagmanager.com">
   <link rel="manifest" href="/site.webmanifest">
   <meta name="theme-color" content="#080c14">
   <meta name="color-scheme" content="dark light">
-  <!-- END generated resource hints -->
+  <!-- END resource hints -->
 </head>
 <body>
 <a class="skip-link" href="#main">Ana içeriğe geç</a>
-<!-- Navigation Bar -->
+<!-- Navigation Bar (independent SlouchGuard tree) -->
   <nav class="navbar navbar-expand-lg navbar-dhin sticky-top py-3">
     <div class="container">
       <a class="navbar-brand d-flex align-items-center gap-2" href="/tr/">
@@ -270,7 +376,9 @@
           <li class="nav-item">
             <a class="nav-link nav-link-custom" href="/tr/">Ana sayfa</a>
           </li>
-          
+
+          <!-- Our Apps - SlouchGuard owns its own language tree; build-nav-apps.py
+               adds Smart Photos, KeepOne, Steptell and Mortgage above it -->
           <!-- BEGIN Apps nav link -->
           <li class="nav-item">
             <a class="nav-link nav-link-custom active" href="/tr/apps/" aria-current="true"><i class="bi bi-grid-3x3-gap-fill me-1" aria-hidden="true"></i>Uygulamalar<span class="nav-count" aria-hidden="true">18</span></a>
@@ -283,60 +391,21 @@
           <li class="nav-item">
             <a class="nav-link nav-link-custom" href="/tr/contact.html">İletişim</a>
           </li>
-          
-          <!-- Complete 41 Languages Switcher Selector Dropdown -->
+
+          <!-- Language Selector - SlouchGuard only -->
           <li class="nav-item dropdown ms-lg-2 mt-2 mt-lg-0">
-            <button class="btn btn-outline-info dropdown-toggle fw-semibold px-3 py-2 rounded-3 shadow d-flex align-items-center gap-2" type="button" id="langSelector" data-bs-toggle="dropdown" aria-expanded="false">
-              <i class="bi bi-translate fs-5" aria-hidden="true"></i> <span>Turkish (Türkçe)</span>
+            <button class="btn btn-outline-primary dropdown-toggle fw-semibold px-3 py-2 rounded-3 shadow d-flex align-items-center gap-2" type="button" id="langSelector" data-bs-toggle="dropdown" aria-expanded="false">
+              <i class="bi bi-translate fs-5" aria-hidden="true"></i> <span>Türkçe (Turkish)</span>
             </button>
             <ul class="dropdown-menu dropdown-menu-dark dropdown-menu-end border-secondary shadow-lg mt-2 scrollable-menu" style="max-height: 380px; overflow-y: auto;" aria-labelledby="langSelector">
-              <li><a class="dropdown-item py-1 small " href="/slouch-guard/"><i class="bi bi-translate text-info me-2" aria-hidden="true"></i>English</a></li>
-<li><a class="dropdown-item py-1 small " href="/slouch-guard/zh/"><i class="bi bi-translate text-info me-2" aria-hidden="true"></i>Mandarin Chinese (简体中文)</a></li>
-<li><a class="dropdown-item py-1 small " href="/slouch-guard/hi/"><i class="bi bi-translate text-info me-2" aria-hidden="true"></i>Hindi (हिन्दी)</a></li>
-<li><a class="dropdown-item py-1 small " href="/slouch-guard/es/"><i class="bi bi-translate text-info me-2" aria-hidden="true"></i>Spanish (Español)</a></li>
-<li><a class="dropdown-item py-1 small " href="/slouch-guard/fr/"><i class="bi bi-translate text-info me-2" aria-hidden="true"></i>French (Français)</a></li>
-<li><a class="dropdown-item py-1 small " href="/slouch-guard/ar/"><i class="bi bi-translate text-info me-2" aria-hidden="true"></i>Modern Standard Arabic (العربية)</a></li>
-<li><a class="dropdown-item py-1 small " href="/slouch-guard/bn/"><i class="bi bi-translate text-info me-2" aria-hidden="true"></i>Bengali (বাংলা)</a></li>
-<li><a class="dropdown-item py-1 small " href="/slouch-guard/pt/"><i class="bi bi-translate text-info me-2" aria-hidden="true"></i>Portuguese (Português)</a></li>
-<li><a class="dropdown-item py-1 small " href="/slouch-guard/ru/"><i class="bi bi-translate text-info me-2" aria-hidden="true"></i>Russian (Русский)</a></li>
-<li><a class="dropdown-item py-1 small " href="/slouch-guard/ur/"><i class="bi bi-translate text-info me-2" aria-hidden="true"></i>Urdu (اردو)</a></li>
-<li><a class="dropdown-item py-1 small " href="/slouch-guard/id/"><i class="bi bi-translate text-info me-2" aria-hidden="true"></i>Indonesian (Bahasa Indonesia)</a></li>
-<li><a class="dropdown-item py-1 small " href="/slouch-guard/de/"><i class="bi bi-translate text-info me-2" aria-hidden="true"></i>German (Deutsch)</a></li>
-<li><a class="dropdown-item py-1 small " href="/slouch-guard/ja/"><i class="bi bi-translate text-info me-2" aria-hidden="true"></i>Japanese (日本語)</a></li>
-<li><a class="dropdown-item py-1 small " href="/slouch-guard/pcm/"><i class="bi bi-translate text-info me-2" aria-hidden="true"></i>Nigerian Pidgin</a></li>
-<li><a class="dropdown-item py-1 small " href="/slouch-guard/arz/"><i class="bi bi-translate text-info me-2" aria-hidden="true"></i>Egyptian Arabic (عربي مصري)</a></li>
-<li><a class="dropdown-item py-1 small " href="/slouch-guard/mr/"><i class="bi bi-translate text-info me-2" aria-hidden="true"></i>Marathi (मराठी)</a></li>
-<li><a class="dropdown-item py-1 small " href="/slouch-guard/te/"><i class="bi bi-translate text-info me-2" aria-hidden="true"></i>Telugu (తెలుగు)</a></li>
-<li><a class="dropdown-item py-1 small active fw-bold text-info" href="/slouch-guard/tr/"><i class="bi bi-translate text-info me-2" aria-hidden="true"></i>Turkish (Türkçe)</a></li>
-<li><a class="dropdown-item py-1 small " href="/slouch-guard/ta/"><i class="bi bi-translate text-info me-2" aria-hidden="true"></i>Tamil (தமிழ்)</a></li>
-<li><a class="dropdown-item py-1 small " href="/slouch-guard/yue/"><i class="bi bi-translate text-info me-2" aria-hidden="true"></i>Cantonese (粵語)</a></li>
-<li><a class="dropdown-item py-1 small " href="/slouch-guard/vi/"><i class="bi bi-translate text-info me-2" aria-hidden="true"></i>Vietnamese (Tiếng Việt)</a></li>
-<li><a class="dropdown-item py-1 small " href="/slouch-guard/wuu/"><i class="bi bi-translate text-info me-2" aria-hidden="true"></i>Wu Chinese (吴语)</a></li>
-<li><a class="dropdown-item py-1 small " href="/slouch-guard/tl/"><i class="bi bi-translate text-info me-2" aria-hidden="true"></i>Tagalog (Filipino)</a></li>
-<li><a class="dropdown-item py-1 small " href="/slouch-guard/ko/"><i class="bi bi-translate text-info me-2" aria-hidden="true"></i>Korean (한국어)</a></li>
-<li><a class="dropdown-item py-1 small " href="/slouch-guard/fa/"><i class="bi bi-translate text-info me-2" aria-hidden="true"></i>Persian / Farsi (فارسی)</a></li>
-<li><a class="dropdown-item py-1 small " href="/slouch-guard/ha/"><i class="bi bi-translate text-info me-2" aria-hidden="true"></i>Hausa</a></li>
-<li><a class="dropdown-item py-1 small " href="/slouch-guard/jv/"><i class="bi bi-translate text-info me-2" aria-hidden="true"></i>Javanese (Basa Jawa)</a></li>
-<li><a class="dropdown-item py-1 small " href="/slouch-guard/pa/"><i class="bi bi-translate text-info me-2" aria-hidden="true"></i>Punjabi (ਪੰਜਾਬੀ)</a></li>
-<li><a class="dropdown-item py-1 small " href="/slouch-guard/sw/"><i class="bi bi-translate text-info me-2" aria-hidden="true"></i>Swahili (Kiswahili)</a></li>
-<li><a class="dropdown-item py-1 small " href="/slouch-guard/it/"><i class="bi bi-translate text-info me-2" aria-hidden="true"></i>Italian (Italiano)</a></li>
-<li><a class="dropdown-item py-1 small " href="/slouch-guard/yo/"><i class="bi bi-translate text-info me-2" aria-hidden="true"></i>Yoruba</a></li>
-<li><a class="dropdown-item py-1 small " href="/slouch-guard/gu/"><i class="bi bi-translate text-info me-2" aria-hidden="true"></i>Gujarati (ગુજરાતી)</a></li>
-<li><a class="dropdown-item py-1 small " href="/slouch-guard/th/"><i class="bi bi-translate text-info me-2" aria-hidden="true"></i>Thai (ไทย)</a></li>
-<li><a class="dropdown-item py-1 small " href="/slouch-guard/am/"><i class="bi bi-translate text-info me-2" aria-hidden="true"></i>Amharic (አማርኛ)</a></li>
-<li><a class="dropdown-item py-1 small " href="/slouch-guard/bho/"><i class="bi bi-translate text-info me-2" aria-hidden="true"></i>Bhojpuri (भोजपुरी)</a></li>
-<li><a class="dropdown-item py-1 small " href="/slouch-guard/pl/"><i class="bi bi-translate text-info me-2" aria-hidden="true"></i>Polish (Polski)</a></li>
-<li><a class="dropdown-item py-1 small " href="/slouch-guard/ps/"><i class="bi bi-translate text-info me-2" aria-hidden="true"></i>Pashto (پښتو)</a></li>
-<li><a class="dropdown-item py-1 small " href="/slouch-guard/or/"><i class="bi bi-translate text-info me-2" aria-hidden="true"></i>Odia (ଓଡ଼ିଆ)</a></li>
-<li><a class="dropdown-item py-1 small " href="/slouch-guard/nan/"><i class="bi bi-translate text-info me-2" aria-hidden="true"></i>Min Nan Chinese (閩南語)</a></li>
-<li><a class="dropdown-item py-1 small " href="/slouch-guard/ml/"><i class="bi bi-translate text-info me-2" aria-hidden="true"></i>Malayalam (മലയാളം)</a></li>
-<li><a class="dropdown-item py-1 small " href="/slouch-guard/nl/"><i class="bi bi-translate text-info me-2" aria-hidden="true"></i>Dutch (Nederlands)</a></li>
+              <li><a class="dropdown-item py-1 small" href="/slouch-guard/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>English</a></li><li><a class="dropdown-item py-1 small" href="/slouch-guard/de/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>Deutsch (German)</a></li><li><a class="dropdown-item py-1 small" href="/slouch-guard/fr/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>Français (French)</a></li><li><a class="dropdown-item py-1 small" href="/slouch-guard/es/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>Español (Spanish)</a></li><li><a class="dropdown-item py-1 small" href="/slouch-guard/it/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>Italiano (Italian)</a></li><li><a class="dropdown-item py-1 small" href="/slouch-guard/pt/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>Português (Brasil)</a></li><li><a class="dropdown-item py-1 small" href="/slouch-guard/nl/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>Nederlands (Dutch)</a></li><li><a class="dropdown-item py-1 small" href="/slouch-guard/pl/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>Polski (Polish)</a></li><li><a class="dropdown-item py-1 small" href="/slouch-guard/ru/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>Русский (Russian)</a></li><li><a class="dropdown-item py-1 small active fw-bold" href="/slouch-guard/tr/" aria-current="true"><i class="bi bi-translate me-2" aria-hidden="true"></i>Türkçe (Turkish)</a></li><li><a class="dropdown-item py-1 small" href="/slouch-guard/ja/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>日本語 (Japanese)</a></li><li><a class="dropdown-item py-1 small" href="/slouch-guard/ko/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>한국어 (Korean)</a></li><li><a class="dropdown-item py-1 small" href="/slouch-guard/zh/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>简体中文 (Simplified Chinese)</a></li><li><a class="dropdown-item py-1 small" href="/slouch-guard/th/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>ไทย (Thai)</a></li><li><a class="dropdown-item py-1 small" href="/slouch-guard/id/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>Bahasa Indonesia (Indonesian)</a></li><li><a class="dropdown-item py-1 small" href="/slouch-guard/hi/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>हिन्दी (Hindi)</a></li><li><a class="dropdown-item py-1 small" href="/slouch-guard/ta/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>தமிழ் (Tamil)</a></li><li><a class="dropdown-item py-1 small" href="/slouch-guard/ur/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>اردو (Urdu)</a></li><li><a class="dropdown-item py-1 small" href="/slouch-guard/ar/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>العربية (Arabic)</a></li>
             </ul>
           </li>
 
+          <!-- Microsoft Store CTA -->
           <li class="nav-item ms-lg-2 mt-3 mt-lg-0">
             <a href="https://apps.microsoft.com/detail/9NJH1LC3PQ8N?ocid=dhinovatech_slouch-guard&amp;cid=FromDhinoWebsite" target="_blank" rel="noopener" class="btn btn-primary fw-bold px-3 py-2 rounded-3 shadow d-flex align-items-center gap-2">
-              <i class="bi bi-microsoft fs-5" aria-hidden="true"></i> Microsoft Store'dan Edin
+              <i class="bi bi-microsoft fs-5" aria-hidden="true"></i> Ücretsiz edinin
             </a>
           </li>
         </ul>
@@ -346,69 +415,792 @@
 
 <main id="main">
 
-  <!-- App Hero Header -->
-  <section class="hero-section py-5">
-    <div class="container py-4">
+  <section class="hero-section position-relative overflow-hidden">
+    <div class="container">
       <div class="row align-items-center gy-5">
-        <div class="col-lg-7">
-          <div class="d-flex align-items-center flex-wrap gap-2 mb-3">
-            <span class="badge-store-ms"><i class="bi bi-microsoft me-1" aria-hidden="true"></i> Microsoft Store Yazılımı</span>
-            <span class="badge bg-info-subtle text-info border border-info-subtle rounded-pill px-3 py-1 small">Yerel WinUI 3 & .NET 8</span>
-            <span class="badge bg-success-subtle text-success border border-success-subtle rounded-pill px-3 py-1 small">%100 Çevrimdışı Gizlilik</span>
-            <span class="badge bg-warning-subtle text-warning border border-warning-subtle rounded-pill px-3 py-1 small"><i class="bi bi-translate me-1" aria-hidden="true"></i> Dil: Türkçe</span>
-          </div>
-          <h1 class="hero-title text-white mb-3">Slouch Guard - Gerçek Zamanlı AI Duruş Düzeltici</h1>
-          <p class="lead text-info fw-semibold mb-3">🪑 Daha İyi Oturun. Daha İyi Hissedin. Daha Verimli Çalışın.</p>
-          <p class="text-secondary fs-5 mb-4 pe-lg-4">
-            Boyun ağrısını ortadan kaldırmak, omurga yorgunluğunu azaltmak ve ergonomik sağlığı desteklemek için tasarlandı.
-          </p>
-
-          <div class="d-flex flex-wrap gap-3 align-items-center mb-4">
-            <a href="https://apps.microsoft.com/detail/9NJH1LC3PQ8N?ocid=dhinovatech_slouch-guard&amp;cid=FromDhinoWebsite" target="_blank" rel="noopener" class="btn btn-primary btn-lg rounded-pill px-4 shadow-lg">
-              <i class="bi bi-microsoft me-2" aria-hidden="true"></i> Microsoft Store'dan Edin
-            </a>
-            <a href="/tr/contact.html" class="btn btn-dhin-outline btn-lg rounded-pill px-4">
-              <i class="bi bi-envelope me-2" aria-hidden="true"></i> Destek ve İletişim
-            </a>
+        <div class="col-lg-6">
+          <div class="d-flex align-items-center gap-3 mb-4">
+            <span class="sg-hero-icon">
+              <img src="/assets/images/slouch-guard-icon.webp" alt="" decoding="async" width="256" height="256">
+            </span>
+            <span>
+              <span class="d-block sg-hero-kind">Duruş Düzeltme ve Duruş Hatırlatıcı</span>
+              <span class="d-block small text-secondary">
+                <i class="bi bi-microsoft me-1" aria-hidden="true"></i>Microsoft Store &middot; Windows 10 &amp; 11
+              </span>
+            </span>
           </div>
 
-          <div class="d-flex flex-wrap gap-4 text-secondary small">
-            <div><i class="bi bi-shield-lock-fill text-info me-1" aria-hidden="true"></i> Sıfır Bulut Aktarımı</div>
-            <div><i class="bi bi-cpu-fill text-info me-1" aria-hidden="true"></i> Düşük CPU/GPU Kullanımı</div>
-            <div><i class="bi bi-translate text-info me-1" aria-hidden="true"></i> 41 Dil Desteği</div>
+          <h1 class="hero-title mb-3"><span class="d-block">SlouchGuard</span> <span class="d-block sg-hero-tagline">Kambur oturmaya son. Gün boyu dik oturun.</span></h1>
+          <p class="lead text-secondary mb-4 pe-lg-4 fs-5">Windows için duruş düzeltme ve duruş hatırlatıcı uygulaması. Kamera kamburlaştığınızı fark eder, dik oturmanızı hatırlatır. Bilgisayarı ve pili yormaz; video kaydedilmez, gönderilmez. Temel işlevler her zaman ücretsiz, süre sınırı yok.</p>
+
+          <div class="d-flex flex-wrap gap-3 align-items-center">
+            <a href="https://apps.microsoft.com/detail/9NJH1LC3PQ8N?ocid=dhinovatech_slouch-guard&amp;cid=FromDhinoWebsite" target="_blank" rel="noopener" class="btn btn-store btn-store-ms shadow-lg">
+              <i class="bi bi-microsoft" aria-hidden="true"></i>
+              <span class="btn-store-copy">
+                <span class="btn-store-pre">Şuradan edinin:</span>
+                <span class="btn-store-name">Microsoft Store</span>
+              </span>
+            </a>
+            <a href="#screenshots" class="btn btn-dhin-outline btn-lg rounded-pill px-4">
+              <i class="bi bi-images me-2" aria-hidden="true"></i> Ekran görüntüleri
+            </a>
+          </div>
+          <p class="sg-price mt-3 mb-0"><a class="sg-price-tag" href="#pricing"><i class="bi bi-gift-fill me-1" aria-hidden="true"></i>Temel işlevler her zaman ücretsiz</a><span>Süre sınırı yok</span></p>
+
+          <div class="sg-badge-row pt-4 mt-2">
+            <span class="badge bg-dark border border-secondary text-white-50 px-3 py-2 rounded-pill text-wrap"><i class="bi bi-person-check text-info me-1" aria-hidden="true"></i> Kamburluğu ve öne eğik başı fark eder</span>
+            <span class="badge bg-dark border border-secondary text-white-50 px-3 py-2 rounded-pill text-wrap"><i class="bi bi-feather text-warning me-1" aria-hidden="true"></i> Bilgisayarı ve pili yormaz</span>
+            <span class="badge bg-dark border border-secondary text-white-50 px-3 py-2 rounded-pill text-wrap"><i class="bi bi-camera-video-off text-success me-1" aria-hidden="true"></i> Video kaydedilmez, gönderilmez</span>
           </div>
         </div>
 
-        <div class="col-lg-5 text-center">
-          <div class="card card-glass p-4 d-inline-block text-center border-info border-opacity-25 shadow-lg w-100">
-            <img src="/assets/images/slouch-guard-icon.webp" alt="Slouch Guard - Gerçek Zamanlı AI Duruş Düzeltici Logo" class="img-fluid rounded-4 mb-3 shadow-lg" style="max-width: 200px; height: auto;" decoding="async" fetchpriority="high" width="256" height="256">
-            <h5 class="text-white fw-bold mb-1">Slouch Guard - Gerçek Zamanlı AI Duruş Düzeltici</h5>
-            <p class="text-muted small mb-3">Microsoft Store ID: 9NJH1LC3PQ8N</p>
-            <a href="https://apps.microsoft.com/detail/9NJH1LC3PQ8N?ocid=dhinovatech_slouch-guard&amp;cid=FromDhinoWebsite" target="_blank" rel="noopener" class="btn btn-primary btn-lg w-100 fw-bold rounded-3 shadow py-3 d-flex align-items-center justify-content-center gap-2">
-              <i class="bi bi-microsoft fs-4" aria-hidden="true"></i> Microsoft Store'dan Edin
-            </a>
+        <div class="col-lg-6">
+          <div class="position-relative">
+            <div class="position-absolute top-50 start-50 translate-middle w-100 h-100 rounded-circle bg-primary opacity-25 blur-3xl glow-aura-blue" aria-hidden="true"></div>
+            <div class="sg-window position-relative">
+              <img src="/assets/images/slouch-guard/tr/posture-reminder-app.webp" alt="Kambur oturmaya son. Gün boyu dik oturun. Temel işlevler her zaman ücretsiz – Süre sınırı yok" decoding="async" fetchpriority="high" width="1200" height="675">
+            </div>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Live Visual Interface Preview -->
-  <section class="py-5 bg-dark-subtle border-y border-secondary-subtle">
-    <div class="container py-4">
-      <div class="text-center max-w-700 mx-auto mb-5">
-        <span class="text-gradient fw-bold text-uppercase">Canlı Görsel Gösterim</span>
-        <h2 class="display-6 fw-bold text-white mt-2">Gerçek Zamanlı Takip ve Kırmızı Işık Çerçevesi</h2>
-        <p class="text-secondary fs-5">Resmi Windows Uygulama Arayüzü: Rahatsız etmeyen kırmızı ışıklı uyarı çerçevesi.</p>
-      </div>
-
+  <!-- At a glance -->
+  <section class="py-5 border-top border-secondary-subtle" id="at-a-glance">
+    <div class="container py-3">
       <div class="row justify-content-center">
         <div class="col-lg-10">
-          <div class="card card-glass p-3 overflow-hidden shadow-lg border-info border-opacity-25">
-            <img src="/assets/images/slouch-guard-ui-preview.webp" alt="Slouch Guard Live Posture Tracking and Win32 Edge Glow Overlay" class="img-fluid rounded-3 mb-3 border border-secondary shadow" loading="lazy" decoding="async" width="1200" height="670">
-            <div class="p-3 text-center">
-              <h4 class="text-white fw-bold h5 mb-2"><i class="bi bi-aspect-ratio text-info me-2" aria-hidden="true"></i>Win32 Kırmızı Işık Çerçevesi & Kamera Kalibrasyonu</h4>
-              <p class="text-secondary small mb-0">Donanım hızlandırmalı bilgisayarlı görü, baş eğimini gerçek zamanlı takip eder.</p>
+          <h2 class="h3 text-white fw-bold mb-3"><i class="bi bi-info-circle text-primary me-2" aria-hidden="true"></i>Bir bakışta SlouchGuard</h2>
+          <p class="sg-glance-def mb-4">SlouchGuard, Windows için duruş düzeltme ve duruş hatırlatıcı uygulamasıdır. Kameranızla kamburlaştığınızı veya ekrana eğildiğinizi fark eder ve dik oturmanızı hatırlatır.</p>
+          <dl class="sg-facts card card-glass border border-secondary-subtle overflow-hidden">
+            <div class="sg-fact"><dt>Nedir</dt><dd>Web kameranızı kullanan, Windows için duruş düzeltme ve hatırlatma uygulaması</dd></div>
+            <div class="sg-fact"><dt>Fiyat</dt><dd>Temel işlevler her zaman ücretsiz, süre sınırı yok. Pro isteğe bağlı tek seferlik ödemedir, abonelik değildir</dd></div>
+            <div class="sg-fact"><dt>Neyi fark eder</dt><dd>Kamburluğu ve öne eğik başı, kendi dik duruşunuzla karşılaştırarak</dd></div>
+            <div class="sg-fact"><dt>Nasıl uyarır</dt><dd>Bildirim, ses veya ekran kenarında parıltı, istediğiniz birleşimle</dd></div>
+            <div class="sg-fact"><dt>Gizlilik</dt><dd>Hesap, bulut ve telemetri yok. Video veya fotoğraf asla kaydedilmez, gönderilmez</dd></div>
+            <div class="sg-fact"><dt>Çalıştığı sistem</dt><dd>Windows 10 (1809 veya üzeri) ve Windows 11, web kamerası gerekir, 19 dil</dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- What it does -->
+  <section class="py-5 bg-dark border-top border-bottom border-secondary-subtle" id="features-overview">
+    <div class="container py-4">
+      <div class="text-center mx-auto mb-5 sg-narrow">
+        <span class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill px-3 py-2 fw-semibold mb-2"><i class="bi bi-grid-3x3-gap me-1" aria-hidden="true"></i> Hepsi tek uygulamada</span>
+        <h2 class="display-5 fw-bold text-white">Daha iyi oturmak için her şey</h2>
+        
+      </div>
+      <div class="row g-4 justify-content-center">
+        <div class="col-lg-3 col-md-6">
+          <div class="card card-glass h-100 p-4 pillar-card border border-secondary-subtle">
+            <span class="sg-icon-box mb-3"><i class="bi bi-camera-video" aria-hidden="true"></i></span>
+            <h3 class="h6 text-white fw-bold mb-2">Canlı duruş kontrolü</h3>
+            <p class="text-secondary small mb-0">Kamera kamburlaştığınızı fark eder</p>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-6">
+          <div class="card card-glass h-100 p-4 pillar-card border border-secondary-subtle">
+            <span class="sg-icon-box mb-3"><i class="bi bi-person-bounding-box" aria-hidden="true"></i></span>
+            <h3 class="h6 text-white fw-bold mb-2">Öne eğik baş uyarısı</h3>
+            <p class="text-secondary small mb-0">Ekrana yaklaşınca uyarır</p>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-6">
+          <div class="card card-glass h-100 p-4 pillar-card border border-secondary-subtle">
+            <span class="sg-icon-box mb-3"><i class="bi bi-bell" aria-hidden="true"></i></span>
+            <h3 class="h6 text-white fw-bold mb-2">Üç tür uyarı</h3>
+            <p class="text-secondary small mb-0">Bildirim, ses veya ekran kenarı parıltısı</p>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-6">
+          <div class="card card-glass h-100 p-4 pillar-card border border-secondary-subtle">
+            <span class="sg-icon-box mb-3"><i class="bi bi-stopwatch" aria-hidden="true"></i></span>
+            <h3 class="h6 text-white fw-bold mb-2">3 saniyede hazır</h3>
+            <p class="text-secondary small mb-0">Kendi duruşunuza göre ayarlanır</p>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-6">
+          <div class="card card-glass h-100 p-4 pillar-card border border-secondary-subtle">
+            <span class="sg-icon-box mb-3"><i class="bi bi-graph-up" aria-hidden="true"></i></span>
+            <h3 class="h6 text-white fw-bold mb-2">Geçmiş ve seriler</h3>
+            <p class="text-secondary small mb-0">Günlük ve saatlik puanınız</p>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-6">
+          <div class="card card-glass h-100 p-4 pillar-card border border-secondary-subtle">
+            <span class="sg-icon-box mb-3"><i class="bi bi-person-arms-up" aria-hidden="true"></i></span>
+            <h3 class="h6 text-white fw-bold mb-2">Esneme hatırlatıcıları</h3>
+            <p class="text-secondary small mb-0">Boyun, omuz ve çene</p>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-6">
+          <div class="card card-glass h-100 p-4 pillar-card border border-secondary-subtle">
+            <span class="sg-icon-box mb-3"><i class="bi bi-feather" aria-hidden="true"></i></span>
+            <h3 class="h6 text-white fw-bold mb-2">Hafif</h3>
+            <p class="text-secondary small mb-0">Bilgisayara ve pile en az yük</p>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-6">
+          <div class="card card-glass h-100 p-4 pillar-card border border-secondary-subtle">
+            <span class="sg-icon-box mb-3"><i class="bi bi-lock" aria-hidden="true"></i></span>
+            <h3 class="h6 text-white fw-bold mb-2">Gizli</h3>
+            <p class="text-secondary small mb-0">Hesap, bulut ve video kaydı yok</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Screenshots -->
+  <section class="py-5" id="screenshots">
+    <div class="container py-4">
+      <div class="text-center mx-auto mb-5 sg-narrow">
+        <span class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill px-3 py-2 fw-semibold mb-2"><i class="bi bi-images me-1" aria-hidden="true"></i> Ekran görüntüleri</span>
+        <h2 class="display-5 fw-bold text-white">SlouchGuard iş başında</h2>
+        
+      </div>
+      <div class="row g-4 justify-content-center">
+        <div class="col-md-6">
+          <figure class="card card-glass sg-shot h-100">
+            <img src="/assets/images/slouch-guard/tr/slouch-detection-webcam.webp" alt="Kamburlaştığınız anda fark eder – Kamburluk ve baş mesafesi canlı ölçülür" loading="lazy" decoding="async" width="1200" height="675">
+            <figcaption>
+              <div class="sg-shot-kicker"><i class="bi bi-camera-video me-1" aria-hidden="true"></i>Canlı algılama</div>
+              <h3 class="sg-shot-title">Kamburlaştığınız anda fark eder</h3>
+              <ul><li><i class="bi bi-check2" aria-hidden="true"></i><span>Kamburluk ve baş mesafesi canlı ölçülür</span></li><li><i class="bi bi-check2" aria-hidden="true"></i><span>Kendi dik duruşunuzla karşılaştırılır</span></li><li><i class="bi bi-check2" aria-hidden="true"></i><span>Hassasiyet ve uyarı gecikmesi ayarlanır</span></li></ul>
+            </figcaption>
+          </figure>
+        </div>
+        <div class="col-md-6">
+          <figure class="card card-glass sg-shot h-100">
+            <img src="/assets/images/slouch-guard/tr/posture-alert-screen-glow.webp" alt="Gözden kaçmayan bir uyarı – Bildirim, ses veya ekran kenarı parıltısı" loading="lazy" decoding="async" width="1200" height="675">
+            <figcaption>
+              <div class="sg-shot-kicker"><i class="bi bi-bell me-1" aria-hidden="true"></i>Nazik uyarılar</div>
+              <h3 class="sg-shot-title">Gözden kaçmayan bir uyarı</h3>
+              <ul><li><i class="bi bi-check2" aria-hidden="true"></i><span>Bildirim, ses veya ekran kenarı parıltısı</span></li><li><i class="bi bi-check2" aria-hidden="true"></i><span>Erteleyin ya da bugünlük susturun</span></li><li><i class="bi bi-check2" aria-hidden="true"></i><span>15, 30 veya 60 dakika duraklatın</span></li></ul>
+            </figcaption>
+          </figure>
+        </div>
+        <div class="col-md-6">
+          <figure class="card card-glass sg-shot h-100">
+            <img src="/assets/images/slouch-guard/tr/lightweight-posture-app.webp" alt="Bilgisayarınızı ve pilinizi yormaz – Her karede değil, birkaç saniyede bir bakar" loading="lazy" decoding="async" width="1200" height="675">
+            <figcaption>
+              <div class="sg-shot-kicker"><i class="bi bi-feather me-1" aria-hidden="true"></i>Hafif</div>
+              <h3 class="sg-shot-title">Bilgisayarınızı ve pilinizi yormaz</h3>
+              <ul><li><i class="bi bi-check2" aria-hidden="true"></i><span>Her karede değil, birkaç saniyede bir bakar</span></li><li><i class="bi bi-check2" aria-hidden="true"></i><span>Windows’un kendi yüz algılamasını kullanır</span></li><li><i class="bi bi-check2" aria-hidden="true"></i><span>Kilit, uyku ve tam ekranda duraklar</span></li></ul>
+            </figcaption>
+          </figure>
+        </div>
+        <div class="col-md-6">
+          <figure class="card card-glass sg-shot h-100">
+            <img src="/assets/images/slouch-guard/tr/private-posture-corrector.webp" alt="Videonuz bilgisayarınızdan çıkmaz – Video kaydedilmez, gönderilmez" loading="lazy" decoding="async" width="1200" height="675">
+            <figcaption>
+              <div class="sg-shot-kicker"><i class="bi bi-lock me-1" aria-hidden="true"></i>Gizli</div>
+              <h3 class="sg-shot-title">Videonuz bilgisayarınızdan çıkmaz</h3>
+              <ul><li><i class="bi bi-check2" aria-hidden="true"></i><span>Video kaydedilmez, gönderilmez</span></li><li><i class="bi bi-check2" aria-hidden="true"></i><span>Hesap ve bulut yok</span></li><li><i class="bi bi-check2" aria-hidden="true"></i><span>Yüzün yerini bulur, kime ait olduğunu değil</span></li></ul>
+            </figcaption>
+          </figure>
+        </div>
+        <div class="col-md-6">
+          <figure class="card card-glass sg-shot h-100">
+            <img src="/assets/images/slouch-guard/tr/posture-calibration-setup.webp" alt="Üç saniyede hazır – Dik oturun ve kıpırdamayın" loading="lazy" decoding="async" width="1200" height="675">
+            <figcaption>
+              <div class="sg-shot-kicker"><i class="bi bi-stopwatch me-1" aria-hidden="true"></i>Kolay kurulum</div>
+              <h3 class="sg-shot-title">Üç saniyede hazır</h3>
+              <ul><li><i class="bi bi-check2" aria-hidden="true"></i><span>Dik oturun ve kıpırdamayın</span></li><li><i class="bi bi-check2" aria-hidden="true"></i><span>Karede doğru yeri gösterir</span></li><li><i class="bi bi-check2" aria-hidden="true"></i><span>Ctrl+Alt+B ile dilediğinizde yeniden ayarlayın</span></li></ul>
+            </figcaption>
+          </figure>
+        </div>
+        <div class="col-md-6">
+          <figure class="card card-glass sg-shot h-100">
+            <img src="/assets/images/slouch-guard/tr/posture-history-streaks.webp" alt="Duruşunuzun düzeldiğini görün – 7 günlük geçmiş her zaman ücretsiz" loading="lazy" decoding="async" width="1200" height="675">
+            <figcaption>
+              <div class="sg-shot-kicker"><i class="bi bi-graph-up me-1" aria-hidden="true"></i>Geçmiş</div>
+              <h3 class="sg-shot-title">Duruşunuzun düzeldiğini görün</h3>
+              <ul><li><i class="bi bi-check2" aria-hidden="true"></i><span>7 günlük geçmiş her zaman ücretsiz</span></li><li><i class="bi bi-check2" aria-hidden="true"></i><span>Günlük ve saatlik puanınız</span></li><li><i class="bi bi-check2" aria-hidden="true"></i><span>İyi gün serinizi sürdürün</span></li></ul>
+            </figcaption>
+          </figure>
+        </div>
+        <div class="col-md-6">
+          <figure class="card card-glass sg-shot h-100">
+            <img src="/assets/images/slouch-guard/tr/desk-stretch-reminder.webp" alt="Tam zamanında esneme – 15 dakikadan 2 saate kadar hatırlatma" loading="lazy" decoding="async" width="1200" height="675">
+            <figcaption>
+              <div class="sg-shot-kicker"><i class="bi bi-person-arms-up me-1" aria-hidden="true"></i>Esneme molaları</div>
+              <h3 class="sg-shot-title">Tam zamanında esneme</h3>
+              <ul><li><i class="bi bi-check2" aria-hidden="true"></i><span>15 dakikadan 2 saate kadar hatırlatma</span></li><li><i class="bi bi-check2" aria-hidden="true"></i><span>Boyun, omuz ve çene ücretsiz</span></li><li><i class="bi bi-check2" aria-hidden="true"></i><span>İstediğiniz an kapatın</span></li></ul>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+      <div class="sg-cta-strip d-flex flex-column flex-md-row align-items-center justify-content-center gap-3 mt-5">
+        <a href="https://apps.microsoft.com/detail/9NJH1LC3PQ8N?ocid=dhinovatech_slouch-guard&amp;cid=FromDhinoWebsite" target="_blank" rel="noopener" class="btn btn-store btn-store-ms shadow-lg">
+              <i class="bi bi-microsoft" aria-hidden="true"></i>
+              <span class="btn-store-copy">
+                <span class="btn-store-pre">Şuradan edinin:</span>
+                <span class="btn-store-name">Microsoft Store</span>
+              </span>
+            </a>
+        <p class="sg-price mb-0"><a class="sg-price-tag" href="#pricing"><i class="bi bi-gift-fill me-1" aria-hidden="true"></i>Temel işlevler her zaman ücretsiz</a><span>Süre sınırı yok</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Guides -->
+  <section class="py-5 bg-dark border-top border-bottom border-secondary-subtle" id="guides">
+    <div class="container py-4">
+      <div class="text-center mx-auto mb-5 sg-narrow">
+        <span class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill px-3 py-2 fw-semibold mb-2"><i class="bi bi-journal-check me-1" aria-hidden="true"></i> Rehber</span>
+        <h2 class="display-5 fw-bold text-white">Bilgisayar başında daha iyi oturmak</h2>
+        
+      </div>
+      <div class="row g-4 justify-content-center">
+        <div class="col-lg-6">
+          <article class="card card-glass h-100 p-4 invariant-card" id="stop-slouching">
+            <div class="d-flex align-items-center gap-3 mb-3">
+              <span class="sg-icon-box sg-icon-box-sm"><i class="bi bi-person-workspace" aria-hidden="true"></i></span>
+              <h3 class="h5 text-white fw-bold mb-0">Masa başında kamburluk nasıl önlenir?</h3>
+            </div>
+            <p class="text-secondary mb-0">Çoğumuz fark etmeden kamburlaşırız, bu yüzden doğru anda uyarılmak işe yarar. SlouchGuard dik duruşunuzu üç saniyede öğrenir ve duruşunuz 15 saniye bozuk kalırsa uyarır. Bu süreyi 2 ile 60 saniye arasında ayarlayabilirsiniz.</p>
+          </article>
+        </div>
+        <div class="col-lg-6">
+          <article class="card card-glass h-100 p-4 invariant-card" id="forward-head-posture">
+            <div class="d-flex align-items-center gap-3 mb-3">
+              <span class="sg-icon-box sg-icon-box-sm"><i class="bi bi-person-bounding-box" aria-hidden="true"></i></span>
+              <h3 class="h5 text-white fw-bold mb-0">Bilgisayarda öne eğik baş (text neck) nasıl fark edilir?</h3>
+            </div>
+            <p class="text-secondary mb-0">Baş ekrana azar azar yaklaşır. SlouchGuard mesafeyi kendi referansınızla karşılaştırır, canlı gösterir ve öne eğildiğinizde uyarır.</p>
+          </article>
+        </div>
+        <div class="col-lg-6">
+          <article class="card card-glass h-100 p-4 invariant-card" id="correct-sitting-posture">
+            <div class="d-flex align-items-center gap-3 mb-3">
+              <span class="sg-icon-box sg-icon-box-sm"><i class="bi bi-display" aria-hidden="true"></i></span>
+              <h3 class="h5 text-white fw-bold mb-0">Bilgisayar başında doğru oturuş nasıl olmalı?</h3>
+            </div>
+            <p class="text-secondary mb-0">Ayaklar yerde, sırt destekli, omuzlar rahat, baş omuzların üzerinde, ekranın üst kenarı göz hizasında ve bir kol boyu uzakta. Böyle oturup referans olarak kaydedin; uzaklaştığınızda SlouchGuard hatırlatır.</p>
+          </article>
+        </div>
+        <div class="col-lg-6">
+          <article class="card card-glass h-100 p-4 invariant-card" id="sit-up-straight-reminder">
+            <div class="d-flex align-items-center gap-3 mb-3">
+              <span class="sg-icon-box sg-icon-box-sm"><i class="bi bi-bell" aria-hidden="true"></i></span>
+              <h3 class="h5 text-white fw-bold mb-0">Bilgisayarım dik oturmamı hatırlatabilir mi?</h3>
+            </div>
+            <p class="text-secondary mb-0">Evet. SlouchGuard Windows ile başlayabilir, sistem tepsisinde durur ve yalnızca duruşunuz bozulunca uyarır. Uyarıyı 15 dakika erteleyin, bugünlük susturun veya Ctrl+Alt+P ile duraklatın.</p>
+          </article>
+        </div>
+        <div class="col-lg-6">
+          <article class="card card-glass h-100 p-4 invariant-card" id="webcam-posture-check">
+            <div class="d-flex align-items-center gap-3 mb-3">
+              <span class="sg-icon-box sg-icon-box-sm"><i class="bi bi-webcam" aria-hidden="true"></i></span>
+              <h3 class="h5 text-white fw-bold mb-0">Web kamerası duruşu nasıl kontrol eder?</h3>
+            </div>
+            <p class="text-secondary mb-0">Birkaç saniyede bir SlouchGuard, Windows’un yerleşik algılayıcısıyla yüzünüzü bulur, yüksekliğini ve mesafesini referansla karşılaştırır. Omuzları ve omurgayı göremez; sandalyeyi veya kamerayı değiştirirseniz Ctrl+Alt+B ile yeniden kalibre edin.</p>
+          </article>
+        </div>
+        <div class="col-lg-6">
+          <article class="card card-glass h-100 p-4 invariant-card" id="stretch-reminder">
+            <div class="d-flex align-items-center gap-3 mb-3">
+              <span class="sg-icon-box sg-icon-box-sm"><i class="bi bi-person-arms-up" aria-hidden="true"></i></span>
+              <h3 class="h5 text-white fw-bold mb-0">Windows’ta esneme hatırlatıcısı nasıl kurulur?</h3>
+            </div>
+            <p class="text-secondary mb-0">15 dakikada, 30 dakikada, saatte veya 2 saatte bir seçin. Her hatırlatma masada yapılacak bir hareketi ve süresini gösterir. Boyun eğme, omuz çevirme ve çene çekme ücretsizdir.</p>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section class="py-5" id="how-it-works">
+    <div class="container py-4">
+      <div class="text-center mx-auto mb-5 sg-narrow">
+        <span class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill px-3 py-2 fw-semibold mb-2"><i class="bi bi-signpost-split me-1" aria-hidden="true"></i> Nasıl çalışır</span>
+        <h2 class="display-5 fw-bold text-white">SlouchGuard Nasıl Çalışır</h2>
+        <p class="text-secondary fs-5 mb-0">SlouchGuard siz çalışırken duruşunuzu izler ve çökmeye başladığınızda sizi uyarır. Tamamen bilgisayarınızda çalışır – kamera görüntünüz hiçbir zaman kaydedilmez, saklanmaz veya bir yere gönderilmez.</p>
+      </div>
+      <div class="row g-4 mb-4">
+        <div class="col-lg-4">
+          <div class="card card-glass h-100 p-4">
+            <div class="d-flex align-items-start gap-3">
+              <div class="sg-step">1</div>
+              <div>
+                <h3 class="h6 text-white fw-bold mb-2">Kendinizi çerçeveye alın</h3>
+                <p class="text-secondary small mb-0">Normalde nasıl çalışıyorsanız öyle oturun. Başınız çerçevenin üst orta kısmında olmalı, aşağı inebilmesi için altında boşluk kalmalı.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-4">
+          <div class="card card-glass h-100 p-4">
+            <div class="d-flex align-items-start gap-3">
+              <div class="sg-step">2</div>
+              <div>
+                <h3 class="h6 text-white fw-bold mb-2">Referans duruşunuzu belirleyin</h3>
+                <p class="text-secondary small mb-0">Oturmak istediğiniz gibi dik oturun ve SlouchGuard ölçerken üç saniye hareketsiz kalın.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-4">
+          <div class="card card-glass h-100 p-4">
+            <div class="d-flex align-items-start gap-3">
+              <div class="sg-step">3</div>
+              <div>
+                <h3 class="h6 text-white fw-bold mb-2">Gözden kaçmayan bir uyarı</h3>
+                <p class="text-secondary small mb-0">Bildirim, ses veya ekran kenarı parıltısı. Erteleyin ya da bugünlük susturun. 15, 30 veya 60 dakika duraklatın</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <div class="card card-glass h-100 p-4 invariant-card">
+            <span class="sg-icon-box mb-3"><i class="bi bi-feather" aria-hidden="true"></i></span>
+            <h3 class="h5 text-white fw-bold mb-3">Bilgisayarınızı yormaz</h3>
+            <ul class="list-unstyled sg-check-list mb-0">
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Windows&#x27;un yerleşik yüz algılaması: SlouchGuard büyük bir yapay zeka modeli paketlemek yerine Windows ile gelen yüz algılayıcıyı kullanır; böylece indirme boyutu küçük kalır ve ısınma süresi olmaz.</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Küçük kareler: duruş, 640x360 gri tonlamalı bir kare üzerinde ölçülür – tam renkli bir video akışındaki verinin çok küçük bir bölümü.</span></li>
+            </ul>
+          </div>
+        </div>
+        <div class="col-lg-4">
+          <div class="card card-glass h-100 p-4 invariant-card">
+            <span class="sg-icon-box mb-3"><i class="bi bi-battery-charging" aria-hidden="true"></i></span>
+            <h3 class="h5 text-white fw-bold mb-3">Pilinizi korur</h3>
+            <ul class="list-unstyled sg-check-list mb-0">
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Aralıklı örnekleme: saniyede 30 veya 60 kare yerine SlouchGuard duruşunuzu birkaç saniyede bir kontrol eder ve önizleme ekranda değilken kontroller arasında kamerayı serbest bırakır.</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Siz durunca durur: bilgisayarı kilitlediğinizde, ekran kapandığında, önde tam ekran bir uygulama varken ve uyarılar duraklatıldığında takip duraklar.</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Hiçbir şey yüklenmez: duruş bu bilgisayarda ölçülür. Ağ yalnızca Microsoft Store lisans denetimi için kullanılır.</span></li>
+            </ul>
+          </div>
+        </div>
+        <div class="col-lg-4">
+          <div class="card card-glass h-100 p-4 invariant-card">
+            <span class="sg-icon-box mb-3"><i class="bi bi-rulers" aria-hidden="true"></i></span>
+            <h3 class="h5 text-white fw-bold mb-3">Duruş nasıl ölçülür</h3>
+            <ul class="list-unstyled sg-check-list mb-0">
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Kamburlaşma: başınızın, kalibre ettiğiniz dik konuma göre ne kadar alçaldığı.</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Öne çıkan baş: başınızın aynı referansa göre ekrana ne kadar yaklaştığı.</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Kararlılık: kısa hareketler elenir; konuşmak, bardağa uzanmak veya başka yöne bakmak uyarı tetiklemez.</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Desk stretches -->
+  <section class="py-5 bg-dark border-top border-bottom border-secondary-subtle" id="desk-stretches">
+    <div class="container py-4">
+      <div class="text-center mx-auto mb-5 sg-narrow">
+        <span class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill px-3 py-2 fw-semibold mb-2"><i class="bi bi-person-arms-up me-1" aria-hidden="true"></i> Esneme molaları</span>
+        <h2 class="display-5 fw-bold text-white">Masada yapılacak on esneme hareketi</h2>
+        <p class="text-secondary fs-5 mb-0">Her hatırlatma birini gösterir. Üçü ücretsiz, Pro hepsini açar.</p>
+      </div>
+      <div class="row g-4 justify-content-center">
+        <div class="col-lg-4 col-md-6">
+          <div class="card card-glass h-100 p-4 pillar-card border border-secondary-subtle">
+            <div class="d-flex align-items-center gap-3 mb-2">
+              <span class="sg-icon-box sg-icon-box-sm"><i class="bi bi-arrow-left-right" aria-hidden="true"></i></span>
+              <h3 class="h6 text-white fw-bold mb-0 flex-grow-1">Boyun eğme</h3>
+              <span class="badge rounded-pill sg-tag-free">Ücretsiz</span>
+            </div>
+            <p class="text-secondary small mb-2">Sağ kulağınızı sağ omzunuza doğru indirin. Bekleyin, sonra taraf değiştirin.</p>
+            <p class="small sg-hold mb-0"><i class="bi bi-stopwatch me-1" aria-hidden="true"></i>20 saniye tutun.</p>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-6">
+          <div class="card card-glass h-100 p-4 pillar-card border border-secondary-subtle">
+            <div class="d-flex align-items-center gap-3 mb-2">
+              <span class="sg-icon-box sg-icon-box-sm"><i class="bi bi-arrow-repeat" aria-hidden="true"></i></span>
+              <h3 class="h6 text-white fw-bold mb-0 flex-grow-1">Omuz çevirme</h3>
+              <span class="badge rounded-pill sg-tag-free">Ücretsiz</span>
+            </div>
+            <p class="text-secondary small mb-2">İki omzunuzu yavaşça geriye doğru geniş daireler çizerek çevirin. Nefes almaya devam edin.</p>
+            <p class="small sg-hold mb-0"><i class="bi bi-stopwatch me-1" aria-hidden="true"></i>20 saniye tutun.</p>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-6">
+          <div class="card card-glass h-100 p-4 pillar-card border border-secondary-subtle">
+            <div class="d-flex align-items-center gap-3 mb-2">
+              <span class="sg-icon-box sg-icon-box-sm"><i class="bi bi-arrow-bar-left" aria-hidden="true"></i></span>
+              <h3 class="h6 text-white fw-bold mb-0 flex-grow-1">Çeneyi geri çekme</h3>
+              <span class="badge rounded-pill sg-tag-free">Ücretsiz</span>
+            </div>
+            <p class="text-secondary small mb-2">Çenenizi düz bir şekilde geriye kaydırıp çift gıdak yapın. Bekleyin, sonra bırakın.</p>
+            <p class="small sg-hold mb-0"><i class="bi bi-stopwatch me-1" aria-hidden="true"></i>15 saniye tutun.</p>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-6">
+          <div class="card card-glass h-100 p-4 pillar-card border border-secondary-subtle">
+            <div class="d-flex align-items-center gap-3 mb-2">
+              <span class="sg-icon-box sg-icon-box-sm"><i class="bi bi-arrows-expand-vertical" aria-hidden="true"></i></span>
+              <h3 class="h6 text-white fw-bold mb-0 flex-grow-1">Göğüs açma</h3>
+              <span class="badge rounded-pill sg-tag-pro">Pro</span>
+            </div>
+            <p class="text-secondary small mb-2">Ellerinizi arkanızda kenetleyip göğsünüzü öne verirken hafifçe yukarı kaldırın.</p>
+            <p class="small sg-hold mb-0"><i class="bi bi-stopwatch me-1" aria-hidden="true"></i>25 saniye tutun.</p>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-6">
+          <div class="card card-glass h-100 p-4 pillar-card border border-secondary-subtle">
+            <div class="d-flex align-items-center gap-3 mb-2">
+              <span class="sg-icon-box sg-icon-box-sm"><i class="bi bi-arrow-clockwise" aria-hidden="true"></i></span>
+              <h3 class="h6 text-white fw-bold mb-0 flex-grow-1">Oturarak gövde dönüşü</h3>
+              <span class="badge rounded-pill sg-tag-pro">Pro</span>
+            </div>
+            <p class="text-secondary small mb-2">Sandalyenin yanından tutup üst gövdenizi o tarafa çevirin. Bekleyin, sonra değiştirin.</p>
+            <p class="small sg-hold mb-0"><i class="bi bi-stopwatch me-1" aria-hidden="true"></i>20 saniye tutun.</p>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-6">
+          <div class="card card-glass h-100 p-4 pillar-card border border-secondary-subtle">
+            <div class="d-flex align-items-center gap-3 mb-2">
+              <span class="sg-icon-box sg-icon-box-sm"><i class="bi bi-hand-index" aria-hidden="true"></i></span>
+              <h3 class="h6 text-white fw-bold mb-0 flex-grow-1">Bilek esnetme</h3>
+              <span class="badge rounded-pill sg-tag-pro">Pro</span>
+            </div>
+            <p class="text-secondary small mb-2">Kol düz ileride, avuç yukarı. Diğer elinizle parmaklarınızı hafifçe aşağı çekin.</p>
+            <p class="small sg-hold mb-0"><i class="bi bi-stopwatch me-1" aria-hidden="true"></i>20 saniye tutun.</p>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-6">
+          <div class="card card-glass h-100 p-4 pillar-card border border-secondary-subtle">
+            <div class="d-flex align-items-center gap-3 mb-2">
+              <span class="sg-icon-box sg-icon-box-sm"><i class="bi bi-arrows-expand" aria-hidden="true"></i></span>
+              <h3 class="h6 text-white fw-bold mb-0 flex-grow-1">Üst sırt esnetme</h3>
+              <span class="badge rounded-pill sg-tag-pro">Pro</span>
+            </div>
+            <p class="text-secondary small mb-2">Ellerinizi önde kenetleyin, sırtınızı yuvarlayın ve kollarınızı kendinizden uzağa itin.</p>
+            <p class="small sg-hold mb-0"><i class="bi bi-stopwatch me-1" aria-hidden="true"></i>25 saniye tutun.</p>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-6">
+          <div class="card card-glass h-100 p-4 pillar-card border border-secondary-subtle">
+            <div class="d-flex align-items-center gap-3 mb-2">
+              <span class="sg-icon-box sg-icon-box-sm"><i class="bi bi-person-standing" aria-hidden="true"></i></span>
+              <h3 class="h6 text-white fw-bold mb-0 flex-grow-1">Kalkıp öne eğilme</h3>
+              <span class="badge rounded-pill sg-tag-pro">Pro</span>
+            </div>
+            <p class="text-secondary small mb-2">Ayağa kalkın, eller kalçada, sırtınız düz kalacak şekilde kalçadan öne eğilin.</p>
+            <p class="small sg-hold mb-0"><i class="bi bi-stopwatch me-1" aria-hidden="true"></i>30 saniye tutun.</p>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-6">
+          <div class="card card-glass h-100 p-4 pillar-card border border-secondary-subtle">
+            <div class="d-flex align-items-center gap-3 mb-2">
+              <span class="sg-icon-box sg-icon-box-sm"><i class="bi bi-arrow-up" aria-hidden="true"></i></span>
+              <h3 class="h6 text-white fw-bold mb-0 flex-grow-1">Parmak ucuna kalkma</h3>
+              <span class="badge rounded-pill sg-tag-pro">Pro</span>
+            </div>
+            <p class="text-secondary small mb-2">Ayağa kalkın ve yavaşça parmak ucunuza yükselin, sonra inin. Tekrarlayın.</p>
+            <p class="small sg-hold mb-0"><i class="bi bi-stopwatch me-1" aria-hidden="true"></i>30 saniye tutun.</p>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-6">
+          <div class="card card-glass h-100 p-4 pillar-card border border-secondary-subtle">
+            <div class="d-flex align-items-center gap-3 mb-2">
+              <span class="sg-icon-box sg-icon-box-sm"><i class="bi bi-eye" aria-hidden="true"></i></span>
+              <h3 class="h6 text-white fw-bold mb-0 flex-grow-1">Göz molası</h3>
+              <span class="badge rounded-pill sg-tag-pro">Pro</span>
+            </div>
+            <p class="text-secondary small mb-2">En az altı metre uzaktaki bir şeye bakın ve iyice göz kırpın.</p>
+            <p class="small sg-hold mb-0"><i class="bi bi-stopwatch me-1" aria-hidden="true"></i>20 saniye tutun.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SlouchGuard, a timer or a brace -->
+  <section class="py-5" id="compare">
+    <div class="container py-4">
+      <div class="text-center mx-auto mb-5 sg-narrow">
+        <span class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill px-3 py-2 fw-semibold mb-2"><i class="bi bi-arrow-left-right me-1" aria-hidden="true"></i> Neden SlouchGuard</span>
+        <h2 class="display-5 fw-bold text-white">SlouchGuard mı, zamanlayıcı mı, duruş korsesi mi?</h2>
+        <p class="text-secondary fs-5 mb-0">Kamburluğa karşı üç yaygın yol ve gerçekte ne yaptıkları.</p>
+      </div>
+      <div class="card card-glass p-2 p-md-3 border border-secondary-subtle shadow-lg">
+        <div class="table-responsive">
+          <table class="table table-dark table-borderless mb-0 peer-table">
+            <thead>
+              <tr class="border-bottom border-secondary">
+                <th scope="col">Soru</th>
+                <th scope="col" class="sg-col">SlouchGuard</th>
+                <th scope="col">Zamanlı hatırlatma</th>
+                <th scope="col">Korse veya giyilebilir cihaz</th>
+              </tr>
+            </thead>
+            <tbody>
+                <tr>
+                  <th scope="row" class="text-white">Kamburlaşınca tepki verir</th>
+                  <td class="sg-col"><span class="peer-cell"><i class="bi bi-check-circle-fill peer-y" aria-hidden="true"></i><span class="text-white fw-semibold">Evet, kendi dik duruşunuza göre</span></span></td>
+                  <td><span class="peer-cell"><i class="bi bi-x-circle-fill peer-n" aria-hidden="true"></i><span class="text-secondary">Hayır, saate göre çalışır</span></span></td>
+                  <td><span class="peer-cell"><i class="bi bi-dash-circle-fill peer-p" aria-hidden="true"></i><span class="text-secondary">Sensör tepki verir, korse yalnızca tutar</span></span></td>
+                </tr>
+                <tr>
+                  <th scope="row" class="text-white">Ekrana eğildiğinizi fark eder</th>
+                  <td class="sg-col"><span class="peer-cell"><i class="bi bi-check-circle-fill peer-y" aria-hidden="true"></i><span class="text-white fw-semibold">Evet, baş mesafesi ölçülür</span></span></td>
+                  <td><span class="peer-cell"><i class="bi bi-x-circle-fill peer-n" aria-hidden="true"></i><span class="text-secondary">Hayır</span></span></td>
+                  <td><span class="peer-cell"><i class="bi bi-dash-circle-fill peer-p" aria-hidden="true"></i><span class="text-secondary">Her zaman değil</span></span></td>
+                </tr>
+                <tr>
+                  <th scope="row" class="text-white">Takılacak veya şarj edilecek şey</th>
+                  <td class="sg-col"><span class="peer-cell"><i class="bi bi-check-circle-fill peer-y" aria-hidden="true"></i><span class="text-white fw-semibold">Yok, kameranız yeter</span></span></td>
+                  <td><span class="peer-cell"><i class="bi bi-check-circle-fill peer-y" aria-hidden="true"></i><span class="text-secondary">Yok</span></span></td>
+                  <td><span class="peer-cell"><i class="bi bi-x-circle-fill peer-n" aria-hidden="true"></i><span class="text-secondary">Var</span></span></td>
+                </tr>
+                <tr>
+                  <th scope="row" class="text-white">Uzaklaşınca durur</th>
+                  <td class="sg-col"><span class="peer-cell"><i class="bi bi-check-circle-fill peer-y" aria-hidden="true"></i><span class="text-white fw-semibold">PC kilitlenince veya ekran kapanınca duraklar</span></span></td>
+                  <td><span class="peer-cell"><i class="bi bi-dash-circle-fill peer-p" aria-hidden="true"></i><span class="text-secondary">Genellikle devam eder</span></span></td>
+                  <td><span class="peer-cell"><i class="bi bi-dash-circle-fill peer-p" aria-hidden="true"></i><span class="text-secondary">Siz çıkarırsınız</span></span></td>
+                </tr>
+                <tr>
+                  <th scope="row" class="text-white">Gelişimi gösterir</th>
+                  <td class="sg-col"><span class="peer-cell"><i class="bi bi-check-circle-fill peer-y" aria-hidden="true"></i><span class="text-white fw-semibold">Gün ve saate göre puan, seriler</span></span></td>
+                  <td><span class="peer-cell"><i class="bi bi-x-circle-fill peer-n" aria-hidden="true"></i><span class="text-secondary">Duruş verisi yok</span></span></td>
+                  <td><span class="peer-cell"><i class="bi bi-dash-circle-fill peer-p" aria-hidden="true"></i><span class="text-secondary">Bazıları, telefon uygulamasında</span></span></td>
+                </tr>
+                <tr>
+                  <th scope="row" class="text-white">Maliyet</th>
+                  <td class="sg-col"><span class="peer-cell"><i class="bi bi-check-circle-fill peer-y" aria-hidden="true"></i><span class="text-white fw-semibold">Ücretsiz, Pro isteğe bağlı</span></span></td>
+                  <td><span class="peer-cell"><i class="bi bi-check-circle-fill peer-y" aria-hidden="true"></i><span class="text-secondary">Çoğu ücretsiz</span></span></td>
+                  <td><span class="peer-cell"><i class="bi bi-x-circle-fill peer-n" aria-hidden="true"></i><span class="text-secondary">Cihaz satın alınır</span></span></td>
+                </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section class="py-5 bg-dark border-top border-bottom border-secondary-subtle" id="pricing">
+    <div class="container py-4">
+      <div class="text-center mx-auto mb-5 sg-narrow">
+        <span class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill px-3 py-2 fw-semibold mb-2"><i class="bi bi-gift me-1" aria-hidden="true"></i> Fiyatlandırma</span>
+        <h2 class="display-5 fw-bold text-white">Her gün ücretsiz</h2>
+        <p class="text-secondary fs-5 mb-0">Duruşunuzu koruyan her şey ücretsiz ve süresizdir. Pro daha ayrıntılı istatistik ve ekler sunar. Algılama ikisinde de aynıdır.</p>
+      </div>
+      <div class="row justify-content-center g-4">
+        <div class="col-md-6 col-lg-5">
+          <div class="card card-glass h-100 p-4 p-lg-5 sg-plan sg-plan-free">
+            <h3 class="h5 text-white fw-bold mb-1">SlouchGuard</h3>
+            <p class="sg-plan-price mb-1">Ücretsiz</p>
+            <p class="text-white fw-semibold mb-4">Süre sınırı yok</p>
+            <ul class="list-unstyled sg-check-list mb-4">
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Canlı duruş kontrolü – Kamera kamburlaştığınızı fark eder</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Üç tür uyarı – Bildirim, ses veya ekran kenarı parıltısı</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>3 saniyede hazır – Kendi duruşunuza göre ayarlanır</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>7 günlük geçmiş her zaman ücretsiz</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>İyi gün serinizi sürdürün</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Boyun, omuz ve çene ücretsiz</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>19 dil</span></li>
+            </ul>
+            <div class="mt-auto"><a href="https://apps.microsoft.com/detail/9NJH1LC3PQ8N?ocid=dhinovatech_slouch-guard&amp;cid=FromDhinoWebsite" target="_blank" rel="noopener" class="btn btn-store btn-store-ms shadow-lg">
+              <i class="bi bi-microsoft" aria-hidden="true"></i>
+              <span class="btn-store-copy">
+                <span class="btn-store-pre">Şuradan edinin:</span>
+                <span class="btn-store-name">Microsoft Store</span>
+              </span>
+            </a></div>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-5">
+          <div class="card card-glass h-100 p-4 p-lg-5 sg-plan">
+            <h3 class="h5 text-white fw-bold mb-1">SlouchGuard Pro <span class="badge rounded-pill sg-plan-opt align-middle ms-1">İsteğe bağlı</span></h3>
+            <p class="sg-plan-price-sm mb-3">SlouchGuard Pro: isteğe bağlı, tek seferlik satın alma</p>
+            <ul class="list-unstyled sg-check-list mb-4">
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Kurulum profilleri – Her masa veya kamera konumu için ayrı bir temel duruş saklayın</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Alışkanlık Özeti – Son 30 gün</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Günlük içgörü ve en iyi seri</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>On esneme hareketinin tümü</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Parlama Stili – Parlama uyarısı renk temasını seçin</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Geçmişi dışa aktar – Kayıtlı duruş geçmişinizi CSV dosyası olarak kaydedin</span></li>
+            </ul>
+            <p class="sg-trial mt-auto mb-0"><i class="bi bi-hourglass-split me-2" aria-hidden="true"></i>Yeni kurulumlar 14 gün Pro ile başlar. İptal edilecek bir şey yok: sonra ücretsiz sürümle devam edersiniz.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Private -->
+  <section class="py-5" id="privacy">
+    <div class="container py-4">
+      <div class="text-center mx-auto mb-5 sg-narrow">
+        <span class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill px-3 py-2 fw-semibold mb-2"><i class="bi bi-shield-lock me-1" aria-hidden="true"></i> Gizli</span>
+        <h2 class="display-5 fw-bold text-white">Videonuz bilgisayarınızdan çıkmaz</h2>
+        
+      </div>
+      <div class="card card-glass p-4 p-md-5 invariant-card">
+        <ul class="list-unstyled sg-check-list mb-4">
+          <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Kamera görüntünüz bu bilgisayardan asla çıkmaz. Hiçbir video kaydedilmez veya gönderilmez.</span></li>
+          <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Uygulama yüzün nerede olduğunu bulur, kimin yüzü olduğunu değil.</span></li>
+          <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Bilgisayarı kilitlediğinizde veya uyarıları duraklattığınızda kamera kapanır.</span></li>
+          <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Hesap, bulut ve telemetri yok. Video veya fotoğraf asla kaydedilmez, gönderilmez</span></li>
+        </ul>
+        <a class="small" href="/slouch-guard/privacy.html"><i class="bi bi-shield-check me-1" aria-hidden="true"></i>Gizlilik politikası</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Every feature -->
+  <section class="pb-5" id="features">
+    <div class="container pb-4">
+      <div class="card card-glass p-4 p-md-5 border border-primary border-opacity-25">
+        <h2 class="h4 text-white fw-bold mb-4"><i class="bi bi-list-check text-primary me-2" aria-hidden="true"></i>Özellik listesi</h2>
+        <div class="row g-3">
+          <div class="col-md-6">
+            <ul class="list-unstyled sg-check-list mb-0">
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Temel işlevler her zaman ücretsiz – Süre sınırı yok</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Canlı duruş kontrolü: Kamera kamburlaştığınızı fark eder</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Öne eğik baş uyarısı: Ekrana yaklaşınca uyarır</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Üç tür uyarı: Bildirim, ses veya ekran kenarı parıltısı</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>3 saniyede hazır: Kendi duruşunuza göre ayarlanır</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Geçmiş ve seriler: Günlük ve saatlik puanınız</span></li>
+            </ul>
+          </div>
+          <div class="col-md-6">
+            <ul class="list-unstyled sg-check-list mb-0">
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Esneme hatırlatıcıları: Boyun, omuz ve çene</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Hafif: Bilgisayara ve pile en az yük</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Gizli: Hesap, bulut ve video kaydı yok</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Windows ile başlar, bildirim alanında sessizce çalışır</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>19 dil</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="py-5 bg-dark border-top border-bottom border-secondary-subtle" id="faq">
+    <div class="container py-4">
+      <div class="text-center mx-auto mb-5 sg-narrow">
+        <span class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill px-3 py-2 fw-semibold mb-2"><i class="bi bi-question-circle me-1" aria-hidden="true"></i> FAQ</span>
+        <h2 class="display-5 fw-bold text-white">Sık sorulan sorular</h2>
+        
+      </div>
+      <div class="row justify-content-center">
+        <div class="col-lg-9">
+          <div class="accordion accordion-flush" id="slouchguardFaqAccordion">
+            <div class="accordion-item bg-transparent border-bottom border-secondary">
+              <h3 class="accordion-header" id="faq1Heading">
+                <button class="accordion-button bg-transparent text-white fw-semibold py-4" type="button" data-bs-toggle="collapse" data-bs-target="#faq1" aria-expanded="true" aria-controls="faq1">
+                  SlouchGuard gerçekten ücretsiz mi?
+                </button>
+              </h3>
+              <div id="faq1" class="accordion-collapse collapse show" aria-labelledby="faq1Heading" data-bs-parent="#slouchguardFaqAccordion">
+                <div class="accordion-body text-secondary pb-4">
+                  Evet. Duruş takibi, üç uyarı türü, kalibrasyon, 7 günlük geçmiş, üç esneme hareketi ve 19 dilin tümü süre sınırı olmadan ücretsizdir. Pro, Microsoft Store’da isteğe bağlı tek seferlik satın almadır.
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item bg-transparent border-bottom border-secondary">
+              <h3 class="accordion-header" id="faq2Heading">
+                <button class="accordion-button collapsed bg-transparent text-white fw-semibold py-4" type="button" data-bs-toggle="collapse" data-bs-target="#faq2" aria-expanded="false" aria-controls="faq2">
+                  SlouchGuard Pro ne ekler?
+                </button>
+              </h3>
+              <div id="faq2" class="accordion-collapse collapse" aria-labelledby="faq2Heading" data-bs-parent="#slouchguardFaqAccordion">
+                <div class="accordion-body text-secondary pb-4">
+                  Birden çok profil (dizüstü, dok, ayakta çalışma masası), 30 günlük özet, günlük içgörü, en iyi seri, parıltı renkleri, on esneme hareketi ve CSV dışa aktarma.
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item bg-transparent border-bottom border-secondary">
+              <h3 class="accordion-header" id="faq3Heading">
+                <button class="accordion-button collapsed bg-transparent text-white fw-semibold py-4" type="button" data-bs-toggle="collapse" data-bs-target="#faq3" aria-expanded="false" aria-controls="faq3">
+                  SlouchGuard’ı ücretsiz olmadan önce almıştım. Ne olacak?
+                </button>
+              </h3>
+              <div id="faq3" class="accordion-collapse collapse" aria-labelledby="faq3Heading" data-bs-parent="#slouchguardFaqAccordion">
+                <div class="accordion-body text-secondary pb-4">
+                  Pro sizde kalır. Eklentiyi satın almanız gerekmez.
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item bg-transparent border-bottom border-secondary">
+              <h3 class="accordion-header" id="faq4Heading">
+                <button class="accordion-button collapsed bg-transparent text-white fw-semibold py-4" type="button" data-bs-toggle="collapse" data-bs-target="#faq4" aria-expanded="false" aria-controls="faq4">
+                  SlouchGuard beni kaydeder mi?
+                </button>
+              </h3>
+              <div id="faq4" class="accordion-collapse collapse" aria-labelledby="faq4Heading" data-bs-parent="#slouchguardFaqAccordion">
+                <div class="accordion-body text-secondary pb-4">
+                  Hayır. Her görüntü bellekte incelenir ve hemen silinir. Video veya fotoğraf kaydedilmez, gönderilmez; uygulama yüzün nerede olduğunu bulur, kime ait olduğunu bilmez.
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item bg-transparent border-bottom border-secondary">
+              <h3 class="accordion-header" id="faq5Heading">
+                <button class="accordion-button collapsed bg-transparent text-white fw-semibold py-4" type="button" data-bs-toggle="collapse" data-bs-target="#faq5" aria-expanded="false" aria-controls="faq5">
+                  İnternetsiz çalışır mı?
+                </button>
+              </h3>
+              <div id="faq5" class="accordion-collapse collapse" aria-labelledby="faq5Heading" data-bs-parent="#slouchguardFaqAccordion">
+                <div class="accordion-body text-secondary pb-4">
+                  Evet. Duruş bilgisayarınızda ölçülür, hesap yoktur. Tek otomatik ağ kullanımı Microsoft Store lisans denetimidir.
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item bg-transparent border-bottom border-secondary">
+              <h3 class="accordion-header" id="faq6Heading">
+                <button class="accordion-button collapsed bg-transparent text-white fw-semibold py-4" type="button" data-bs-toggle="collapse" data-bs-target="#faq6" aria-expanded="false" aria-controls="faq6">
+                  Bilgisayarı yavaşlatır mı, pili tüketir mi?
+                </button>
+              </h3>
+              <div id="faq6" class="accordion-collapse collapse" aria-labelledby="faq6Heading" data-bs-parent="#slouchguardFaqAccordion">
+                <div class="accordion-body text-secondary pb-4">
+                  Hafif olacak şekilde yapıldı: 2 ila 10 saniyede bir küçük bir gri görüntü inceler, önizleme gizliyken denetimler arasında kamerayı bırakır. PC kilitlenince, ekran kapanınca veya tam ekran uygulamada duraklar.
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item bg-transparent border-bottom border-secondary">
+              <h3 class="accordion-header" id="faq7Heading">
+                <button class="accordion-button collapsed bg-transparent text-white fw-semibold py-4" type="button" data-bs-toggle="collapse" data-bs-target="#faq7" aria-expanded="false" aria-controls="faq7">
+                  Görüntülü görüşmede kullanabilir miyim?
+                </button>
+              </h3>
+              <div id="faq7" class="accordion-collapse collapse" aria-labelledby="faq7Heading" data-bs-parent="#slouchguardFaqAccordion">
+                <div class="accordion-body text-secondary pb-4">
+                  Görüşme kamerayı kullanıyorsa SlouchGuard bekler, kamera boşalınca yeniden bağlanır. 15, 30 veya 60 dakika da duraklatabilirsiniz.
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item bg-transparent border-bottom border-secondary">
+              <h3 class="accordion-header" id="faq8Heading">
+                <button class="accordion-button collapsed bg-transparent text-white fw-semibold py-4" type="button" data-bs-toggle="collapse" data-bs-target="#faq8" aria-expanded="false" aria-controls="faq8">
+                  Yapay zekâlı duruş düzeltici mi?
+                </button>
+              </h3>
+              <div id="faq8" class="accordion-collapse collapse" aria-labelledby="faq8Heading" data-bs-parent="#slouchguardFaqAccordion">
+                <div class="accordion-body text-secondary pb-4">
+                  Windows’un yerleşik yüz algılamasını kendi bilgisayarınızda kullanır; bulut yapay zekâsı veya indirilecek büyük model yoktur. Fark eder ve hatırlatır, doğrulmak size kalır.
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item bg-transparent border-bottom border-secondary">
+              <h3 class="accordion-header" id="faq9Heading">
+                <button class="accordion-button collapsed bg-transparent text-white fw-semibold py-4" type="button" data-bs-toggle="collapse" data-bs-target="#faq9" aria-expanded="false" aria-controls="faq9">
+                  Sırt veya boyun ağrısını tedavi eder mi?
+                </button>
+              </h3>
+              <div id="faq9" class="accordion-collapse collapse" aria-labelledby="faq9Heading" data-bs-parent="#slouchguardFaqAccordion">
+                <div class="accordion-body text-secondary pb-4">
+                  Hayır. SlouchGuard bir sağlıklı yaşam aracıdır, tıbbi cihaz değildir. Bir alışkanlığı fark etmenize yardım eder. Ağrınız varsa doktora danışın.
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -416,67 +1208,32 @@
     </div>
   </section>
 
-  <!-- Technical Architecture -->
+  <!-- Final CTA -->
   <section class="py-5">
     <div class="container py-4">
-      <div class="text-center max-w-800 mx-auto mb-5">
-        <span class="text-gradient fw-bold text-uppercase">Yerel Teknik Mimari</span>
-        <h2 class="display-5 fw-bold text-white mt-2">Enerji Verimliliği ve Gizlilik İçin Tasarlandı</h2>
-      </div>
-
-      <div class="row g-4 mb-4">
-        <div class="col-lg-6">
-          <div class="card card-glass h-100 p-4 border-info border-opacity-25">
-            <div class="d-flex align-items-center gap-3 mb-3">
-              <div class="feature-icon-box mb-0">
-                <i class="bi bi-cpu-fill text-info" aria-hidden="true"></i>
-              </div>
-              <h3 class="h4 text-white fw-bold mb-0">1. Yerel Bilgisayarlı Görü Motoru</h3>
-            </div>
-            <p class="text-secondary mb-3">
-              Slouch Guard maksimum donanım ivmesi kullanır:
-            </p>
-            <ul class="list-unstyled text-secondary small d-flex flex-column gap-2 mb-0">
-              <li class="d-flex align-items-start gap-2">
-                <i class="bi bi-check-circle-fill text-info mt-1" aria-hidden="true"></i>
-                <div><strong class="text-white">Süper Düşük Kaynak Kullanımı:</strong> Sürekli izlemede %1.5'in altında CPU ve 45MB RAM kullanır.</div>
-              </li>
-              <li class="d-flex align-items-start gap-2">
-                <i class="bi bi-check-circle-fill text-info mt-1" aria-hidden="true"></i>
-                <div><strong class="text-white">%100 Bellek İçi İşleme:</strong> Görüntüler RAM'de işlenir ve anında silinir. Disk kaydı yok.</div>
-              </li>
-            </ul>
+      <div class="card card-glass p-5 text-center border-0 position-relative overflow-hidden" style="background: linear-gradient(135deg, rgba(20,88,216,0.28) 0%, rgba(255,209,102,0.08) 100%);">
+        <div class="sg-narrow mx-auto position-relative" style="z-index: 2;">
+          <div class="mx-auto mb-3 sg-final-icon">
+            <img src="/assets/images/slouch-guard-icon.webp" alt="SlouchGuard" class="w-100 h-100 object-fit-contain" loading="lazy" decoding="async" width="256" height="256">
           </div>
-        </div>
-
-        <div class="col-lg-6">
-          <div class="card card-glass h-100 p-4 border-info border-opacity-25">
-            <div class="d-flex align-items-center gap-3 mb-3">
-              <div class="feature-icon-box mb-0">
-                <i class="bi bi-bounding-box-circles text-success" aria-hidden="true"></i>
-              </div>
-              <h3 class="h4 text-white fw-bold mb-0">2. Üçlü Vektör Duruş Algılama</h3>
-            </div>
-            <p class="text-secondary mb-3">
-              Hatasız duruş uyarıları için üç matematiksel vektörü birleştirir:
-            </p>
-            <ul class="list-unstyled text-secondary small d-flex flex-column gap-2 mb-0">
-              <li class="d-flex align-items-start gap-2">
-                <i class="bi bi-arrow-down-up text-success mt-1" aria-hidden="true"></i>
-                <div><strong class="text-white">Dikey Konum (Y Ekseni):</strong> Öne baş eğimini ve kamburlaşma mesafesini algılar.</div>
-              </li>
-              <li class="d-flex align-items-start gap-2">
-                <i class="bi bi-arrows-fullscreen text-success mt-1" aria-hidden="true"></i>
-                <div><strong class="text-white">Yüz Sınırlama Alanı:</strong> Ekranınıza olan mesafe değişikliklerini hesaplar.</div>
-              </li>
-            </ul>
+          <h2 class="display-6 fw-bold text-white mb-3">Kambur oturmaya son. Gün boyu dik oturun.</h2>
+          <p class="text-secondary fs-5 mb-4">Duruş düzeltme ve hatırlatıcı</p>
+          <div class="d-flex justify-content-center">
+            <a href="https://apps.microsoft.com/detail/9NJH1LC3PQ8N?ocid=dhinovatech_slouch-guard&amp;cid=FromDhinoWebsite" target="_blank" rel="noopener" class="btn btn-store btn-store-ms shadow-lg">
+              <i class="bi bi-microsoft" aria-hidden="true"></i>
+              <span class="btn-store-copy">
+                <span class="btn-store-pre">Şuradan edinin:</span>
+                <span class="btn-store-name">Microsoft Store</span>
+              </span>
+            </a>
           </div>
+          <p class="sg-price mt-3 mb-0 justify-content-center"><a class="sg-price-tag" href="#pricing"><i class="bi bi-gift-fill me-1" aria-hidden="true"></i>Temel işlevler her zaman ücretsiz</a><span>Süre sınırı yok</span></p>
+          <p class="small text-secondary mt-4 mb-2">SlouchGuard bir iyi yaşam aracıdır, tıbbi cihaz değildir. Web kamerası gerekir.</p>
+          <p class="small mb-0"><a href="/slouch-guard/privacy.html"><i class="bi bi-shield-check me-1" aria-hidden="true"></i>Gizlilik politikası</a></p>
         </div>
       </div>
     </div>
   </section>
-
-  <!-- Footer -->
 
 </main>
 <!-- BEGIN root footer -->
@@ -521,7 +1278,7 @@
             <li><a href="/crownwise/tr/" class="footer-link">Crownwise</a></li>
             <li><a href="/blockzen/tr/" class="footer-link">Blockzen</a></li>
             <li><a href="/nudge/tr/" class="footer-link">NudgeInward</a></li>
-            <li><a href="/slouch-guard/tr/" class="footer-link text-primary fw-semibold" aria-current="true">Slouch Guard</a></li>
+            <li><a href="/slouch-guard/tr/" class="footer-link text-primary fw-semibold" aria-current="true">SlouchGuard</a></li>
             <li><a href="/glowcompare-windows/tr/" class="footer-link">GlowCompare for Windows</a></li>
             <li><a href="/glowcompare/tr/" class="footer-link">GlowCompare</a></li>
             <li><a href="/mortgage-loan-emi-pro/tr/" class="footer-link">Mortgage Loan EMI Pro</a></li>
@@ -532,7 +1289,7 @@
           <h2 class="h6 text-white fw-bold mb-3">Destek</h2>
           <a href="mailto:support@dhinovatech.com" class="text-info fw-semibold text-decoration-none d-block mb-2">support@dhinovatech.com</a>
           <p class="text-secondary small mb-0">Genellikle 24 saat içinde yanıt veririz.</p>
-          <p class="small mt-2 mb-0"><a href="/slouch-guard/privacy.html" class="footer-link"><i class="bi bi-shield-check me-2 text-info" aria-hidden="true"></i>Slouch Guard · Gizlilik Politikası</a></p>
+          <p class="small mt-2 mb-0"><a href="/slouch-guard/privacy.html" class="footer-link"><i class="bi bi-shield-check me-2 text-info" aria-hidden="true"></i>SlouchGuard · Gizlilik Politikası</a></p>
         </div>
       </div>
       <div class="pt-4 border-top border-secondary-subtle d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2 small text-secondary">
@@ -543,13 +1300,15 @@
   </footer>
 <!-- END root footer -->
 
+  <!-- Bootstrap 5.3 JS Bundle -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
   <script src="/assets/js/nav.js"></script>
-<!-- BEGIN generated UX block -->
-<div class="install-bar" role="complementary" aria-label="Slouch Guard">
+
+  <!-- BEGIN generated UX block -->
+<div class="install-bar" role="complementary" aria-label="SlouchGuard">
   <img src="/assets/images/slouch-guard-icon.png" alt="" width="42" height="42" loading="lazy" decoding="async">
   <div class="install-bar-text">
-    <div class="install-bar-title">Slouch Guard</div>
+    <div class="install-bar-title">SlouchGuard</div>
     <div class="install-bar-sub"><i class="bi bi-microsoft" aria-hidden="true"></i> Microsoft Store</div>
   </div>
   <a href="https://apps.microsoft.com/detail/9NJH1LC3PQ8N?ocid=dhinovatech_slouch-guard&amp;cid=FromDhinoWebsite" target="_blank" rel="noopener"

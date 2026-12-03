@@ -39,7 +39,7 @@ EXCLUDE = {"404.html", "landing.html", "ads.html"}
 # duplicate, contradicting canonical. They are skipped from head processing
 # only - write_sitemap() reads each page's own canonical, so they stay in
 # sitemap.xml exactly as before.
-SELF_MANAGED = ("glowcompare-windows", "nudge")
+SELF_MANAGED = ("glowcompare-windows", "nudge", "slouch-guard")
 
 # Language folders of the studio pages (tools/build-root.py), for sitemap priority.
 ROOT_CODES = {f[:-5] for f in os.listdir(os.path.join(ROOT, "tools", "root-strings"))
@@ -80,11 +80,11 @@ APPS = {
     og="/assets/images/notelock-icon.png", ogw=300, ogh=300,
     ogalt="Notelock secure encrypted notepad icon", large=False),
  'slouch-guard': dict(
-    name="Slouch Guard", os="Windows", cat="HealthApplication",
+    name="SlouchGuard: Posture Reminder & Posture Corrector", os="Windows", cat="HealthApplication",
     store="https://apps.microsoft.com/detail/9NJH1LC3PQ8N",
     icon="/assets/images/slouch-guard-icon.png",
-    og="/assets/images/slouch-guard-ui-preview.jpg", ogw=1376, ogh=768,
-    ogalt="Slouch Guard real-time posture monitoring interface", large=True),
+    og="/assets/images/slouch-guard-og.png", ogw=1200, ogh=630,
+    ogalt="SlouchGuard - free posture reminder and posture corrector for Windows", large=True),
  'mortgage-loan-emi-pro': dict(
     name="Mortgage Loan EMI Pro Insights", os="Windows", cat="FinanceApplication",
     store="https://apps.microsoft.com/detail/9PFS2J56BJXR",

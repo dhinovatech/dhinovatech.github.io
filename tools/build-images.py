@@ -114,6 +114,8 @@ SPEC = {
     "mortgage-emi-og.png":                dict(max_dim=1200, webp=False),
     # Drawn by tools/build-sortwise-shots.py, for the same reason.
     "datewise-og.png":                    dict(max_dim=1200, webp=False),
+    # Drawn by tools/build-slouch-guard-shots.py, for the same reason.
+    "slouch-guard-og.png":                dict(max_dim=1200, webp=False),
     "sortwise-og.png":                    dict(max_dim=1200, webp=False),
     # Drawn by tools/build-pubmaker-shots.py, for the same reason.
     "pubmaker-og.png":                    dict(max_dim=1200, webp=False),

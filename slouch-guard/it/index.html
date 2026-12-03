@@ -128,135 +128,241 @@
   <!-- END generated analytics + consent block -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Slouch Guard - Correttore di Postura AI in Tempo Reale | Dhinovatech</title>
-  <meta name="description" content="Progettato per eliminare il dolore al collo e ridurre l'affaticamento della colonna vertebrale.">
-  
+  <title>SlouchGuard: correttore di postura e promemoria per PC</title>
+  <meta name="description" content="Promemoria postura gratis per Windows: la webcam nota se ti incurvi o porti la testa in avanti e ti ricorda di stare dritto. Nessun video salvato o inviato.">
+
+  <!-- Bootstrap 5.3 CDN & Icons -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" integrity="sha384-XGjxtQfXaH2tnPFa9x+ruJTuLE3Aa6LhHSWRr1XeTyhezb4abCG4ccI5AkVDxqC+" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+  <!-- Custom CSS -->
   <link rel="stylesheet" href="/assets/css/custom.css">
   <link rel="icon" type="image/x-icon" href="/favicon.ico">
   <link rel="icon" type="image/png" href="/favicon.png">
   <link rel="apple-touch-icon" href="/favicon.png">
-  <!-- BEGIN generated SEO block (canonical/hreflang/social/schema) -->
+
+  <style>
+    :root {
+      --dhin-accent-blue: #67e8f9;
+      --dhin-border-glow: rgba(103, 232, 249, 0.32);
+      --dhin-shadow-glow: 0 0 25px rgba(103, 232, 249, 0.18);
+      --dhin-gradient-primary: linear-gradient(135deg, #67e8f9 0%, #1458d8 100%);
+      --sg-accent: #67e8f9;
+      --sg-deep: #1458d8;
+      --sg-amber: #ffd166;
+      --sg-ink: #07203f;
+    }
+    :root, [data-bs-theme="dark"] {
+      --bs-primary-rgb: 103, 232, 249;
+      --bs-primary-bg-subtle: rgba(103, 232, 249, 0.12);
+      --bs-primary-border-subtle: rgba(103, 232, 249, 0.32);
+      --bs-primary-text-emphasis: #bfefff;
+    }
+    .text-gradient {
+      background: linear-gradient(135deg, #e6fbff 0%, #67e8f9 55%, #ffd166 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .btn-dhin-primary { box-shadow: 0 4px 15px rgba(103, 232, 249, 0.24); }
+    .btn-dhin-primary:hover { box-shadow: 0 8px 25px rgba(103, 232, 249, 0.38); }
+    .btn-dhin-outline:hover { background: rgba(103, 232, 249, 0.1); }
+    .hero-section {
+      padding: 56px 0 64px;
+      background: radial-gradient(circle at 22% 18%, rgba(20, 88, 216, 0.34) 0%, rgba(8, 12, 20, 0) 62%);
+    }
+    @media (max-width: 991.98px) { .hero-section { padding: 32px 0 48px; } }
+    .hero-title { overflow-wrap: anywhere; }
+
+    .glow-aura-blue { box-shadow: 0 0 45px rgba(20, 88, 216, 0.35); }
+    .sg-icon-box {
+      width: 52px; height: 52px; border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem; flex-shrink: 0;
+      background: linear-gradient(135deg, rgba(103,232,249,0.16), rgba(255,209,102,0.12));
+      color: var(--sg-accent); border: 1px solid rgba(103,232,249,0.3);
+    }
+    .sg-icon-box-sm { width: 38px; height: 38px; font-size: 1.1rem; border-radius: 10px; }
+    .sg-badge-row { display: flex; flex-wrap: wrap; gap: .5rem; }
+    .sg-step {
+      width: 42px; height: 42px; border-radius: 50%; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 1.1rem;
+      background: rgba(103,232,249,0.16); color: var(--sg-accent);
+      border: 1px solid rgba(103,232,249,0.4);
+    }
+
+    /* Hero */
+    .sg-hero-icon { width: 60px; height: 60px; flex-shrink: 0; }
+    .sg-hero-icon img { width: 100%; height: 100%; object-fit: contain; display: block; border-radius: 14px; }
+    .sg-final-icon { width: 90px; height: 90px; }
+    .sg-final-icon img { border-radius: 20px; }
+    .sg-hero-kind { font-weight: 600; color: #e2e8f0; font-size: .95rem; line-height: 1.3; }
+    .sg-hero-tagline {
+      font-size: clamp(1.15rem, 1rem + 0.8vw, 1.6rem); font-weight: 500;
+      line-height: 1.35; letter-spacing: 0; color: #bfefff; margin-top: .6rem;
+    }
+    .sg-cta-strip .sg-price { margin: 0; }
+    .sg-price {
+      display: flex; align-items: center; gap: .5rem; flex-wrap: wrap;
+      font-size: .92rem; color: #cbd5e1;
+    }
+    .sg-price-tag {
+      background: var(--sg-amber); color: var(--sg-ink);
+      border-radius: 20px; padding: 3px 14px; font-size: .95rem; font-weight: 800;
+      max-width: 100%; text-decoration: none;
+      box-shadow: 0 0 18px rgba(255, 209, 102, .3);
+    }
+    .sg-price-tag:hover { color: var(--sg-ink); background: #ffe08f; }
+    .sg-window {
+      border-radius: 14px; overflow: hidden; background: #0b2a5c;
+      border: 1px solid rgba(255,255,255,.12);
+      box-shadow: 0 30px 70px -25px rgba(0,0,0,.9);
+    }
+    .sg-window img { display: block; width: 100%; height: auto; }
+
+    .sg-narrow { max-width: 760px; }
+
+    /* At a glance */
+    .sg-glance-def { font-size: 1.1rem; color: #e2e8f0; line-height: 1.6; }
+    .sg-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0; margin: 0; }
+    .sg-fact { padding: 1rem 1.1rem; border-top: 1px solid rgba(255,255,255,.08); }
+    .sg-fact dt { font-size: .75rem; text-transform: uppercase; letter-spacing: .06em; color: var(--sg-accent); font-weight: 700; margin-bottom: .3rem; }
+    .sg-fact dd { margin: 0; font-size: .92rem; color: #cbd5e1; }
+
+    /* Screenshot gallery */
+    .sg-shot { overflow: hidden; margin: 0; }
+    .sg-shot img { display: block; width: 100%; height: auto; border-bottom: 1px solid rgba(255,255,255,.07); }
+    .sg-shot figcaption { padding: 1rem 1.1rem 1.1rem; }
+    .sg-shot-kicker { font-size: .72rem; letter-spacing: .08em; font-weight: 700; color: var(--sg-accent); text-transform: uppercase; }
+    .sg-shot-title { font-size: 1.02rem; font-weight: 700; color: #fff; margin: .25rem 0 .6rem; }
+    .sg-shot ul { margin: 0; padding: 0; list-style: none; }
+    .sg-shot li { font-size: .86rem; color: #cbd5e1; display: flex; gap: .5rem; margin-bottom: .25rem; }
+    .sg-shot li i { color: var(--sg-accent); flex-shrink: 0; }
+
+    /* Cards */
+    .invariant-card { border-left: 3px solid var(--sg-accent) !important; transition: transform .2s ease, box-shadow .2s ease; }
+    [dir="rtl"] .invariant-card { border-left: 0 !important; border-right: 3px solid var(--sg-accent) !important; }
+    .invariant-card:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(103, 232, 249, 0.1); }
+    .pillar-card { transition: transform .2s ease, border-color .2s ease; }
+    .pillar-card:hover { transform: translateY(-3px); border-color: rgba(103, 232, 249, 0.4) !important; }
+    .sg-check-list li { display: flex; gap: .6rem; margin-bottom: .6rem; font-size: .9rem; color: #cbd5e1; }
+    .sg-check-list li i { color: var(--sg-accent); flex-shrink: 0; margin-top: .1rem; }
+    .sg-detail-head { font-size: .78rem; letter-spacing: .07em; font-weight: 700; color: var(--sg-amber); text-transform: uppercase; }
+    .hero-section .lead { color: #cbd5e1 !important; font-weight: 400; }
+    main .text-secondary { color: #aab4c5 !important; }
+    .sg-example { color: #bfefff; }
+    .sg-oneapp { background: rgba(255, 209, 102, .07); border: 1px solid rgba(255, 209, 102, .28) !important; }
+
+    /* SlouchGuard vs by hand */
+    .peer-table { font-size: .9rem; border-collapse: separate; border-spacing: 0; }
+    .peer-table th, .peer-table td { padding: .8rem .85rem; border-bottom: 1px solid rgba(255,255,255,.07); vertical-align: top; min-width: 150px; }
+    .peer-table thead th { background: rgba(17, 24, 39, .95); color: #94a3b8; font-weight: 600; }
+    .peer-table th.sg-col, .peer-table td.sg-col { background: rgba(103, 232, 249, .07); border-left: 1px solid rgba(103,232,249,.25); border-right: 1px solid rgba(103,232,249,.25); }
+    .peer-table thead th.sg-col { color: var(--sg-accent); border-top: 2px solid var(--sg-accent); }
+    .peer-table tbody th { min-width: 170px; font-weight: 600; }
+    .peer-cell { display: flex; gap: .45rem; align-items: flex-start; }
+    .peer-cell i { flex-shrink: 0; margin-top: .15rem; }
+    .peer-y { color: #34d399; }
+    .peer-p { color: var(--sg-amber); }
+    .peer-n { color: #f87171; }
+
+    /* Pricing */
+    .sg-plan { display: flex; flex-direction: column; border: 1px solid rgba(255,255,255,.1) !important; }
+    .sg-plan-free { border: 2px solid var(--sg-accent) !important; box-shadow: 0 0 40px rgba(103, 232, 249, .14); }
+    .sg-plan-price { font-size: 2.6rem; font-weight: 800; line-height: 1.1; color: var(--sg-accent); }
+    .sg-plan-price-sm { font-size: 1.15rem; font-weight: 600; color: #e2e8f0; line-height: 1.4; min-height: 2.6rem; display: flex; align-items: center; }
+    .sg-plan-opt { background: rgba(255,255,255,.08); color: #cbd5e1; font-size: .72rem; font-weight: 600; }
+    .sg-trial { padding: .9rem 1.1rem; border-radius: 14px; font-size: .9rem; color: #e2e8f0; background: rgba(255, 209, 102, .1); border: 1px solid rgba(255, 209, 102, .38); }
+    .sg-tag-free { background: var(--sg-amber); color: var(--sg-ink); font-weight: 800; }
+    .sg-tag-pro { background: rgba(103, 232, 249, .16); color: var(--sg-accent); border: 1px solid rgba(103, 232, 249, .4); }
+    .sg-hold { color: #bfefff; }
+
+    /* FAQ */
+    .accordion-button:not(.collapsed) { background: rgba(103, 232, 249, 0.08); color: var(--sg-accent); box-shadow: none; }
+    .accordion-button:focus { box-shadow: 0 0 0 0.2rem rgba(103, 232, 249, 0.25); }
+    .accordion-button::after { filter: invert(1) grayscale(100%) brightness(200%); }
+    [dir="rtl"] .accordion-button::after { margin-left: 0; margin-right: auto; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .invariant-card, .pillar-card { transition: none; }
+    }
+  </style>
+
+  <!-- BEGIN SEO block (canonical/hreflang/social/schema) -->
   <link rel="canonical" href="https://www.dhinovatech.com/slouch-guard/it/">
   <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
   <link rel="alternate" hreflang="x-default" href="https://www.dhinovatech.com/slouch-guard/">
   <link rel="alternate" hreflang="en" href="https://www.dhinovatech.com/slouch-guard/">
-  <link rel="alternate" hreflang="am" href="https://www.dhinovatech.com/slouch-guard/am/">
-  <link rel="alternate" hreflang="ar" href="https://www.dhinovatech.com/slouch-guard/ar/">
-  <link rel="alternate" hreflang="ar-EG" href="https://www.dhinovatech.com/slouch-guard/arz/">
-  <link rel="alternate" hreflang="bho" href="https://www.dhinovatech.com/slouch-guard/bho/">
-  <link rel="alternate" hreflang="bn" href="https://www.dhinovatech.com/slouch-guard/bn/">
   <link rel="alternate" hreflang="de" href="https://www.dhinovatech.com/slouch-guard/de/">
-  <link rel="alternate" hreflang="es" href="https://www.dhinovatech.com/slouch-guard/es/">
-  <link rel="alternate" hreflang="fa" href="https://www.dhinovatech.com/slouch-guard/fa/">
   <link rel="alternate" hreflang="fr" href="https://www.dhinovatech.com/slouch-guard/fr/">
-  <link rel="alternate" hreflang="gu" href="https://www.dhinovatech.com/slouch-guard/gu/">
-  <link rel="alternate" hreflang="ha" href="https://www.dhinovatech.com/slouch-guard/ha/">
-  <link rel="alternate" hreflang="hi" href="https://www.dhinovatech.com/slouch-guard/hi/">
-  <link rel="alternate" hreflang="id" href="https://www.dhinovatech.com/slouch-guard/id/">
+  <link rel="alternate" hreflang="es" href="https://www.dhinovatech.com/slouch-guard/es/">
   <link rel="alternate" hreflang="it" href="https://www.dhinovatech.com/slouch-guard/it/">
-  <link rel="alternate" hreflang="ja" href="https://www.dhinovatech.com/slouch-guard/ja/">
-  <link rel="alternate" hreflang="jv" href="https://www.dhinovatech.com/slouch-guard/jv/">
-  <link rel="alternate" hreflang="kn" href="https://www.dhinovatech.com/slouch-guard/kn/">
-  <link rel="alternate" hreflang="ko" href="https://www.dhinovatech.com/slouch-guard/ko/">
-  <link rel="alternate" hreflang="ml" href="https://www.dhinovatech.com/slouch-guard/ml/">
-  <link rel="alternate" hreflang="mr" href="https://www.dhinovatech.com/slouch-guard/mr/">
-  <link rel="alternate" hreflang="zh-TW" href="https://www.dhinovatech.com/slouch-guard/nan/">
+  <link rel="alternate" hreflang="pt-BR" href="https://www.dhinovatech.com/slouch-guard/pt/">
   <link rel="alternate" hreflang="nl" href="https://www.dhinovatech.com/slouch-guard/nl/">
-  <link rel="alternate" hreflang="or" href="https://www.dhinovatech.com/slouch-guard/or/">
-  <link rel="alternate" hreflang="pa" href="https://www.dhinovatech.com/slouch-guard/pa/">
-  <link rel="alternate" hreflang="en-NG" href="https://www.dhinovatech.com/slouch-guard/pcm/">
   <link rel="alternate" hreflang="pl" href="https://www.dhinovatech.com/slouch-guard/pl/">
-  <link rel="alternate" hreflang="ps" href="https://www.dhinovatech.com/slouch-guard/ps/">
-  <link rel="alternate" hreflang="pt" href="https://www.dhinovatech.com/slouch-guard/pt/">
   <link rel="alternate" hreflang="ru" href="https://www.dhinovatech.com/slouch-guard/ru/">
-  <link rel="alternate" hreflang="sw" href="https://www.dhinovatech.com/slouch-guard/sw/">
-  <link rel="alternate" hreflang="ta" href="https://www.dhinovatech.com/slouch-guard/ta/">
-  <link rel="alternate" hreflang="te" href="https://www.dhinovatech.com/slouch-guard/te/">
-  <link rel="alternate" hreflang="th" href="https://www.dhinovatech.com/slouch-guard/th/">
-  <link rel="alternate" hreflang="tl" href="https://www.dhinovatech.com/slouch-guard/tl/">
   <link rel="alternate" hreflang="tr" href="https://www.dhinovatech.com/slouch-guard/tr/">
-  <link rel="alternate" hreflang="ur" href="https://www.dhinovatech.com/slouch-guard/ur/">
-  <link rel="alternate" hreflang="vi" href="https://www.dhinovatech.com/slouch-guard/vi/">
-  <link rel="alternate" hreflang="wuu" href="https://www.dhinovatech.com/slouch-guard/wuu/">
-  <link rel="alternate" hreflang="yo" href="https://www.dhinovatech.com/slouch-guard/yo/">
-  <link rel="alternate" hreflang="zh-HK" href="https://www.dhinovatech.com/slouch-guard/yue/">
+  <link rel="alternate" hreflang="ja" href="https://www.dhinovatech.com/slouch-guard/ja/">
+  <link rel="alternate" hreflang="ko" href="https://www.dhinovatech.com/slouch-guard/ko/">
   <link rel="alternate" hreflang="zh-Hans" href="https://www.dhinovatech.com/slouch-guard/zh/">
+  <link rel="alternate" hreflang="th" href="https://www.dhinovatech.com/slouch-guard/th/">
+  <link rel="alternate" hreflang="id" href="https://www.dhinovatech.com/slouch-guard/id/">
+  <link rel="alternate" hreflang="hi" href="https://www.dhinovatech.com/slouch-guard/hi/">
+  <link rel="alternate" hreflang="ta" href="https://www.dhinovatech.com/slouch-guard/ta/">
+  <link rel="alternate" hreflang="ur" href="https://www.dhinovatech.com/slouch-guard/ur/">
+  <link rel="alternate" hreflang="ar" href="https://www.dhinovatech.com/slouch-guard/ar/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Dhinovatech">
-  <meta property="og:title" content="Slouch Guard - Correttore di Postura AI in Tempo Reale | Dhinovatech">
-  <meta property="og:description" content="Progettato per eliminare il dolore al collo e ridurre l&#x27;affaticamento della colonna vertebrale.">
+  <meta property="og:title" content="SlouchGuard: correttore di postura e promemoria per PC">
+  <meta property="og:description" content="Promemoria postura gratis per Windows: la webcam nota se ti incurvi o porti la testa in avanti e ti ricorda di stare dritto. Nessun video salvato o inviato.">
   <meta property="og:url" content="https://www.dhinovatech.com/slouch-guard/it/">
-  <meta property="og:image" content="https://www.dhinovatech.com/assets/images/slouch-guard-ui-preview.jpg">
+  <meta property="og:image" content="https://www.dhinovatech.com/assets/images/slouch-guard-og.png">
   <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="670">
-  <meta property="og:image:alt" content="Slouch Guard real-time posture monitoring interface">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="SlouchGuard - free posture reminder and posture corrector for Windows, no video saved or sent">
   <meta property="og:locale" content="it_IT">
   <meta property="og:locale:alternate" content="en_US">
-  <meta property="og:locale:alternate" content="am_ET">
-  <meta property="og:locale:alternate" content="ar_AR">
-  <meta property="og:locale:alternate" content="ar_EG">
-  <meta property="og:locale:alternate" content="bn_IN">
   <meta property="og:locale:alternate" content="de_DE">
-  <meta property="og:locale:alternate" content="es_ES">
-  <meta property="og:locale:alternate" content="fa_IR">
   <meta property="og:locale:alternate" content="fr_FR">
-  <meta property="og:locale:alternate" content="gu_IN">
-  <meta property="og:locale:alternate" content="ha_NG">
-  <meta property="og:locale:alternate" content="hi_IN">
-  <meta property="og:locale:alternate" content="id_ID">
-  <meta property="og:locale:alternate" content="ja_JP">
-  <meta property="og:locale:alternate" content="jv_ID">
-  <meta property="og:locale:alternate" content="kn_IN">
-  <meta property="og:locale:alternate" content="ko_KR">
-  <meta property="og:locale:alternate" content="ml_IN">
-  <meta property="og:locale:alternate" content="mr_IN">
-  <meta property="og:locale:alternate" content="zh_TW">
-  <meta property="og:locale:alternate" content="nl_NL">
-  <meta property="og:locale:alternate" content="or_IN">
-  <meta property="og:locale:alternate" content="pa_IN">
-  <meta property="og:locale:alternate" content="en_NG">
-  <meta property="og:locale:alternate" content="pl_PL">
-  <meta property="og:locale:alternate" content="ps_AF">
+  <meta property="og:locale:alternate" content="es_ES">
   <meta property="og:locale:alternate" content="pt_BR">
+  <meta property="og:locale:alternate" content="nl_NL">
+  <meta property="og:locale:alternate" content="pl_PL">
   <meta property="og:locale:alternate" content="ru_RU">
-  <meta property="og:locale:alternate" content="sw_KE">
-  <meta property="og:locale:alternate" content="ta_IN">
-  <meta property="og:locale:alternate" content="te_IN">
-  <meta property="og:locale:alternate" content="th_TH">
-  <meta property="og:locale:alternate" content="tl_PH">
   <meta property="og:locale:alternate" content="tr_TR">
-  <meta property="og:locale:alternate" content="ur_PK">
-  <meta property="og:locale:alternate" content="vi_VN">
-  <meta property="og:locale:alternate" content="yo_NG">
-  <meta property="og:locale:alternate" content="zh_HK">
+  <meta property="og:locale:alternate" content="ja_JP">
+  <meta property="og:locale:alternate" content="ko_KR">
   <meta property="og:locale:alternate" content="zh_CN">
+  <meta property="og:locale:alternate" content="th_TH">
+  <meta property="og:locale:alternate" content="id_ID">
+  <meta property="og:locale:alternate" content="hi_IN">
+  <meta property="og:locale:alternate" content="ta_IN">
+  <meta property="og:locale:alternate" content="ur_PK">
+  <meta property="og:locale:alternate" content="ar_AR">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Slouch Guard - Correttore di Postura AI in Tempo Reale | Dhinovatech">
-  <meta name="twitter:description" content="Progettato per eliminare il dolore al collo e ridurre l&#x27;affaticamento della colonna vertebrale.">
-  <meta name="twitter:image" content="https://www.dhinovatech.com/assets/images/slouch-guard-ui-preview.jpg">
-  <meta name="twitter:image:alt" content="Slouch Guard real-time posture monitoring interface">
+  <meta name="twitter:title" content="SlouchGuard: correttore di postura e promemoria per PC">
+  <meta name="twitter:description" content="Promemoria postura gratis per Windows: la webcam nota se ti incurvi o porti la testa in avanti e ti ricorda di stare dritto. Nessun video salvato o inviato.">
+  <meta name="twitter:image" content="https://www.dhinovatech.com/assets/images/slouch-guard-og.png">
+  <meta name="twitter:image:alt" content="SlouchGuard - free posture reminder and posture corrector for Windows, no video saved or sent">
   <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://www.dhinovatech.com/#organization","name":"Dhinovatech","url":"https://www.dhinovatech.com/"},{"@type":"SoftwareApplication","@id":"https://www.dhinovatech.com/slouch-guard/#software","name":"Slouch Guard","operatingSystem":"Windows","applicationCategory":"HealthApplication","description":"Progettato per eliminare il dolore al collo e ridurre l'affaticamento della colonna vertebrale.","url":"https://www.dhinovatech.com/slouch-guard/","inLanguage":["en","am","ar","ar-EG","bho","bn","de","es","fa","fr","gu","ha","hi","id","it","ja","jv","kn","ko","ml","mr","zh-TW","nl","or","pa","en-NG","pl","ps","pt","ru","sw","ta","te","th","tl","tr","ur","vi","wuu","yo","zh-HK","zh-Hans"],"image":"https://www.dhinovatech.com/assets/images/slouch-guard-icon.png","downloadUrl":"https://apps.microsoft.com/detail/9NJH1LC3PQ8N","installUrl":"https://apps.microsoft.com/detail/9NJH1LC3PQ8N","offers":{"@type":"Offer","price":"0","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://apps.microsoft.com/detail/9NJH1LC3PQ8N"},"publisher":{"@id":"https://www.dhinovatech.com/#organization"},"author":{"@id":"https://www.dhinovatech.com/#organization"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.dhinovatech.com/"},{"@type":"ListItem","position":2,"name":"Slouch Guard","item":"https://www.dhinovatech.com/slouch-guard/"},{"@type":"ListItem","position":3,"name":"Slouch Guard (it)","item":"https://www.dhinovatech.com/slouch-guard/it/"}]}]}
+{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://www.dhinovatech.com/#organization","name":"Dhinovatech","url":"https://www.dhinovatech.com/"},{"@type":"SoftwareApplication","@id":"https://www.dhinovatech.com/slouch-guard/#software","name":"SlouchGuard","alternateName":["SlouchGuard: Correttore di postura e promemoria postura","Slouch Guard"],"operatingSystem":"Windows 10 version 1809 (build 17763) and later, Windows 11","applicationCategory":"HealthApplication","applicationSubCategory":"Posture reminder and posture corrector","description":"Promemoria postura gratis per Windows: la webcam nota se ti incurvi o porti la testa in avanti e ti ricorda di stare dritto. Nessun video salvato o inviato.","abstract":"SlouchGuard è un correttore di postura e un promemoria postura per Windows. Con la webcam nota quando ti incurvi o ti avvicini allo schermo e ti ricorda di sederti dritto.","url":"https://www.dhinovatech.com/slouch-guard/it/","inLanguage":["en","de","fr","es","it","pt-BR","nl","pl","ru","tr","ja","ko","zh-Hans","th","id","hi","ta","ur","ar"],"image":"https://www.dhinovatech.com/assets/images/slouch-guard-icon.png","downloadUrl":"https://apps.microsoft.com/detail/9NJH1LC3PQ8N","installUrl":"https://apps.microsoft.com/detail/9NJH1LC3PQ8N","featureList":["Funzioni principali sempre gratis – Senza limiti di tempo","Postura dal vivo: La webcam nota quando ti incurvi","Testa in avanti: Avvisa se ti avvicini allo schermo","Tre tipi di avviso: Notifica, suono o bagliore sul bordo","Pronto in 3 secondi: Calibrato sulla tua postura","Cronologia e serie: Il tuo punteggio per giorno e ora","Promemoria stretching: Collo, spalle e mento","Leggerissimo: Impatto minimo su PC e batteria","Privato: Niente account, cloud o video salvati","Si avvia con Windows e resta nell’area di notifica","19 lingue"],"isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://apps.microsoft.com/detail/9NJH1LC3PQ8N"},"screenshot":["https://www.dhinovatech.com/assets/images/slouch-guard/it/posture-reminder-app.webp","https://www.dhinovatech.com/assets/images/slouch-guard/it/slouch-detection-webcam.webp","https://www.dhinovatech.com/assets/images/slouch-guard/it/posture-alert-screen-glow.webp","https://www.dhinovatech.com/assets/images/slouch-guard/it/lightweight-posture-app.webp","https://www.dhinovatech.com/assets/images/slouch-guard/it/private-posture-corrector.webp","https://www.dhinovatech.com/assets/images/slouch-guard/it/posture-calibration-setup.webp","https://www.dhinovatech.com/assets/images/slouch-guard/it/posture-history-streaks.webp","https://www.dhinovatech.com/assets/images/slouch-guard/it/desk-stretch-reminder.webp"],"publisher":{"@id":"https://www.dhinovatech.com/#organization"},"author":{"@id":"https://www.dhinovatech.com/#organization"}},{"@type":"WebPage","@id":"https://www.dhinovatech.com/slouch-guard/it/#webpage","url":"https://www.dhinovatech.com/slouch-guard/it/","name":"SlouchGuard: correttore di postura e promemoria per PC","description":"Promemoria postura gratis per Windows: la webcam nota se ti incurvi o porti la testa in avanti e ti ricorda di stare dritto. Nessun video salvato o inviato.","inLanguage":"it","dateModified":"2026-12-03","about":{"@id":"https://www.dhinovatech.com/slouch-guard/#software"},"mainEntity":{"@id":"https://www.dhinovatech.com/slouch-guard/#software"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.dhinovatech.com/"},{"@type":"ListItem","position":2,"name":"SlouchGuard","item":"https://www.dhinovatech.com/slouch-guard/"},{"@type":"ListItem","position":3,"name":"SlouchGuard (it)","item":"https://www.dhinovatech.com/slouch-guard/it/"}]},{"@type":"FAQPage","@id":"https://www.dhinovatech.com/slouch-guard/it/#faq","inLanguage":"it","mainEntity":[{"@type":"Question","name":"Come smetto di incurvarmi alla scrivania?","acceptedAnswer":{"@type":"Answer","text":"Quasi tutti si incurvano senza accorgersene, quindi serve un avviso al momento giusto. SlouchGuard impara la tua posizione dritta in tre secondi e ti avvisa se resti più in basso per 15 secondi. Puoi regolare il tempo da 2 a 60 secondi."}},{"@type":"Question","name":"Come mi accorgo della testa in avanti al PC?","acceptedAnswer":{"@type":"Answer","text":"La testa si avvicina allo schermo poco alla volta. SlouchGuard confronta la distanza con il tuo riferimento, la mostra dal vivo e ti avvisa quando ti sporgi."}},{"@type":"Question","name":"Qual è la postura corretta al computer?","acceptedAnswer":{"@type":"Answer","text":"Piedi a terra, schiena sostenuta, spalle rilassate, testa sopra le spalle e bordo superiore dello schermo all’altezza degli occhi, a un braccio di distanza. Siediti così, salvalo come riferimento e SlouchGuard ti avvisa quando te ne allontani."}},{"@type":"Question","name":"Il PC può ricordarmi di stare dritto?","acceptedAnswer":{"@type":"Answer","text":"Sì. SlouchGuard può avviarsi con Windows, resta nell’area di notifica e avvisa solo quando la postura peggiora. Rimanda l’avviso di 15 minuti, silenzialo per oggi o metti in pausa con Ctrl+Alt+P."}},{"@type":"Question","name":"Come fa una webcam a controllare la postura?","acceptedAnswer":{"@type":"Answer","text":"Ogni pochi secondi SlouchGuard trova il viso con il rilevatore integrato in Windows e ne confronta altezza e distanza con il tuo riferimento. Non vede spalle e colonna: ricalibra con Ctrl+Alt+B se cambi sedia o sposti la webcam."}},{"@type":"Question","name":"Come ricevo promemoria per lo stretching su Windows?","acceptedAnswer":{"@type":"Answer","text":"Scegli ogni 15 minuti, 30 minuti, ora o 2 ore. Ogni promemoria mostra un esercizio da fare alla scrivania e per quanto tenerlo. Inclinazione del collo, rotazioni delle spalle e mento indietro sono gratis."}},{"@type":"Question","name":"SlouchGuard è davvero gratis?","acceptedAnswer":{"@type":"Answer","text":"Sì. Controllo della postura, tutti e tre i tipi di avviso, calibrazione, 7 giorni di cronologia, tre esercizi e tutte le 19 lingue sono gratis, senza limiti di tempo. Pro è un acquisto unico facoltativo nel Microsoft Store."}},{"@type":"Question","name":"Cosa aggiunge SlouchGuard Pro?","acceptedAnswer":{"@type":"Answer","text":"Più profili (portatile, dock, scrivania in piedi), riepilogo di 30 giorni, osservazione quotidiana, serie record, colori del bagliore, tutti i dieci esercizi ed esportazione CSV."}},{"@type":"Question","name":"Ho comprato SlouchGuard prima che fosse gratis. Cosa succede?","acceptedAnswer":{"@type":"Answer","text":"Pro resta tuo. Non devi acquistare il componente aggiuntivo."}},{"@type":"Question","name":"SlouchGuard mi registra?","acceptedAnswer":{"@type":"Answer","text":"No. Ogni immagine viene analizzata in memoria e scartata subito. Nessun video o foto viene salvato o inviato, e l’app trova dove c’è un viso, non di chi è."}},{"@type":"Question","name":"Funziona senza internet?","acceptedAnswer":{"@type":"Answer","text":"Sì. La postura è misurata sul PC e non c’è alcun account. L’unico uso automatico della rete è la verifica della licenza del Microsoft Store."}},{"@type":"Question","name":"Rallenta il PC o consuma la batteria?","acceptedAnswer":{"@type":"Answer","text":"È pensato per essere leggero: analizza una piccola immagine in grigio ogni 2-10 secondi e libera la webcam tra un controllo e l’altro quando l’anteprima è nascosta. Va in pausa se blocchi il PC, lo schermo si spegne o un’app è a schermo intero."}},{"@type":"Question","name":"Posso usarlo durante le videochiamate?","acceptedAnswer":{"@type":"Answer","text":"Se una chiamata usa la webcam, SlouchGuard aspetta e si ricollega quando è libera. Puoi anche metterlo in pausa per 15, 30 o 60 minuti."}},{"@type":"Question","name":"È un correttore di postura con IA?","acceptedAnswer":{"@type":"Answer","text":"Usa il rilevamento del viso integrato in Windows, sul tuo PC, senza IA nel cloud né grandi modelli da scaricare. Nota e ricorda: raddrizzarsi tocca a te."}},{"@type":"Question","name":"Cura il mal di schiena o di collo?","acceptedAnswer":{"@type":"Answer","text":"No. SlouchGuard è uno strumento di benessere, non un dispositivo medico. Aiuta a notare un’abitudine. In caso di dolore, parla con un medico."}}]},{"@type":"HowTo","@id":"https://www.dhinovatech.com/slouch-guard/it/#howto","name":"Come sedersi meglio al computer","inLanguage":"it","step":[{"@type":"HowToStep","position":1,"name":"Inquadrati","text":"Siediti come lavori di solito. La testa deve stare nella parte medio-alta dell'inquadratura, con spazio sotto per poter scendere."},{"@type":"HowToStep","position":2,"name":"Imposta la postura di riferimento","text":"Siediti dritto come vuoi stare, poi resta immobile per tre secondi mentre SlouchGuard misura."},{"@type":"HowToStep","position":3,"name":"Un promemoria che si nota","text":"Notifica, suono o bagliore sul bordo. Posticipa o silenzia per oggi. Pausa di 15, 30 o 60 minuti"}]}]}
   </script>
-  <!-- END generated SEO block -->
-  <!-- BEGIN generated resource hints -->
+  <!-- END SEO block -->
+  <!-- BEGIN resource hints -->
+  <link rel="preload" as="image" href="/assets/images/slouch-guard/it/posture-reminder-app.webp" fetchpriority="high">
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap">
   <link rel="preconnect" href="https://www.googletagmanager.com">
   <link rel="dns-prefetch" href="https://www.googletagmanager.com">
   <link rel="manifest" href="/site.webmanifest">
   <meta name="theme-color" content="#080c14">
   <meta name="color-scheme" content="dark light">
-  <!-- END generated resource hints -->
+  <!-- END resource hints -->
 </head>
 <body>
 <a class="skip-link" href="#main">Vai al contenuto principale</a>
-<!-- Navigation Bar -->
+<!-- Navigation Bar (independent SlouchGuard tree) -->
   <nav class="navbar navbar-expand-lg navbar-dhin sticky-top py-3">
     <div class="container">
       <a class="navbar-brand d-flex align-items-center gap-2" href="/it/">
@@ -270,7 +376,9 @@
           <li class="nav-item">
             <a class="nav-link nav-link-custom" href="/it/">Home</a>
           </li>
-          
+
+          <!-- Our Apps - SlouchGuard owns its own language tree; build-nav-apps.py
+               adds Smart Photos, KeepOne, Steptell and Mortgage above it -->
           <!-- BEGIN Apps nav link -->
           <li class="nav-item">
             <a class="nav-link nav-link-custom active" href="/it/apps/" aria-current="true"><i class="bi bi-grid-3x3-gap-fill me-1" aria-hidden="true"></i>App<span class="nav-count" aria-hidden="true">18</span></a>
@@ -283,60 +391,21 @@
           <li class="nav-item">
             <a class="nav-link nav-link-custom" href="/it/contact.html">Contatti</a>
           </li>
-          
-          <!-- Complete 41 Languages Switcher Selector Dropdown -->
+
+          <!-- Language Selector - SlouchGuard only -->
           <li class="nav-item dropdown ms-lg-2 mt-2 mt-lg-0">
-            <button class="btn btn-outline-info dropdown-toggle fw-semibold px-3 py-2 rounded-3 shadow d-flex align-items-center gap-2" type="button" id="langSelector" data-bs-toggle="dropdown" aria-expanded="false">
-              <i class="bi bi-translate fs-5" aria-hidden="true"></i> <span>Italian (Italiano)</span>
+            <button class="btn btn-outline-primary dropdown-toggle fw-semibold px-3 py-2 rounded-3 shadow d-flex align-items-center gap-2" type="button" id="langSelector" data-bs-toggle="dropdown" aria-expanded="false">
+              <i class="bi bi-translate fs-5" aria-hidden="true"></i> <span>Italiano (Italian)</span>
             </button>
             <ul class="dropdown-menu dropdown-menu-dark dropdown-menu-end border-secondary shadow-lg mt-2 scrollable-menu" style="max-height: 380px; overflow-y: auto;" aria-labelledby="langSelector">
-              <li><a class="dropdown-item py-1 small " href="/slouch-guard/"><i class="bi bi-translate text-info me-2" aria-hidden="true"></i>English</a></li>
-<li><a class="dropdown-item py-1 small " href="/slouch-guard/zh/"><i class="bi bi-translate text-info me-2" aria-hidden="true"></i>Mandarin Chinese (简体中文)</a></li>
-<li><a class="dropdown-item py-1 small " href="/slouch-guard/hi/"><i class="bi bi-translate text-info me-2" aria-hidden="true"></i>Hindi (हिन्दी)</a></li>
-<li><a class="dropdown-item py-1 small " href="/slouch-guard/es/"><i class="bi bi-translate text-info me-2" aria-hidden="true"></i>Spanish (Español)</a></li>
-<li><a class="dropdown-item py-1 small " href="/slouch-guard/fr/"><i class="bi bi-translate text-info me-2" aria-hidden="true"></i>French (Français)</a></li>
-<li><a class="dropdown-item py-1 small " href="/slouch-guard/ar/"><i class="bi bi-translate text-info me-2" aria-hidden="true"></i>Modern Standard Arabic (العربية)</a></li>
-<li><a class="dropdown-item py-1 small " href="/slouch-guard/bn/"><i class="bi bi-translate text-info me-2" aria-hidden="true"></i>Bengali (বাংলা)</a></li>
-<li><a class="dropdown-item py-1 small " href="/slouch-guard/pt/"><i class="bi bi-translate text-info me-2" aria-hidden="true"></i>Portuguese (Português)</a></li>
-<li><a class="dropdown-item py-1 small " href="/slouch-guard/ru/"><i class="bi bi-translate text-info me-2" aria-hidden="true"></i>Russian (Русский)</a></li>
-<li><a class="dropdown-item py-1 small " href="/slouch-guard/ur/"><i class="bi bi-translate text-info me-2" aria-hidden="true"></i>Urdu (اردو)</a></li>
-<li><a class="dropdown-item py-1 small " href="/slouch-guard/id/"><i class="bi bi-translate text-info me-2" aria-hidden="true"></i>Indonesian (Bahasa Indonesia)</a></li>
-<li><a class="dropdown-item py-1 small " href="/slouch-guard/de/"><i class="bi bi-translate text-info me-2" aria-hidden="true"></i>German (Deutsch)</a></li>
-<li><a class="dropdown-item py-1 small " href="/slouch-guard/ja/"><i class="bi bi-translate text-info me-2" aria-hidden="true"></i>Japanese (日本語)</a></li>
-<li><a class="dropdown-item py-1 small " href="/slouch-guard/pcm/"><i class="bi bi-translate text-info me-2" aria-hidden="true"></i>Nigerian Pidgin</a></li>
-<li><a class="dropdown-item py-1 small " href="/slouch-guard/arz/"><i class="bi bi-translate text-info me-2" aria-hidden="true"></i>Egyptian Arabic (عربي مصري)</a></li>
-<li><a class="dropdown-item py-1 small " href="/slouch-guard/mr/"><i class="bi bi-translate text-info me-2" aria-hidden="true"></i>Marathi (मराठी)</a></li>
-<li><a class="dropdown-item py-1 small " href="/slouch-guard/te/"><i class="bi bi-translate text-info me-2" aria-hidden="true"></i>Telugu (తెలుగు)</a></li>
-<li><a class="dropdown-item py-1 small " href="/slouch-guard/tr/"><i class="bi bi-translate text-info me-2" aria-hidden="true"></i>Turkish (Türkçe)</a></li>
-<li><a class="dropdown-item py-1 small " href="/slouch-guard/ta/"><i class="bi bi-translate text-info me-2" aria-hidden="true"></i>Tamil (தமிழ்)</a></li>
-<li><a class="dropdown-item py-1 small " href="/slouch-guard/yue/"><i class="bi bi-translate text-info me-2" aria-hidden="true"></i>Cantonese (粵語)</a></li>
-<li><a class="dropdown-item py-1 small " href="/slouch-guard/vi/"><i class="bi bi-translate text-info me-2" aria-hidden="true"></i>Vietnamese (Tiếng Việt)</a></li>
-<li><a class="dropdown-item py-1 small " href="/slouch-guard/wuu/"><i class="bi bi-translate text-info me-2" aria-hidden="true"></i>Wu Chinese (吴语)</a></li>
-<li><a class="dropdown-item py-1 small " href="/slouch-guard/tl/"><i class="bi bi-translate text-info me-2" aria-hidden="true"></i>Tagalog (Filipino)</a></li>
-<li><a class="dropdown-item py-1 small " href="/slouch-guard/ko/"><i class="bi bi-translate text-info me-2" aria-hidden="true"></i>Korean (한국어)</a></li>
-<li><a class="dropdown-item py-1 small " href="/slouch-guard/fa/"><i class="bi bi-translate text-info me-2" aria-hidden="true"></i>Persian / Farsi (فارسی)</a></li>
-<li><a class="dropdown-item py-1 small " href="/slouch-guard/ha/"><i class="bi bi-translate text-info me-2" aria-hidden="true"></i>Hausa</a></li>
-<li><a class="dropdown-item py-1 small " href="/slouch-guard/jv/"><i class="bi bi-translate text-info me-2" aria-hidden="true"></i>Javanese (Basa Jawa)</a></li>
-<li><a class="dropdown-item py-1 small " href="/slouch-guard/pa/"><i class="bi bi-translate text-info me-2" aria-hidden="true"></i>Punjabi (ਪੰਜਾਬੀ)</a></li>
-<li><a class="dropdown-item py-1 small " href="/slouch-guard/sw/"><i class="bi bi-translate text-info me-2" aria-hidden="true"></i>Swahili (Kiswahili)</a></li>
-<li><a class="dropdown-item py-1 small active fw-bold text-info" href="/slouch-guard/it/"><i class="bi bi-translate text-info me-2" aria-hidden="true"></i>Italian (Italiano)</a></li>
-<li><a class="dropdown-item py-1 small " href="/slouch-guard/yo/"><i class="bi bi-translate text-info me-2" aria-hidden="true"></i>Yoruba</a></li>
-<li><a class="dropdown-item py-1 small " href="/slouch-guard/gu/"><i class="bi bi-translate text-info me-2" aria-hidden="true"></i>Gujarati (ગુજરાતી)</a></li>
-<li><a class="dropdown-item py-1 small " href="/slouch-guard/th/"><i class="bi bi-translate text-info me-2" aria-hidden="true"></i>Thai (ไทย)</a></li>
-<li><a class="dropdown-item py-1 small " href="/slouch-guard/am/"><i class="bi bi-translate text-info me-2" aria-hidden="true"></i>Amharic (አማርኛ)</a></li>
-<li><a class="dropdown-item py-1 small " href="/slouch-guard/bho/"><i class="bi bi-translate text-info me-2" aria-hidden="true"></i>Bhojpuri (भोजपुरी)</a></li>
-<li><a class="dropdown-item py-1 small " href="/slouch-guard/pl/"><i class="bi bi-translate text-info me-2" aria-hidden="true"></i>Polish (Polski)</a></li>
-<li><a class="dropdown-item py-1 small " href="/slouch-guard/ps/"><i class="bi bi-translate text-info me-2" aria-hidden="true"></i>Pashto (پښتو)</a></li>
-<li><a class="dropdown-item py-1 small " href="/slouch-guard/or/"><i class="bi bi-translate text-info me-2" aria-hidden="true"></i>Odia (ଓଡ଼ିଆ)</a></li>
-<li><a class="dropdown-item py-1 small " href="/slouch-guard/nan/"><i class="bi bi-translate text-info me-2" aria-hidden="true"></i>Min Nan Chinese (閩南語)</a></li>
-<li><a class="dropdown-item py-1 small " href="/slouch-guard/ml/"><i class="bi bi-translate text-info me-2" aria-hidden="true"></i>Malayalam (മലയാളം)</a></li>
-<li><a class="dropdown-item py-1 small " href="/slouch-guard/nl/"><i class="bi bi-translate text-info me-2" aria-hidden="true"></i>Dutch (Nederlands)</a></li>
+              <li><a class="dropdown-item py-1 small" href="/slouch-guard/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>English</a></li><li><a class="dropdown-item py-1 small" href="/slouch-guard/de/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>Deutsch (German)</a></li><li><a class="dropdown-item py-1 small" href="/slouch-guard/fr/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>Français (French)</a></li><li><a class="dropdown-item py-1 small" href="/slouch-guard/es/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>Español (Spanish)</a></li><li><a class="dropdown-item py-1 small active fw-bold" href="/slouch-guard/it/" aria-current="true"><i class="bi bi-translate me-2" aria-hidden="true"></i>Italiano (Italian)</a></li><li><a class="dropdown-item py-1 small" href="/slouch-guard/pt/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>Português (Brasil)</a></li><li><a class="dropdown-item py-1 small" href="/slouch-guard/nl/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>Nederlands (Dutch)</a></li><li><a class="dropdown-item py-1 small" href="/slouch-guard/pl/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>Polski (Polish)</a></li><li><a class="dropdown-item py-1 small" href="/slouch-guard/ru/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>Русский (Russian)</a></li><li><a class="dropdown-item py-1 small" href="/slouch-guard/tr/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>Türkçe (Turkish)</a></li><li><a class="dropdown-item py-1 small" href="/slouch-guard/ja/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>日本語 (Japanese)</a></li><li><a class="dropdown-item py-1 small" href="/slouch-guard/ko/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>한국어 (Korean)</a></li><li><a class="dropdown-item py-1 small" href="/slouch-guard/zh/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>简体中文 (Simplified Chinese)</a></li><li><a class="dropdown-item py-1 small" href="/slouch-guard/th/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>ไทย (Thai)</a></li><li><a class="dropdown-item py-1 small" href="/slouch-guard/id/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>Bahasa Indonesia (Indonesian)</a></li><li><a class="dropdown-item py-1 small" href="/slouch-guard/hi/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>हिन्दी (Hindi)</a></li><li><a class="dropdown-item py-1 small" href="/slouch-guard/ta/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>தமிழ் (Tamil)</a></li><li><a class="dropdown-item py-1 small" href="/slouch-guard/ur/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>اردو (Urdu)</a></li><li><a class="dropdown-item py-1 small" href="/slouch-guard/ar/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>العربية (Arabic)</a></li>
             </ul>
           </li>
 
+          <!-- Microsoft Store CTA -->
           <li class="nav-item ms-lg-2 mt-3 mt-lg-0">
             <a href="https://apps.microsoft.com/detail/9NJH1LC3PQ8N?ocid=dhinovatech_slouch-guard&amp;cid=FromDhinoWebsite" target="_blank" rel="noopener" class="btn btn-primary fw-bold px-3 py-2 rounded-3 shadow d-flex align-items-center gap-2">
-              <i class="bi bi-microsoft fs-5" aria-hidden="true"></i> Ottieni su Microsoft Store
+              <i class="bi bi-microsoft fs-5" aria-hidden="true"></i> Scarica gratis
             </a>
           </li>
         </ul>
@@ -346,69 +415,792 @@
 
 <main id="main">
 
-  <!-- App Hero Header -->
-  <section class="hero-section py-5">
-    <div class="container py-4">
+  <section class="hero-section position-relative overflow-hidden">
+    <div class="container">
       <div class="row align-items-center gy-5">
-        <div class="col-lg-7">
-          <div class="d-flex align-items-center flex-wrap gap-2 mb-3">
-            <span class="badge-store-ms"><i class="bi bi-microsoft me-1" aria-hidden="true"></i> Applicazione Software Microsoft Store</span>
-            <span class="badge bg-info-subtle text-info border border-info-subtle rounded-pill px-3 py-1 small">Nativo WinUI 3 & .NET 8</span>
-            <span class="badge bg-success-subtle text-success border border-success-subtle rounded-pill px-3 py-1 small">100% Privacy Offline</span>
-            <span class="badge bg-warning-subtle text-warning border border-warning-subtle rounded-pill px-3 py-1 small"><i class="bi bi-translate me-1" aria-hidden="true"></i> Lingua: Italiano</span>
-          </div>
-          <h1 class="hero-title text-white mb-3">Slouch Guard - Correttore di Postura AI in Tempo Reale</h1>
-          <p class="lead text-info fw-semibold mb-3">🪑 Siediti meglio. Sentiti meglio. Lavora meglio.</p>
-          <p class="text-secondary fs-5 mb-4 pe-lg-4">
-            Progettato per eliminare il dolore al collo e ridurre l'affaticamento della colonna vertebrale.
-          </p>
-
-          <div class="d-flex flex-wrap gap-3 align-items-center mb-4">
-            <a href="https://apps.microsoft.com/detail/9NJH1LC3PQ8N?ocid=dhinovatech_slouch-guard&amp;cid=FromDhinoWebsite" target="_blank" rel="noopener" class="btn btn-primary btn-lg rounded-pill px-4 shadow-lg">
-              <i class="bi bi-microsoft me-2" aria-hidden="true"></i> Ottieni su Microsoft Store
-            </a>
-            <a href="/it/contact.html" class="btn btn-dhin-outline btn-lg rounded-pill px-4">
-              <i class="bi bi-envelope me-2" aria-hidden="true"></i> Supporto e Informazioni
-            </a>
+        <div class="col-lg-6">
+          <div class="d-flex align-items-center gap-3 mb-4">
+            <span class="sg-hero-icon">
+              <img src="/assets/images/slouch-guard-icon.webp" alt="" decoding="async" width="256" height="256">
+            </span>
+            <span>
+              <span class="d-block sg-hero-kind">Correttore di postura e promemoria postura</span>
+              <span class="d-block small text-secondary">
+                <i class="bi bi-microsoft me-1" aria-hidden="true"></i>Microsoft Store &middot; Windows 10 &amp; 11
+              </span>
+            </span>
           </div>
 
-          <div class="d-flex flex-wrap gap-4 text-secondary small">
-            <div><i class="bi bi-shield-lock-fill text-info me-1" aria-hidden="true"></i> Zero Trasmissione Cloud</div>
-            <div><i class="bi bi-cpu-fill text-info me-1" aria-hidden="true"></i> Basso Uso di CPU/GPU</div>
-            <div><i class="bi bi-translate text-info me-1" aria-hidden="true"></i> Supporto per 41 Lingue</div>
+          <h1 class="hero-title mb-3"><span class="d-block">SlouchGuard</span> <span class="d-block sg-hero-tagline">Basta schiena curva. Seduti dritti tutto il giorno.</span></h1>
+          <p class="lead text-secondary mb-4 pe-lg-4 fs-5">Correttore di postura e promemoria postura per Windows: la webcam nota quando ti incurvi e ti avvisa di raddrizzarti. Leggero per PC e batteria, nessun video salvato o inviato. Funzioni principali sempre gratis, senza limiti di tempo.</p>
+
+          <div class="d-flex flex-wrap gap-3 align-items-center">
+            <a href="https://apps.microsoft.com/detail/9NJH1LC3PQ8N?ocid=dhinovatech_slouch-guard&amp;cid=FromDhinoWebsite" target="_blank" rel="noopener" class="btn btn-store btn-store-ms shadow-lg">
+              <i class="bi bi-microsoft" aria-hidden="true"></i>
+              <span class="btn-store-copy">
+                <span class="btn-store-pre">Disponibile su</span>
+                <span class="btn-store-name">Microsoft Store</span>
+              </span>
+            </a>
+            <a href="#screenshots" class="btn btn-dhin-outline btn-lg rounded-pill px-4">
+              <i class="bi bi-images me-2" aria-hidden="true"></i> Guarda le schermate
+            </a>
+          </div>
+          <p class="sg-price mt-3 mb-0"><a class="sg-price-tag" href="#pricing"><i class="bi bi-gift-fill me-1" aria-hidden="true"></i>Funzioni principali sempre gratis</a><span>Senza limiti di tempo</span></p>
+
+          <div class="sg-badge-row pt-4 mt-2">
+            <span class="badge bg-dark border border-secondary text-white-50 px-3 py-2 rounded-pill text-wrap"><i class="bi bi-person-check text-info me-1" aria-hidden="true"></i> Rileva schiena curva e testa in avanti</span>
+            <span class="badge bg-dark border border-secondary text-white-50 px-3 py-2 rounded-pill text-wrap"><i class="bi bi-feather text-warning me-1" aria-hidden="true"></i> Leggero per PC e batteria</span>
+            <span class="badge bg-dark border border-secondary text-white-50 px-3 py-2 rounded-pill text-wrap"><i class="bi bi-camera-video-off text-success me-1" aria-hidden="true"></i> Nessun video salvato o inviato</span>
           </div>
         </div>
 
-        <div class="col-lg-5 text-center">
-          <div class="card card-glass p-4 d-inline-block text-center border-info border-opacity-25 shadow-lg w-100">
-            <img src="/assets/images/slouch-guard-icon.webp" alt="Slouch Guard - Correttore di Postura AI in Tempo Reale Logo" class="img-fluid rounded-4 mb-3 shadow-lg" style="max-width: 200px; height: auto;" decoding="async" fetchpriority="high" width="256" height="256">
-            <h5 class="text-white fw-bold mb-1">Slouch Guard - Correttore di Postura AI in Tempo Reale</h5>
-            <p class="text-muted small mb-3">Microsoft Store ID: 9NJH1LC3PQ8N</p>
-            <a href="https://apps.microsoft.com/detail/9NJH1LC3PQ8N?ocid=dhinovatech_slouch-guard&amp;cid=FromDhinoWebsite" target="_blank" rel="noopener" class="btn btn-primary btn-lg w-100 fw-bold rounded-3 shadow py-3 d-flex align-items-center justify-content-center gap-2">
-              <i class="bi bi-microsoft fs-4" aria-hidden="true"></i> Ottieni su Microsoft Store
-            </a>
+        <div class="col-lg-6">
+          <div class="position-relative">
+            <div class="position-absolute top-50 start-50 translate-middle w-100 h-100 rounded-circle bg-primary opacity-25 blur-3xl glow-aura-blue" aria-hidden="true"></div>
+            <div class="sg-window position-relative">
+              <img src="/assets/images/slouch-guard/it/posture-reminder-app.webp" alt="Basta schiena curva. Seduti dritti tutto il giorno. Funzioni principali sempre gratis – Senza limiti di tempo" decoding="async" fetchpriority="high" width="1200" height="675">
+            </div>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Live Visual Interface Preview -->
-  <section class="py-5 bg-dark-subtle border-y border-secondary-subtle">
-    <div class="container py-4">
-      <div class="text-center max-w-700 mx-auto mb-5">
-        <span class="text-gradient fw-bold text-uppercase">Dimostrazione Visuale dal Vivo</span>
-        <h2 class="display-6 fw-bold text-white mt-2">Tracciamento in Tempo Reale e Bordo Luminoso di Allerta</h2>
-        <p class="text-secondary fs-5">Interfaccia ufficiale di Windows: Specchio di calibrazione della postura.</p>
-      </div>
-
+  <!-- At a glance -->
+  <section class="py-5 border-top border-secondary-subtle" id="at-a-glance">
+    <div class="container py-3">
       <div class="row justify-content-center">
         <div class="col-lg-10">
-          <div class="card card-glass p-3 overflow-hidden shadow-lg border-info border-opacity-25">
-            <img src="/assets/images/slouch-guard-ui-preview.webp" alt="Slouch Guard Live Posture Tracking and Win32 Edge Glow Overlay" class="img-fluid rounded-3 mb-3 border border-secondary shadow" loading="lazy" decoding="async" width="1200" height="670">
-            <div class="p-3 text-center">
-              <h4 class="text-white fw-bold h5 mb-2"><i class="bi bi-aspect-ratio text-info me-2" aria-hidden="true"></i>Bordo Luminoso Win32 & Calibrazione Webcam in Tempo Reale</h4>
-              <p class="text-secondary small mb-0">La visione artificiale con accelerazione hardware traccia l'inclinazione della testa.</p>
+          <h2 class="h3 text-white fw-bold mb-3"><i class="bi bi-info-circle text-primary me-2" aria-hidden="true"></i>SlouchGuard in breve</h2>
+          <p class="sg-glance-def mb-4">SlouchGuard è un correttore di postura e un promemoria postura per Windows. Con la webcam nota quando ti incurvi o ti avvicini allo schermo e ti ricorda di sederti dritto.</p>
+          <dl class="sg-facts card card-glass border border-secondary-subtle overflow-hidden">
+            <div class="sg-fact"><dt>Che cos’è</dt><dd>Un’app per correggere e ricordare la postura su Windows tramite la webcam</dd></div>
+            <div class="sg-fact"><dt>Prezzo</dt><dd>Funzioni principali sempre gratis, senza limiti di tempo. Pro è un pagamento unico facoltativo, senza abbonamento</dd></div>
+            <div class="sg-fact"><dt>Cosa nota</dt><dd>Schiena curva e testa in avanti, rispetto alla tua posizione dritta</dd></div>
+            <div class="sg-fact"><dt>Come ti avvisa</dt><dd>Con una notifica, un suono o un bagliore sul bordo dello schermo, anche insieme</dd></div>
+            <div class="sg-fact"><dt>Privacy</dt><dd>Nessun account, cloud o telemetria. Nessun video o foto viene mai salvato o inviato</dd></div>
+            <div class="sg-fact"><dt>Funziona su</dt><dd>Windows 10 (versione 1809 o successiva) e Windows 11 con webcam, in 19 lingue</dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- What it does -->
+  <section class="py-5 bg-dark border-top border-bottom border-secondary-subtle" id="features-overview">
+    <div class="container py-4">
+      <div class="text-center mx-auto mb-5 sg-narrow">
+        <span class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill px-3 py-2 fw-semibold mb-2"><i class="bi bi-grid-3x3-gap me-1" aria-hidden="true"></i> Tutto in un’app</span>
+        <h2 class="display-5 fw-bold text-white">Tutto per stare seduti meglio</h2>
+        
+      </div>
+      <div class="row g-4 justify-content-center">
+        <div class="col-lg-3 col-md-6">
+          <div class="card card-glass h-100 p-4 pillar-card border border-secondary-subtle">
+            <span class="sg-icon-box mb-3"><i class="bi bi-camera-video" aria-hidden="true"></i></span>
+            <h3 class="h6 text-white fw-bold mb-2">Postura dal vivo</h3>
+            <p class="text-secondary small mb-0">La webcam nota quando ti incurvi</p>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-6">
+          <div class="card card-glass h-100 p-4 pillar-card border border-secondary-subtle">
+            <span class="sg-icon-box mb-3"><i class="bi bi-person-bounding-box" aria-hidden="true"></i></span>
+            <h3 class="h6 text-white fw-bold mb-2">Testa in avanti</h3>
+            <p class="text-secondary small mb-0">Avvisa se ti avvicini allo schermo</p>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-6">
+          <div class="card card-glass h-100 p-4 pillar-card border border-secondary-subtle">
+            <span class="sg-icon-box mb-3"><i class="bi bi-bell" aria-hidden="true"></i></span>
+            <h3 class="h6 text-white fw-bold mb-2">Tre tipi di avviso</h3>
+            <p class="text-secondary small mb-0">Notifica, suono o bagliore sul bordo</p>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-6">
+          <div class="card card-glass h-100 p-4 pillar-card border border-secondary-subtle">
+            <span class="sg-icon-box mb-3"><i class="bi bi-stopwatch" aria-hidden="true"></i></span>
+            <h3 class="h6 text-white fw-bold mb-2">Pronto in 3 secondi</h3>
+            <p class="text-secondary small mb-0">Calibrato sulla tua postura</p>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-6">
+          <div class="card card-glass h-100 p-4 pillar-card border border-secondary-subtle">
+            <span class="sg-icon-box mb-3"><i class="bi bi-graph-up" aria-hidden="true"></i></span>
+            <h3 class="h6 text-white fw-bold mb-2">Cronologia e serie</h3>
+            <p class="text-secondary small mb-0">Il tuo punteggio per giorno e ora</p>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-6">
+          <div class="card card-glass h-100 p-4 pillar-card border border-secondary-subtle">
+            <span class="sg-icon-box mb-3"><i class="bi bi-person-arms-up" aria-hidden="true"></i></span>
+            <h3 class="h6 text-white fw-bold mb-2">Promemoria stretching</h3>
+            <p class="text-secondary small mb-0">Collo, spalle e mento</p>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-6">
+          <div class="card card-glass h-100 p-4 pillar-card border border-secondary-subtle">
+            <span class="sg-icon-box mb-3"><i class="bi bi-feather" aria-hidden="true"></i></span>
+            <h3 class="h6 text-white fw-bold mb-2">Leggerissimo</h3>
+            <p class="text-secondary small mb-0">Impatto minimo su PC e batteria</p>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-6">
+          <div class="card card-glass h-100 p-4 pillar-card border border-secondary-subtle">
+            <span class="sg-icon-box mb-3"><i class="bi bi-lock" aria-hidden="true"></i></span>
+            <h3 class="h6 text-white fw-bold mb-2">Privato</h3>
+            <p class="text-secondary small mb-0">Niente account, cloud o video salvati</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Screenshots -->
+  <section class="py-5" id="screenshots">
+    <div class="container py-4">
+      <div class="text-center mx-auto mb-5 sg-narrow">
+        <span class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill px-3 py-2 fw-semibold mb-2"><i class="bi bi-images me-1" aria-hidden="true"></i> Guarda le schermate</span>
+        <h2 class="display-5 fw-bold text-white">SlouchGuard all’opera</h2>
+        
+      </div>
+      <div class="row g-4 justify-content-center">
+        <div class="col-md-6">
+          <figure class="card card-glass sg-shot h-100">
+            <img src="/assets/images/slouch-guard/it/slouch-detection-webcam.webp" alt="Si accorge subito se ti incurvi – Schiena e testa misurate dal vivo" loading="lazy" decoding="async" width="1200" height="675">
+            <figcaption>
+              <div class="sg-shot-kicker"><i class="bi bi-camera-video me-1" aria-hidden="true"></i>Rilevamento dal vivo</div>
+              <h3 class="sg-shot-title">Si accorge subito se ti incurvi</h3>
+              <ul><li><i class="bi bi-check2" aria-hidden="true"></i><span>Schiena e testa misurate dal vivo</span></li><li><i class="bi bi-check2" aria-hidden="true"></i><span>Confronto con la tua postura eretta</span></li><li><i class="bi bi-check2" aria-hidden="true"></i><span>Sensibilità e ritardo regolabili</span></li></ul>
+            </figcaption>
+          </figure>
+        </div>
+        <div class="col-md-6">
+          <figure class="card card-glass sg-shot h-100">
+            <img src="/assets/images/slouch-guard/it/posture-alert-screen-glow.webp" alt="Un promemoria che si nota – Notifica, suono o bagliore sul bordo" loading="lazy" decoding="async" width="1200" height="675">
+            <figcaption>
+              <div class="sg-shot-kicker"><i class="bi bi-bell me-1" aria-hidden="true"></i>Avvisi discreti</div>
+              <h3 class="sg-shot-title">Un promemoria che si nota</h3>
+              <ul><li><i class="bi bi-check2" aria-hidden="true"></i><span>Notifica, suono o bagliore sul bordo</span></li><li><i class="bi bi-check2" aria-hidden="true"></i><span>Posticipa o silenzia per oggi</span></li><li><i class="bi bi-check2" aria-hidden="true"></i><span>Pausa di 15, 30 o 60 minuti</span></li></ul>
+            </figcaption>
+          </figure>
+        </div>
+        <div class="col-md-6">
+          <figure class="card card-glass sg-shot h-100">
+            <img src="/assets/images/slouch-guard/it/lightweight-posture-app.webp" alt="Delicato su PC e batteria – Controlla ogni pochi secondi" loading="lazy" decoding="async" width="1200" height="675">
+            <figcaption>
+              <div class="sg-shot-kicker"><i class="bi bi-feather me-1" aria-hidden="true"></i>Leggero</div>
+              <h3 class="sg-shot-title">Delicato su PC e batteria</h3>
+              <ul><li><i class="bi bi-check2" aria-hidden="true"></i><span>Controlla ogni pochi secondi</span></li><li><i class="bi bi-check2" aria-hidden="true"></i><span>Usa il rilevamento volti di Windows</span></li><li><i class="bi bi-check2" aria-hidden="true"></i><span>In pausa se blocchi, sospendi o a schermo intero</span></li></ul>
+            </figcaption>
+          </figure>
+        </div>
+        <div class="col-md-6">
+          <figure class="card card-glass sg-shot h-100">
+            <img src="/assets/images/slouch-guard/it/private-posture-corrector.webp" alt="Il tuo video non lascia mai il PC – Nessun video salvato o inviato" loading="lazy" decoding="async" width="1200" height="675">
+            <figcaption>
+              <div class="sg-shot-kicker"><i class="bi bi-lock me-1" aria-hidden="true"></i>Privato</div>
+              <h3 class="sg-shot-title">Il tuo video non lascia mai il PC</h3>
+              <ul><li><i class="bi bi-check2" aria-hidden="true"></i><span>Nessun video salvato o inviato</span></li><li><i class="bi bi-check2" aria-hidden="true"></i><span>Niente account e niente cloud</span></li><li><i class="bi bi-check2" aria-hidden="true"></i><span>Rileva dov’è un volto, non di chi è</span></li></ul>
+            </figcaption>
+          </figure>
+        </div>
+        <div class="col-md-6">
+          <figure class="card card-glass sg-shot h-100">
+            <img src="/assets/images/slouch-guard/it/posture-calibration-setup.webp" alt="Pronto in tre secondi – Siediti dritto e resta fermo" loading="lazy" decoding="async" width="1200" height="675">
+            <figcaption>
+              <div class="sg-shot-kicker"><i class="bi bi-stopwatch me-1" aria-hidden="true"></i>Facile da avviare</div>
+              <h3 class="sg-shot-title">Pronto in tre secondi</h3>
+              <ul><li><i class="bi bi-check2" aria-hidden="true"></i><span>Siediti dritto e resta fermo</span></li><li><i class="bi bi-check2" aria-hidden="true"></i><span>Ti mostra la posizione giusta</span></li><li><i class="bi bi-check2" aria-hidden="true"></i><span>Ricalibra quando vuoi con Ctrl+Alt+B</span></li></ul>
+            </figcaption>
+          </figure>
+        </div>
+        <div class="col-md-6">
+          <figure class="card card-glass sg-shot h-100">
+            <img src="/assets/images/slouch-guard/it/posture-history-streaks.webp" alt="Guarda la tua postura migliorare – 7 giorni di cronologia, sempre gratis" loading="lazy" decoding="async" width="1200" height="675">
+            <figcaption>
+              <div class="sg-shot-kicker"><i class="bi bi-graph-up me-1" aria-hidden="true"></i>Cronologia</div>
+              <h3 class="sg-shot-title">Guarda la tua postura migliorare</h3>
+              <ul><li><i class="bi bi-check2" aria-hidden="true"></i><span>7 giorni di cronologia, sempre gratis</span></li><li><i class="bi bi-check2" aria-hidden="true"></i><span>Il tuo punteggio per giorno e ora</span></li><li><i class="bi bi-check2" aria-hidden="true"></i><span>Continua la serie di giorni buoni</span></li></ul>
+            </figcaption>
+          </figure>
+        </div>
+        <div class="col-md-6">
+          <figure class="card card-glass sg-shot h-100">
+            <img src="/assets/images/slouch-guard/it/desk-stretch-reminder.webp" alt="Stretching al momento giusto – Promemoria da ogni 15 minuti a ogni 2 ore" loading="lazy" decoding="async" width="1200" height="675">
+            <figcaption>
+              <div class="sg-shot-kicker"><i class="bi bi-person-arms-up me-1" aria-hidden="true"></i>Pause stretching</div>
+              <h3 class="sg-shot-title">Stretching al momento giusto</h3>
+              <ul><li><i class="bi bi-check2" aria-hidden="true"></i><span>Promemoria da ogni 15 minuti a ogni 2 ore</span></li><li><i class="bi bi-check2" aria-hidden="true"></i><span>Collo, spalle e mento gratis</span></li><li><i class="bi bi-check2" aria-hidden="true"></i><span>Disattivabili quando vuoi</span></li></ul>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+      <div class="sg-cta-strip d-flex flex-column flex-md-row align-items-center justify-content-center gap-3 mt-5">
+        <a href="https://apps.microsoft.com/detail/9NJH1LC3PQ8N?ocid=dhinovatech_slouch-guard&amp;cid=FromDhinoWebsite" target="_blank" rel="noopener" class="btn btn-store btn-store-ms shadow-lg">
+              <i class="bi bi-microsoft" aria-hidden="true"></i>
+              <span class="btn-store-copy">
+                <span class="btn-store-pre">Disponibile su</span>
+                <span class="btn-store-name">Microsoft Store</span>
+              </span>
+            </a>
+        <p class="sg-price mb-0"><a class="sg-price-tag" href="#pricing"><i class="bi bi-gift-fill me-1" aria-hidden="true"></i>Funzioni principali sempre gratis</a><span>Senza limiti di tempo</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Guides -->
+  <section class="py-5 bg-dark border-top border-bottom border-secondary-subtle" id="guides">
+    <div class="container py-4">
+      <div class="text-center mx-auto mb-5 sg-narrow">
+        <span class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill px-3 py-2 fw-semibold mb-2"><i class="bi bi-journal-check me-1" aria-hidden="true"></i> Guide</span>
+        <h2 class="display-5 fw-bold text-white">Come sedersi meglio al computer</h2>
+        
+      </div>
+      <div class="row g-4 justify-content-center">
+        <div class="col-lg-6">
+          <article class="card card-glass h-100 p-4 invariant-card" id="stop-slouching">
+            <div class="d-flex align-items-center gap-3 mb-3">
+              <span class="sg-icon-box sg-icon-box-sm"><i class="bi bi-person-workspace" aria-hidden="true"></i></span>
+              <h3 class="h5 text-white fw-bold mb-0">Come smetto di incurvarmi alla scrivania?</h3>
+            </div>
+            <p class="text-secondary mb-0">Quasi tutti si incurvano senza accorgersene, quindi serve un avviso al momento giusto. SlouchGuard impara la tua posizione dritta in tre secondi e ti avvisa se resti più in basso per 15 secondi. Puoi regolare il tempo da 2 a 60 secondi.</p>
+          </article>
+        </div>
+        <div class="col-lg-6">
+          <article class="card card-glass h-100 p-4 invariant-card" id="forward-head-posture">
+            <div class="d-flex align-items-center gap-3 mb-3">
+              <span class="sg-icon-box sg-icon-box-sm"><i class="bi bi-person-bounding-box" aria-hidden="true"></i></span>
+              <h3 class="h5 text-white fw-bold mb-0">Come mi accorgo della testa in avanti al PC?</h3>
+            </div>
+            <p class="text-secondary mb-0">La testa si avvicina allo schermo poco alla volta. SlouchGuard confronta la distanza con il tuo riferimento, la mostra dal vivo e ti avvisa quando ti sporgi.</p>
+          </article>
+        </div>
+        <div class="col-lg-6">
+          <article class="card card-glass h-100 p-4 invariant-card" id="correct-sitting-posture">
+            <div class="d-flex align-items-center gap-3 mb-3">
+              <span class="sg-icon-box sg-icon-box-sm"><i class="bi bi-display" aria-hidden="true"></i></span>
+              <h3 class="h5 text-white fw-bold mb-0">Qual è la postura corretta al computer?</h3>
+            </div>
+            <p class="text-secondary mb-0">Piedi a terra, schiena sostenuta, spalle rilassate, testa sopra le spalle e bordo superiore dello schermo all’altezza degli occhi, a un braccio di distanza. Siediti così, salvalo come riferimento e SlouchGuard ti avvisa quando te ne allontani.</p>
+          </article>
+        </div>
+        <div class="col-lg-6">
+          <article class="card card-glass h-100 p-4 invariant-card" id="sit-up-straight-reminder">
+            <div class="d-flex align-items-center gap-3 mb-3">
+              <span class="sg-icon-box sg-icon-box-sm"><i class="bi bi-bell" aria-hidden="true"></i></span>
+              <h3 class="h5 text-white fw-bold mb-0">Il PC può ricordarmi di stare dritto?</h3>
+            </div>
+            <p class="text-secondary mb-0">Sì. SlouchGuard può avviarsi con Windows, resta nell’area di notifica e avvisa solo quando la postura peggiora. Rimanda l’avviso di 15 minuti, silenzialo per oggi o metti in pausa con Ctrl+Alt+P.</p>
+          </article>
+        </div>
+        <div class="col-lg-6">
+          <article class="card card-glass h-100 p-4 invariant-card" id="webcam-posture-check">
+            <div class="d-flex align-items-center gap-3 mb-3">
+              <span class="sg-icon-box sg-icon-box-sm"><i class="bi bi-webcam" aria-hidden="true"></i></span>
+              <h3 class="h5 text-white fw-bold mb-0">Come fa una webcam a controllare la postura?</h3>
+            </div>
+            <p class="text-secondary mb-0">Ogni pochi secondi SlouchGuard trova il viso con il rilevatore integrato in Windows e ne confronta altezza e distanza con il tuo riferimento. Non vede spalle e colonna: ricalibra con Ctrl+Alt+B se cambi sedia o sposti la webcam.</p>
+          </article>
+        </div>
+        <div class="col-lg-6">
+          <article class="card card-glass h-100 p-4 invariant-card" id="stretch-reminder">
+            <div class="d-flex align-items-center gap-3 mb-3">
+              <span class="sg-icon-box sg-icon-box-sm"><i class="bi bi-person-arms-up" aria-hidden="true"></i></span>
+              <h3 class="h5 text-white fw-bold mb-0">Come ricevo promemoria per lo stretching su Windows?</h3>
+            </div>
+            <p class="text-secondary mb-0">Scegli ogni 15 minuti, 30 minuti, ora o 2 ore. Ogni promemoria mostra un esercizio da fare alla scrivania e per quanto tenerlo. Inclinazione del collo, rotazioni delle spalle e mento indietro sono gratis.</p>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section class="py-5" id="how-it-works">
+    <div class="container py-4">
+      <div class="text-center mx-auto mb-5 sg-narrow">
+        <span class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill px-3 py-2 fw-semibold mb-2"><i class="bi bi-signpost-split me-1" aria-hidden="true"></i> Come funziona</span>
+        <h2 class="display-5 fw-bold text-white">Come funziona SlouchGuard</h2>
+        <p class="text-secondary fs-5 mb-0">SlouchGuard osserva la tua postura mentre lavori e ti avvisa appena inizi a incurvarti. Funziona interamente sul tuo PC: le immagini della fotocamera non vengono mai registrate, salvate né inviate da nessuna parte.</p>
+      </div>
+      <div class="row g-4 mb-4">
+        <div class="col-lg-4">
+          <div class="card card-glass h-100 p-4">
+            <div class="d-flex align-items-start gap-3">
+              <div class="sg-step">1</div>
+              <div>
+                <h3 class="h6 text-white fw-bold mb-2">Inquadrati</h3>
+                <p class="text-secondary small mb-0">Siediti come lavori di solito. La testa deve stare nella parte medio-alta dell&#x27;inquadratura, con spazio sotto per poter scendere.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-4">
+          <div class="card card-glass h-100 p-4">
+            <div class="d-flex align-items-start gap-3">
+              <div class="sg-step">2</div>
+              <div>
+                <h3 class="h6 text-white fw-bold mb-2">Imposta la postura di riferimento</h3>
+                <p class="text-secondary small mb-0">Siediti dritto come vuoi stare, poi resta immobile per tre secondi mentre SlouchGuard misura.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-4">
+          <div class="card card-glass h-100 p-4">
+            <div class="d-flex align-items-start gap-3">
+              <div class="sg-step">3</div>
+              <div>
+                <h3 class="h6 text-white fw-bold mb-2">Un promemoria che si nota</h3>
+                <p class="text-secondary small mb-0">Notifica, suono o bagliore sul bordo. Posticipa o silenzia per oggi. Pausa di 15, 30 o 60 minuti</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <div class="card card-glass h-100 p-4 invariant-card">
+            <span class="sg-icon-box mb-3"><i class="bi bi-feather" aria-hidden="true"></i></span>
+            <h3 class="h5 text-white fw-bold mb-3">Leggero per il tuo PC</h3>
+            <ul class="list-unstyled sg-check-list mb-0">
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Rilevamento del volto integrato in Windows: SlouchGuard usa il rilevatore incluso in Windows invece di incorporare un grande modello di IA, così il download resta piccolo e non c&#x27;è nulla da inizializzare.</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Fotogrammi piccoli: la postura viene misurata su un fotogramma in scala di grigi 640x360, una frazione dei dati di un flusso video a colori completo.</span></li>
+            </ul>
+          </div>
+        </div>
+        <div class="col-lg-4">
+          <div class="card card-glass h-100 p-4 invariant-card">
+            <span class="sg-icon-box mb-3"><i class="bi bi-battery-charging" aria-hidden="true"></i></span>
+            <h3 class="h5 text-white fw-bold mb-3">Delicato con la batteria</h3>
+            <ul class="list-unstyled sg-check-list mb-0">
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Campionamento a intervalli: invece di 30 o 60 fotogrammi al secondo, SlouchGuard controlla la postura ogni pochi secondi e rilascia la fotocamera tra un controllo e l&#x27;altro ogni volta che l&#x27;anteprima non è a schermo.</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Si ferma quando ti fermi: il monitoraggio va in pausa quando blocchi il PC, quando lo schermo si spegne, quando un&#x27;app a schermo intero è in primo piano e ogni volta che gli avvisi sono sospesi.</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Non viene caricato nulla: la postura viene misurata su questo PC. La rete serve solo per la verifica della licenza del Microsoft Store.</span></li>
+            </ul>
+          </div>
+        </div>
+        <div class="col-lg-4">
+          <div class="card card-glass h-100 p-4 invariant-card">
+            <span class="sg-icon-box mb-3"><i class="bi bi-rulers" aria-hidden="true"></i></span>
+            <h3 class="h5 text-white fw-bold mb-3">Come viene misurata la postura</h3>
+            <ul class="list-unstyled sg-check-list mb-0">
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Incurvamento: di quanto la testa si è abbassata rispetto alla posizione eretta che hai calibrato.</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Testa in avanti: di quanto la testa si è avvicinata allo schermo rispetto allo stesso riferimento.</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Stabilità: i movimenti brevi vengono filtrati, quindi parlare, prendere una tazza o distogliere lo sguardo non fa scattare un avviso.</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Desk stretches -->
+  <section class="py-5 bg-dark border-top border-bottom border-secondary-subtle" id="desk-stretches">
+    <div class="container py-4">
+      <div class="text-center mx-auto mb-5 sg-narrow">
+        <span class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill px-3 py-2 fw-semibold mb-2"><i class="bi bi-person-arms-up me-1" aria-hidden="true"></i> Pause stretching</span>
+        <h2 class="display-5 fw-bold text-white">Dieci esercizi di stretching alla scrivania</h2>
+        <p class="text-secondary fs-5 mb-0">Ogni promemoria ne mostra uno. Tre sono gratis, Pro li sblocca tutti.</p>
+      </div>
+      <div class="row g-4 justify-content-center">
+        <div class="col-lg-4 col-md-6">
+          <div class="card card-glass h-100 p-4 pillar-card border border-secondary-subtle">
+            <div class="d-flex align-items-center gap-3 mb-2">
+              <span class="sg-icon-box sg-icon-box-sm"><i class="bi bi-arrow-left-right" aria-hidden="true"></i></span>
+              <h3 class="h6 text-white fw-bold mb-0 flex-grow-1">Inclinazione del collo</h3>
+              <span class="badge rounded-pill sg-tag-free">Gratis</span>
+            </div>
+            <p class="text-secondary small mb-2">Porta l&#x27;orecchio destro verso la spalla destra. Mantieni, poi cambia lato.</p>
+            <p class="small sg-hold mb-0"><i class="bi bi-stopwatch me-1" aria-hidden="true"></i>Mantieni per 20 secondi.</p>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-6">
+          <div class="card card-glass h-100 p-4 pillar-card border border-secondary-subtle">
+            <div class="d-flex align-items-center gap-3 mb-2">
+              <span class="sg-icon-box sg-icon-box-sm"><i class="bi bi-arrow-repeat" aria-hidden="true"></i></span>
+              <h3 class="h6 text-white fw-bold mb-0 flex-grow-1">Circonduzioni delle spalle</h3>
+              <span class="badge rounded-pill sg-tag-free">Gratis</span>
+            </div>
+            <p class="text-secondary small mb-2">Ruota lentamente entrambe le spalle indietro, in cerchi ampi. Continua a respirare.</p>
+            <p class="small sg-hold mb-0"><i class="bi bi-stopwatch me-1" aria-hidden="true"></i>Mantieni per 20 secondi.</p>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-6">
+          <div class="card card-glass h-100 p-4 pillar-card border border-secondary-subtle">
+            <div class="d-flex align-items-center gap-3 mb-2">
+              <span class="sg-icon-box sg-icon-box-sm"><i class="bi bi-arrow-bar-left" aria-hidden="true"></i></span>
+              <h3 class="h6 text-white fw-bold mb-0 flex-grow-1">Retrazione del mento</h3>
+              <span class="badge rounded-pill sg-tag-free">Gratis</span>
+            </div>
+            <p class="text-secondary small mb-2">Fai scivolare il mento indietro fino a formare un doppio mento. Mantieni, poi rilascia.</p>
+            <p class="small sg-hold mb-0"><i class="bi bi-stopwatch me-1" aria-hidden="true"></i>Mantieni per 15 secondi.</p>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-6">
+          <div class="card card-glass h-100 p-4 pillar-card border border-secondary-subtle">
+            <div class="d-flex align-items-center gap-3 mb-2">
+              <span class="sg-icon-box sg-icon-box-sm"><i class="bi bi-arrows-expand-vertical" aria-hidden="true"></i></span>
+              <h3 class="h6 text-white fw-bold mb-0 flex-grow-1">Apertura del petto</h3>
+              <span class="badge rounded-pill sg-tag-pro">Pro</span>
+            </div>
+            <p class="text-secondary small mb-2">Intreccia le mani dietro la schiena e solleva piano spingendo il petto in avanti.</p>
+            <p class="small sg-hold mb-0"><i class="bi bi-stopwatch me-1" aria-hidden="true"></i>Mantieni per 25 secondi.</p>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-6">
+          <div class="card card-glass h-100 p-4 pillar-card border border-secondary-subtle">
+            <div class="d-flex align-items-center gap-3 mb-2">
+              <span class="sg-icon-box sg-icon-box-sm"><i class="bi bi-arrow-clockwise" aria-hidden="true"></i></span>
+              <h3 class="h6 text-white fw-bold mb-0 flex-grow-1">Torsione da seduto</h3>
+              <span class="badge rounded-pill sg-tag-pro">Pro</span>
+            </div>
+            <p class="text-secondary small mb-2">Afferra il fianco della sedia e ruota il busto in quella direzione. Mantieni, poi cambia.</p>
+            <p class="small sg-hold mb-0"><i class="bi bi-stopwatch me-1" aria-hidden="true"></i>Mantieni per 20 secondi.</p>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-6">
+          <div class="card card-glass h-100 p-4 pillar-card border border-secondary-subtle">
+            <div class="d-flex align-items-center gap-3 mb-2">
+              <span class="sg-icon-box sg-icon-box-sm"><i class="bi bi-hand-index" aria-hidden="true"></i></span>
+              <h3 class="h6 text-white fw-bold mb-0 flex-grow-1">Allungamento del polso</h3>
+              <span class="badge rounded-pill sg-tag-pro">Pro</span>
+            </div>
+            <p class="text-secondary small mb-2">Braccio teso, palmo in alto. Tira piano le dita verso il basso con l&#x27;altra mano.</p>
+            <p class="small sg-hold mb-0"><i class="bi bi-stopwatch me-1" aria-hidden="true"></i>Mantieni per 20 secondi.</p>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-6">
+          <div class="card card-glass h-100 p-4 pillar-card border border-secondary-subtle">
+            <div class="d-flex align-items-center gap-3 mb-2">
+              <span class="sg-icon-box sg-icon-box-sm"><i class="bi bi-arrows-expand" aria-hidden="true"></i></span>
+              <h3 class="h6 text-white fw-bold mb-0 flex-grow-1">Allungamento della parte alta della schiena</h3>
+              <span class="badge rounded-pill sg-tag-pro">Pro</span>
+            </div>
+            <p class="text-secondary small mb-2">Intreccia le mani davanti, incurva la schiena e spingi le braccia lontano da te.</p>
+            <p class="small sg-hold mb-0"><i class="bi bi-stopwatch me-1" aria-hidden="true"></i>Mantieni per 25 secondi.</p>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-6">
+          <div class="card card-glass h-100 p-4 pillar-card border border-secondary-subtle">
+            <div class="d-flex align-items-center gap-3 mb-2">
+              <span class="sg-icon-box sg-icon-box-sm"><i class="bi bi-person-standing" aria-hidden="true"></i></span>
+              <h3 class="h6 text-white fw-bold mb-0 flex-grow-1">In piedi e flessione</h3>
+              <span class="badge rounded-pill sg-tag-pro">Pro</span>
+            </div>
+            <p class="text-secondary small mb-2">Alzati, mani sui fianchi, e fletti il busto avanti dalle anche con la schiena piatta.</p>
+            <p class="small sg-hold mb-0"><i class="bi bi-stopwatch me-1" aria-hidden="true"></i>Mantieni per 30 secondi.</p>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-6">
+          <div class="card card-glass h-100 p-4 pillar-card border border-secondary-subtle">
+            <div class="d-flex align-items-center gap-3 mb-2">
+              <span class="sg-icon-box sg-icon-box-sm"><i class="bi bi-arrow-up" aria-hidden="true"></i></span>
+              <h3 class="h6 text-white fw-bold mb-0 flex-grow-1">Sollevamenti sui polpacci</h3>
+              <span class="badge rounded-pill sg-tag-pro">Pro</span>
+            </div>
+            <p class="text-secondary small mb-2">Alzati e sali lentamente sulle punte, poi scendi. Ripeti.</p>
+            <p class="small sg-hold mb-0"><i class="bi bi-stopwatch me-1" aria-hidden="true"></i>Mantieni per 30 secondi.</p>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-6">
+          <div class="card card-glass h-100 p-4 pillar-card border border-secondary-subtle">
+            <div class="d-flex align-items-center gap-3 mb-2">
+              <span class="sg-icon-box sg-icon-box-sm"><i class="bi bi-eye" aria-hidden="true"></i></span>
+              <h3 class="h6 text-white fw-bold mb-0 flex-grow-1">Pausa per gli occhi</h3>
+              <span class="badge rounded-pill sg-tag-pro">Pro</span>
+            </div>
+            <p class="text-secondary small mb-2">Guarda qualcosa a sei metri o più di distanza e sbatti bene le palpebre.</p>
+            <p class="small sg-hold mb-0"><i class="bi bi-stopwatch me-1" aria-hidden="true"></i>Mantieni per 20 secondi.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SlouchGuard, a timer or a brace -->
+  <section class="py-5" id="compare">
+    <div class="container py-4">
+      <div class="text-center mx-auto mb-5 sg-narrow">
+        <span class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill px-3 py-2 fw-semibold mb-2"><i class="bi bi-arrow-left-right me-1" aria-hidden="true"></i> Perché SlouchGuard</span>
+        <h2 class="display-5 fw-bold text-white">SlouchGuard, un timer o un tutore?</h2>
+        <p class="text-secondary fs-5 mb-0">Tre modi comuni per non incurvarsi e cosa fa davvero ciascuno.</p>
+      </div>
+      <div class="card card-glass p-2 p-md-3 border border-secondary-subtle shadow-lg">
+        <div class="table-responsive">
+          <table class="table table-dark table-borderless mb-0 peer-table">
+            <thead>
+              <tr class="border-bottom border-secondary">
+                <th scope="col">Domanda</th>
+                <th scope="col" class="sg-col">SlouchGuard</th>
+                <th scope="col">Promemoria a tempo</th>
+                <th scope="col">Tutore o sensore</th>
+              </tr>
+            </thead>
+            <tbody>
+                <tr>
+                  <th scope="row" class="text-white">Reagisce quando ti incurvi</th>
+                  <td class="sg-col"><span class="peer-cell"><i class="bi bi-check-circle-fill peer-y" aria-hidden="true"></i><span class="text-white fw-semibold">Sì, rispetto alla tua posizione dritta</span></span></td>
+                  <td><span class="peer-cell"><i class="bi bi-x-circle-fill peer-n" aria-hidden="true"></i><span class="text-secondary">No, segue l’orologio</span></span></td>
+                  <td><span class="peer-cell"><i class="bi bi-dash-circle-fill peer-p" aria-hidden="true"></i><span class="text-secondary">Un sensore reagisce, un tutore tiene soltanto</span></span></td>
+                </tr>
+                <tr>
+                  <th scope="row" class="text-white">Nota che ti sporgi verso lo schermo</th>
+                  <td class="sg-col"><span class="peer-cell"><i class="bi bi-check-circle-fill peer-y" aria-hidden="true"></i><span class="text-white fw-semibold">Sì, misura la testa in avanti</span></span></td>
+                  <td><span class="peer-cell"><i class="bi bi-x-circle-fill peer-n" aria-hidden="true"></i><span class="text-secondary">No</span></span></td>
+                  <td><span class="peer-cell"><i class="bi bi-dash-circle-fill peer-p" aria-hidden="true"></i><span class="text-secondary">Non sempre</span></span></td>
+                </tr>
+                <tr>
+                  <th scope="row" class="text-white">Qualcosa da indossare o caricare</th>
+                  <td class="sg-col"><span class="peer-cell"><i class="bi bi-check-circle-fill peer-y" aria-hidden="true"></i><span class="text-white fw-semibold">Niente, usa la webcam</span></span></td>
+                  <td><span class="peer-cell"><i class="bi bi-check-circle-fill peer-y" aria-hidden="true"></i><span class="text-secondary">Niente</span></span></td>
+                  <td><span class="peer-cell"><i class="bi bi-x-circle-fill peer-n" aria-hidden="true"></i><span class="text-secondary">Sì, sul corpo</span></span></td>
+                </tr>
+                <tr>
+                  <th scope="row" class="text-white">Si ferma quando ti allontani</th>
+                  <td class="sg-col"><span class="peer-cell"><i class="bi bi-check-circle-fill peer-y" aria-hidden="true"></i><span class="text-white fw-semibold">In pausa con PC bloccato o schermo spento</span></span></td>
+                  <td><span class="peer-cell"><i class="bi bi-dash-circle-fill peer-p" aria-hidden="true"></i><span class="text-secondary">Di solito continua</span></span></td>
+                  <td><span class="peer-cell"><i class="bi bi-dash-circle-fill peer-p" aria-hidden="true"></i><span class="text-secondary">Lo togli tu</span></span></td>
+                </tr>
+                <tr>
+                  <th scope="row" class="text-white">Mostra i tuoi progressi</th>
+                  <td class="sg-col"><span class="peer-cell"><i class="bi bi-check-circle-fill peer-y" aria-hidden="true"></i><span class="text-white fw-semibold">Punteggio per giorno e ora, e serie</span></span></td>
+                  <td><span class="peer-cell"><i class="bi bi-x-circle-fill peer-n" aria-hidden="true"></i><span class="text-secondary">Nessun dato sulla postura</span></span></td>
+                  <td><span class="peer-cell"><i class="bi bi-dash-circle-fill peer-p" aria-hidden="true"></i><span class="text-secondary">A volte, in un’app del telefono</span></span></td>
+                </tr>
+                <tr>
+                  <th scope="row" class="text-white">Costo</th>
+                  <td class="sg-col"><span class="peer-cell"><i class="bi bi-check-circle-fill peer-y" aria-hidden="true"></i><span class="text-white fw-semibold">Gratis, Pro facoltativo</span></span></td>
+                  <td><span class="peer-cell"><i class="bi bi-check-circle-fill peer-y" aria-hidden="true"></i><span class="text-secondary">Spesso gratis</span></span></td>
+                  <td><span class="peer-cell"><i class="bi bi-x-circle-fill peer-n" aria-hidden="true"></i><span class="text-secondary">Compri un dispositivo</span></span></td>
+                </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section class="py-5 bg-dark border-top border-bottom border-secondary-subtle" id="pricing">
+    <div class="container py-4">
+      <div class="text-center mx-auto mb-5 sg-narrow">
+        <span class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill px-3 py-2 fw-semibold mb-2"><i class="bi bi-gift me-1" aria-hidden="true"></i> Prezzi</span>
+        <h2 class="display-5 fw-bold text-white">Gratis per tutti i giorni</h2>
+        <p class="text-secondary fs-5 mb-0">Ciò che protegge la postura è gratis, senza limiti di tempo. Pro aggiunge statistiche più approfondite ed extra. Il rilevamento è lo stesso in entrambe.</p>
+      </div>
+      <div class="row justify-content-center g-4">
+        <div class="col-md-6 col-lg-5">
+          <div class="card card-glass h-100 p-4 p-lg-5 sg-plan sg-plan-free">
+            <h3 class="h5 text-white fw-bold mb-1">SlouchGuard</h3>
+            <p class="sg-plan-price mb-1">Gratis</p>
+            <p class="text-white fw-semibold mb-4">Senza limiti di tempo</p>
+            <ul class="list-unstyled sg-check-list mb-4">
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Postura dal vivo – La webcam nota quando ti incurvi</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Tre tipi di avviso – Notifica, suono o bagliore sul bordo</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Pronto in 3 secondi – Calibrato sulla tua postura</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>7 giorni di cronologia, sempre gratis</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Continua la serie di giorni buoni</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Collo, spalle e mento gratis</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>19 lingue</span></li>
+            </ul>
+            <div class="mt-auto"><a href="https://apps.microsoft.com/detail/9NJH1LC3PQ8N?ocid=dhinovatech_slouch-guard&amp;cid=FromDhinoWebsite" target="_blank" rel="noopener" class="btn btn-store btn-store-ms shadow-lg">
+              <i class="bi bi-microsoft" aria-hidden="true"></i>
+              <span class="btn-store-copy">
+                <span class="btn-store-pre">Disponibile su</span>
+                <span class="btn-store-name">Microsoft Store</span>
+              </span>
+            </a></div>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-5">
+          <div class="card card-glass h-100 p-4 p-lg-5 sg-plan">
+            <h3 class="h5 text-white fw-bold mb-1">SlouchGuard Pro <span class="badge rounded-pill sg-plan-opt align-middle ms-1">Facoltativo</span></h3>
+            <p class="sg-plan-price-sm mb-3">SlouchGuard Pro: facoltativo, acquisto unico</p>
+            <ul class="list-unstyled sg-check-list mb-4">
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Profili di configurazione – Conserva un riferimento separato per ogni scrivania o posizione della fotocamera</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Riepilogo abitudini – Ultimi 30 giorni</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Osservazione quotidiana e serie record</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Tutti i dieci esercizi</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Stile bagliore – Scegli il colore del bagliore</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Esporta cronologia – Salva la cronologia della postura in un file CSV</span></li>
+            </ul>
+            <p class="sg-trial mt-auto mb-0"><i class="bi bi-hourglass-split me-2" aria-hidden="true"></i>Le nuove installazioni includono 14 giorni di Pro. Niente da disdire: poi resti semplicemente alla versione gratuita.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Private -->
+  <section class="py-5" id="privacy">
+    <div class="container py-4">
+      <div class="text-center mx-auto mb-5 sg-narrow">
+        <span class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill px-3 py-2 fw-semibold mb-2"><i class="bi bi-shield-lock me-1" aria-hidden="true"></i> Privato</span>
+        <h2 class="display-5 fw-bold text-white">Il tuo video non lascia mai il PC</h2>
+        
+      </div>
+      <div class="card card-glass p-4 p-md-5 invariant-card">
+        <ul class="list-unstyled sg-check-list mb-4">
+          <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Le immagini della fotocamera non lasciano mai questo PC. Nessun video viene salvato o inviato.</span></li>
+          <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Rileva dove si trova un volto, non di chi è.</span></li>
+          <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>La fotocamera si spegne quando blocchi il PC o metti in pausa gli avvisi.</span></li>
+          <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Nessun account, cloud o telemetria. Nessun video o foto viene mai salvato o inviato</span></li>
+        </ul>
+        <a class="small" href="/slouch-guard/privacy.html"><i class="bi bi-shield-check me-1" aria-hidden="true"></i>Privacy</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Every feature -->
+  <section class="pb-5" id="features">
+    <div class="container pb-4">
+      <div class="card card-glass p-4 p-md-5 border border-primary border-opacity-25">
+        <h2 class="h4 text-white fw-bold mb-4"><i class="bi bi-list-check text-primary me-2" aria-hidden="true"></i>Elenco delle funzioni</h2>
+        <div class="row g-3">
+          <div class="col-md-6">
+            <ul class="list-unstyled sg-check-list mb-0">
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Funzioni principali sempre gratis – Senza limiti di tempo</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Postura dal vivo: La webcam nota quando ti incurvi</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Testa in avanti: Avvisa se ti avvicini allo schermo</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Tre tipi di avviso: Notifica, suono o bagliore sul bordo</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Pronto in 3 secondi: Calibrato sulla tua postura</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Cronologia e serie: Il tuo punteggio per giorno e ora</span></li>
+            </ul>
+          </div>
+          <div class="col-md-6">
+            <ul class="list-unstyled sg-check-list mb-0">
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Promemoria stretching: Collo, spalle e mento</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Leggerissimo: Impatto minimo su PC e batteria</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Privato: Niente account, cloud o video salvati</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Si avvia con Windows e resta nell’area di notifica</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>19 lingue</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="py-5 bg-dark border-top border-bottom border-secondary-subtle" id="faq">
+    <div class="container py-4">
+      <div class="text-center mx-auto mb-5 sg-narrow">
+        <span class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill px-3 py-2 fw-semibold mb-2"><i class="bi bi-question-circle me-1" aria-hidden="true"></i> FAQ</span>
+        <h2 class="display-5 fw-bold text-white">Domande frequenti</h2>
+        
+      </div>
+      <div class="row justify-content-center">
+        <div class="col-lg-9">
+          <div class="accordion accordion-flush" id="slouchguardFaqAccordion">
+            <div class="accordion-item bg-transparent border-bottom border-secondary">
+              <h3 class="accordion-header" id="faq1Heading">
+                <button class="accordion-button bg-transparent text-white fw-semibold py-4" type="button" data-bs-toggle="collapse" data-bs-target="#faq1" aria-expanded="true" aria-controls="faq1">
+                  SlouchGuard è davvero gratis?
+                </button>
+              </h3>
+              <div id="faq1" class="accordion-collapse collapse show" aria-labelledby="faq1Heading" data-bs-parent="#slouchguardFaqAccordion">
+                <div class="accordion-body text-secondary pb-4">
+                  Sì. Controllo della postura, tutti e tre i tipi di avviso, calibrazione, 7 giorni di cronologia, tre esercizi e tutte le 19 lingue sono gratis, senza limiti di tempo. Pro è un acquisto unico facoltativo nel Microsoft Store.
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item bg-transparent border-bottom border-secondary">
+              <h3 class="accordion-header" id="faq2Heading">
+                <button class="accordion-button collapsed bg-transparent text-white fw-semibold py-4" type="button" data-bs-toggle="collapse" data-bs-target="#faq2" aria-expanded="false" aria-controls="faq2">
+                  Cosa aggiunge SlouchGuard Pro?
+                </button>
+              </h3>
+              <div id="faq2" class="accordion-collapse collapse" aria-labelledby="faq2Heading" data-bs-parent="#slouchguardFaqAccordion">
+                <div class="accordion-body text-secondary pb-4">
+                  Più profili (portatile, dock, scrivania in piedi), riepilogo di 30 giorni, osservazione quotidiana, serie record, colori del bagliore, tutti i dieci esercizi ed esportazione CSV.
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item bg-transparent border-bottom border-secondary">
+              <h3 class="accordion-header" id="faq3Heading">
+                <button class="accordion-button collapsed bg-transparent text-white fw-semibold py-4" type="button" data-bs-toggle="collapse" data-bs-target="#faq3" aria-expanded="false" aria-controls="faq3">
+                  Ho comprato SlouchGuard prima che fosse gratis. Cosa succede?
+                </button>
+              </h3>
+              <div id="faq3" class="accordion-collapse collapse" aria-labelledby="faq3Heading" data-bs-parent="#slouchguardFaqAccordion">
+                <div class="accordion-body text-secondary pb-4">
+                  Pro resta tuo. Non devi acquistare il componente aggiuntivo.
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item bg-transparent border-bottom border-secondary">
+              <h3 class="accordion-header" id="faq4Heading">
+                <button class="accordion-button collapsed bg-transparent text-white fw-semibold py-4" type="button" data-bs-toggle="collapse" data-bs-target="#faq4" aria-expanded="false" aria-controls="faq4">
+                  SlouchGuard mi registra?
+                </button>
+              </h3>
+              <div id="faq4" class="accordion-collapse collapse" aria-labelledby="faq4Heading" data-bs-parent="#slouchguardFaqAccordion">
+                <div class="accordion-body text-secondary pb-4">
+                  No. Ogni immagine viene analizzata in memoria e scartata subito. Nessun video o foto viene salvato o inviato, e l’app trova dove c’è un viso, non di chi è.
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item bg-transparent border-bottom border-secondary">
+              <h3 class="accordion-header" id="faq5Heading">
+                <button class="accordion-button collapsed bg-transparent text-white fw-semibold py-4" type="button" data-bs-toggle="collapse" data-bs-target="#faq5" aria-expanded="false" aria-controls="faq5">
+                  Funziona senza internet?
+                </button>
+              </h3>
+              <div id="faq5" class="accordion-collapse collapse" aria-labelledby="faq5Heading" data-bs-parent="#slouchguardFaqAccordion">
+                <div class="accordion-body text-secondary pb-4">
+                  Sì. La postura è misurata sul PC e non c’è alcun account. L’unico uso automatico della rete è la verifica della licenza del Microsoft Store.
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item bg-transparent border-bottom border-secondary">
+              <h3 class="accordion-header" id="faq6Heading">
+                <button class="accordion-button collapsed bg-transparent text-white fw-semibold py-4" type="button" data-bs-toggle="collapse" data-bs-target="#faq6" aria-expanded="false" aria-controls="faq6">
+                  Rallenta il PC o consuma la batteria?
+                </button>
+              </h3>
+              <div id="faq6" class="accordion-collapse collapse" aria-labelledby="faq6Heading" data-bs-parent="#slouchguardFaqAccordion">
+                <div class="accordion-body text-secondary pb-4">
+                  È pensato per essere leggero: analizza una piccola immagine in grigio ogni 2-10 secondi e libera la webcam tra un controllo e l’altro quando l’anteprima è nascosta. Va in pausa se blocchi il PC, lo schermo si spegne o un’app è a schermo intero.
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item bg-transparent border-bottom border-secondary">
+              <h3 class="accordion-header" id="faq7Heading">
+                <button class="accordion-button collapsed bg-transparent text-white fw-semibold py-4" type="button" data-bs-toggle="collapse" data-bs-target="#faq7" aria-expanded="false" aria-controls="faq7">
+                  Posso usarlo durante le videochiamate?
+                </button>
+              </h3>
+              <div id="faq7" class="accordion-collapse collapse" aria-labelledby="faq7Heading" data-bs-parent="#slouchguardFaqAccordion">
+                <div class="accordion-body text-secondary pb-4">
+                  Se una chiamata usa la webcam, SlouchGuard aspetta e si ricollega quando è libera. Puoi anche metterlo in pausa per 15, 30 o 60 minuti.
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item bg-transparent border-bottom border-secondary">
+              <h3 class="accordion-header" id="faq8Heading">
+                <button class="accordion-button collapsed bg-transparent text-white fw-semibold py-4" type="button" data-bs-toggle="collapse" data-bs-target="#faq8" aria-expanded="false" aria-controls="faq8">
+                  È un correttore di postura con IA?
+                </button>
+              </h3>
+              <div id="faq8" class="accordion-collapse collapse" aria-labelledby="faq8Heading" data-bs-parent="#slouchguardFaqAccordion">
+                <div class="accordion-body text-secondary pb-4">
+                  Usa il rilevamento del viso integrato in Windows, sul tuo PC, senza IA nel cloud né grandi modelli da scaricare. Nota e ricorda: raddrizzarsi tocca a te.
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item bg-transparent border-bottom border-secondary">
+              <h3 class="accordion-header" id="faq9Heading">
+                <button class="accordion-button collapsed bg-transparent text-white fw-semibold py-4" type="button" data-bs-toggle="collapse" data-bs-target="#faq9" aria-expanded="false" aria-controls="faq9">
+                  Cura il mal di schiena o di collo?
+                </button>
+              </h3>
+              <div id="faq9" class="accordion-collapse collapse" aria-labelledby="faq9Heading" data-bs-parent="#slouchguardFaqAccordion">
+                <div class="accordion-body text-secondary pb-4">
+                  No. SlouchGuard è uno strumento di benessere, non un dispositivo medico. Aiuta a notare un’abitudine. In caso di dolore, parla con un medico.
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -416,67 +1208,32 @@
     </div>
   </section>
 
-  <!-- Technical Architecture -->
+  <!-- Final CTA -->
   <section class="py-5">
     <div class="container py-4">
-      <div class="text-center max-w-800 mx-auto mb-5">
-        <span class="text-gradient fw-bold text-uppercase">Architettura Tecnica Nativa</span>
-        <h2 class="display-5 fw-bold text-white mt-2">Progettato per l'Efficienza Energetica e la Privacy</h2>
-      </div>
-
-      <div class="row g-4 mb-4">
-        <div class="col-lg-6">
-          <div class="card card-glass h-100 p-4 border-info border-opacity-25">
-            <div class="d-flex align-items-center gap-3 mb-3">
-              <div class="feature-icon-box mb-0">
-                <i class="bi bi-cpu-fill text-info" aria-hidden="true"></i>
-              </div>
-              <h3 class="h4 text-white fw-bold mb-0">1. Motore di Visione Artificiale Nativo</h3>
-            </div>
-            <p class="text-secondary mb-3">
-              Slouch Guard sfrutta l'accelerazione hardware nativa di Windows:
-            </p>
-            <ul class="list-unstyled text-secondary small d-flex flex-column gap-2 mb-0">
-              <li class="d-flex align-items-start gap-2">
-                <i class="bi bi-check-circle-fill text-info mt-1" aria-hidden="true"></i>
-                <div><strong class="text-white">Consumo di Risorse Ultra-Basso:</strong> Utilizza meno del 1.5% di CPU e 45MB di RAM.</div>
-              </li>
-              <li class="d-flex align-items-start gap-2">
-                <i class="bi bi-check-circle-fill text-info mt-1" aria-hidden="true"></i>
-                <div><strong class="text-white">Elaborazione al 100% in Memoria RAM:</strong> I fotogrammi vengono elaborati in RAM e cancellati all'istante.</div>
-              </li>
-            </ul>
+      <div class="card card-glass p-5 text-center border-0 position-relative overflow-hidden" style="background: linear-gradient(135deg, rgba(20,88,216,0.28) 0%, rgba(255,209,102,0.08) 100%);">
+        <div class="sg-narrow mx-auto position-relative" style="z-index: 2;">
+          <div class="mx-auto mb-3 sg-final-icon">
+            <img src="/assets/images/slouch-guard-icon.webp" alt="SlouchGuard" class="w-100 h-100 object-fit-contain" loading="lazy" decoding="async" width="256" height="256">
           </div>
-        </div>
-
-        <div class="col-lg-6">
-          <div class="card card-glass h-100 p-4 border-info border-opacity-25">
-            <div class="d-flex align-items-center gap-3 mb-3">
-              <div class="feature-icon-box mb-0">
-                <i class="bi bi-bounding-box-circles text-success" aria-hidden="true"></i>
-              </div>
-              <h3 class="h4 text-white fw-bold mb-0">2. Rilevamento della Postura a Triplo Vettore</h3>
-            </div>
-            <p class="text-secondary mb-3">
-              Combina tre vettori matematici per azzerare i falsi allarmi:
-            </p>
-            <ul class="list-unstyled text-secondary small d-flex flex-column gap-2 mb-0">
-              <li class="d-flex align-items-start gap-2">
-                <i class="bi bi-arrow-down-up text-success mt-1" aria-hidden="true"></i>
-                <div><strong class="text-white">Posizione Verticale (Asse Y):</strong> Rileva la postura della testa in avanti e la distanza di piegamento.</div>
-              </li>
-              <li class="d-flex align-items-start gap-2">
-                <i class="bi bi-arrows-fullscreen text-success mt-1" aria-hidden="true"></i>
-                <div><strong class="text-white">Area del Viso:</strong> Calcola le variazioni di distanza rispetto allo schermo.</div>
-              </li>
-            </ul>
+          <h2 class="display-6 fw-bold text-white mb-3">Basta schiena curva. Seduti dritti tutto il giorno.</h2>
+          <p class="text-secondary fs-5 mb-4">Correttore e promemoria postura</p>
+          <div class="d-flex justify-content-center">
+            <a href="https://apps.microsoft.com/detail/9NJH1LC3PQ8N?ocid=dhinovatech_slouch-guard&amp;cid=FromDhinoWebsite" target="_blank" rel="noopener" class="btn btn-store btn-store-ms shadow-lg">
+              <i class="bi bi-microsoft" aria-hidden="true"></i>
+              <span class="btn-store-copy">
+                <span class="btn-store-pre">Disponibile su</span>
+                <span class="btn-store-name">Microsoft Store</span>
+              </span>
+            </a>
           </div>
+          <p class="sg-price mt-3 mb-0 justify-content-center"><a class="sg-price-tag" href="#pricing"><i class="bi bi-gift-fill me-1" aria-hidden="true"></i>Funzioni principali sempre gratis</a><span>Senza limiti di tempo</span></p>
+          <p class="small text-secondary mt-4 mb-2">SlouchGuard è uno strumento per il benessere, non un dispositivo medico. Serve una webcam.</p>
+          <p class="small mb-0"><a href="/slouch-guard/privacy.html"><i class="bi bi-shield-check me-1" aria-hidden="true"></i>Privacy</a></p>
         </div>
       </div>
     </div>
   </section>
-
-  <!-- Footer -->
 
 </main>
 <!-- BEGIN root footer -->
@@ -521,7 +1278,7 @@
             <li><a href="/crownwise/it/" class="footer-link">Crownwise</a></li>
             <li><a href="/blockzen/it/" class="footer-link">Blockzen</a></li>
             <li><a href="/nudge/it/" class="footer-link">NudgeInward</a></li>
-            <li><a href="/slouch-guard/it/" class="footer-link text-primary fw-semibold" aria-current="true">Slouch Guard</a></li>
+            <li><a href="/slouch-guard/it/" class="footer-link text-primary fw-semibold" aria-current="true">SlouchGuard</a></li>
             <li><a href="/glowcompare-windows/it/" class="footer-link">GlowCompare for Windows</a></li>
             <li><a href="/glowcompare/" class="footer-link">GlowCompare</a></li>
             <li><a href="/mortgage-loan-emi-pro/it/" class="footer-link">Mortgage Loan EMI Pro</a></li>
@@ -532,7 +1289,7 @@
           <h2 class="h6 text-white fw-bold mb-3">Assistenza</h2>
           <a href="mailto:support@dhinovatech.com" class="text-info fw-semibold text-decoration-none d-block mb-2">support@dhinovatech.com</a>
           <p class="text-secondary small mb-0">Di solito rispondiamo entro 24 ore.</p>
-          <p class="small mt-2 mb-0"><a href="/slouch-guard/privacy.html" class="footer-link"><i class="bi bi-shield-check me-2 text-info" aria-hidden="true"></i>Slouch Guard · Informativa sulla privacy</a></p>
+          <p class="small mt-2 mb-0"><a href="/slouch-guard/privacy.html" class="footer-link"><i class="bi bi-shield-check me-2 text-info" aria-hidden="true"></i>SlouchGuard · Informativa sulla privacy</a></p>
         </div>
       </div>
       <div class="pt-4 border-top border-secondary-subtle d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2 small text-secondary">
@@ -543,13 +1300,15 @@
   </footer>
 <!-- END root footer -->
 
+  <!-- Bootstrap 5.3 JS Bundle -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
   <script src="/assets/js/nav.js"></script>
-<!-- BEGIN generated UX block -->
-<div class="install-bar" role="complementary" aria-label="Slouch Guard">
+
+  <!-- BEGIN generated UX block -->
+<div class="install-bar" role="complementary" aria-label="SlouchGuard">
   <img src="/assets/images/slouch-guard-icon.png" alt="" width="42" height="42" loading="lazy" decoding="async">
   <div class="install-bar-text">
-    <div class="install-bar-title">Slouch Guard</div>
+    <div class="install-bar-title">SlouchGuard</div>
     <div class="install-bar-sub"><i class="bi bi-microsoft" aria-hidden="true"></i> Microsoft Store</div>
   </div>
   <a href="https://apps.microsoft.com/detail/9NJH1LC3PQ8N?ocid=dhinovatech_slouch-guard&amp;cid=FromDhinoWebsite" target="_blank" rel="noopener"
