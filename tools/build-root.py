@@ -157,7 +157,6 @@ APPS = [
 ]
 APP_BY_KEY = {a["key"]: a for a in APPS}
 APP_DIRS = {a["dir"] for a in APPS}
-FEATURED = ["smart-photos", "crownwise", "plantell", "keepone", "steptell", "aes-vault"]
 
 PAGES = ("home", "apps", "about", "contact")
 
@@ -569,7 +568,6 @@ def stores_section(code, t):
 
 # --------------------------------------------------------------------- pages
 def body_home(code, t, counts):
-    feat = "\n".join(tile(APP_BY_KEY[k], code, t, counts=counts) for k in FEATURED)
     cats = []
     for cat, ic in CATS:
         apps = [a for a in APPS if a["cat"] == cat]
@@ -623,18 +621,6 @@ def body_home(code, t, counts):
     </div>
   </section>
 
-  <section class="py-5" id="featured">
-    <div class="container py-4">
-%(feat_head)s
-      <div class="app-grid">
-%(feat)s
-      </div>
-      <div class="text-center mt-5">
-        <a href="%(apps)s" class="btn btn-dhin-primary btn-lg rounded-pill px-5">%(feat_all)s<i class="bi bi-arrow-right ms-2 flip-rtl" aria-hidden="true"></i></a>
-      </div>
-    </div>
-  </section>
-
   <section class="py-5 root-band" id="categories">
     <div class="container py-4">
 %(cats_head)s
@@ -662,8 +648,6 @@ def body_home(code, t, counts):
         stat_stores=E(t["stat_stores"]), stat_langs=E(t["stat_langs"]), nl=n_langs,
         stat_offline=E(t["stat_offline"]), hero_alt=E(t["home_h1_a"] + " " + t["home_h1_b"]),
         hw=hw, hh=hh,
-        feat_head=section_head("bi-star-fill", t["feat_eb"], t["feat_h"], t["feat_sub"]), feat=feat,
-        feat_all=E(t["feat_all"]),
         cats_head=section_head("bi-compass", t["cats_eb"], t["cats_h"], t["cats_sub"]),
         cats="\n".join(cats),
         pillars_head=section_head("bi-heart", t["pillars_eb"], t["pillars_h"], ""),
