@@ -1,0 +1,1538 @@
+<!DOCTYPE html>
+<html lang="nl" dir="ltr" data-bs-theme="dark">
+<head>
+  <!-- BEGIN generated analytics + consent block -->
+  <!-- Google tag (gtag.js), gated by Consent Mode v2. -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-T0S5ZW1QGM"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+
+    /* Which version of the consent notice this page is showing.
+       assets/js/consent.js draws the banner again when a reader's stored
+       answer was given against an older one, and the block further down
+       refuses to read an older acceptance as consent to advertising. It is
+       declared here rather than in consent.js because the head block needs it
+       before consent.js has loaded, and one value beats two that can drift. */
+    window.DHIN_NOTICE = '2026-09-09b';
+
+    /* Two defaults. Order between them does not matter: Consent Mode applies
+       the most specific region match, and the call without a region key is the
+       catch-all for everyone the first one does not name.
+
+       Google resolves which one applies on its own side, from the request.
+       Nothing here reads, derives or stores a location, and the page itself
+       never learns where the reader is - which is why the banner below is
+       drawn for everyone rather than being hidden by region.
+
+       EEA/UK/CH: everything denied until the reader accepts. This runs before
+       gtag.js has loaded, so there is no window in which anything is granted
+       by default, and it holds even if the banner script never runs at all.
+       wait_for_update gives a returning reader's stored answer time to land
+       before the first hit is sent. */
+    gtag('consent', 'default', {
+      'ad_storage': 'denied',
+      'ad_user_data': 'denied',
+      'ad_personalization': 'denied',
+      'analytics_storage': 'denied',
+      'functionality_storage': 'granted',
+      'security_storage': 'granted',
+      'region': [
+        'AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR',
+        'DE', 'GR', 'HU', 'IE', 'IT', 'LV', 'LT', 'LU', 'MT', 'NL',
+        'PL', 'PT', 'RO', 'SK', 'SI', 'ES', 'SE', 'IS', 'LI', 'NO',
+        'GB', 'CH'
+      ],
+      'wait_for_update': 500
+    });
+    /* Everywhere else the notice is an opt-out rather than a gate, and that
+       now covers ad measurement as well as analytics. Section 2 of
+       /privacy.html says so in as many words.
+
+       ad_personalization stays denied in every region, accepted or not. It is
+       the one that builds remarketing audiences and personalises ads, and
+       none of the campaigns need it: what they need is to know whether a
+       click became a visit to a store listing, which is ad_storage and
+       ad_user_data. Denying the third costs nothing and is the difference
+       between measuring an ad and profiling a reader. */
+    gtag('consent', 'default', {
+      'ad_storage': 'granted',
+      'ad_user_data': 'granted',
+      'ad_personalization': 'denied',
+      'analytics_storage': 'granted',
+      'functionality_storage': 'granted',
+      'security_storage': 'granted'
+    });
+    /* A stored answer overrides the default in either direction. 'denied' has
+       to be re-applied and not just skipped: a reader outside the EEA who
+       declined would otherwise be granted again by the catch-all on their
+       next visit.
+
+       An acceptance only reaches advertising if it was given against the
+       notice currently on the page. Readers who accepted the previous one
+       agreed to analytics at a time when the notice promised no advertising
+       cookie was set; treating that as agreement to advertising would be
+       helping ourselves to consent that was never given. They keep analytics
+       and are asked again. A refusal carries in full either way - nobody who
+       declined meant "except for ads". */
+    (function () {
+      try {
+        var answered = localStorage.getItem('dhin-consent');
+        if (answered !== 'granted' && answered !== 'denied') return;
+        var update = {'analytics_storage': answered};
+        if (answered === 'denied') {
+          update.ad_storage = 'denied';
+          update.ad_user_data = 'denied';
+        } else if (localStorage.getItem('dhin-consent-notice') === window.DHIN_NOTICE) {
+          update.ad_storage = 'granted';
+          update.ad_user_data = 'granted';
+        }
+        gtag('consent', 'update', update);
+      } catch (e) { /* storage blocked - the defaults above stand */ }
+    })();
+    gtag('js', new Date());
+    gtag('config', 'G-T0S5ZW1QGM');
+    gtag('config', 'AW-18122344867');
+  </script>
+  <!-- Microsoft Advertising UET. -->
+  <script>
+    /* UET reads window.uetq as it initialises, so the default is queued
+       before the tag is inserted, exactly as the gtag defaults above are
+       armed before gtag.js loads.
+
+       Denied here for everyone, in every region, which is stricter than the
+       Google side above - not by preference but because UET has no region
+       parameter. Google resolves the reader's region on its own side, so a
+       default can be scoped to the EEA; Microsoft's consent call takes
+       ad_storage and nothing else, and this site deliberately never works out
+       where anyone is. Denying by default everywhere and granting on
+       acceptance is the only version of that which is correct in the EEA, so
+       it is the version everyone gets.
+
+       Microsoft's own guidance is that the tag must load before the reader
+       answers, with the default denied, and be updated to granted once they
+       accept - which is what the block below does on a return visit and
+       consent.js does on the click itself. */
+    window.uetq = window.uetq || [];
+    window.uetq.push('consent', 'default', {'ad_storage': 'denied'});
+    (function () {
+      try {
+        if (localStorage.getItem('dhin-consent') === 'granted' &&
+            localStorage.getItem('dhin-consent-notice') === window.DHIN_NOTICE) {
+          window.uetq.push('consent', 'update', {'ad_storage': 'granted'});
+        }
+      } catch (e) { /* storage blocked - denied stands */ }
+    })();
+  </script>
+  <script>(function(w, d, t, u, o) {w[u] = w[u] || [], o.ts = (new Date).getTime();var n = d.createElement(t);n.src = "https://bat.bing.net/bat.js?ti=" + o.ti + ("uetq" != u ? "&q=" + u : ""),n.async = 1, n.onload = n.onreadystatechange = function() {var s = this.readyState;s && "loaded" !== s && "complete" !== s ||(o.q = w[u], w[u] = new UET(o), w[u].push("pageLoad"),n.onload = n.onreadystatechange = null)};var i = d.getElementsByTagName(t)[0];i.parentNode.insertBefore(n, i);})(window, document, "script", "uetq", {ti:"97267869",enableAutoSpaTracking: true});</script>
+  <!-- END generated analytics + consent block -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Showtell: scherm opnemen en video tutorials maken – gratis voor Windows</title>
+  <meta name="description" content="Gratis schermrecorder en maker van video tutorials. Eén keer opnemen: verzorgde video met automatische zoom en ondertitels, plus stapsgewijze handleiding. AI-voorleestekst offline, privacyvervaging, export naar YouTube, TikTok, PDF, Word. Geen account.">
+
+  <!-- Bootstrap 5.3 CDN & Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="/assets/css/custom.css">
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="apple-touch-icon" href="/favicon.png">
+
+  <style>
+    :root {
+      --dhin-accent-blue: #ff4d8d;
+      --dhin-border-glow: rgba(255, 77, 141, 0.32);
+      --dhin-shadow-glow: 0 0 25px rgba(255, 77, 141, 0.18);
+      --dhin-gradient-primary: linear-gradient(135deg, #ff4d8d 0%, #8b5cf6 100%);
+      --sh-pink: #ff4d8d;
+      --sh-pink-soft: #ff8fbf;
+      --sh-yellow: #ffd15c;
+      --sh-violet: #8b5cf6;
+      --sh-ink: #1b0b3f;
+    }
+    :root, [data-bs-theme="dark"] {
+      --bs-primary-rgb: 255, 77, 141;
+      --bs-primary-bg-subtle: rgba(255, 77, 141, 0.12);
+      --bs-primary-border-subtle: rgba(255, 77, 141, 0.32);
+      --bs-primary-text-emphasis: #ff8fbf;
+    }
+    .text-primary { color: #ff6ba0 !important; }
+    .text-gradient {
+      background: linear-gradient(135deg, #ffd15c 0%, #ff8fbf 45%, #ff4d8d 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .btn-dhin-primary { box-shadow: 0 4px 15px rgba(255, 77, 141, 0.24); }
+    .btn-dhin-primary:hover { box-shadow: 0 8px 25px rgba(255, 77, 141, 0.38); }
+    .btn-dhin-outline:hover { background: rgba(255, 77, 141, 0.1); }
+    .hero-section {
+      padding: 56px 0 64px;
+      background:
+        radial-gradient(circle at 20% 15%, rgba(139, 92, 246, 0.30) 0%, rgba(8, 12, 20, 0) 58%),
+        radial-gradient(circle at 85% 70%, rgba(255, 77, 141, 0.16) 0%, rgba(8, 12, 20, 0) 55%);
+    }
+    @media (max-width: 991.98px) { .hero-section { padding: 32px 0 48px; } }
+    .hero-title { overflow-wrap: anywhere; }
+
+    .glow-aura-violet { box-shadow: 0 0 45px rgba(139, 92, 246, 0.35); }
+    .sh-icon-box {
+      width: 52px; height: 52px; border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem; flex-shrink: 0;
+      background: linear-gradient(135deg, rgba(255,77,141,0.18), rgba(139,92,246,0.18));
+      color: var(--sh-pink-soft); border: 1px solid rgba(255,77,141,0.32);
+    }
+    .sh-icon-box-sm { width: 38px; height: 38px; font-size: 1.1rem; border-radius: 10px; }
+    .sh-badge-row { display: flex; flex-wrap: wrap; gap: .5rem; }
+    .sh-step {
+      width: 42px; height: 42px; border-radius: 50%; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 1.1rem;
+      background: rgba(255,77,141,0.16); color: var(--sh-pink-soft);
+      border: 1px solid rgba(255,77,141,0.45);
+    }
+
+    /* Hero */
+    .sh-hero-icon { width: 60px; height: 60px; flex-shrink: 0; }
+    .sh-hero-icon img { width: 100%; height: 100%; object-fit: contain; display: block; }
+    .sh-hero-kind { font-weight: 600; color: #e2e8f0; font-size: .95rem; line-height: 1.3; }
+    .sh-hero-tagline {
+      font-size: clamp(1.15rem, 1rem + 0.8vw, 1.6rem); font-weight: 500;
+      line-height: 1.35; letter-spacing: 0; color: #ff8fbf; margin-top: .6rem;
+    }
+    .sh-cta-strip .sh-price { margin: 0; }
+    .sh-price {
+      display: flex; align-items: center; gap: .5rem; flex-wrap: wrap;
+      font-size: .92rem; color: #cbd5e1;
+    }
+    .sh-price-tag {
+      background: var(--sh-yellow); color: var(--sh-ink);
+      border-radius: 20px; padding: 3px 14px; font-size: .95rem; font-weight: 800;
+      white-space: nowrap; text-decoration: none;
+      box-shadow: 0 0 18px rgba(255, 209, 92, .3);
+    }
+    .sh-price-tag:hover { color: var(--sh-ink); background: #ffdf85; }
+    .sh-window {
+      border-radius: 14px; overflow: hidden; background: #2a0f5c;
+      border: 1px solid rgba(255,255,255,.12);
+      box-shadow: 0 30px 70px -25px rgba(0,0,0,.9);
+    }
+    .sh-window img { display: block; width: 100%; height: auto; }
+
+    .sh-narrow { max-width: 760px; }
+
+    /* At a glance */
+    .sh-glance-def { font-size: 1.1rem; color: #e2e8f0; line-height: 1.6; }
+    .sh-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0; margin: 0; }
+    .sh-fact { padding: 1rem 1.1rem; border-top: 1px solid rgba(255,255,255,.08); }
+    .sh-fact dt { font-size: .75rem; text-transform: uppercase; letter-spacing: .06em; color: var(--sh-pink-soft); font-weight: 700; margin-bottom: .3rem; }
+    .sh-fact dd { margin: 0; font-size: .92rem; color: #cbd5e1; }
+
+    /* Screenshot gallery */
+    .sh-shot { overflow: hidden; margin: 0; }
+    .sh-shot img { display: block; width: 100%; height: auto; border-bottom: 1px solid rgba(255,255,255,.07); }
+    .sh-shot figcaption { padding: 1rem 1.1rem 1.1rem; }
+    .sh-shot-kicker { font-size: .72rem; letter-spacing: .08em; font-weight: 700; color: var(--sh-pink-soft); text-transform: uppercase; }
+    .sh-shot-title { font-size: 1.02rem; font-weight: 700; color: #fff; margin: .25rem 0 .5rem; }
+    .sh-shot-points { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: .35rem .9rem; }
+    .sh-shot-points li { font-size: .82rem; color: #a9b4c8; }
+    .sh-shot-points li i { color: var(--sh-pink); margin-inline-end: .25rem; }
+
+    /* Cards */
+    .invariant-card { border-left: 3px solid var(--sh-pink) !important; transition: transform .2s ease, box-shadow .2s ease; }
+    [dir="rtl"] .invariant-card { border-left: 0 !important; border-right: 3px solid var(--sh-pink) !important; }
+    .invariant-card:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(255, 77, 141, 0.1); }
+    .pillar-card { transition: transform .2s ease, border-color .2s ease; }
+    .pillar-card:hover { transform: translateY(-3px); border-color: rgba(255, 77, 141, 0.4) !important; }
+    .sh-check-list li { display: flex; gap: .6rem; margin-bottom: .6rem; font-size: .9rem; color: #cbd5e1; }
+    .sh-check-list li i { color: var(--sh-pink); flex-shrink: 0; margin-top: .1rem; }
+    .sh-format {
+      display: inline-flex; align-items: center; gap: .4rem;
+      padding: .45rem .9rem; border-radius: 999px; font-size: .88rem; font-weight: 600;
+      background: rgba(139,92,246,.14); border: 1px solid rgba(139,92,246,.4); color: #e4dcff;
+    }
+    .sh-format i { color: var(--sh-yellow); }
+
+    /* Comparison */
+    .peer-table { font-size: .9rem; border-collapse: separate; border-spacing: 0; }
+    .peer-table th, .peer-table td { padding: .8rem .85rem; border-bottom: 1px solid rgba(255,255,255,.07); vertical-align: middle; }
+    .peer-table td { text-align: center; min-width: 120px; }
+    .peer-table thead th { background: rgba(17, 24, 39, .95); color: #94a3b8; font-weight: 600; text-align: center; }
+    .peer-table thead th:first-child { text-align: start; }
+    .peer-table th.sh-col, .peer-table td.sh-col { background: rgba(255, 77, 141, .07); border-left: 1px solid rgba(255,77,141,.25); border-right: 1px solid rgba(255,77,141,.25); }
+    .peer-table thead th.sh-col { color: var(--sh-pink-soft); border-top: 2px solid var(--sh-pink); }
+    .peer-table tbody th { min-width: 220px; font-weight: 600; }
+    .peer-table td i { font-size: 1.15rem; }
+    .peer-y { color: #34d399; }
+    .peer-p { color: var(--sh-yellow); }
+    .peer-n { color: #f87171; }
+    .peer-legend { display: flex; flex-wrap: wrap; justify-content: center; gap: .4rem 1.2rem; font-size: .82rem; color: #a9b4c8; }
+
+    /* Pricing */
+    .sh-plan { display: flex; flex-direction: column; border: 1px solid rgba(255,255,255,.1) !important; }
+    .sh-plan-free { border: 2px solid var(--sh-yellow) !important; box-shadow: 0 0 40px rgba(255, 209, 92, .14); }
+    .sh-plan-price { font-size: 2.6rem; font-weight: 800; line-height: 1.1; color: var(--sh-yellow); }
+    .sh-plan-price-sm { font-size: 1.15rem; font-weight: 600; color: #e2e8f0; line-height: 1.4; min-height: 2.6rem; display: flex; align-items: center; }
+    .sh-plan-opt { background: rgba(255,255,255,.08); color: #cbd5e1; font-size: .72rem; font-weight: 600; }
+    .sh-quota {
+      display: flex; align-items: center; gap: .9rem;
+      padding: .9rem 1.1rem; border-radius: 14px;
+      background: rgba(255, 209, 92, .1); border: 1px solid rgba(255, 209, 92, .38);
+    }
+    .sh-quota-num { font-size: 2.2rem; font-weight: 800; line-height: 1; color: var(--sh-yellow); flex-shrink: 0; }
+    .sh-quota-label { font-weight: 700; color: #fff; line-height: 1.3; }
+    .sh-quota-pro { background: rgba(139, 92, 246, .12); border-color: rgba(139, 92, 246, .4); }
+    .sh-quota-pro .sh-quota-num { color: #c4b5fd; }
+
+    .sh-deep-h { font-size: .88rem; letter-spacing: .04em; line-height: 1.35; }
+
+    /* On-device AI */
+    .sh-ai-size { font-size: .78rem; font-weight: 700; color: var(--sh-yellow); white-space: nowrap; }
+
+    /* FAQ */
+    .accordion-button:not(.collapsed) { background: rgba(255, 77, 141, 0.08); color: var(--sh-pink-soft); box-shadow: none; }
+    .accordion-button:focus { box-shadow: 0 0 0 0.2rem rgba(255, 77, 141, 0.25); }
+    .accordion-button::after { filter: invert(1) grayscale(100%) brightness(200%); }
+    [dir="rtl"] .accordion-button::after { margin-left: 0; margin-right: auto; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .invariant-card, .pillar-card { transition: none; }
+    }
+  </style>
+
+  <!-- BEGIN SEO block (canonical/hreflang/social/schema) -->
+  <link rel="canonical" href="https://www.dhinovatech.com/showtell/nl/">
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+  <link rel="alternate" hreflang="x-default" href="https://www.dhinovatech.com/showtell/">
+  <link rel="alternate" hreflang="en" href="https://www.dhinovatech.com/showtell/">
+  <link rel="alternate" hreflang="de" href="https://www.dhinovatech.com/showtell/de/">
+  <link rel="alternate" hreflang="fr" href="https://www.dhinovatech.com/showtell/fr/">
+  <link rel="alternate" hreflang="es" href="https://www.dhinovatech.com/showtell/es/">
+  <link rel="alternate" hreflang="it" href="https://www.dhinovatech.com/showtell/it/">
+  <link rel="alternate" hreflang="pt-BR" href="https://www.dhinovatech.com/showtell/pt/">
+  <link rel="alternate" hreflang="nl" href="https://www.dhinovatech.com/showtell/nl/">
+  <link rel="alternate" hreflang="pl" href="https://www.dhinovatech.com/showtell/pl/">
+  <link rel="alternate" hreflang="cs" href="https://www.dhinovatech.com/showtell/cs/">
+  <link rel="alternate" hreflang="ro" href="https://www.dhinovatech.com/showtell/ro/">
+  <link rel="alternate" hreflang="da" href="https://www.dhinovatech.com/showtell/da/">
+  <link rel="alternate" hreflang="sv" href="https://www.dhinovatech.com/showtell/sv/">
+  <link rel="alternate" hreflang="nb" href="https://www.dhinovatech.com/showtell/nb/">
+  <link rel="alternate" hreflang="fi" href="https://www.dhinovatech.com/showtell/fi/">
+  <link rel="alternate" hreflang="uk" href="https://www.dhinovatech.com/showtell/uk/">
+  <link rel="alternate" hreflang="tr" href="https://www.dhinovatech.com/showtell/tr/">
+  <link rel="alternate" hreflang="ja" href="https://www.dhinovatech.com/showtell/ja/">
+  <link rel="alternate" hreflang="ko" href="https://www.dhinovatech.com/showtell/ko/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://www.dhinovatech.com/showtell/zh/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://www.dhinovatech.com/showtell/zh-tw/">
+  <link rel="alternate" hreflang="th" href="https://www.dhinovatech.com/showtell/th/">
+  <link rel="alternate" hreflang="vi" href="https://www.dhinovatech.com/showtell/vi/">
+  <link rel="alternate" hreflang="id" href="https://www.dhinovatech.com/showtell/id/">
+  <link rel="alternate" hreflang="ar" href="https://www.dhinovatech.com/showtell/ar/">
+  <link rel="alternate" hreflang="he" href="https://www.dhinovatech.com/showtell/he/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Dhinovatech">
+  <meta property="og:title" content="Showtell: scherm opnemen en video tutorials maken – gratis voor Windows">
+  <meta property="og:description" content="Gratis schermrecorder en maker van video tutorials. Eén keer opnemen: verzorgde video met automatische zoom en ondertitels, plus stapsgewijze handleiding. AI-voorleestekst offline, privacyvervaging, export naar YouTube, TikTok, PDF, Word. Geen account.">
+  <meta property="og:url" content="https://www.dhinovatech.com/showtell/nl/">
+  <meta property="og:image" content="https://www.dhinovatech.com/assets/images/showtell-og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Showtell - free screen recorder and tutorial video maker for Windows: auto zoom, captions and a step-by-step guide from one recording">
+  <meta property="og:locale" content="nl_NL">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="de_DE">
+  <meta property="og:locale:alternate" content="fr_FR">
+  <meta property="og:locale:alternate" content="es_ES">
+  <meta property="og:locale:alternate" content="it_IT">
+  <meta property="og:locale:alternate" content="pt_BR">
+  <meta property="og:locale:alternate" content="pl_PL">
+  <meta property="og:locale:alternate" content="cs_CZ">
+  <meta property="og:locale:alternate" content="ro_RO">
+  <meta property="og:locale:alternate" content="da_DK">
+  <meta property="og:locale:alternate" content="sv_SE">
+  <meta property="og:locale:alternate" content="nb_NO">
+  <meta property="og:locale:alternate" content="fi_FI">
+  <meta property="og:locale:alternate" content="uk_UA">
+  <meta property="og:locale:alternate" content="tr_TR">
+  <meta property="og:locale:alternate" content="ja_JP">
+  <meta property="og:locale:alternate" content="ko_KR">
+  <meta property="og:locale:alternate" content="zh_CN">
+  <meta property="og:locale:alternate" content="zh_TW">
+  <meta property="og:locale:alternate" content="th_TH">
+  <meta property="og:locale:alternate" content="vi_VN">
+  <meta property="og:locale:alternate" content="id_ID">
+  <meta property="og:locale:alternate" content="ar_AR">
+  <meta property="og:locale:alternate" content="he_IL">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Showtell: scherm opnemen en video tutorials maken – gratis voor Windows">
+  <meta name="twitter:description" content="Gratis schermrecorder en maker van video tutorials. Eén keer opnemen: verzorgde video met automatische zoom en ondertitels, plus stapsgewijze handleiding. AI-voorleestekst offline, privacyvervaging, export naar YouTube, TikTok, PDF, Word. Geen account.">
+  <meta name="twitter:image" content="https://www.dhinovatech.com/assets/images/showtell-og.png">
+  <meta name="twitter:image:alt" content="Showtell - free screen recorder and tutorial video maker for Windows: auto zoom, captions and a step-by-step guide from one recording">
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://www.dhinovatech.com/#organization","name":"Dhinovatech","url":"https://www.dhinovatech.com/"},{"@type":"SoftwareApplication","@id":"https://www.dhinovatech.com/showtell/#software","name":"Showtell","alternateName":"Showtell: Scherm opnemen en video tutorials maken","operatingSystem":"Windows 10 version 22H2 (build 19045) and later, Windows 11","applicationCategory":"MultimediaApplication","applicationSubCategory":"Screen recorder and tutorial video maker","description":"Gratis schermrecorder en maker van video tutorials. Eén keer opnemen: verzorgde video met automatische zoom en ondertitels, plus stapsgewijze handleiding. AI-voorleestekst offline, privacyvervaging, export naar YouTube, TikTok, PDF, Word. Geen account.","abstract":"Showtell is een gratis schermrecorder om je scherm op te nemen en video tutorials te maken voor Windows. Neem je scherm één keer op en krijg in minuten een verzorgde instructievideo met ondertitels en een stapsgewijze handleiding, met automatische zoom bij elke klik, een soepele cursor en offline AI-voorleestekst. Gratis download, alle functies inbegrepen, geen account.","url":"https://www.dhinovatech.com/showtell/nl/","inLanguage":["en","de","fr","es","it","pt-BR","nl","pl","cs","ro","da","sv","nb","fi","uk","tr","ja","ko","zh-Hans","zh-Hant","th","vi","id","ar","he"],"image":"https://www.dhinovatech.com/assets/images/showtell-icon.png","downloadUrl":"https://apps.microsoft.com/detail/9P9K7JCZCQB1","installUrl":"https://apps.microsoft.com/detail/9P9K7JCZCQB1","featureList":["Gratis schermrecorder: volledig scherm, venster of gebied, met webcam, microfoon en computergeluid of geluid van één app","Automatische afwerking bij stoppen: zoom bij elke klik, soepele cursor, klikringen, toetsbadges en pauzes wegknippen","Elke klik wordt een genummerde stap: één opname geeft een instructievideo en een stapsgewijze handleiding","Vervang één verouderde stap of sectie zonder de hele tutorial opnieuw op te nemen","Teleprompter die alleen jij ziet, live tekenen en vervagen op het scherm, Oeps terugspoelen en scrollende schermafbeeldingen","Video-editor met meerdere sporen: splitsen, knippen, ordenen, dupliceren, versnellen, bevriezen, bijsnijden, draaien, kleuren, filters","Geanimeerde tekst, titelkaarten, overgangen, keyframes, apparaatkaders en overlays met greenscreen-verwijdering","Webcamindelingen per sectie: ronde of vierkante bel, naast elkaar, volledige camera of alleen camera","Offline AI-voorleestekst met Gemma 4: natuurlijke scripts, titels en quizvragen, geschreven op je pc","Nauwkeurige ondertitels woord voor woord met Whisper, plus spraakherkenning van Windows direct bruikbaar","12 levensechte Kokoro-stemmen en de Windows-stemmen lezen je voorleestekst voor, niets wordt geüpload","Vertaal ondertitels, stappen en tekst en exporteer een tutorial tegelijk in veel van de 25 talen","Automatische privacyvervaging voor wachtwoorden, e-mail, telefoon-, kaart- en banknummers, ID's en je eigen woorden","Export met één klik voor YouTube, Shorts, Reels, TikTok, LinkedIn, Teams, WhatsApp, e-mail, 4K 60 fps en GIF","Blijf onder een grootte in MB: video's passen binnen de limieten van e-mail en chat, zonder bitrates te raden","Stapsgewijze handleidingen als PDF, Word, PowerPoint, webpagina (HTML) en Markdown","HTML-klikdemo's, SCORM 1.2- en 2004-cursuspakketten met quizzen en ZIP-bestanden met bugrapporten","SRT- en VTT-ondertitels, transcripties, Markdown-artikelen en MP3-, M4A- of WAV-audio","Huisstijl, herbruikbare sjablonen, ruisonderdrukking, rechtenvrije muziek en geluidseffecten ingebouwd","Privé en offline: geen account, geen cloud-upload, geen tracking; alle functies gratis, Pro is een eenmalige aankoop"],"isAccessibleForFree":true,"processorRequirements":"x64 or ARM64","memoryRequirements":"8 GB RAM (16 GB recommended for the optional AI tools)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://apps.microsoft.com/detail/9P9K7JCZCQB1"},"screenshot":["https://www.dhinovatech.com/assets/images/showtell/nl/tutorial-video-maker.webp","https://www.dhinovatech.com/assets/images/showtell/nl/auto-zoom-screen-recording.webp","https://www.dhinovatech.com/assets/images/showtell/nl/step-by-step-guide.webp","https://www.dhinovatech.com/assets/images/showtell/nl/record-screen-voice-webcam.webp","https://www.dhinovatech.com/assets/images/showtell/nl/video-editor.webp","https://www.dhinovatech.com/assets/images/showtell/nl/ai-narration-captions.webp","https://www.dhinovatech.com/assets/images/showtell/nl/blur-passwords-in-video.webp","https://www.dhinovatech.com/assets/images/showtell/nl/export-youtube-tiktok-pdf.webp","https://www.dhinovatech.com/assets/images/showtell/nl/languages.webp"],"publisher":{"@id":"https://www.dhinovatech.com/#organization"},"author":{"@id":"https://www.dhinovatech.com/#organization"}},{"@type":"WebPage","@id":"https://www.dhinovatech.com/showtell/nl/#webpage","url":"https://www.dhinovatech.com/showtell/nl/","name":"Showtell: scherm opnemen en video tutorials maken – gratis voor Windows","description":"Gratis schermrecorder en maker van video tutorials. Eén keer opnemen: verzorgde video met automatische zoom en ondertitels, plus stapsgewijze handleiding. AI-voorleestekst offline, privacyvervaging, export naar YouTube, TikTok, PDF, Word. Geen account.","inLanguage":"nl","dateModified":"2026-12-15","about":{"@id":"https://www.dhinovatech.com/showtell/#software"},"mainEntity":{"@id":"https://www.dhinovatech.com/showtell/#software"},"primaryImageOfPage":"https://www.dhinovatech.com/assets/images/showtell/nl/tutorial-video-maker.webp"},{"@type":"HowTo","@id":"https://www.dhinovatech.com/showtell/nl/#howto","name":"Zo maak je een video tutorial in drie stappen","inLanguage":"nl","tool":[{"@type":"HowToTool","name":"Showtell"}],"step":[{"@type":"HowToStep","position":1,"name":"Neem je scherm op","text":"Kies het hele scherm, één venster of een gebied, zet je microfoon, pc-geluid of webcam aan en laat de taak één keer zien. Een teleprompter die alleen jij ziet houdt je bij je tekst, en Oeps brengt je terug naar je laatste pauze.","url":"https://www.dhinovatech.com/showtell/nl/#how-it-works"},{"@type":"HowToStep","position":2,"name":"Showtell werkt het af","text":"Zodra je stopt, zoomt Showtell in op elke klik, maakt de cursor vloeiend, knipt stiltes weg, vervaagt privégegevens, schrijft de stappen en voegt ondertitels toe. Alles is aan te passen of uit te zetten in de editor.","url":"https://www.dhinovatech.com/showtell/nl/#how-it-works"},{"@type":"HowToStep","position":3,"name":"Deel het overal","text":"Kies een voorinstelling voor YouTube, Shorts, TikTok, Teams, e-mail of een presentatie en vink de extra's aan: een handleiding als PDF of Word, ondertitels, een klikbare demo of een SCORM-cursus.","url":"https://www.dhinovatech.com/showtell/nl/#how-it-works"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.dhinovatech.com/"},{"@type":"ListItem","position":2,"name":"Apps","item":"https://www.dhinovatech.com/apps/"},{"@type":"ListItem","position":3,"name":"Showtell","item":"https://www.dhinovatech.com/showtell/"},{"@type":"ListItem","position":4,"name":"Showtell (nl)","item":"https://www.dhinovatech.com/showtell/nl/"}]},{"@type":"FAQPage","@id":"https://www.dhinovatech.com/showtell/nl/#faq","inLanguage":"nl","mainEntity":[{"@type":"Question","name":"Is Showtell echt gratis?","acceptedAnswer":{"@type":"Answer","text":"Ja. Showtell is een gratis download uit de Microsoft Store en alle functies zitten erin, zonder tijdslimiet: opnemen, automatische afwerking, de editor, vervagen, de offline AI-tools en elk exportformaat. Gratis exports tonen een klein label \"Made with Showtell from Dhinovatech.com\" in de hoek en een eindkaart. Showtell Pro, een eenmalige aankoop zonder abonnement, haalt beide weg en verandert verder niets."}},{"@type":"Question","name":"Hoe maak ik een video tutorial op Windows?","acceptedAnswer":{"@type":"Answer","text":"Open Showtell, kies het hele scherm, een venster of een gebied, zet je microfoon aan en start de opname. Doe de taak één keer en stop. Showtell zoomt in op elke klik, maakt de cursor vloeiend, knipt pauzes weg, schrijft de stappen en voegt ondertitels toe. Bekijk het resultaat in de editor en kies een exportvoorinstelling, zoals YouTube 1080p of een PDF-handleiding."}},{"@type":"Question","name":"Hoe neem ik mijn scherm op met geluid in Windows 10 of 11?","acceptedAnswer":{"@type":"Answer","text":"Showtell neemt het hele scherm, één venster of elk gebied op, samen met je microfoon, het pc-geluid of het geluid van één app, en je webcam als je wilt. Aftellen, pauze en Oeps (terug naar je laatste pauze) zitten op de opnamebalk, en de balk zelf komt nooit in de video."}},{"@type":"Question","name":"Zoomt Showtell automatisch in op klikken?","acceptedAnswer":{"@type":"Answer","text":"Ja. Een vloeiende zoom met meebewegend beeld volgt elke klik, zodat kijkers altijd zien wat je doet, en de cursor wordt vloeiend, met klikringen en sneltoetslabels. Je kunt elke zoom op de tijdlijn verplaatsen, aanpassen of verwijderen, of automatisch zoomen uitzetten."}},{"@type":"Question","name":"Kan Showtell een stapsgewijze handleiding met schermafbeeldingen maken?","acceptedAnswer":{"@type":"Answer","text":"Ja. Tijdens het opnemen leest Showtell de knoppen, menu's en velden waarop je klikt en schrijft voor elk een genummerde stap met afbeelding. Exporteer de handleiding als PDF, Word, PowerPoint, webpagina (HTML) of Markdown naast de video, uit dezelfde opname."}},{"@type":"Question","name":"Werken de AI-voice-over en ondertitels echt offline?","acceptedAnswer":{"@type":"Answer","text":"Ja. Showtell werkt meteen met de spraakherkenning en stemmen van Windows. Voor betere resultaten kun je drie optionele modellen toevoegen: een AI-schrijver (Gemma 4, ongeveer 3,8 GB), nauwkeurige ondertitels (Whisper, 574 MB) en natuurlijke stemmen (Kokoro, 312 MB). Elk wordt één keer gedownload, alleen als je dat vraagt, en draait daarna op je pc. Niets wat je opneemt wordt geüpload."}},{"@type":"Question","name":"Uploadt Showtell mijn opnames of heb ik een account nodig?","acceptedAnswer":{"@type":"Answer","text":"Nee. Er is geen account, geen cloud en geen tracking. Opnames, scripts, ondertitels en stemmen blijven op je pc. Showtell maakt alleen verbinding met internet als je ervoor kiest een van de optionele AI-modellen te downloaden."}},{"@type":"Question","name":"Kan het wachtwoorden en privégegevens automatisch vervagen?","acceptedAnswer":{"@type":"Answer","text":"Ja. Wachtwoordvelden worden automatisch vervaagd en toetsaanslagen worden nooit opgenomen. Na de opname vindt de offline tekstherkenning e-mailadressen, telefoonnummers, kaart- en rekeningnummers, IP-adressen, ID-nummers en je eigen privéwoorden, en vervaagt ze zolang ze in beeld zijn. Je kunt elke vervaging controleren voor je deelt."}},{"@type":"Question","name":"Heb ik een krachtige pc of een videokaart nodig?","acceptedAnswer":{"@type":"Answer","text":"Een videokaart is niet nodig: de AI-modellen draaien op de processor. Showtell heeft Windows 10 versie 22H2 of Windows 11 nodig op een x64- of ARM64-pc met 8 GB RAM. 16 GB wordt aanbevolen als je de AI-schrijver, nauwkeurige ondertitels en natuurlijke stemmen gebruikt."}},{"@type":"Question","name":"Naar welke formaten kan ik exporteren?","acceptedAnswer":{"@type":"Answer","text":"Video als MP4 (H.264 of HEVC) tot 4K 60 fps en als GIF; handleidingen als PDF, Word, PowerPoint, HTML en Markdown; klikbare HTML-demo's; SCORM 1.2- en 2004-pakketten; bugrapport-ZIP's; ondertitels als SRT en VTT, transcripties en artikelen; en audio als MP3, M4A of WAV."}},{"@type":"Question","name":"Kan ik staande video's maken voor TikTok, Shorts en Reels?","acceptedAnswer":{"@type":"Answer","text":"Ja. Kies de voorinstelling Shorts, Reels of TikTok en Showtell zet de opname automatisch om naar staand beeld, terwijl het je klikken volgt. Hetzelfde project kun je ook liggend voor YouTube of vierkant exporteren."}},{"@type":"Question","name":"Kan ik dezelfde tutorial in meerdere talen maken?","acceptedAnswer":{"@type":"Answer","text":"Ja. Showtell vertaalt ondertitels, stappen en tekst in beeld en exporteert in één keer een versie per taal. Stapzinnen worden opnieuw opgebouwd uit de sjablonen van elke taal, en knopnamen in beeld worden nooit veranderd. Interface, stappen en ondertitels zijn er in 25 talen."}},{"@type":"Question","name":"Kan ik SCORM-cursussen en quizzen voor een LMS maken?","acceptedAnswer":{"@type":"Answer","text":"Ja. Showtell exporteert SCORM 1.2- en SCORM 2004-pakketten met een speler, en je kunt een quiz toevoegen die uit je stappen is opgesteld, met een slaaggrens. Het maakt ook een interactieve klikdemo als één HTML-bestand dat zonder internet werkt."}},{"@type":"Question","name":"Windows kan het scherm al opnemen. Waarom Showtell?","acceptedAnswer":{"@type":"Answer","text":"Het Knipprogramma van Windows neemt het scherm op zoals het is: zoomen, pauzes knippen, ondertitels, voice-over, vervagen en een geschreven handleiding laat het aan jou over. Showtell doet dat allemaal automatisch zodra je stopt, en elke wijziging blijft bewerkbaar."}},{"@type":"Question","name":"Wat is het verschil tussen Showtell en Steptell?","acceptedAnswer":{"@type":"Answer","text":"Beide zijn gratis Windows-apps van Dhinovatech. Steptell legt klikken vast als een geschreven stapsgewijze handleiding met schermafbeeldingen, zoals het oude Steps Recorder. Showtell neemt een video op en maakt de handleiding uit dezelfde opname, met zoom, ondertitels en voice-over. Kies Showtell als mensen moeten kijken, Steptell als een document genoeg is."}}]}]}
+  </script>
+  <!-- END SEO block -->
+  <!-- BEGIN resource hints -->
+  <link rel="preload" as="image" href="/assets/images/showtell/nl/tutorial-video-maker.webp" fetchpriority="high">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
+  <link rel="preconnect" href="https://www.googletagmanager.com">
+  <link rel="dns-prefetch" href="https://www.googletagmanager.com">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="theme-color" content="#080c14">
+  <meta name="color-scheme" content="dark light">
+  <!-- END resource hints -->
+</head>
+<body>
+<a class="skip-link" href="#main">Ga naar hoofdinhoud</a>
+<!-- Navigation Bar (independent Showtell tree) -->
+  <nav class="navbar navbar-expand-lg navbar-dhin sticky-top py-3">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="/nl/">
+        <img src="/assets/images/LogoWithText.webp" alt="Dhinovatech" class="brand-logo-with-text-img" decoding="async" width="512" height="82">
+      </a>
+      <button class="navbar-toggler border-0 text-white" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <i class="bi bi-list fs-2" aria-hidden="true"></i>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto align-items-lg-center">
+          <li class="nav-item">
+            <a class="nav-link nav-link-custom" href="/nl/">Home</a>
+          </li>
+
+          <!-- Our Apps - build-nav-apps.py replaces this menu with the Apps link -->
+          <!-- BEGIN Apps nav link -->
+          <li class="nav-item">
+            <a class="nav-link nav-link-custom active" href="/nl/apps/" aria-current="true"><i class="bi bi-grid-3x3-gap-fill me-1" aria-hidden="true"></i>Apps<span class="nav-count" aria-hidden="true">19</span></a>
+          </li>
+          <!-- END Apps nav link -->
+
+          <li class="nav-item">
+            <a class="nav-link nav-link-custom" href="/nl/about.html">Over ons</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link nav-link-custom" href="/nl/contact.html">Contact</a>
+          </li>
+
+          <!-- Language Selector - Showtell only -->
+          <li class="nav-item dropdown ms-lg-2 mt-2 mt-lg-0">
+            <button class="btn btn-outline-primary dropdown-toggle fw-semibold px-3 py-2 rounded-3 shadow d-flex align-items-center gap-2" type="button" id="langSelector" data-bs-toggle="dropdown" aria-expanded="false">
+              <i class="bi bi-translate fs-5" aria-hidden="true"></i> <span>Nederlands (Dutch)</span>
+            </button>
+            <ul class="dropdown-menu dropdown-menu-dark dropdown-menu-end border-secondary shadow-lg mt-2 scrollable-menu" style="max-height: 380px; overflow-y: auto;" aria-labelledby="langSelector">
+              <li><a class="dropdown-item py-1 small" href="/showtell/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>English</a></li><li><a class="dropdown-item py-1 small" href="/showtell/de/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>Deutsch (German)</a></li><li><a class="dropdown-item py-1 small" href="/showtell/fr/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>Français (French)</a></li><li><a class="dropdown-item py-1 small" href="/showtell/es/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>Español (Spanish)</a></li><li><a class="dropdown-item py-1 small" href="/showtell/it/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>Italiano (Italian)</a></li><li><a class="dropdown-item py-1 small" href="/showtell/pt/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>Português (Brasil)</a></li><li><a class="dropdown-item py-1 small active fw-bold" href="/showtell/nl/" aria-current="true"><i class="bi bi-translate me-2" aria-hidden="true"></i>Nederlands (Dutch)</a></li><li><a class="dropdown-item py-1 small" href="/showtell/pl/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>Polski (Polish)</a></li><li><a class="dropdown-item py-1 small" href="/showtell/cs/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>Čeština (Czech)</a></li><li><a class="dropdown-item py-1 small" href="/showtell/ro/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>Română (Romanian)</a></li><li><a class="dropdown-item py-1 small" href="/showtell/da/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>Dansk (Danish)</a></li><li><a class="dropdown-item py-1 small" href="/showtell/sv/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>Svenska (Swedish)</a></li><li><a class="dropdown-item py-1 small" href="/showtell/nb/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>Norsk (Norwegian)</a></li><li><a class="dropdown-item py-1 small" href="/showtell/fi/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>Suomi (Finnish)</a></li><li><a class="dropdown-item py-1 small" href="/showtell/uk/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>Українська (Ukrainian)</a></li><li><a class="dropdown-item py-1 small" href="/showtell/tr/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>Türkçe (Turkish)</a></li><li><a class="dropdown-item py-1 small" href="/showtell/ja/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>日本語 (Japanese)</a></li><li><a class="dropdown-item py-1 small" href="/showtell/ko/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>한국어 (Korean)</a></li><li><a class="dropdown-item py-1 small" href="/showtell/zh/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>简体中文 (Simplified Chinese)</a></li><li><a class="dropdown-item py-1 small" href="/showtell/zh-tw/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>繁體中文 (Traditional Chinese)</a></li><li><a class="dropdown-item py-1 small" href="/showtell/th/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>ไทย (Thai)</a></li><li><a class="dropdown-item py-1 small" href="/showtell/vi/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>Tiếng Việt (Vietnamese)</a></li><li><a class="dropdown-item py-1 small" href="/showtell/id/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>Bahasa Indonesia (Indonesian)</a></li><li><a class="dropdown-item py-1 small" href="/showtell/ar/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>العربية (Arabic)</a></li><li><a class="dropdown-item py-1 small" href="/showtell/he/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>עברית (Hebrew)</a></li>
+            </ul>
+          </li>
+
+          <!-- Microsoft Store CTA -->
+          <li class="nav-item ms-lg-2 mt-3 mt-lg-0">
+            <a href="https://apps.microsoft.com/detail/9P9K7JCZCQB1?ocid=dhinovatech_showtell&amp;cid=FromDhinoWebsite" target="_blank" rel="noopener" class="btn btn-primary fw-bold px-3 py-2 rounded-3 shadow d-flex align-items-center gap-2">
+              <i class="bi bi-microsoft fs-5" aria-hidden="true"></i> Gratis downloaden
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+<main id="main">
+
+  <section class="hero-section position-relative overflow-hidden">
+    <div class="container">
+      <div class="row align-items-center gy-5">
+        <div class="col-lg-6">
+          <div class="d-flex align-items-center gap-3 mb-4">
+            <span class="sh-hero-icon">
+              <img src="/assets/images/showtell-icon.webp" alt="" decoding="async" width="256" height="256">
+            </span>
+            <span>
+              <span class="d-block sh-hero-kind">Scherm opnemen en video tutorials maken</span>
+              <span class="d-block small text-secondary">
+                <i class="bi bi-microsoft me-1" aria-hidden="true"></i>Microsoft Store &middot; Windows 10 &amp; 11
+              </span>
+            </span>
+          </div>
+
+          <h1 class="hero-title mb-3"><span class="d-block">Showtell</span> <span class="d-block sh-hero-tagline">Verzorgde tutorialvideo&#x27;s in minuten.</span></h1>
+          <p class="lead text-secondary mb-4 pe-lg-4 fs-5">Gratis schermrecorder en maker van video tutorials. Eén keer opnemen: verzorgde video met automatische zoom en ondertitels, plus stapsgewijze handleiding. AI-voorleestekst offline, privacyvervaging, export naar YouTube, TikTok, PDF, Word. Geen account.</p>
+
+          <div class="d-flex flex-wrap gap-3 align-items-center">
+            <a href="https://apps.microsoft.com/detail/9P9K7JCZCQB1?ocid=dhinovatech_showtell&amp;cid=FromDhinoWebsite" target="_blank" rel="noopener" class="btn btn-store btn-store-ms shadow-lg">
+              <i class="bi bi-microsoft" aria-hidden="true"></i>
+              <span class="btn-store-copy">
+                <span class="btn-store-pre">Downloaden uit de</span>
+                <span class="btn-store-name">Microsoft Store</span>
+              </span>
+            </a>
+            <a href="#screenshots" class="btn btn-dhin-outline btn-lg rounded-pill px-4">
+              <i class="bi bi-images me-2" aria-hidden="true"></i> Bekijk screenshots
+            </a>
+          </div>
+          <p class="sh-price mt-3 mb-0"><a class="sh-price-tag" href="#pricing"><i class="bi bi-unlock-fill me-1" aria-hidden="true"></i>100% GRATIS</a><span>Alle functies</span></p>
+
+          <div class="sh-badge-row pt-4 mt-2">
+            <span class="badge bg-dark border border-secondary text-white-50 px-3 py-2 rounded-pill"><i class="bi bi-zoom-in text-info me-1" aria-hidden="true"></i> Auto-zoom bij elke klik</span>
+            <span class="badge bg-dark border border-secondary text-white-50 px-3 py-2 rounded-pill"><i class="bi bi-list-ol text-warning me-1" aria-hidden="true"></i> Stapsgewijze handleiding erbij</span>
+            <span class="badge bg-dark border border-secondary text-white-50 px-3 py-2 rounded-pill"><i class="bi bi-stars text-success me-1" aria-hidden="true"></i> Offline AI-ondertitels en stemmen</span>
+          </div>
+        </div>
+
+        <div class="col-lg-6">
+          <div class="position-relative">
+            <div class="position-absolute top-50 start-50 translate-middle w-100 h-100 rounded-circle bg-primary opacity-25 blur-3xl glow-aura-violet" aria-hidden="true"></div>
+            <div class="sh-window position-relative">
+              <img src="/assets/images/showtell/nl/tutorial-video-maker.webp" alt="Gratis schermrecorder en maker van video tutorials: auto-zoom, ondertitels en stapsgewijze handleiding" decoding="async" fetchpriority="high" width="1200" height="675">
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- At a glance -->
+  <section class="py-5 border-top border-secondary-subtle" id="at-a-glance">
+    <div class="container py-3">
+      <div class="row justify-content-center">
+        <div class="col-lg-10">
+          <h2 class="h3 text-white fw-bold mb-3"><i class="bi bi-info-circle text-primary me-2" aria-hidden="true"></i>Showtell in het kort</h2>
+          <p class="sh-glance-def mb-4">Showtell is een gratis schermrecorder om je scherm op te nemen en video tutorials te maken voor Windows. Neem je scherm één keer op en krijg in minuten een verzorgde instructievideo met ondertitels en een stapsgewijze handleiding, met automatische zoom bij elke klik, een soepele cursor en offline AI-voorleestekst. Gratis download, alle functies inbegrepen, geen account.</p>
+          <dl class="sh-facts card card-glass border border-secondary-subtle overflow-hidden">
+            <div class="sh-fact"><dt>Prijs</dt><dd>Gratis download, alle functies inbegrepen, zonder tijdslimiet. Een optionele Pro (eenmalige aankoop) haalt het label van je exports.</dd></div>
+            <div class="sh-fact"><dt>Eén opname levert</dt><dd>Een verzorgde video, een stapsgewijze handleiding (PDF, Word, PowerPoint, HTML, Markdown) en ondertitels.</dd></div>
+            <div class="sh-fact"><dt>Automatische afwerking</dt><dd>Zoom die elke klik volgt, vloeiende cursor, klikringen, toetslabels, pauzes eruit geknipt.</dd></div>
+            <div class="sh-fact"><dt>AI</dt><dd>Voice-over, ondertitels en vertaling gemaakt op je pc. Optionele modellen, niets wordt geüpload.</dd></div>
+            <div class="sh-fact"><dt>Privacy</dt><dd>Geen account, geen upload naar de cloud. Toetsaanslagen worden nooit opgenomen; wachtwoorden en privégegevens automatisch vervaagd.</dd></div>
+            <div class="sh-fact"><dt>Talen</dt><dd>Interface, stappen en ondertitels in 25 talen.</dd></div>
+            <div class="sh-fact"><dt>Systeemeisen</dt><dd>Windows 10 versie 22H2 of Windows 11, x64 of ARM64, 8 GB RAM (16 GB aanbevolen voor de AI-tools).</dd></div>
+            <div class="sh-fact"><dt>Ontwikkelaar</dt><dd>Dhinovatech, in de Microsoft Store.</dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Overview -->
+  <section class="py-5 bg-dark border-top border-bottom border-secondary-subtle" id="overview">
+    <div class="container py-4">
+      <div class="text-center mx-auto mb-5 sh-narrow">
+        <span class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill px-3 py-2 fw-semibold mb-2"><i class="bi bi-stars me-1" aria-hidden="true"></i> ALLES IN ÉÉN APP</span>
+        <h2 class="display-5 fw-bold text-white">Opnemen, verfijnen, uitleggen, delen.</h2>
+        <p class="text-secondary fs-5 mb-0">Trainingsvideo&#x27;s, productdemo&#x27;s, software-rondleidingen, antwoorden voor de helpdesk, lessen voor studenten: Showtell maakt van één opname een video die mensen kunnen volgen en een geschreven handleiding die ze kunnen printen of delen. Opnemen, bekijken, exporteren.</p>
+      </div>
+      <div class="row g-4 justify-content-center">
+        <div class="col-xl-3 col-md-6">
+          <div class="card card-glass h-100 p-4 pillar-card border border-secondary-subtle">
+            <div class="d-flex align-items-center gap-3 mb-2">
+              <span class="sh-icon-box sh-icon-box-sm"><i class="bi bi-record-circle" aria-hidden="true"></i></span>
+              <h3 class="h6 text-white fw-bold mb-0">Schermrecorder</h3>
+            </div>
+            <p class="text-secondary small mb-0">Scherm, venster of gebied, met stem en webcam</p>
+          </div>
+        </div>
+        <div class="col-xl-3 col-md-6">
+          <div class="card card-glass h-100 p-4 pillar-card border border-secondary-subtle">
+            <div class="d-flex align-items-center gap-3 mb-2">
+              <span class="sh-icon-box sh-icon-box-sm"><i class="bi bi-magic" aria-hidden="true"></i></span>
+              <h3 class="h6 text-white fw-bold mb-0">Automatische afwerking</h3>
+            </div>
+            <p class="text-secondary small mb-0">Zoom bij elke klik, soepele cursor, geen pauzes</p>
+          </div>
+        </div>
+        <div class="col-xl-3 col-md-6">
+          <div class="card card-glass h-100 p-4 pillar-card border border-secondary-subtle">
+            <div class="d-flex align-items-center gap-3 mb-2">
+              <span class="sh-icon-box sh-icon-box-sm"><i class="bi bi-list-ol" aria-hidden="true"></i></span>
+              <h3 class="h6 text-white fw-bold mb-0">Handleidingen</h3>
+            </div>
+            <p class="text-secondary small mb-0">Stapsgewijs als PDF, Word, PowerPoint en web</p>
+          </div>
+        </div>
+        <div class="col-xl-3 col-md-6">
+          <div class="card card-glass h-100 p-4 pillar-card border border-secondary-subtle">
+            <div class="d-flex align-items-center gap-3 mb-2">
+              <span class="sh-icon-box sh-icon-box-sm"><i class="bi bi-film" aria-hidden="true"></i></span>
+              <h3 class="h6 text-white fw-bold mb-0">Video-editor</h3>
+            </div>
+            <p class="text-secondary small mb-0">Tekst, overgangen, apparaatkaders en muziek</p>
+          </div>
+        </div>
+        <div class="col-xl-3 col-md-6">
+          <div class="card card-glass h-100 p-4 pillar-card border border-secondary-subtle">
+            <div class="d-flex align-items-center gap-3 mb-2">
+              <span class="sh-icon-box sh-icon-box-sm"><i class="bi bi-stars" aria-hidden="true"></i></span>
+              <h3 class="h6 text-white fw-bold mb-0">Offline AI</h3>
+            </div>
+            <p class="text-secondary small mb-0">Voorleestekst, ondertitels en 12 echte stemmen</p>
+          </div>
+        </div>
+        <div class="col-xl-3 col-md-6">
+          <div class="card card-glass h-100 p-4 pillar-card border border-secondary-subtle">
+            <div class="d-flex align-items-center gap-3 mb-2">
+              <span class="sh-icon-box sh-icon-box-sm"><i class="bi bi-eye-slash" aria-hidden="true"></i></span>
+              <h3 class="h6 text-white fw-bold mb-0">Privacyvervaging</h3>
+            </div>
+            <p class="text-secondary small mb-0">Wachtwoorden, e-mail en kaartnummers verborgen</p>
+          </div>
+        </div>
+        <div class="col-xl-3 col-md-6">
+          <div class="card card-glass h-100 p-4 pillar-card border border-secondary-subtle">
+            <div class="d-flex align-items-center gap-3 mb-2">
+              <span class="sh-icon-box sh-icon-box-sm"><i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></span>
+              <h3 class="h6 text-white fw-bold mb-0">Overal exporteren</h3>
+            </div>
+            <p class="text-secondary small mb-0">YouTube, Shorts, TikTok, Teams, 4K en GIF</p>
+          </div>
+        </div>
+        <div class="col-xl-3 col-md-6">
+          <div class="card card-glass h-100 p-4 pillar-card border border-secondary-subtle">
+            <div class="d-flex align-items-center gap-3 mb-2">
+              <span class="sh-icon-box sh-icon-box-sm"><i class="bi bi-translate" aria-hidden="true"></i></span>
+              <h3 class="h6 text-white fw-bold mb-0">25 talen</h3>
+            </div>
+            <p class="text-secondary small mb-0">Vertaal ondertitels, stappen en voorleestekst</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Screenshots -->
+  <section class="py-5" id="screenshots">
+    <div class="container py-4">
+      <div class="text-center mx-auto mb-5 sh-narrow">
+        <span class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill px-3 py-2 fw-semibold mb-2"><i class="bi bi-images me-1" aria-hidden="true"></i> Bekijk screenshots</span>
+        <h2 class="display-5 fw-bold text-white">Showtell in actie</h2>
+        <p class="text-secondary fs-5 mb-0">Opnemen, verfijnen, uitleggen en delen: alles in één gratis app</p>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-6">
+          <figure class="card card-glass sh-shot h-100">
+            <img src="/assets/images/showtell/nl/auto-zoom-screen-recording.webp" alt="Studiokwaliteit zodra je stopt: auto-zoom, soepele cursor, pauzes weggeknipt" loading="lazy" decoding="async" width="1200" height="675">
+            <figcaption>
+              <div class="sh-shot-kicker"><i class="bi bi-magic me-1" aria-hidden="true"></i>AUTOMATISCHE AFWERKING</div>
+              <h3 class="sh-shot-title">Studiokwaliteit zodra je stopt</h3>
+              <ul class="sh-shot-points"><li><i class="bi bi-check2" aria-hidden="true"></i>Soepele zoom volgt elke klik</li><li><i class="bi bi-check2" aria-hidden="true"></i>Klikringen, toetsbadges, cursor</li><li><i class="bi bi-check2" aria-hidden="true"></i>Pauzes weg, wachten versneld</li></ul>
+            </figcaption>
+          </figure>
+        </div>
+        <div class="col-md-6">
+          <figure class="card card-glass sh-shot h-100">
+            <img src="/assets/images/showtell/nl/step-by-step-guide.webp" alt="Elke klik wordt een stap: een instructievideo en een geschreven handleiding" loading="lazy" decoding="async" width="1200" height="675">
+            <figcaption>
+              <div class="sh-shot-kicker"><i class="bi bi-list-ol me-1" aria-hidden="true"></i>STAPPEN &amp; HANDLEIDING</div>
+              <h3 class="sh-shot-title">Elke klik wordt een stap</h3>
+              <ul class="sh-shot-points"><li><i class="bi bi-check2" aria-hidden="true"></i>Leest knoppen en menu&#x27;s, niet pixels</li><li><i class="bi bi-check2" aria-hidden="true"></i>Video en handleiding uit één opname</li><li><i class="bi bi-check2" aria-hidden="true"></i>Eén stap herstellen zonder heropname</li></ul>
+            </figcaption>
+          </figure>
+        </div>
+        <div class="col-md-6">
+          <figure class="card card-glass sh-shot h-100">
+            <img src="/assets/images/showtell/nl/record-screen-voice-webcam.webp" alt="Neem scherm, stem en webcam op, met een teleprompter die alleen jij ziet" loading="lazy" decoding="async" width="1200" height="675">
+            <figcaption>
+              <div class="sh-shot-kicker"><i class="bi bi-record-circle me-1" aria-hidden="true"></i>OPNEMEN</div>
+              <h3 class="sh-shot-title">Neem scherm, stem en webcam op</h3>
+              <ul class="sh-shot-points"><li><i class="bi bi-check2" aria-hidden="true"></i>Volledig scherm, venster of gebied</li><li><i class="bi bi-check2" aria-hidden="true"></i>Teleprompter die alleen jij ziet</li><li><i class="bi bi-check2" aria-hidden="true"></i>Tekenen op scherm, Oeps terugspoelen</li></ul>
+            </figcaption>
+          </figure>
+        </div>
+        <div class="col-md-6">
+          <figure class="card card-glass sh-shot h-100">
+            <img src="/assets/images/showtell/nl/video-editor.webp" alt="Een complete video-editor, eenvoudig gemaakt: tekst, overgangen, looks en indelingen" loading="lazy" decoding="async" width="1200" height="675">
+            <figcaption>
+              <div class="sh-shot-kicker"><i class="bi bi-film me-1" aria-hidden="true"></i>BEWERKEN</div>
+              <h3 class="sh-shot-title">Complete video-editor, eenvoudig gemaakt</h3>
+              <ul class="sh-shot-points"><li><i class="bi bi-check2" aria-hidden="true"></i>Splitsen, knippen, tempo, volgorde</li><li><i class="bi bi-check2" aria-hidden="true"></i>Geanimeerde tekst en overgangen</li><li><i class="bi bi-check2" aria-hidden="true"></i>Looks, apparaatkaders, huisstijl</li></ul>
+            </figcaption>
+          </figure>
+        </div>
+        <div class="col-md-6">
+          <figure class="card card-glass sh-shot h-100">
+            <img src="/assets/images/showtell/nl/ai-narration-captions.webp" alt="Offline AI-voorleestekst, ondertitels en levensechte stemmen, niets geüpload" loading="lazy" decoding="async" width="1200" height="675">
+            <figcaption>
+              <div class="sh-shot-kicker"><i class="bi bi-stars me-1" aria-hidden="true"></i>OFFLINE AI</div>
+              <h3 class="sh-shot-title">AI-voorleestekst en ondertitels op je pc</h3>
+              <ul class="sh-shot-points"><li><i class="bi bi-check2" aria-hidden="true"></i>Natuurlijke voorleestekst voor je</li><li><i class="bi bi-check2" aria-hidden="true"></i>Ondertitels woord voor woord</li><li><i class="bi bi-check2" aria-hidden="true"></i>12 echte stemmen, niets geüpload</li></ul>
+            </figcaption>
+          </figure>
+        </div>
+        <div class="col-md-6">
+          <figure class="card card-glass sh-shot h-100">
+            <img src="/assets/images/showtell/nl/blur-passwords-in-video.webp" alt="Wachtwoorden, e-mail en kaartnummers automatisch vervaagd" loading="lazy" decoding="async" width="1200" height="675">
+            <figcaption>
+              <div class="sh-shot-kicker"><i class="bi bi-eye-slash me-1" aria-hidden="true"></i>STANDAARD PRIVÉ</div>
+              <h3 class="sh-shot-title">Privégegevens automatisch vervaagd</h3>
+              <ul class="sh-shot-points"><li><i class="bi bi-check2" aria-hidden="true"></i>Wachtwoorden, mail, kaartnummers</li><li><i class="bi bi-check2" aria-hidden="true"></i>Toetsaanslagen nooit opgenomen</li><li><i class="bi bi-check2" aria-hidden="true"></i>Geen account, upload of tracking</li></ul>
+            </figcaption>
+          </figure>
+        </div>
+        <div class="col-md-6">
+          <figure class="card card-glass sh-shot h-100">
+            <img src="/assets/images/showtell/nl/export-youtube-tiktok-pdf.webp" alt="Exporteer met één klik voor YouTube, Shorts, TikTok, Teams, PDF, Word en meer" loading="lazy" decoding="async" width="1200" height="675">
+            <figcaption>
+              <div class="sh-shot-kicker"><i class="bi bi-box-arrow-up-right me-1" aria-hidden="true"></i>EXPORTEREN</div>
+              <h3 class="sh-shot-title">Overal delen met één klik</h3>
+              <ul class="sh-shot-points"><li><i class="bi bi-check2" aria-hidden="true"></i>YouTube, Shorts, Reels, TikTok</li><li><i class="bi bi-check2" aria-hidden="true"></i>Maximale grootte voor mail en chat</li><li><i class="bi bi-check2" aria-hidden="true"></i>PDF, Word, SCORM, HTML-demo&#x27;s, SRT</li></ul>
+            </figcaption>
+          </figure>
+        </div>
+        <div class="col-md-6">
+          <figure class="card card-glass sh-shot h-100">
+            <img src="/assets/images/showtell/nl/languages.webp" alt="Showtell spreekt 25 talen: vertaal en exporteer alle talen tegelijk" loading="lazy" decoding="async" width="1200" height="675">
+            <figcaption>
+              <div class="sh-shot-kicker"><i class="bi bi-translate me-1" aria-hidden="true"></i>25 TALEN</div>
+              <h3 class="sh-shot-title">Showtell spreekt jouw taal</h3>
+              <ul class="sh-shot-points"><li><i class="bi bi-check2" aria-hidden="true"></i>App en ondertitels in 25 talen</li><li><i class="bi bi-check2" aria-hidden="true"></i>Alle talen in één export</li><li><i class="bi bi-check2" aria-hidden="true"></i>Gratis download, geen abonnement</li></ul>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+      <div class="sh-cta-strip d-flex flex-column flex-md-row align-items-center justify-content-center gap-3 mt-5">
+        <a href="https://apps.microsoft.com/detail/9P9K7JCZCQB1?ocid=dhinovatech_showtell&amp;cid=FromDhinoWebsite" target="_blank" rel="noopener" class="btn btn-store btn-store-ms shadow-lg">
+              <i class="bi bi-microsoft" aria-hidden="true"></i>
+              <span class="btn-store-copy">
+                <span class="btn-store-pre">Downloaden uit de</span>
+                <span class="btn-store-name">Microsoft Store</span>
+              </span>
+            </a>
+        <p class="sh-price mb-0"><a class="sh-price-tag" href="#pricing"><i class="bi bi-unlock-fill me-1" aria-hidden="true"></i>100% GRATIS</a><span>Alle functies</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section class="py-5 bg-dark border-top border-bottom border-secondary-subtle" id="pricing">
+    <div class="container py-4">
+      <div class="text-center mx-auto mb-5 sh-narrow">
+        <span class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill px-3 py-2 fw-semibold mb-2"><i class="bi bi-unlock-fill me-1" aria-hidden="true"></i> 100% GRATIS</span>
+        <h2 class="display-5 fw-bold text-white">Alle functies zijn gratis</h2>
+        <p class="text-secondary fs-5 mb-0">Geen proefperiode, geen tijdslimiet, niets op slot. Pro haalt alleen het kleine label van je exports.</p>
+      </div>
+      <div class="row justify-content-center g-4">
+        <div class="col-md-6 col-lg-5">
+          <div class="card card-glass h-100 p-4 p-lg-5 sh-plan sh-plan-free">
+            <h3 class="h5 text-white fw-bold mb-1">Showtell</h3>
+            <p class="sh-plan-price mb-3">Gratis</p>
+            <div class="sh-quota mb-4">
+              <span class="sh-quota-num"><i class="bi bi-infinity" aria-hidden="true"></i></span>
+              <span class="sh-quota-label">Alle functies, zonder tijdslimiet</span>
+            </div>
+            <ul class="list-unstyled sh-check-list mb-4">
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Opnemen met je stem, pc-geluid en webcam</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Automatische afwerking, volledige editor en vervagen</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Offline AI voor voice-over, ondertitels en vertaling</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Elke export: video, GIF, handleidingen, SCORM, ondertitels</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Geen account, geen advertenties, geen abonnement</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Exports tonen een klein label &quot;Made with Showtell from Dhinovatech.com&quot; en een eindkaart</span></li>
+            </ul>
+            <div class="mt-auto"><a href="https://apps.microsoft.com/detail/9P9K7JCZCQB1?ocid=dhinovatech_showtell&amp;cid=FromDhinoWebsite" target="_blank" rel="noopener" class="btn btn-store btn-store-ms shadow-lg">
+              <i class="bi bi-microsoft" aria-hidden="true"></i>
+              <span class="btn-store-copy">
+                <span class="btn-store-pre">Downloaden uit de</span>
+                <span class="btn-store-name">Microsoft Store</span>
+              </span>
+            </a></div>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-5">
+          <div class="card card-glass h-100 p-4 p-lg-5 sh-plan">
+            <h3 class="h5 text-white fw-bold mb-1">Showtell Pro <span class="badge rounded-pill sh-plan-opt align-middle ms-1">Optioneel</span></h3>
+            <p class="sh-plan-price sh-plan-price-sm mb-3">Eenmalige aankoop</p>
+            <div class="sh-quota sh-quota-pro mb-4">
+              <span class="sh-quota-num"><i class="bi bi-patch-check" aria-hidden="true"></i></span>
+              <span class="sh-quota-label">Geen label, geen eindkaart</span>
+            </div>
+            <ul class="list-unstyled sh-check-list mb-0">
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Haalt het hoeklabel en de eindkaart van elke export</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Eén keer betalen: geen abonnement, niets verlengt</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Herstel het op je andere pc&#x27;s met hetzelfde Microsoft-account</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Verder verandert er niets: Free en Pro hebben dezelfde functies</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <p class="text-secondary small text-center mx-auto mt-4 mb-0 sh-narrow">Prijzen worden per markt bepaald en staan in de Microsoft Store voordat je koopt.</p>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section class="py-5" id="how-it-works">
+    <div class="container py-4">
+      <div class="text-center mx-auto mb-5 sh-narrow">
+        <span class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill px-3 py-2 fw-semibold mb-2"><i class="bi bi-signpost-split me-1" aria-hidden="true"></i> Zo werkt het</span>
+        <h2 class="display-5 fw-bold text-white">Zo maak je een video tutorial in drie stappen</h2>
+        <p class="text-secondary fs-5 mb-0">Geen montage-ervaring nodig: Showtell doet het saaie werk zodra je stopt.</p>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="card card-glass h-100 p-4">
+            <div class="d-flex align-items-center gap-3 mb-3">
+              <div class="sh-step">1</div>
+              <i class="bi bi-record-circle fs-4 text-primary" aria-hidden="true"></i>
+            </div>
+            <h3 class="h6 text-white fw-bold mb-2">Neem je scherm op</h3>
+            <p class="text-secondary small mb-0">Kies het hele scherm, één venster of een gebied, zet je microfoon, pc-geluid of webcam aan en laat de taak één keer zien. Een teleprompter die alleen jij ziet houdt je bij je tekst, en Oeps brengt je terug naar je laatste pauze.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card card-glass h-100 p-4">
+            <div class="d-flex align-items-center gap-3 mb-3">
+              <div class="sh-step">2</div>
+              <i class="bi bi-magic fs-4 text-primary" aria-hidden="true"></i>
+            </div>
+            <h3 class="h6 text-white fw-bold mb-2">Showtell werkt het af</h3>
+            <p class="text-secondary small mb-0">Zodra je stopt, zoomt Showtell in op elke klik, maakt de cursor vloeiend, knipt stiltes weg, vervaagt privégegevens, schrijft de stappen en voegt ondertitels toe. Alles is aan te passen of uit te zetten in de editor.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card card-glass h-100 p-4">
+            <div class="d-flex align-items-center gap-3 mb-3">
+              <div class="sh-step">3</div>
+              <i class="bi bi-send fs-4 text-primary" aria-hidden="true"></i>
+            </div>
+            <h3 class="h6 text-white fw-bold mb-2">Deel het overal</h3>
+            <p class="text-secondary small mb-0">Kies een voorinstelling voor YouTube, Shorts, TikTok, Teams, e-mail of een presentatie en vink de extra&#x27;s aan: een handleiding als PDF of Word, ondertitels, een klikbare demo of een SCORM-cursus.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- What it does -->
+  <section class="py-5 bg-dark border-top border-bottom border-secondary-subtle" id="features">
+    <div class="container py-4">
+      <div class="text-center mx-auto mb-5 sh-narrow">
+        <span class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill px-3 py-2 fw-semibold mb-2"><i class="bi bi-camera-reels me-1" aria-hidden="true"></i> Functies</span>
+        <h2 class="display-5 fw-bold text-white">Alles voor een tutorial, in één app</h2>
+        <p class="text-secondary fs-5 mb-0">Opnemen, afwerken, monteren, inspreken en exporteren zonder tweede programma.</p>
+      </div>
+      <div class="row g-4">
+        <div class="col-lg-6">
+          <div class="card card-glass h-100 p-4 invariant-card">
+            <div class="d-flex align-items-center gap-3 mb-3">
+              <span class="sh-icon-box sh-icon-box-sm"><i class="bi bi-magic" aria-hidden="true"></i></span>
+              <h3 class="sh-deep-h text-white fw-bold mb-0">AUTOMATISCHE AFWERKING ZODRA JE STOPT</h3>
+            </div>
+            <ul class="list-unstyled sh-check-list mb-0">
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Soepele automatische zoom en panning volgen elke klik, zodat kijkers de actie nooit kwijtraken.</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Een soepele cursor, klikringen en badges voor sneltoetsen laten precies zien wat je deed.</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Dode pauzes worden weggeknipt en wachttijd wordt versneld. Elke automatische bewerking kan worden uitgezet.</span></li>
+            </ul>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="card card-glass h-100 p-4 invariant-card">
+            <div class="d-flex align-items-center gap-3 mb-3">
+              <span class="sh-icon-box sh-icon-box-sm"><i class="bi bi-list-ol" aria-hidden="true"></i></span>
+              <h3 class="sh-deep-h text-white fw-bold mb-0">ELKE KLIK WORDT EEN STAP</h3>
+            </div>
+            <ul class="list-unstyled sh-check-list mb-0">
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Showtell leest de knoppen, menu&#x27;s en besturingselementen waarop je klikt en schrijft genummerde stappen, in 25 talen.</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Eén opname geeft je zowel een video als een geïllustreerde stapsgewijze handleiding.</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Voeg aantekeningen toe aan de afbeeldingen van de handleiding, los van de video, of vervang slechts één verouderde stap zonder de hele tutorial opnieuw op te nemen.</span></li>
+            </ul>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="card card-glass h-100 p-4 invariant-card">
+            <div class="d-flex align-items-center gap-3 mb-3">
+              <span class="sh-icon-box sh-icon-box-sm"><i class="bi bi-record-circle" aria-hidden="true"></i></span>
+              <h3 class="sh-deep-h text-white fw-bold mb-0">OPNEMEN MET HULP</h3>
+            </div>
+            <ul class="list-unstyled sh-check-list mb-0">
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Volledig scherm, één venster of elk gebied, met je microfoon, computergeluid of het geluid van één app, plus je webcam.</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Een teleprompter die alleen jij ziet, live pijlen, markeringen, spotlights en vervaging op het scherm, Oeps om terug te spoelen naar de laatste pauze, en scrollende schermafbeeldingen.</span></li>
+            </ul>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="card card-glass h-100 p-4 invariant-card">
+            <div class="d-flex align-items-center gap-3 mb-3">
+              <span class="sh-icon-box sh-icon-box-sm"><i class="bi bi-film" aria-hidden="true"></i></span>
+              <h3 class="sh-deep-h text-white fw-bold mb-0">EEN COMPLETE VIDEO-EDITOR, EENVOUDIG GEMAAKT</h3>
+            </div>
+            <ul class="list-unstyled sh-check-list mb-0">
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Splits, knip, dupliceer, wijzig de volgorde, versnel en bevries beelden op een tijdlijn met meerdere sporen.</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Bijsnijden, draaien, spiegelen, kleuren, filters, overgangen, geanimeerde tekst, titelkaarten en keyframes.</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Apparaatkaders (laptop, tablet, telefoon), webcamindelingen (bel, naast elkaar, volledig scherm), overlays met afbeeldingen, video&#x27;s, stickers, voortgangsbalk en timer met greenscreen-verwijdering.</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Een huisstijl en sjablonen houden een serie consistent; ruisonderdrukking, rechtenvrije muziek en geluidseffecten zijn ingebouwd.</span></li>
+            </ul>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="card card-glass h-100 p-4 invariant-card">
+            <div class="d-flex align-items-center gap-3 mb-3">
+              <span class="sh-icon-box sh-icon-box-sm"><i class="bi bi-stars" aria-hidden="true"></i></span>
+              <h3 class="sh-deep-h text-white fw-bold mb-0">OFFLINE AI-ONDERTITELS, VOORLEESTEKST EN VERTALING</h3>
+            </div>
+            <ul class="list-unstyled sh-check-list mb-0">
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Werkt meteen met voorleestekst in presentatorstijl, spraakherkenning van Windows en Windows-stemmen.</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Optionele gratis modellen op je apparaat, alleen gedownload als je erom vraagt en zonder iets te uploaden: Gemma 4 schrijft natuurlijke voorleestekst, titels en quizvragen; Whisper maakt nauwkeurige ondertitels woord voor woord; Kokoro voegt 12 levensechte stemmen toe (Engels, Spaans, Italiaans, Braziliaans Portugees).</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Vertaal ondertitels, stappen en tekst en exporteer een tutorial tegelijk in veel talen.</span></li>
+            </ul>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="card card-glass h-100 p-4 invariant-card">
+            <div class="d-flex align-items-center gap-3 mb-3">
+              <span class="sh-icon-box sh-icon-box-sm"><i class="bi bi-shield-lock" aria-hidden="true"></i></span>
+              <h3 class="sh-deep-h text-white fw-bold mb-0">STANDAARD PRIVÉ</h3>
+            </div>
+            <ul class="list-unstyled sh-check-list mb-0">
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Alles draait op je pc: geen account, geen cloud-upload, geen tracking.</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Toetsaanslagen worden nooit opgenomen en wachtwoordvelden worden automatisch vervaagd.</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>De ingebouwde offline tekstherkenning vindt e-mailadressen, telefoonnummers, kaart- en bankrekeningnummers, IP- en ID-nummers en je eigen privéwoorden, zodat je ze kunt vervagen voordat je deelt.</span></li>
+            </ul>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="card card-glass h-100 p-4 invariant-card">
+            <div class="d-flex align-items-center gap-3 mb-3">
+              <span class="sh-icon-box sh-icon-box-sm"><i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></span>
+              <h3 class="sh-deep-h text-white fw-bold mb-0">OVERAL EXPORTEREN</h3>
+            </div>
+            <ul class="list-unstyled sh-check-list mb-0">
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Voorinstellingen met één klik voor YouTube (1080p), Shorts, Reels, TikTok (verticaal automatisch bijgesneden), LinkedIn, Vierkant, Teams en Slack, WhatsApp, e-mail, presentatie, 4K 60 fps en GIF.</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Blijf onder een grootte in MB voor e-mail en chat.</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Stapsgewijze handleidingen als PDF, Word, PowerPoint, webpagina (HTML) en Markdown; interactieve HTML-klikdemo&#x27;s; SCORM 1.2- en 2004-cursuspakketten met quizzen; ZIP-bestanden met bugrapporten; SRT- en VTT-ondertitels, transcripties, artikelen en MP3-, M4A- of WAV-audio.</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Importeer video&#x27;s, afbeeldingen, PDF-dia&#x27;s en Steptell-handleidingen.</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="sh-cta-strip d-flex flex-column flex-md-row align-items-center justify-content-center gap-3 mt-5">
+        <a href="https://apps.microsoft.com/detail/9P9K7JCZCQB1?ocid=dhinovatech_showtell&amp;cid=FromDhinoWebsite" target="_blank" rel="noopener" class="btn btn-store btn-store-ms shadow-lg">
+              <i class="bi bi-microsoft" aria-hidden="true"></i>
+              <span class="btn-store-copy">
+                <span class="btn-store-pre">Downloaden uit de</span>
+                <span class="btn-store-name">Microsoft Store</span>
+              </span>
+            </a>
+        <p class="sh-price mb-0"><a class="sh-price-tag" href="#pricing"><i class="bi bi-unlock-fill me-1" aria-hidden="true"></i>100% GRATIS</a><span>Alle functies</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Compare -->
+  <section class="py-5" id="compare">
+    <div class="container py-4">
+      <div class="text-center mx-auto mb-5 sh-narrow">
+        <span class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill px-3 py-2 fw-semibold mb-2"><i class="bi bi-bar-chart-steps me-1" aria-hidden="true"></i> Vergelijking</span>
+        <h2 class="display-5 fw-bold text-white">Waarom niet gewoon een schermrecorder?</h2>
+        <p class="text-secondary fs-5 mb-0">Een gewone schermrecorder geeft je de ruwe video. Showtell geeft je de afgewerkte tutorial.</p>
+      </div>
+      <div class="card card-glass p-2 p-md-3 border border-secondary-subtle shadow-lg">
+        <div class="table-responsive">
+          <table class="table table-dark table-borderless mb-0 peer-table">
+            <thead>
+              <tr class="border-bottom border-secondary">
+                <th scope="col">Wat je krijgt</th>
+                <th scope="col" class="sh-col">Showtell</th>
+                <th scope="col">Eenvoudige schermrecorder</th>
+                <th scope="col">Recorder + aparte video-editor</th>
+              </tr>
+            </thead>
+            <tbody>
+                <tr>
+                  <th scope="row" class="text-white">Scherm, venster of gebied opnemen met je stem en pc-geluid</th>
+                  <td class="sh-col"><i class="bi bi-check-circle-fill peer-y" role="img" aria-label="Ja" title="Ja" aria-hidden="true"></i></td>
+                  <td><i class="bi bi-check-circle-fill peer-y" role="img" aria-label="Ja" title="Ja" aria-hidden="true"></i></td>
+                  <td><i class="bi bi-check-circle-fill peer-y" role="img" aria-label="Ja" title="Ja" aria-hidden="true"></i></td>
+                </tr>
+                <tr>
+                  <th scope="row" class="text-white">Zoom die elke klik automatisch volgt</th>
+                  <td class="sh-col"><i class="bi bi-check-circle-fill peer-y" role="img" aria-label="Ja" title="Ja" aria-hidden="true"></i></td>
+                  <td><i class="bi bi-x-circle-fill peer-n" role="img" aria-label="Nee" title="Nee" aria-hidden="true"></i></td>
+                  <td><i class="bi bi-dash-circle-fill peer-p" role="img" aria-label="Deels of met de hand" title="Deels of met de hand" aria-hidden="true"></i></td>
+                </tr>
+                <tr>
+                  <th scope="row" class="text-white">Een genummerde stapsgewijze handleiding uit dezelfde opname</th>
+                  <td class="sh-col"><i class="bi bi-check-circle-fill peer-y" role="img" aria-label="Ja" title="Ja" aria-hidden="true"></i></td>
+                  <td><i class="bi bi-x-circle-fill peer-n" role="img" aria-label="Nee" title="Nee" aria-hidden="true"></i></td>
+                  <td><i class="bi bi-x-circle-fill peer-n" role="img" aria-label="Nee" title="Nee" aria-hidden="true"></i></td>
+                </tr>
+                <tr>
+                  <th scope="row" class="text-white">Wachtwoorden en privégegevens automatisch vervaagd</th>
+                  <td class="sh-col"><i class="bi bi-check-circle-fill peer-y" role="img" aria-label="Ja" title="Ja" aria-hidden="true"></i></td>
+                  <td><i class="bi bi-x-circle-fill peer-n" role="img" aria-label="Nee" title="Nee" aria-hidden="true"></i></td>
+                  <td><i class="bi bi-dash-circle-fill peer-p" role="img" aria-label="Deels of met de hand" title="Deels of met de hand" aria-hidden="true"></i></td>
+                </tr>
+                <tr>
+                  <th scope="row" class="text-white">Pauzes automatisch weggeknipt en wachttijd versneld</th>
+                  <td class="sh-col"><i class="bi bi-check-circle-fill peer-y" role="img" aria-label="Ja" title="Ja" aria-hidden="true"></i></td>
+                  <td><i class="bi bi-x-circle-fill peer-n" role="img" aria-label="Nee" title="Nee" aria-hidden="true"></i></td>
+                  <td><i class="bi bi-dash-circle-fill peer-p" role="img" aria-label="Deels of met de hand" title="Deels of met de hand" aria-hidden="true"></i></td>
+                </tr>
+                <tr>
+                  <th scope="row" class="text-white">Ondertitels en voice-over gemaakt op je pc, zonder upload</th>
+                  <td class="sh-col"><i class="bi bi-check-circle-fill peer-y" role="img" aria-label="Ja" title="Ja" aria-hidden="true"></i></td>
+                  <td><i class="bi bi-x-circle-fill peer-n" role="img" aria-label="Nee" title="Nee" aria-hidden="true"></i></td>
+                  <td><i class="bi bi-dash-circle-fill peer-p" role="img" aria-label="Deels of met de hand" title="Deels of met de hand" aria-hidden="true"></i></td>
+                </tr>
+                <tr>
+                  <th scope="row" class="text-white">Export met één klik voor YouTube, Shorts, TikTok en Teams</th>
+                  <td class="sh-col"><i class="bi bi-check-circle-fill peer-y" role="img" aria-label="Ja" title="Ja" aria-hidden="true"></i></td>
+                  <td><i class="bi bi-dash-circle-fill peer-p" role="img" aria-label="Deels of met de hand" title="Deels of met de hand" aria-hidden="true"></i></td>
+                  <td><i class="bi bi-check-circle-fill peer-y" role="img" aria-label="Ja" title="Ja" aria-hidden="true"></i></td>
+                </tr>
+                <tr>
+                  <th scope="row" class="text-white">Geen account en geen abonnement</th>
+                  <td class="sh-col"><i class="bi bi-check-circle-fill peer-y" role="img" aria-label="Ja" title="Ja" aria-hidden="true"></i></td>
+                  <td><i class="bi bi-dash-circle-fill peer-p" role="img" aria-label="Deels of met de hand" title="Deels of met de hand" aria-hidden="true"></i></td>
+                  <td><i class="bi bi-dash-circle-fill peer-p" role="img" aria-label="Deels of met de hand" title="Deels of met de hand" aria-hidden="true"></i></td>
+                </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="peer-legend mt-3"><span><i class="bi bi-check-circle-fill peer-y me-1" aria-hidden="true"></i>Ja</span><span><i class="bi bi-dash-circle-fill peer-p me-1" aria-hidden="true"></i>Deels of met de hand</span><span><i class="bi bi-x-circle-fill peer-n me-1" aria-hidden="true"></i>Nee</span></div>
+    </div>
+  </section>
+
+  <!-- On-device AI -->
+  <section class="py-5 bg-dark border-top border-bottom border-secondary-subtle" id="offline-ai">
+    <div class="container py-4">
+      <div class="text-center mx-auto mb-5 sh-narrow">
+        <span class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill px-3 py-2 fw-semibold mb-2"><i class="bi bi-cpu me-1" aria-hidden="true"></i> Offline AI</span>
+        <h2 class="display-5 fw-bold text-white">AI-voice-over en ondertitels die je pc nooit verlaten</h2>
+        <p class="text-secondary fs-5 mb-0">Showtell werkt meteen met de spraakherkenning en stemmen van Windows. Drie optionele modellen maken het beter, en ze draaien op je pc.</p>
+      </div>
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <div class="card card-glass h-100 p-4 pillar-card border border-secondary-subtle">
+            <div class="d-flex align-items-center gap-3 mb-2">
+              <span class="sh-icon-box sh-icon-box-sm"><i class="bi bi-pencil-square" aria-hidden="true"></i></span>
+              <div>
+                <h3 class="h6 text-white fw-bold mb-0">AI-schrijver (Gemma 4)</h3>
+                <span class="sh-ai-size">ongeveer 3,8 GB</span>
+              </div>
+            </div>
+            <p class="text-secondary small mb-0">Schrijft een natuurlijke voice-over, titels, stapzinnen, vertalingen en quizvragen, en kijkt naar de stapafbeeldingen om te beschrijven waar je klikte.</p>
+          </div>
+        </div>
+        <div class="col-lg-4">
+          <div class="card card-glass h-100 p-4 pillar-card border border-secondary-subtle">
+            <div class="d-flex align-items-center gap-3 mb-2">
+              <span class="sh-icon-box sh-icon-box-sm"><i class="bi bi-badge-cc" aria-hidden="true"></i></span>
+              <div>
+                <h3 class="h6 text-white fw-bold mb-0">Nauwkeurige ondertitels (Whisper)</h3>
+                <span class="sh-ai-size">574 MB</span>
+              </div>
+            </div>
+            <p class="text-secondary small mb-0">Ondertitels woord voor woord, elk woord op het juiste moment, gemaakt op je pc.</p>
+          </div>
+        </div>
+        <div class="col-lg-4">
+          <div class="card card-glass h-100 p-4 pillar-card border border-secondary-subtle">
+            <div class="d-flex align-items-center gap-3 mb-2">
+              <span class="sh-icon-box sh-icon-box-sm"><i class="bi bi-soundwave" aria-hidden="true"></i></span>
+              <div>
+                <h3 class="h6 text-white fw-bold mb-0">Natuurlijke stemmen (Kokoro)</h3>
+                <span class="sh-ai-size">312 MB</span>
+              </div>
+            </div>
+            <p class="text-secondary small mb-0">12 levensechte stemmen in Amerikaans en Brits Engels, Spaans, Italiaans en Braziliaans Portugees. Andere talen gebruiken de Windows-stemmen.</p>
+          </div>
+        </div>
+      </div>
+      <div class="card card-glass p-4 mt-4 border border-primary border-opacity-25">
+        <ul class="list-unstyled sh-check-list mb-0">
+          <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Elk model wordt één keer gedownload, alleen na jouw toestemming, en alleen bewaard als de controlesom klopt.</span></li>
+          <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>De modellen draaien op de processor: geen videokaart en geen speciale AI-pc nodig.</span></li>
+          <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Niets wat je opneemt, schrijft of zegt wordt geüpload.</span></li>
+          <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>De AI geeft een knop nooit een andere naam: een regel die de naam van een knop verandert, houdt de oorspronkelijke tekst.</span></li>
+          <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Verwijder de modellen wanneer je wilt in Instellingen.</span></li>
+        </ul>
+      </div>
+      <p class="extra-small text-secondary text-center mt-3 mb-0">Door AI gegenereerde voorleestekst, titels, ondertitels en vertalingen kunnen fouten bevatten: controleer ze voordat je deelt. Je kunt door AI gegenereerde inhoud melden via Instellingen.</p>
+    </div>
+  </section>
+
+  <!-- Who it is for -->
+  <section class="py-5" id="use-cases">
+    <div class="container py-4">
+      <div class="text-center mx-auto mb-5 sh-narrow">
+        <span class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill px-3 py-2 fw-semibold mb-2"><i class="bi bi-people me-1" aria-hidden="true"></i> Voor wie</span>
+        <h2 class="display-5 fw-bold text-white">Voor iedereen die software uitlegt</h2>
+        
+      </div>
+      <div class="row g-4">
+        <div class="col-lg-4 col-md-6">
+          <div class="card card-glass h-100 p-4 pillar-card border border-secondary-subtle">
+            <span class="sh-icon-box mb-3"><i class="bi bi-mortarboard" aria-hidden="true"></i></span>
+            <h3 class="h6 text-white fw-bold mb-2">Training en onboarding</h3>
+            <p class="text-secondary small mb-0">Neem een proces één keer op en geef nieuwe collega&#x27;s een ondertitelde video plus een afdrukbare handleiding, in elke taal van je team.</p>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-6">
+          <div class="card card-glass h-100 p-4 pillar-card border border-secondary-subtle">
+            <span class="sh-icon-box mb-3"><i class="bi bi-display" aria-hidden="true"></i></span>
+            <h3 class="h6 text-white fw-bold mb-2">Productdemo&#x27;s en walkthroughs</h3>
+            <p class="text-secondary small mb-0">Laat een functie zien met zoom op elke klik en een verzorgde look, en exporteer voor je website, YouTube of LinkedIn.</p>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-6">
+          <div class="card card-glass h-100 p-4 pillar-card border border-secondary-subtle">
+            <span class="sh-icon-box mb-3"><i class="bi bi-headset" aria-hidden="true"></i></span>
+            <h3 class="h6 text-white fw-bold mb-2">Helpdesk en IT-support</h3>
+            <p class="text-secondary small mb-0">Beantwoord dezelfde vraag één keer: een korte instructievideo en een handleiding die iedereen zelf kan volgen.</p>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-6">
+          <div class="card card-glass h-100 p-4 pillar-card border border-secondary-subtle">
+            <span class="sh-icon-box mb-3"><i class="bi bi-easel" aria-hidden="true"></i></span>
+            <h3 class="h6 text-white fw-bold mb-2">Docenten en e-learning</h3>
+            <p class="text-secondary small mb-0">Maak van lessen video&#x27;s met ondertitels en quizzen en exporteer SCORM 1.2- of 2004-pakketten voor je leerplatform.</p>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-6">
+          <div class="card card-glass h-100 p-4 pillar-card border border-secondary-subtle">
+            <span class="sh-icon-box mb-3"><i class="bi bi-youtube" aria-hidden="true"></i></span>
+            <h3 class="h6 text-white fw-bold mb-2">Makers van how-to&#x27;s</h3>
+            <p class="text-secondary small mb-0">Maak YouTube-tutorials, Shorts, Reels en TikToks met automatisch staand beeld, voice-over en muziek.</p>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-6">
+          <div class="card card-glass h-100 p-4 pillar-card border border-secondary-subtle">
+            <span class="sh-icon-box mb-3"><i class="bi bi-bug" aria-hidden="true"></i></span>
+            <h3 class="h6 text-white fw-bold mb-2">Bugmeldingen en QA</h3>
+            <p class="text-secondary small mb-0">Laat precies zien wat er gebeurde en exporteer een bugrapport-ZIP met de video, de stappen en systeeminformatie.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Private by design -->
+  <section class="py-5 bg-dark border-top border-bottom border-secondary-subtle" id="privacy">
+    <div class="container py-4">
+      <div class="text-center mx-auto mb-5 sh-narrow">
+        <span class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill px-3 py-2 fw-semibold mb-2"><i class="bi bi-shield-lock me-1" aria-hidden="true"></i> Privacy als uitgangspunt</span>
+        <h2 class="display-5 fw-bold text-white">Je scherm blijft op je pc</h2>
+        <p class="text-secondary fs-5 mb-0">Geen account, geen upload naar de cloud, geen tracking. Niets wat je opneemt wordt ergens naartoe gestuurd.</p>
+      </div>
+      <div class="card card-glass p-4 p-md-5 invariant-card">
+        <div class="row g-3 mb-3">
+          <div class="col-md-6">
+            <ul class="list-unstyled sh-check-list mb-0">
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Alles wordt op je pc opgenomen, verwerkt en opgeslagen, in een map die je zelf kiest.</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Toetsaanslagen worden nooit opgenomen. Alleen sneltoetsen zoals Ctrl + C verschijnen, als toetslabels.</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Wachtwoordvelden worden automatisch vervaagd.</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Offline tekstherkenning vindt e-mailadressen, telefoon-, kaart-, bank-, IP- en ID-nummers en woorden die je opgeeft, zodat je ze vervaagt voor je deelt.</span></li>
+            </ul>
+          </div>
+          <div class="col-md-6">
+            <ul class="list-unstyled sh-check-list mb-0">
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>De opnamebalk en teleprompter van Showtell komen nooit in je video.</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>De enige downloads zijn de optionele AI-modellen, pas na je toestemming en gecontroleerd voor gebruik.</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Logboeken bevatten gebeurtenissen en fouten, nooit wat je opneemt of typt.</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Geen advertenties en geen tracking in de app.</span></li>
+            </ul>
+          </div>
+        </div>
+        <a class="small" href="/showtell/privacy.html"><i class="bi bi-shield-check me-1" aria-hidden="true"></i>Privacybeleid</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Export formats -->
+  <section class="py-5" id="export">
+    <div class="container py-4">
+      <div class="text-center mx-auto mb-5 sh-narrow">
+        <span class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill px-3 py-2 fw-semibold mb-2"><i class="bi bi-box-arrow-up-right me-1" aria-hidden="true"></i> Exporteer overal naartoe</span>
+        <h2 class="display-5 fw-bold text-white">Eén opname, elk formaat dat mensen vragen</h2>
+        <p class="text-secondary fs-5 mb-0">Videovoorinstellingen voor YouTube (1080p), Shorts, Reels, TikTok, LinkedIn, Teams en Slack, WhatsApp, e-mail, presentaties en 4K 60 fps, plus een maximale grootte in MB voor chat en e-mail.</p>
+      </div>
+      <div class="d-flex flex-wrap justify-content-center gap-2 mx-auto mb-5" style="max-width: 900px;">
+          <span class="sh-format"><i class="bi bi-file-earmark-play" aria-hidden="true"></i>MP4 (H.264 / HEVC)</span>
+          <span class="sh-format"><i class="bi bi-file-earmark-play" aria-hidden="true"></i>GIF</span>
+          <span class="sh-format"><i class="bi bi-file-earmark-play" aria-hidden="true"></i>PDF</span>
+          <span class="sh-format"><i class="bi bi-file-earmark-play" aria-hidden="true"></i>Word (.docx)</span>
+          <span class="sh-format"><i class="bi bi-file-earmark-play" aria-hidden="true"></i>PowerPoint (.pptx)</span>
+          <span class="sh-format"><i class="bi bi-file-earmark-play" aria-hidden="true"></i>HTML</span>
+          <span class="sh-format"><i class="bi bi-file-earmark-play" aria-hidden="true"></i>Markdown</span>
+          <span class="sh-format"><i class="bi bi-file-earmark-play" aria-hidden="true"></i>SCORM 1.2 / 2004</span>
+          <span class="sh-format"><i class="bi bi-file-earmark-play" aria-hidden="true"></i>SRT</span>
+          <span class="sh-format"><i class="bi bi-file-earmark-play" aria-hidden="true"></i>VTT</span>
+          <span class="sh-format"><i class="bi bi-file-earmark-play" aria-hidden="true"></i>MP3</span>
+          <span class="sh-format"><i class="bi bi-file-earmark-play" aria-hidden="true"></i>M4A</span>
+          <span class="sh-format"><i class="bi bi-file-earmark-play" aria-hidden="true"></i>WAV</span>
+          <span class="sh-format"><i class="bi bi-file-earmark-play" aria-hidden="true"></i>ZIP</span>
+          <span class="sh-format"><i class="bi bi-file-earmark-play" aria-hidden="true"></i>.showtell</span>
+      </div>
+      <div class="card card-glass p-4 border border-primary border-opacity-25 mx-auto" style="max-width: 900px;">
+        <div class="d-flex gap-3 align-items-start">
+          <img src="/assets/images/steptell-icon.webp" alt="" width="52" height="52" loading="lazy" decoding="async" style="border-radius: 12px; flex-shrink: 0;">
+          <div>
+            <h3 class="h6 text-white fw-bold mb-2">Alleen een geschreven handleiding nodig? Probeer Steptell</h3>
+            <p class="text-secondary small mb-2">Steptell, ook gratis van Dhinovatech, legt elke klik vast als stap met schermafbeelding en maakt een handleiding in Word of PDF, zonder video. Het vervangt Steps Recorder van Windows. Showtell maakt de video en de handleiding samen.</p>
+            <a class="small fw-semibold" href="/steptell/">Ontdek Steptell <i class="bi bi-arrow-right-short" aria-hidden="true"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Every feature -->
+  <section class="py-5 bg-dark border-top border-bottom border-secondary-subtle" id="all-features">
+    <div class="container py-4">
+      <div class="card card-glass p-4 p-md-5 border border-primary border-opacity-25">
+        <h2 class="h4 text-white fw-bold mb-4"><i class="bi bi-list-check text-primary me-2" aria-hidden="true"></i>Alles wat Showtell doet</h2>
+        <div class="row g-3">
+          <div class="col-md-6">
+            <ul class="list-unstyled sh-check-list mb-0">
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Gratis schermrecorder: volledig scherm, venster of gebied, met webcam, microfoon en computergeluid of geluid van één app</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Automatische afwerking bij stoppen: zoom bij elke klik, soepele cursor, klikringen, toetsbadges en pauzes wegknippen</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Elke klik wordt een genummerde stap: één opname geeft een instructievideo en een stapsgewijze handleiding</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Vervang één verouderde stap of sectie zonder de hele tutorial opnieuw op te nemen</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Teleprompter die alleen jij ziet, live tekenen en vervagen op het scherm, Oeps terugspoelen en scrollende schermafbeeldingen</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Video-editor met meerdere sporen: splitsen, knippen, ordenen, dupliceren, versnellen, bevriezen, bijsnijden, draaien, kleuren, filters</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Geanimeerde tekst, titelkaarten, overgangen, keyframes, apparaatkaders en overlays met greenscreen-verwijdering</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Webcamindelingen per sectie: ronde of vierkante bel, naast elkaar, volledige camera of alleen camera</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Offline AI-voorleestekst met Gemma 4: natuurlijke scripts, titels en quizvragen, geschreven op je pc</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Nauwkeurige ondertitels woord voor woord met Whisper, plus spraakherkenning van Windows direct bruikbaar</span></li>
+            </ul>
+          </div>
+          <div class="col-md-6">
+            <ul class="list-unstyled sh-check-list mb-0">
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>12 levensechte Kokoro-stemmen en de Windows-stemmen lezen je voorleestekst voor, niets wordt geüpload</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Vertaal ondertitels, stappen en tekst en exporteer een tutorial tegelijk in veel van de 25 talen</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Automatische privacyvervaging voor wachtwoorden, e-mail, telefoon-, kaart- en banknummers, ID&#x27;s en je eigen woorden</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Export met één klik voor YouTube, Shorts, Reels, TikTok, LinkedIn, Teams, WhatsApp, e-mail, 4K 60 fps en GIF</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Blijf onder een grootte in MB: video&#x27;s passen binnen de limieten van e-mail en chat, zonder bitrates te raden</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Stapsgewijze handleidingen als PDF, Word, PowerPoint, webpagina (HTML) en Markdown</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>HTML-klikdemo&#x27;s, SCORM 1.2- en 2004-cursuspakketten met quizzen en ZIP-bestanden met bugrapporten</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>SRT- en VTT-ondertitels, transcripties, Markdown-artikelen en MP3-, M4A- of WAV-audio</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Huisstijl, herbruikbare sjablonen, ruisonderdrukking, rechtenvrije muziek en geluidseffecten ingebouwd</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Privé en offline: geen account, geen cloud-upload, geen tracking; alle functies gratis, Pro is een eenmalige aankoop</span></li>
+            </ul>
+          </div>
+        </div>
+        <p class="extra-small text-secondary mt-4 mb-0">Beschikbaar in 25 talen. Voor Windows 10 en Windows 11. YouTube, TikTok, Instagram, LinkedIn, Microsoft Teams, Slack en WhatsApp zijn handelsmerken van hun eigenaren. Showtell is niet gelieerd aan of goedgekeurd door hen.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="py-5" id="faq">
+    <div class="container py-4">
+      <div class="text-center mx-auto mb-5 sh-narrow">
+        <span class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill px-3 py-2 fw-semibold mb-2"><i class="bi bi-question-circle me-1" aria-hidden="true"></i> FAQ</span>
+        <h2 class="display-5 fw-bold text-white">Veelgestelde vragen</h2>
+        
+      </div>
+      <div class="row justify-content-center">
+        <div class="col-lg-9">
+          <div class="accordion accordion-flush" id="showtellFaqAccordion">
+            <div class="accordion-item bg-transparent border-bottom border-secondary">
+              <h3 class="accordion-header" id="faq1Heading">
+                <button class="accordion-button bg-transparent text-white fw-semibold py-4" type="button" data-bs-toggle="collapse" data-bs-target="#faq1" aria-expanded="true" aria-controls="faq1">
+                  Is Showtell echt gratis?
+                </button>
+              </h3>
+              <div id="faq1" class="accordion-collapse collapse show" aria-labelledby="faq1Heading" data-bs-parent="#showtellFaqAccordion">
+                <div class="accordion-body text-secondary small pb-4">
+                  Ja. Showtell is een gratis download uit de Microsoft Store en alle functies zitten erin, zonder tijdslimiet: opnemen, automatische afwerking, de editor, vervagen, de offline AI-tools en elk exportformaat. Gratis exports tonen een klein label &quot;Made with Showtell from Dhinovatech.com&quot; in de hoek en een eindkaart. Showtell Pro, een eenmalige aankoop zonder abonnement, haalt beide weg en verandert verder niets.
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item bg-transparent border-bottom border-secondary">
+              <h3 class="accordion-header" id="faq2Heading">
+                <button class="accordion-button collapsed bg-transparent text-white fw-semibold py-4" type="button" data-bs-toggle="collapse" data-bs-target="#faq2" aria-expanded="false" aria-controls="faq2">
+                  Hoe maak ik een video tutorial op Windows?
+                </button>
+              </h3>
+              <div id="faq2" class="accordion-collapse collapse" aria-labelledby="faq2Heading" data-bs-parent="#showtellFaqAccordion">
+                <div class="accordion-body text-secondary small pb-4">
+                  Open Showtell, kies het hele scherm, een venster of een gebied, zet je microfoon aan en start de opname. Doe de taak één keer en stop. Showtell zoomt in op elke klik, maakt de cursor vloeiend, knipt pauzes weg, schrijft de stappen en voegt ondertitels toe. Bekijk het resultaat in de editor en kies een exportvoorinstelling, zoals YouTube 1080p of een PDF-handleiding.
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item bg-transparent border-bottom border-secondary">
+              <h3 class="accordion-header" id="faq3Heading">
+                <button class="accordion-button collapsed bg-transparent text-white fw-semibold py-4" type="button" data-bs-toggle="collapse" data-bs-target="#faq3" aria-expanded="false" aria-controls="faq3">
+                  Hoe neem ik mijn scherm op met geluid in Windows 10 of 11?
+                </button>
+              </h3>
+              <div id="faq3" class="accordion-collapse collapse" aria-labelledby="faq3Heading" data-bs-parent="#showtellFaqAccordion">
+                <div class="accordion-body text-secondary small pb-4">
+                  Showtell neemt het hele scherm, één venster of elk gebied op, samen met je microfoon, het pc-geluid of het geluid van één app, en je webcam als je wilt. Aftellen, pauze en Oeps (terug naar je laatste pauze) zitten op de opnamebalk, en de balk zelf komt nooit in de video.
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item bg-transparent border-bottom border-secondary">
+              <h3 class="accordion-header" id="faq4Heading">
+                <button class="accordion-button collapsed bg-transparent text-white fw-semibold py-4" type="button" data-bs-toggle="collapse" data-bs-target="#faq4" aria-expanded="false" aria-controls="faq4">
+                  Zoomt Showtell automatisch in op klikken?
+                </button>
+              </h3>
+              <div id="faq4" class="accordion-collapse collapse" aria-labelledby="faq4Heading" data-bs-parent="#showtellFaqAccordion">
+                <div class="accordion-body text-secondary small pb-4">
+                  Ja. Een vloeiende zoom met meebewegend beeld volgt elke klik, zodat kijkers altijd zien wat je doet, en de cursor wordt vloeiend, met klikringen en sneltoetslabels. Je kunt elke zoom op de tijdlijn verplaatsen, aanpassen of verwijderen, of automatisch zoomen uitzetten.
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item bg-transparent border-bottom border-secondary">
+              <h3 class="accordion-header" id="faq5Heading">
+                <button class="accordion-button collapsed bg-transparent text-white fw-semibold py-4" type="button" data-bs-toggle="collapse" data-bs-target="#faq5" aria-expanded="false" aria-controls="faq5">
+                  Kan Showtell een stapsgewijze handleiding met schermafbeeldingen maken?
+                </button>
+              </h3>
+              <div id="faq5" class="accordion-collapse collapse" aria-labelledby="faq5Heading" data-bs-parent="#showtellFaqAccordion">
+                <div class="accordion-body text-secondary small pb-4">
+                  Ja. Tijdens het opnemen leest Showtell de knoppen, menu&#x27;s en velden waarop je klikt en schrijft voor elk een genummerde stap met afbeelding. Exporteer de handleiding als PDF, Word, PowerPoint, webpagina (HTML) of Markdown naast de video, uit dezelfde opname.
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item bg-transparent border-bottom border-secondary">
+              <h3 class="accordion-header" id="faq6Heading">
+                <button class="accordion-button collapsed bg-transparent text-white fw-semibold py-4" type="button" data-bs-toggle="collapse" data-bs-target="#faq6" aria-expanded="false" aria-controls="faq6">
+                  Werken de AI-voice-over en ondertitels echt offline?
+                </button>
+              </h3>
+              <div id="faq6" class="accordion-collapse collapse" aria-labelledby="faq6Heading" data-bs-parent="#showtellFaqAccordion">
+                <div class="accordion-body text-secondary small pb-4">
+                  Ja. Showtell werkt meteen met de spraakherkenning en stemmen van Windows. Voor betere resultaten kun je drie optionele modellen toevoegen: een AI-schrijver (Gemma 4, ongeveer 3,8 GB), nauwkeurige ondertitels (Whisper, 574 MB) en natuurlijke stemmen (Kokoro, 312 MB). Elk wordt één keer gedownload, alleen als je dat vraagt, en draait daarna op je pc. Niets wat je opneemt wordt geüpload.
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item bg-transparent border-bottom border-secondary">
+              <h3 class="accordion-header" id="faq7Heading">
+                <button class="accordion-button collapsed bg-transparent text-white fw-semibold py-4" type="button" data-bs-toggle="collapse" data-bs-target="#faq7" aria-expanded="false" aria-controls="faq7">
+                  Uploadt Showtell mijn opnames of heb ik een account nodig?
+                </button>
+              </h3>
+              <div id="faq7" class="accordion-collapse collapse" aria-labelledby="faq7Heading" data-bs-parent="#showtellFaqAccordion">
+                <div class="accordion-body text-secondary small pb-4">
+                  Nee. Er is geen account, geen cloud en geen tracking. Opnames, scripts, ondertitels en stemmen blijven op je pc. Showtell maakt alleen verbinding met internet als je ervoor kiest een van de optionele AI-modellen te downloaden.
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item bg-transparent border-bottom border-secondary">
+              <h3 class="accordion-header" id="faq8Heading">
+                <button class="accordion-button collapsed bg-transparent text-white fw-semibold py-4" type="button" data-bs-toggle="collapse" data-bs-target="#faq8" aria-expanded="false" aria-controls="faq8">
+                  Kan het wachtwoorden en privégegevens automatisch vervagen?
+                </button>
+              </h3>
+              <div id="faq8" class="accordion-collapse collapse" aria-labelledby="faq8Heading" data-bs-parent="#showtellFaqAccordion">
+                <div class="accordion-body text-secondary small pb-4">
+                  Ja. Wachtwoordvelden worden automatisch vervaagd en toetsaanslagen worden nooit opgenomen. Na de opname vindt de offline tekstherkenning e-mailadressen, telefoonnummers, kaart- en rekeningnummers, IP-adressen, ID-nummers en je eigen privéwoorden, en vervaagt ze zolang ze in beeld zijn. Je kunt elke vervaging controleren voor je deelt.
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item bg-transparent border-bottom border-secondary">
+              <h3 class="accordion-header" id="faq9Heading">
+                <button class="accordion-button collapsed bg-transparent text-white fw-semibold py-4" type="button" data-bs-toggle="collapse" data-bs-target="#faq9" aria-expanded="false" aria-controls="faq9">
+                  Heb ik een krachtige pc of een videokaart nodig?
+                </button>
+              </h3>
+              <div id="faq9" class="accordion-collapse collapse" aria-labelledby="faq9Heading" data-bs-parent="#showtellFaqAccordion">
+                <div class="accordion-body text-secondary small pb-4">
+                  Een videokaart is niet nodig: de AI-modellen draaien op de processor. Showtell heeft Windows 10 versie 22H2 of Windows 11 nodig op een x64- of ARM64-pc met 8 GB RAM. 16 GB wordt aanbevolen als je de AI-schrijver, nauwkeurige ondertitels en natuurlijke stemmen gebruikt.
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item bg-transparent border-bottom border-secondary">
+              <h3 class="accordion-header" id="faq10Heading">
+                <button class="accordion-button collapsed bg-transparent text-white fw-semibold py-4" type="button" data-bs-toggle="collapse" data-bs-target="#faq10" aria-expanded="false" aria-controls="faq10">
+                  Naar welke formaten kan ik exporteren?
+                </button>
+              </h3>
+              <div id="faq10" class="accordion-collapse collapse" aria-labelledby="faq10Heading" data-bs-parent="#showtellFaqAccordion">
+                <div class="accordion-body text-secondary small pb-4">
+                  Video als MP4 (H.264 of HEVC) tot 4K 60 fps en als GIF; handleidingen als PDF, Word, PowerPoint, HTML en Markdown; klikbare HTML-demo&#x27;s; SCORM 1.2- en 2004-pakketten; bugrapport-ZIP&#x27;s; ondertitels als SRT en VTT, transcripties en artikelen; en audio als MP3, M4A of WAV.
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item bg-transparent border-bottom border-secondary">
+              <h3 class="accordion-header" id="faq11Heading">
+                <button class="accordion-button collapsed bg-transparent text-white fw-semibold py-4" type="button" data-bs-toggle="collapse" data-bs-target="#faq11" aria-expanded="false" aria-controls="faq11">
+                  Kan ik staande video&#x27;s maken voor TikTok, Shorts en Reels?
+                </button>
+              </h3>
+              <div id="faq11" class="accordion-collapse collapse" aria-labelledby="faq11Heading" data-bs-parent="#showtellFaqAccordion">
+                <div class="accordion-body text-secondary small pb-4">
+                  Ja. Kies de voorinstelling Shorts, Reels of TikTok en Showtell zet de opname automatisch om naar staand beeld, terwijl het je klikken volgt. Hetzelfde project kun je ook liggend voor YouTube of vierkant exporteren.
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item bg-transparent border-bottom border-secondary">
+              <h3 class="accordion-header" id="faq12Heading">
+                <button class="accordion-button collapsed bg-transparent text-white fw-semibold py-4" type="button" data-bs-toggle="collapse" data-bs-target="#faq12" aria-expanded="false" aria-controls="faq12">
+                  Kan ik dezelfde tutorial in meerdere talen maken?
+                </button>
+              </h3>
+              <div id="faq12" class="accordion-collapse collapse" aria-labelledby="faq12Heading" data-bs-parent="#showtellFaqAccordion">
+                <div class="accordion-body text-secondary small pb-4">
+                  Ja. Showtell vertaalt ondertitels, stappen en tekst in beeld en exporteert in één keer een versie per taal. Stapzinnen worden opnieuw opgebouwd uit de sjablonen van elke taal, en knopnamen in beeld worden nooit veranderd. Interface, stappen en ondertitels zijn er in 25 talen.
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item bg-transparent border-bottom border-secondary">
+              <h3 class="accordion-header" id="faq13Heading">
+                <button class="accordion-button collapsed bg-transparent text-white fw-semibold py-4" type="button" data-bs-toggle="collapse" data-bs-target="#faq13" aria-expanded="false" aria-controls="faq13">
+                  Kan ik SCORM-cursussen en quizzen voor een LMS maken?
+                </button>
+              </h3>
+              <div id="faq13" class="accordion-collapse collapse" aria-labelledby="faq13Heading" data-bs-parent="#showtellFaqAccordion">
+                <div class="accordion-body text-secondary small pb-4">
+                  Ja. Showtell exporteert SCORM 1.2- en SCORM 2004-pakketten met een speler, en je kunt een quiz toevoegen die uit je stappen is opgesteld, met een slaaggrens. Het maakt ook een interactieve klikdemo als één HTML-bestand dat zonder internet werkt.
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item bg-transparent border-bottom border-secondary">
+              <h3 class="accordion-header" id="faq14Heading">
+                <button class="accordion-button collapsed bg-transparent text-white fw-semibold py-4" type="button" data-bs-toggle="collapse" data-bs-target="#faq14" aria-expanded="false" aria-controls="faq14">
+                  Windows kan het scherm al opnemen. Waarom Showtell?
+                </button>
+              </h3>
+              <div id="faq14" class="accordion-collapse collapse" aria-labelledby="faq14Heading" data-bs-parent="#showtellFaqAccordion">
+                <div class="accordion-body text-secondary small pb-4">
+                  Het Knipprogramma van Windows neemt het scherm op zoals het is: zoomen, pauzes knippen, ondertitels, voice-over, vervagen en een geschreven handleiding laat het aan jou over. Showtell doet dat allemaal automatisch zodra je stopt, en elke wijziging blijft bewerkbaar.
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item bg-transparent border-bottom border-secondary">
+              <h3 class="accordion-header" id="faq15Heading">
+                <button class="accordion-button collapsed bg-transparent text-white fw-semibold py-4" type="button" data-bs-toggle="collapse" data-bs-target="#faq15" aria-expanded="false" aria-controls="faq15">
+                  Wat is het verschil tussen Showtell en Steptell?
+                </button>
+              </h3>
+              <div id="faq15" class="accordion-collapse collapse" aria-labelledby="faq15Heading" data-bs-parent="#showtellFaqAccordion">
+                <div class="accordion-body text-secondary small pb-4">
+                  Beide zijn gratis Windows-apps van Dhinovatech. Steptell legt klikken vast als een geschreven stapsgewijze handleiding met schermafbeeldingen, zoals het oude Steps Recorder. Showtell neemt een video op en maakt de handleiding uit dezelfde opname, met zoom, ondertitels en voice-over. Kies Showtell als mensen moeten kijken, Steptell als een document genoeg is.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Final CTA -->
+  <section class="py-5">
+    <div class="container py-4">
+      <div class="card card-glass p-5 text-center border-0 position-relative overflow-hidden" style="background: linear-gradient(135deg, rgba(139,92,246,0.22) 0%, rgba(255,77,141,0.10) 100%);">
+        <div class="sh-narrow mx-auto position-relative" style="z-index: 2;">
+          <div class="mx-auto mb-3" style="width: 90px; height: 90px;">
+            <img src="/assets/images/showtell-icon.webp" alt="Showtell Icon" class="w-100 h-100 object-fit-contain" loading="lazy" decoding="async" width="256" height="256">
+          </div>
+          <h2 class="display-6 fw-bold text-white mb-3">Verzorgde tutorialvideo&#x27;s in minuten.</h2>
+          <p class="text-secondary fs-5 mb-4">Opnemen, verfijnen, uitleggen en delen: alles in één gratis app</p>
+          <div class="d-flex justify-content-center">
+            <a href="https://apps.microsoft.com/detail/9P9K7JCZCQB1?ocid=dhinovatech_showtell&amp;cid=FromDhinoWebsite" target="_blank" rel="noopener" class="btn btn-store btn-store-ms shadow-lg">
+              <i class="bi bi-microsoft" aria-hidden="true"></i>
+              <span class="btn-store-copy">
+                <span class="btn-store-pre">Downloaden uit de</span>
+                <span class="btn-store-name">Microsoft Store</span>
+              </span>
+            </a>
+          </div>
+          <p class="sh-price mt-3 mb-0 justify-content-center"><a class="sh-price-tag" href="#pricing"><i class="bi bi-unlock-fill me-1" aria-hidden="true"></i>100% GRATIS</a><span>Alle functies</span></p>
+          <p class="small mt-4 mb-0"><a href="mailto:support@dhinovatech.com"><i class="bi bi-envelope me-1" aria-hidden="true"></i>support@dhinovatech.com</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+<!-- BEGIN root footer -->
+  <footer class="footer-dhin">
+    <div class="container">
+      <div class="row gy-4 mb-5">
+        <div class="col-lg-4">
+          <a class="d-inline-flex align-items-center gap-2 mb-3" href="/nl/">
+            <img src="/assets/images/LogoWithText.webp" alt="Dhinovatech" class="brand-logo-with-text-img" loading="lazy" decoding="async" width="512" height="82">
+          </a>
+          <p class="text-secondary small pe-lg-4">Dhinovatech is een onafhankelijke appstudio die privacyvriendelijke apps maakt voor Windows en Android, verkrijgbaar in de Microsoft Store en Google Play.</p>
+          <div class="d-flex gap-3 fs-5">
+            <a href="/nl/apps/#cat-photos" class="footer-link" aria-label="Microsoft Store"><i class="bi bi-microsoft" aria-hidden="true"></i></a>
+            <a href="/nl/apps/#cat-wellbeing" class="footer-link" aria-label="Google Play"><i class="bi bi-google-play" aria-hidden="true"></i></a>
+            <a href="mailto:support@dhinovatech.com" class="footer-link" aria-label="support@dhinovatech.com"><i class="bi bi-envelope-fill" aria-hidden="true"></i></a>
+          </div>
+        </div>
+        <div class="col-lg-2 col-6">
+          <h2 class="h6 text-white fw-bold mb-3">Studio</h2>
+          <ul class="list-unstyled small d-flex flex-column gap-2 mb-0">
+            <li><a href="/nl/" class="footer-link">Home</a></li>
+            <li><a href="/nl/apps/" class="footer-link">Alle apps</a></li>
+            <li><a href="/nl/about.html" class="footer-link">Over ons</a></li>
+            <li><a href="/nl/contact.html" class="footer-link">Contact</a></li>
+            <li><a href="/privacy.html" class="footer-link">Privacybeleid</a></li>
+            <li><a href="/terms.html" class="footer-link">Gebruiksvoorwaarden</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-3 col-6">
+          <h2 class="h6 text-white fw-bold mb-3">Apps</h2>
+          <ul class="list-unstyled small footer-app-list mb-0">
+            <li><a href="/smart-photos/nl/" class="footer-link">Smart Photos</a></li>
+            <li><a href="/KeepOne/nl/" class="footer-link">KeepOne</a></li>
+            <li><a href="/datewise/nl/" class="footer-link">Datewise</a></li>
+            <li><a href="/Sortwise/nl/" class="footer-link">Sortwise</a></li>
+            <li><a href="/stow/nl/" class="footer-link">Stow</a></li>
+            <li><a href="/steptell/nl/" class="footer-link">Steptell</a></li>
+            <li><a href="/showtell/nl/" class="footer-link text-primary fw-semibold" aria-current="true">Showtell</a></li>
+            <li><a href="/pubmaker/nl/" class="footer-link">PubMaker</a></li>
+            <li><a href="/plantell/nl/" class="footer-link">PlanTell</a></li>
+            <li><a href="/aes-vault/nl/" class="footer-link">AES Vault</a></li>
+            <li><a href="/notelock/nl/" class="footer-link">Notelock</a></li>
+            <li><a href="/crownwise/nl/" class="footer-link">Crownwise</a></li>
+            <li><a href="/blockzen/nl/" class="footer-link">Blockzen</a></li>
+            <li><a href="/nudge/nl/" class="footer-link">NudgeInward</a></li>
+            <li><a href="/slouch-guard/nl/" class="footer-link">SlouchGuard</a></li>
+            <li><a href="/glowcompare-windows/nl/" class="footer-link">GlowCompare for Windows</a></li>
+            <li><a href="/glowcompare/" class="footer-link">GlowCompare</a></li>
+            <li><a href="/mortgage-loan-emi-pro/nl/" class="footer-link">Mortgage Loan EMI Pro</a></li>
+            <li><a href="/milk-monthly-expense-calendar/" class="footer-link">Milk Monthly Expense Calendar</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-3">
+          <h2 class="h6 text-white fw-bold mb-3">Ondersteuning</h2>
+          <a href="mailto:support@dhinovatech.com" class="text-info fw-semibold text-decoration-none d-block mb-2">support@dhinovatech.com</a>
+          <p class="text-secondary small mb-0">We reageren meestal binnen 24 uur.</p>
+          <p class="small mt-2 mb-0"><a href="/showtell/privacy.html" class="footer-link"><i class="bi bi-shield-check me-2 text-info" aria-hidden="true"></i>Showtell · Privacybeleid</a></p>
+        </div>
+      </div>
+      <div class="pt-4 border-top border-secondary-subtle d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2 small text-secondary">
+        <p class="mb-0">&copy; 2026 Dhinovatech. Alle rechten voorbehouden.</p>
+        <p class="mb-0"><i class="bi bi-globe2 me-1" aria-hidden="true"></i>Nederlands</p>
+      </div>
+    </div>
+  </footer>
+<!-- END root footer -->
+
+  <!-- Bootstrap 5.3 JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+  <script src="/assets/js/nav.js"></script>
+
+  <!-- BEGIN generated UX block -->
+<div class="install-bar" role="complementary" aria-label="Showtell">
+  <img src="/assets/images/showtell-icon.png" alt="" width="42" height="42" loading="lazy" decoding="async">
+  <div class="install-bar-text">
+    <div class="install-bar-title">Showtell</div>
+    <div class="install-bar-sub"><i class="bi bi-microsoft" aria-hidden="true"></i> Microsoft Store</div>
+  </div>
+  <a href="https://apps.microsoft.com/detail/9P9K7JCZCQB1?ocid=dhinovatech_showtell&amp;cid=FromDhinoWebsite" target="_blank" rel="noopener"
+     class="btn btn-dhin-primary btn-sm rounded-pill px-3">Installeren</a>
+</div>
+<button type="button" class="to-top" aria-label="Terug naar boven" title="Terug naar boven">
+  <i class="bi bi-arrow-up" aria-hidden="true"></i>
+</button>
+<script src="/assets/js/ux.js"></script>
+<!-- END generated UX block -->
+<!-- BEGIN generated consent banner -->
+<div class="consent-bar" id="consentBar" role="region" aria-label="Cookietoestemming" hidden>
+  <p class="consent-bar-text">Google Analytics laat zien hoe deze site wordt gebruikt; advertentietags van Google en Microsoft meten of onze advertenties werken. Beide kunnen daarvoor cookies plaatsen — bij weigeren stopt dat. Geen van beide bouwt een advertentieprofiel. <a href="/privacy.html" class="consent-bar-link">Privacybeleid</a></p>
+  <div class="consent-bar-actions">
+    <button type="button" class="consent-btn consent-btn-ghost" data-consent="deny">Weigeren</button>
+    <button type="button" class="consent-btn consent-btn-solid" data-consent="allow">Accepteren</button>
+  </div>
+</div>
+<script src="/assets/js/consent.js"></script>
+<!-- END generated consent banner -->
+</body>
+</html>

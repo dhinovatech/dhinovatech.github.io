@@ -31,6 +31,7 @@ APP_ORDER = [
     ("/smart-photos/",                    "Smart Photos"),
     ("/KeepOne/",                         "KeepOne Duplicate Finder"),
     ("/steptell/",                        "Steptell Steps Recorder"),
+    ("/showtell/",                        "Showtell Tutorial Video Maker"),
     ("/datewise/",                        "Datewise Photo Date Changer"),
     ("/Sortwise/",                        "Sortwise File Organizer"),
     ("/pubmaker/",                        "PubMaker Pub File Editor"),

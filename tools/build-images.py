@@ -75,6 +75,8 @@ SPEC = {
     # Steptell's icon (transparent corners), copied from the app repo by
     # tools/build-steptell-shots.py; the largest render is the 90px final CTA.
     "steptell-icon.png":                  dict(max_dim=256,  webp=True,  q=90, keep=True),
+    # tools/build-showtell-shots.py, likewise.
+    "showtell-icon.png":                  dict(max_dim=256,  webp=True,  q=90, keep=True),
     # Sortwise's unplated icon (rounded, transparent corners), copied from the
     # app package by tools/build-sortwise-shots.py; largest render is 90px.
     "datewise-icon.png":                  dict(max_dim=256,  webp=True,  q=90, keep=True),
@@ -110,6 +112,7 @@ SPEC = {
     "keepone-og.png":                     dict(max_dim=1200, webp=False),
     # Drawn by tools/build-steptell-shots.py, for the same reason.
     "steptell-og.png":                    dict(max_dim=1200, webp=False),
+    "showtell-og.png":                    dict(max_dim=1200, webp=False),
     # Drawn by tools/build-mortgage-shots.py, for the same reason.
     "mortgage-emi-og.png":                dict(max_dim=1200, webp=False),
     # Drawn by tools/build-sortwise-shots.py, for the same reason.

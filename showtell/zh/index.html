@@ -1,0 +1,1538 @@
+<!DOCTYPE html>
+<html lang="zh-Hans" dir="ltr" data-bs-theme="dark">
+<head>
+  <!-- BEGIN generated analytics + consent block -->
+  <!-- Google tag (gtag.js), gated by Consent Mode v2. -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-T0S5ZW1QGM"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+
+    /* Which version of the consent notice this page is showing.
+       assets/js/consent.js draws the banner again when a reader's stored
+       answer was given against an older one, and the block further down
+       refuses to read an older acceptance as consent to advertising. It is
+       declared here rather than in consent.js because the head block needs it
+       before consent.js has loaded, and one value beats two that can drift. */
+    window.DHIN_NOTICE = '2026-09-09b';
+
+    /* Two defaults. Order between them does not matter: Consent Mode applies
+       the most specific region match, and the call without a region key is the
+       catch-all for everyone the first one does not name.
+
+       Google resolves which one applies on its own side, from the request.
+       Nothing here reads, derives or stores a location, and the page itself
+       never learns where the reader is - which is why the banner below is
+       drawn for everyone rather than being hidden by region.
+
+       EEA/UK/CH: everything denied until the reader accepts. This runs before
+       gtag.js has loaded, so there is no window in which anything is granted
+       by default, and it holds even if the banner script never runs at all.
+       wait_for_update gives a returning reader's stored answer time to land
+       before the first hit is sent. */
+    gtag('consent', 'default', {
+      'ad_storage': 'denied',
+      'ad_user_data': 'denied',
+      'ad_personalization': 'denied',
+      'analytics_storage': 'denied',
+      'functionality_storage': 'granted',
+      'security_storage': 'granted',
+      'region': [
+        'AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR',
+        'DE', 'GR', 'HU', 'IE', 'IT', 'LV', 'LT', 'LU', 'MT', 'NL',
+        'PL', 'PT', 'RO', 'SK', 'SI', 'ES', 'SE', 'IS', 'LI', 'NO',
+        'GB', 'CH'
+      ],
+      'wait_for_update': 500
+    });
+    /* Everywhere else the notice is an opt-out rather than a gate, and that
+       now covers ad measurement as well as analytics. Section 2 of
+       /privacy.html says so in as many words.
+
+       ad_personalization stays denied in every region, accepted or not. It is
+       the one that builds remarketing audiences and personalises ads, and
+       none of the campaigns need it: what they need is to know whether a
+       click became a visit to a store listing, which is ad_storage and
+       ad_user_data. Denying the third costs nothing and is the difference
+       between measuring an ad and profiling a reader. */
+    gtag('consent', 'default', {
+      'ad_storage': 'granted',
+      'ad_user_data': 'granted',
+      'ad_personalization': 'denied',
+      'analytics_storage': 'granted',
+      'functionality_storage': 'granted',
+      'security_storage': 'granted'
+    });
+    /* A stored answer overrides the default in either direction. 'denied' has
+       to be re-applied and not just skipped: a reader outside the EEA who
+       declined would otherwise be granted again by the catch-all on their
+       next visit.
+
+       An acceptance only reaches advertising if it was given against the
+       notice currently on the page. Readers who accepted the previous one
+       agreed to analytics at a time when the notice promised no advertising
+       cookie was set; treating that as agreement to advertising would be
+       helping ourselves to consent that was never given. They keep analytics
+       and are asked again. A refusal carries in full either way - nobody who
+       declined meant "except for ads". */
+    (function () {
+      try {
+        var answered = localStorage.getItem('dhin-consent');
+        if (answered !== 'granted' && answered !== 'denied') return;
+        var update = {'analytics_storage': answered};
+        if (answered === 'denied') {
+          update.ad_storage = 'denied';
+          update.ad_user_data = 'denied';
+        } else if (localStorage.getItem('dhin-consent-notice') === window.DHIN_NOTICE) {
+          update.ad_storage = 'granted';
+          update.ad_user_data = 'granted';
+        }
+        gtag('consent', 'update', update);
+      } catch (e) { /* storage blocked - the defaults above stand */ }
+    })();
+    gtag('js', new Date());
+    gtag('config', 'G-T0S5ZW1QGM');
+    gtag('config', 'AW-18122344867');
+  </script>
+  <!-- Microsoft Advertising UET. -->
+  <script>
+    /* UET reads window.uetq as it initialises, so the default is queued
+       before the tag is inserted, exactly as the gtag defaults above are
+       armed before gtag.js loads.
+
+       Denied here for everyone, in every region, which is stricter than the
+       Google side above - not by preference but because UET has no region
+       parameter. Google resolves the reader's region on its own side, so a
+       default can be scoped to the EEA; Microsoft's consent call takes
+       ad_storage and nothing else, and this site deliberately never works out
+       where anyone is. Denying by default everywhere and granting on
+       acceptance is the only version of that which is correct in the EEA, so
+       it is the version everyone gets.
+
+       Microsoft's own guidance is that the tag must load before the reader
+       answers, with the default denied, and be updated to granted once they
+       accept - which is what the block below does on a return visit and
+       consent.js does on the click itself. */
+    window.uetq = window.uetq || [];
+    window.uetq.push('consent', 'default', {'ad_storage': 'denied'});
+    (function () {
+      try {
+        if (localStorage.getItem('dhin-consent') === 'granted' &&
+            localStorage.getItem('dhin-consent-notice') === window.DHIN_NOTICE) {
+          window.uetq.push('consent', 'update', {'ad_storage': 'granted'});
+        }
+      } catch (e) { /* storage blocked - denied stands */ }
+    })();
+  </script>
+  <script>(function(w, d, t, u, o) {w[u] = w[u] || [], o.ts = (new Date).getTime();var n = d.createElement(t);n.src = "https://bat.bing.net/bat.js?ti=" + o.ti + ("uetq" != u ? "&q=" + u : ""),n.async = 1, n.onload = n.onreadystatechange = function() {var s = this.readyState;s && "loaded" !== s && "complete" !== s ||(o.q = w[u], w[u] = new UET(o), w[u].push("pageLoad"),n.onload = n.onreadystatechange = null)};var i = d.getElementsByTagName(t)[0];i.parentNode.insertBefore(n, i);})(window, document, "script", "uetq", {ti:"97267869",enableAutoSpaTracking: true});</script>
+  <!-- END generated analytics + consent block -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Showtell：免费录屏软件与教程视频制作工具（Windows）</title>
+  <meta name="description" content="免费录屏软件和教程视频制作工具。只需录制一次，即可生成带自动缩放和字幕的精美教学视频，并附分步指南。离线 AI 旁白、隐私模糊，可导出到 YouTube、TikTok、PDF 和 Word。无需账号。">
+
+  <!-- Bootstrap 5.3 CDN & Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="/assets/css/custom.css">
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="apple-touch-icon" href="/favicon.png">
+
+  <style>
+    :root {
+      --dhin-accent-blue: #ff4d8d;
+      --dhin-border-glow: rgba(255, 77, 141, 0.32);
+      --dhin-shadow-glow: 0 0 25px rgba(255, 77, 141, 0.18);
+      --dhin-gradient-primary: linear-gradient(135deg, #ff4d8d 0%, #8b5cf6 100%);
+      --sh-pink: #ff4d8d;
+      --sh-pink-soft: #ff8fbf;
+      --sh-yellow: #ffd15c;
+      --sh-violet: #8b5cf6;
+      --sh-ink: #1b0b3f;
+    }
+    :root, [data-bs-theme="dark"] {
+      --bs-primary-rgb: 255, 77, 141;
+      --bs-primary-bg-subtle: rgba(255, 77, 141, 0.12);
+      --bs-primary-border-subtle: rgba(255, 77, 141, 0.32);
+      --bs-primary-text-emphasis: #ff8fbf;
+    }
+    .text-primary { color: #ff6ba0 !important; }
+    .text-gradient {
+      background: linear-gradient(135deg, #ffd15c 0%, #ff8fbf 45%, #ff4d8d 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .btn-dhin-primary { box-shadow: 0 4px 15px rgba(255, 77, 141, 0.24); }
+    .btn-dhin-primary:hover { box-shadow: 0 8px 25px rgba(255, 77, 141, 0.38); }
+    .btn-dhin-outline:hover { background: rgba(255, 77, 141, 0.1); }
+    .hero-section {
+      padding: 56px 0 64px;
+      background:
+        radial-gradient(circle at 20% 15%, rgba(139, 92, 246, 0.30) 0%, rgba(8, 12, 20, 0) 58%),
+        radial-gradient(circle at 85% 70%, rgba(255, 77, 141, 0.16) 0%, rgba(8, 12, 20, 0) 55%);
+    }
+    @media (max-width: 991.98px) { .hero-section { padding: 32px 0 48px; } }
+    .hero-title { overflow-wrap: anywhere; }
+
+    .glow-aura-violet { box-shadow: 0 0 45px rgba(139, 92, 246, 0.35); }
+    .sh-icon-box {
+      width: 52px; height: 52px; border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem; flex-shrink: 0;
+      background: linear-gradient(135deg, rgba(255,77,141,0.18), rgba(139,92,246,0.18));
+      color: var(--sh-pink-soft); border: 1px solid rgba(255,77,141,0.32);
+    }
+    .sh-icon-box-sm { width: 38px; height: 38px; font-size: 1.1rem; border-radius: 10px; }
+    .sh-badge-row { display: flex; flex-wrap: wrap; gap: .5rem; }
+    .sh-step {
+      width: 42px; height: 42px; border-radius: 50%; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 1.1rem;
+      background: rgba(255,77,141,0.16); color: var(--sh-pink-soft);
+      border: 1px solid rgba(255,77,141,0.45);
+    }
+
+    /* Hero */
+    .sh-hero-icon { width: 60px; height: 60px; flex-shrink: 0; }
+    .sh-hero-icon img { width: 100%; height: 100%; object-fit: contain; display: block; }
+    .sh-hero-kind { font-weight: 600; color: #e2e8f0; font-size: .95rem; line-height: 1.3; }
+    .sh-hero-tagline {
+      font-size: clamp(1.15rem, 1rem + 0.8vw, 1.6rem); font-weight: 500;
+      line-height: 1.35; letter-spacing: 0; color: #ff8fbf; margin-top: .6rem;
+    }
+    .sh-cta-strip .sh-price { margin: 0; }
+    .sh-price {
+      display: flex; align-items: center; gap: .5rem; flex-wrap: wrap;
+      font-size: .92rem; color: #cbd5e1;
+    }
+    .sh-price-tag {
+      background: var(--sh-yellow); color: var(--sh-ink);
+      border-radius: 20px; padding: 3px 14px; font-size: .95rem; font-weight: 800;
+      white-space: nowrap; text-decoration: none;
+      box-shadow: 0 0 18px rgba(255, 209, 92, .3);
+    }
+    .sh-price-tag:hover { color: var(--sh-ink); background: #ffdf85; }
+    .sh-window {
+      border-radius: 14px; overflow: hidden; background: #2a0f5c;
+      border: 1px solid rgba(255,255,255,.12);
+      box-shadow: 0 30px 70px -25px rgba(0,0,0,.9);
+    }
+    .sh-window img { display: block; width: 100%; height: auto; }
+
+    .sh-narrow { max-width: 760px; }
+
+    /* At a glance */
+    .sh-glance-def { font-size: 1.1rem; color: #e2e8f0; line-height: 1.6; }
+    .sh-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0; margin: 0; }
+    .sh-fact { padding: 1rem 1.1rem; border-top: 1px solid rgba(255,255,255,.08); }
+    .sh-fact dt { font-size: .75rem; text-transform: uppercase; letter-spacing: .06em; color: var(--sh-pink-soft); font-weight: 700; margin-bottom: .3rem; }
+    .sh-fact dd { margin: 0; font-size: .92rem; color: #cbd5e1; }
+
+    /* Screenshot gallery */
+    .sh-shot { overflow: hidden; margin: 0; }
+    .sh-shot img { display: block; width: 100%; height: auto; border-bottom: 1px solid rgba(255,255,255,.07); }
+    .sh-shot figcaption { padding: 1rem 1.1rem 1.1rem; }
+    .sh-shot-kicker { font-size: .72rem; letter-spacing: .08em; font-weight: 700; color: var(--sh-pink-soft); text-transform: uppercase; }
+    .sh-shot-title { font-size: 1.02rem; font-weight: 700; color: #fff; margin: .25rem 0 .5rem; }
+    .sh-shot-points { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: .35rem .9rem; }
+    .sh-shot-points li { font-size: .82rem; color: #a9b4c8; }
+    .sh-shot-points li i { color: var(--sh-pink); margin-inline-end: .25rem; }
+
+    /* Cards */
+    .invariant-card { border-left: 3px solid var(--sh-pink) !important; transition: transform .2s ease, box-shadow .2s ease; }
+    [dir="rtl"] .invariant-card { border-left: 0 !important; border-right: 3px solid var(--sh-pink) !important; }
+    .invariant-card:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(255, 77, 141, 0.1); }
+    .pillar-card { transition: transform .2s ease, border-color .2s ease; }
+    .pillar-card:hover { transform: translateY(-3px); border-color: rgba(255, 77, 141, 0.4) !important; }
+    .sh-check-list li { display: flex; gap: .6rem; margin-bottom: .6rem; font-size: .9rem; color: #cbd5e1; }
+    .sh-check-list li i { color: var(--sh-pink); flex-shrink: 0; margin-top: .1rem; }
+    .sh-format {
+      display: inline-flex; align-items: center; gap: .4rem;
+      padding: .45rem .9rem; border-radius: 999px; font-size: .88rem; font-weight: 600;
+      background: rgba(139,92,246,.14); border: 1px solid rgba(139,92,246,.4); color: #e4dcff;
+    }
+    .sh-format i { color: var(--sh-yellow); }
+
+    /* Comparison */
+    .peer-table { font-size: .9rem; border-collapse: separate; border-spacing: 0; }
+    .peer-table th, .peer-table td { padding: .8rem .85rem; border-bottom: 1px solid rgba(255,255,255,.07); vertical-align: middle; }
+    .peer-table td { text-align: center; min-width: 120px; }
+    .peer-table thead th { background: rgba(17, 24, 39, .95); color: #94a3b8; font-weight: 600; text-align: center; }
+    .peer-table thead th:first-child { text-align: start; }
+    .peer-table th.sh-col, .peer-table td.sh-col { background: rgba(255, 77, 141, .07); border-left: 1px solid rgba(255,77,141,.25); border-right: 1px solid rgba(255,77,141,.25); }
+    .peer-table thead th.sh-col { color: var(--sh-pink-soft); border-top: 2px solid var(--sh-pink); }
+    .peer-table tbody th { min-width: 220px; font-weight: 600; }
+    .peer-table td i { font-size: 1.15rem; }
+    .peer-y { color: #34d399; }
+    .peer-p { color: var(--sh-yellow); }
+    .peer-n { color: #f87171; }
+    .peer-legend { display: flex; flex-wrap: wrap; justify-content: center; gap: .4rem 1.2rem; font-size: .82rem; color: #a9b4c8; }
+
+    /* Pricing */
+    .sh-plan { display: flex; flex-direction: column; border: 1px solid rgba(255,255,255,.1) !important; }
+    .sh-plan-free { border: 2px solid var(--sh-yellow) !important; box-shadow: 0 0 40px rgba(255, 209, 92, .14); }
+    .sh-plan-price { font-size: 2.6rem; font-weight: 800; line-height: 1.1; color: var(--sh-yellow); }
+    .sh-plan-price-sm { font-size: 1.15rem; font-weight: 600; color: #e2e8f0; line-height: 1.4; min-height: 2.6rem; display: flex; align-items: center; }
+    .sh-plan-opt { background: rgba(255,255,255,.08); color: #cbd5e1; font-size: .72rem; font-weight: 600; }
+    .sh-quota {
+      display: flex; align-items: center; gap: .9rem;
+      padding: .9rem 1.1rem; border-radius: 14px;
+      background: rgba(255, 209, 92, .1); border: 1px solid rgba(255, 209, 92, .38);
+    }
+    .sh-quota-num { font-size: 2.2rem; font-weight: 800; line-height: 1; color: var(--sh-yellow); flex-shrink: 0; }
+    .sh-quota-label { font-weight: 700; color: #fff; line-height: 1.3; }
+    .sh-quota-pro { background: rgba(139, 92, 246, .12); border-color: rgba(139, 92, 246, .4); }
+    .sh-quota-pro .sh-quota-num { color: #c4b5fd; }
+
+    .sh-deep-h { font-size: .88rem; letter-spacing: .04em; line-height: 1.35; }
+
+    /* On-device AI */
+    .sh-ai-size { font-size: .78rem; font-weight: 700; color: var(--sh-yellow); white-space: nowrap; }
+
+    /* FAQ */
+    .accordion-button:not(.collapsed) { background: rgba(255, 77, 141, 0.08); color: var(--sh-pink-soft); box-shadow: none; }
+    .accordion-button:focus { box-shadow: 0 0 0 0.2rem rgba(255, 77, 141, 0.25); }
+    .accordion-button::after { filter: invert(1) grayscale(100%) brightness(200%); }
+    [dir="rtl"] .accordion-button::after { margin-left: 0; margin-right: auto; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .invariant-card, .pillar-card { transition: none; }
+    }
+  </style>
+
+  <!-- BEGIN SEO block (canonical/hreflang/social/schema) -->
+  <link rel="canonical" href="https://www.dhinovatech.com/showtell/zh/">
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+  <link rel="alternate" hreflang="x-default" href="https://www.dhinovatech.com/showtell/">
+  <link rel="alternate" hreflang="en" href="https://www.dhinovatech.com/showtell/">
+  <link rel="alternate" hreflang="de" href="https://www.dhinovatech.com/showtell/de/">
+  <link rel="alternate" hreflang="fr" href="https://www.dhinovatech.com/showtell/fr/">
+  <link rel="alternate" hreflang="es" href="https://www.dhinovatech.com/showtell/es/">
+  <link rel="alternate" hreflang="it" href="https://www.dhinovatech.com/showtell/it/">
+  <link rel="alternate" hreflang="pt-BR" href="https://www.dhinovatech.com/showtell/pt/">
+  <link rel="alternate" hreflang="nl" href="https://www.dhinovatech.com/showtell/nl/">
+  <link rel="alternate" hreflang="pl" href="https://www.dhinovatech.com/showtell/pl/">
+  <link rel="alternate" hreflang="cs" href="https://www.dhinovatech.com/showtell/cs/">
+  <link rel="alternate" hreflang="ro" href="https://www.dhinovatech.com/showtell/ro/">
+  <link rel="alternate" hreflang="da" href="https://www.dhinovatech.com/showtell/da/">
+  <link rel="alternate" hreflang="sv" href="https://www.dhinovatech.com/showtell/sv/">
+  <link rel="alternate" hreflang="nb" href="https://www.dhinovatech.com/showtell/nb/">
+  <link rel="alternate" hreflang="fi" href="https://www.dhinovatech.com/showtell/fi/">
+  <link rel="alternate" hreflang="uk" href="https://www.dhinovatech.com/showtell/uk/">
+  <link rel="alternate" hreflang="tr" href="https://www.dhinovatech.com/showtell/tr/">
+  <link rel="alternate" hreflang="ja" href="https://www.dhinovatech.com/showtell/ja/">
+  <link rel="alternate" hreflang="ko" href="https://www.dhinovatech.com/showtell/ko/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://www.dhinovatech.com/showtell/zh/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://www.dhinovatech.com/showtell/zh-tw/">
+  <link rel="alternate" hreflang="th" href="https://www.dhinovatech.com/showtell/th/">
+  <link rel="alternate" hreflang="vi" href="https://www.dhinovatech.com/showtell/vi/">
+  <link rel="alternate" hreflang="id" href="https://www.dhinovatech.com/showtell/id/">
+  <link rel="alternate" hreflang="ar" href="https://www.dhinovatech.com/showtell/ar/">
+  <link rel="alternate" hreflang="he" href="https://www.dhinovatech.com/showtell/he/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Dhinovatech">
+  <meta property="og:title" content="Showtell：免费录屏软件与教程视频制作工具（Windows）">
+  <meta property="og:description" content="免费录屏软件和教程视频制作工具。只需录制一次，即可生成带自动缩放和字幕的精美教学视频，并附分步指南。离线 AI 旁白、隐私模糊，可导出到 YouTube、TikTok、PDF 和 Word。无需账号。">
+  <meta property="og:url" content="https://www.dhinovatech.com/showtell/zh/">
+  <meta property="og:image" content="https://www.dhinovatech.com/assets/images/showtell-og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Showtell - free screen recorder and tutorial video maker for Windows: auto zoom, captions and a step-by-step guide from one recording">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="de_DE">
+  <meta property="og:locale:alternate" content="fr_FR">
+  <meta property="og:locale:alternate" content="es_ES">
+  <meta property="og:locale:alternate" content="it_IT">
+  <meta property="og:locale:alternate" content="pt_BR">
+  <meta property="og:locale:alternate" content="nl_NL">
+  <meta property="og:locale:alternate" content="pl_PL">
+  <meta property="og:locale:alternate" content="cs_CZ">
+  <meta property="og:locale:alternate" content="ro_RO">
+  <meta property="og:locale:alternate" content="da_DK">
+  <meta property="og:locale:alternate" content="sv_SE">
+  <meta property="og:locale:alternate" content="nb_NO">
+  <meta property="og:locale:alternate" content="fi_FI">
+  <meta property="og:locale:alternate" content="uk_UA">
+  <meta property="og:locale:alternate" content="tr_TR">
+  <meta property="og:locale:alternate" content="ja_JP">
+  <meta property="og:locale:alternate" content="ko_KR">
+  <meta property="og:locale:alternate" content="zh_TW">
+  <meta property="og:locale:alternate" content="th_TH">
+  <meta property="og:locale:alternate" content="vi_VN">
+  <meta property="og:locale:alternate" content="id_ID">
+  <meta property="og:locale:alternate" content="ar_AR">
+  <meta property="og:locale:alternate" content="he_IL">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Showtell：免费录屏软件与教程视频制作工具（Windows）">
+  <meta name="twitter:description" content="免费录屏软件和教程视频制作工具。只需录制一次，即可生成带自动缩放和字幕的精美教学视频，并附分步指南。离线 AI 旁白、隐私模糊，可导出到 YouTube、TikTok、PDF 和 Word。无需账号。">
+  <meta name="twitter:image" content="https://www.dhinovatech.com/assets/images/showtell-og.png">
+  <meta name="twitter:image:alt" content="Showtell - free screen recorder and tutorial video maker for Windows: auto zoom, captions and a step-by-step guide from one recording">
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://www.dhinovatech.com/#organization","name":"Dhinovatech","url":"https://www.dhinovatech.com/"},{"@type":"SoftwareApplication","@id":"https://www.dhinovatech.com/showtell/#software","name":"Showtell","alternateName":"Showtell: 录屏软件与教程视频制作","operatingSystem":"Windows 10 version 22H2 (build 19045) and later, Windows 11","applicationCategory":"MultimediaApplication","applicationSubCategory":"Screen recorder and tutorial video maker","description":"免费录屏软件和教程视频制作工具。只需录制一次，即可生成带自动缩放和字幕的精美教学视频，并附分步指南。离线 AI 旁白、隐私模糊，可导出到 YouTube、TikTok、PDF 和 Word。无需账号。","abstract":"Showtell 是一款适用于 Windows 的免费录屏软件和教程视频制作工具。只需录制一次屏幕，几分钟内就能得到带字幕的精美教学视频和分步指南，每次点击自动缩放，光标平滑流畅，还有离线 AI 旁白。免费下载，所有功能都包含在内，无需账号。","url":"https://www.dhinovatech.com/showtell/zh/","inLanguage":["en","de","fr","es","it","pt-BR","nl","pl","cs","ro","da","sv","nb","fi","uk","tr","ja","ko","zh-Hans","zh-Hant","th","vi","id","ar","he"],"image":"https://www.dhinovatech.com/assets/images/showtell-icon.png","downloadUrl":"https://apps.microsoft.com/detail/9P9K7JCZCQB1","installUrl":"https://apps.microsoft.com/detail/9P9K7JCZCQB1","featureList":["免费录屏软件：全屏、单个窗口或任意区域，可搭配摄像头、麦克风以及电脑或单个应用的声音","停止即自动润色：跟随每次点击的缩放、流畅光标、点击圈、按键标记和停顿剪辑","每次点击都变成带编号的步骤，一次录制同时得到教学视频和分步指南","只替换一个过时的步骤或章节，不必重录整个教程","仅你可见的提词器、屏幕实时绘制与模糊、“哎呀”倒带和滚动截图","多轨视频编辑器：拆分、裁剪、重排、复制、变速、定格、剪裁、旋转、调色和滤镜","动画文字、标题卡、转场、关键帧、设备边框，以及支持绿幕抠除的叠加层","每个章节可选摄像头布局：圆形或方形气泡、并排、全屏摄像头或仅摄像头","基于 Gemma 4 的离线 AI 旁白：在你的电脑上撰写自然的脚本、标题和测验题","Whisper 逐字精确字幕，另有开箱即用的 Windows 语音识别","12 种逼真的 Kokoro 语音和 Windows 语音朗读你的旁白，不上传任何内容","翻译字幕、步骤和文字，并从 25 种语言中一次导出多语言教程","自动模糊密码、邮箱、电话、银行卡和银行账号、证件号码以及你自己设定的字词","一键导出到 YouTube、Shorts、Reels、TikTok、LinkedIn、Teams、WhatsApp、邮件、4K 60 fps 和 GIF","按 MB 控制大小，无需猜码率，视频也能满足邮件和聊天的限制","分步指南可导出为 PDF、Word、PowerPoint、网页（HTML）和 Markdown","可点击的 HTML 演示、带测验的 SCORM 1.2 和 2004 课程包，以及错误报告 ZIP","SRT 和 VTT 字幕、文字稿、Markdown 文章，以及 MP3、M4A 或 WAV 音频","内置品牌套件、可重复使用的模板、降噪、免版税音乐和音效","私密且离线：无需账号，不上传云端，不跟踪；所有功能免费，Pro 为一次性购买"],"isAccessibleForFree":true,"processorRequirements":"x64 or ARM64","memoryRequirements":"8 GB RAM (16 GB recommended for the optional AI tools)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://apps.microsoft.com/detail/9P9K7JCZCQB1"},"screenshot":["https://www.dhinovatech.com/assets/images/showtell/zh/tutorial-video-maker.webp","https://www.dhinovatech.com/assets/images/showtell/zh/auto-zoom-screen-recording.webp","https://www.dhinovatech.com/assets/images/showtell/zh/step-by-step-guide.webp","https://www.dhinovatech.com/assets/images/showtell/zh/record-screen-voice-webcam.webp","https://www.dhinovatech.com/assets/images/showtell/zh/video-editor.webp","https://www.dhinovatech.com/assets/images/showtell/zh/ai-narration-captions.webp","https://www.dhinovatech.com/assets/images/showtell/zh/blur-passwords-in-video.webp","https://www.dhinovatech.com/assets/images/showtell/zh/export-youtube-tiktok-pdf.webp","https://www.dhinovatech.com/assets/images/showtell/zh/languages.webp"],"publisher":{"@id":"https://www.dhinovatech.com/#organization"},"author":{"@id":"https://www.dhinovatech.com/#organization"}},{"@type":"WebPage","@id":"https://www.dhinovatech.com/showtell/zh/#webpage","url":"https://www.dhinovatech.com/showtell/zh/","name":"Showtell：免费录屏软件与教程视频制作工具（Windows）","description":"免费录屏软件和教程视频制作工具。只需录制一次，即可生成带自动缩放和字幕的精美教学视频，并附分步指南。离线 AI 旁白、隐私模糊，可导出到 YouTube、TikTok、PDF 和 Word。无需账号。","inLanguage":"zh-Hans","dateModified":"2026-12-15","about":{"@id":"https://www.dhinovatech.com/showtell/#software"},"mainEntity":{"@id":"https://www.dhinovatech.com/showtell/#software"},"primaryImageOfPage":"https://www.dhinovatech.com/assets/images/showtell/zh/tutorial-video-maker.webp"},{"@type":"HowTo","@id":"https://www.dhinovatech.com/showtell/zh/#howto","name":"三步制作教程视频","inLanguage":"zh-Hans","tool":[{"@type":"HowToTool","name":"Showtell"}],"step":[{"@type":"HowToStep","position":1,"name":"录制屏幕","text":"选择全屏、单个窗口或区域，打开麦克风、电脑声音或摄像头，把操作演示一遍。只有你能看到的提词器帮你照稿讲解，“哎呀”按钮可以回到上一次停顿处。","url":"https://www.dhinovatech.com/showtell/zh/#how-it-works"},{"@type":"HowToStep","position":2,"name":"Showtell 自动美化","text":"停止后，Showtell 会在每次点击处放大、平滑光标、剪掉空白停顿、模糊隐私信息、写好步骤并加上字幕。所有内容都可以在编辑器中修改或关闭。","url":"https://www.dhinovatech.com/showtell/zh/#how-it-works"},{"@type":"HowToStep","position":3,"name":"随处分享","text":"选择 YouTube、Shorts、TikTok、Teams、邮件或演示文稿的预设，并勾选需要的附加内容：PDF 或 Word 指南、字幕、可点击演示或 SCORM 课程。","url":"https://www.dhinovatech.com/showtell/zh/#how-it-works"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.dhinovatech.com/"},{"@type":"ListItem","position":2,"name":"Apps","item":"https://www.dhinovatech.com/apps/"},{"@type":"ListItem","position":3,"name":"Showtell","item":"https://www.dhinovatech.com/showtell/"},{"@type":"ListItem","position":4,"name":"Showtell (zh)","item":"https://www.dhinovatech.com/showtell/zh/"}]},{"@type":"FAQPage","@id":"https://www.dhinovatech.com/showtell/zh/#faq","inLanguage":"zh-Hans","mainEntity":[{"@type":"Question","name":"Showtell 真的免费吗？","acceptedAnswer":{"@type":"Answer","text":"是的。Showtell 可从 Microsoft Store 免费下载，所有功能都没有时间限制：录制、自动美化、编辑器、模糊、离线 AI 工具和所有导出格式。免费导出的文件角落有一个小小的“Made with Showtell from Dhinovatech.com”标签和一张片尾卡。Showtell Pro 是一次性购买、无需订阅，只会去掉这两样，其他什么都不变。"}},{"@type":"Question","name":"如何在 Windows 上制作教程视频？","acceptedAnswer":{"@type":"Answer","text":"打开 Showtell，选择全屏、窗口或区域，打开麦克风后开始录制。把操作做一遍然后停止。Showtell 会在每次点击处放大、平滑光标、剪掉停顿、写好步骤并加上字幕。在编辑器中检查结果，再选择导出预设，例如 YouTube 1080p 或 PDF 指南。"}},{"@type":"Question","name":"如何在 Windows 10 或 11 上带声音录屏？","acceptedAnswer":{"@type":"Answer","text":"Showtell 可以录制全屏、单个窗口或任意区域，同时录下麦克风、电脑声音或单个应用的声音，还可以加入摄像头。倒计时、暂停和“哎呀”（回到上一次停顿）都在录制栏上，而录制栏本身绝不会出现在视频中。"}},{"@type":"Question","name":"Showtell 会自动放大点击位置吗？","acceptedAnswer":{"@type":"Answer","text":"会。平滑的缩放和平移会跟随每次点击，观众始终能看清你在做什么；光标也会变得平滑，并显示点击光圈和键盘快捷键。你可以在时间线上移动、修改或删除任何缩放，也可以关闭自动缩放。"}},{"@type":"Question","name":"Showtell 能生成带截图的分步指南吗？","acceptedAnswer":{"@type":"Answer","text":"能。录制时，Showtell 会读取你点击的按钮、菜单和输入框，为每一步写出带图片的编号步骤。可以从同一段录制把指南导出为 PDF、Word、PowerPoint、网页（HTML）或 Markdown，与视频并列。"}},{"@type":"Question","name":"AI 旁白和字幕真的离线吗？","acceptedAnswer":{"@type":"Answer","text":"是的。Showtell 直接使用 Windows 语音识别和 Windows 语音即可工作。想要更好的效果，可以添加三个可选模型：AI 写作（Gemma 4，约 3.8 GB）、精准字幕（Whisper，574 MB）和自然语音（Kokoro，312 MB）。每个模型只在你要求时下载一次，之后在你的电脑上运行。录制内容不会上传。"}},{"@type":"Question","name":"Showtell 会上传我的录制内容或需要账户吗？","acceptedAnswer":{"@type":"Answer","text":"不会。没有账户、没有云端、没有跟踪。录制、脚本、字幕和语音都保存在你的电脑上。只有当你选择下载某个可选 AI 模型时，Showtell 才会联网。"}},{"@type":"Question","name":"能自动模糊密码和隐私信息吗？","acceptedAnswer":{"@type":"Answer","text":"能。密码框会自动模糊，键盘输入从不记录。录制后，离线文字识别会找出邮箱地址、电话号码、银行卡和账号、IP 地址、证件号码以及你自己指定的隐私词语，在它们出现在屏幕上时进行模糊。分享前可以逐一检查。"}},{"@type":"Question","name":"需要高配电脑或显卡吗？","acceptedAnswer":{"@type":"Answer","text":"不需要显卡：AI 模型在处理器上运行。Showtell 需要 Windows 10 22H2 版或 Windows 11，x64 或 ARM64 电脑，8 GB 内存。如果使用 AI 写作、精准字幕和自然语音，建议 16 GB。"}},{"@type":"Question","name":"可以导出哪些格式？","acceptedAnswer":{"@type":"Answer","text":"视频可导出最高 4K 60 fps 的 MP4（H.264 或 HEVC）和 GIF；指南可导出 PDF、Word、PowerPoint、HTML 和 Markdown；还有可点击的 HTML 演示、SCORM 1.2 和 2004 课程包、缺陷报告 ZIP、SRT 和 VTT 字幕、文字稿和文章，以及 MP3、M4A 或 WAV 音频。"}},{"@type":"Question","name":"能做抖音（TikTok）、Shorts 和 Reels 的竖屏视频吗？","acceptedAnswer":{"@type":"Answer","text":"能。选择 Shorts、Reels 或 TikTok 预设，Showtell 会跟随你的点击，自动把录制重构为竖屏。同一个项目也可以导出为 YouTube 横屏或正方形。"}},{"@type":"Question","name":"同一个教程可以做成多种语言吗？","acceptedAnswer":{"@type":"Answer","text":"可以。Showtell 会翻译字幕、步骤和屏幕文字，并一次导出每种语言的版本。步骤语句会用各语言自己的模板重新生成，屏幕上的按钮名称绝不改动。界面、步骤和字幕支持 25 种语言。"}},{"@type":"Question","name":"能为 LMS 制作 SCORM 课程和测验吗？","acceptedAnswer":{"@type":"Answer","text":"能。Showtell 可导出带播放器的 SCORM 1.2 和 SCORM 2004 课程包，你还可以加入根据步骤生成、带及格分数的测验。它也能生成一个无需联网即可运行的单个 HTML 文件交互式可点击演示。"}},{"@type":"Question","name":"Windows 本身就能录屏，为什么还要 Showtell？","acceptedAnswer":{"@type":"Answer","text":"Windows 的截图工具只是原样录下屏幕：缩放、剪掉停顿、字幕、旁白、模糊和文字指南都得你自己来。Showtell 在你停止录制的那一刻自动完成这些，而且每处改动都可以编辑。"}},{"@type":"Question","name":"Showtell 和 Steptell 有什么区别？","acceptedAnswer":{"@type":"Answer","text":"两者都是 Dhinovatech 的免费 Windows 应用。Steptell 像以前的步骤记录器一样，把点击记录成带截图的文字分步指南。Showtell 录制视频，并从同一段录制生成带缩放、字幕和旁白的指南。需要演示时选 Showtell，只要文档时选 Steptell。"}}]}]}
+  </script>
+  <!-- END SEO block -->
+  <!-- BEGIN resource hints -->
+  <link rel="preload" as="image" href="/assets/images/showtell/zh/tutorial-video-maker.webp" fetchpriority="high">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
+  <link rel="preconnect" href="https://www.googletagmanager.com">
+  <link rel="dns-prefetch" href="https://www.googletagmanager.com">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="theme-color" content="#080c14">
+  <meta name="color-scheme" content="dark light">
+  <!-- END resource hints -->
+</head>
+<body>
+<a class="skip-link" href="#main">跳到主要内容</a>
+<!-- Navigation Bar (independent Showtell tree) -->
+  <nav class="navbar navbar-expand-lg navbar-dhin sticky-top py-3">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="/zh/">
+        <img src="/assets/images/LogoWithText.webp" alt="Dhinovatech" class="brand-logo-with-text-img" decoding="async" width="512" height="82">
+      </a>
+      <button class="navbar-toggler border-0 text-white" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <i class="bi bi-list fs-2" aria-hidden="true"></i>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto align-items-lg-center">
+          <li class="nav-item">
+            <a class="nav-link nav-link-custom" href="/zh/">首页</a>
+          </li>
+
+          <!-- Our Apps - build-nav-apps.py replaces this menu with the Apps link -->
+          <!-- BEGIN Apps nav link -->
+          <li class="nav-item">
+            <a class="nav-link nav-link-custom active" href="/zh/apps/" aria-current="true"><i class="bi bi-grid-3x3-gap-fill me-1" aria-hidden="true"></i>应用<span class="nav-count" aria-hidden="true">19</span></a>
+          </li>
+          <!-- END Apps nav link -->
+
+          <li class="nav-item">
+            <a class="nav-link nav-link-custom" href="/zh/about.html">关于我们</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link nav-link-custom" href="/zh/contact.html">联系我们</a>
+          </li>
+
+          <!-- Language Selector - Showtell only -->
+          <li class="nav-item dropdown ms-lg-2 mt-2 mt-lg-0">
+            <button class="btn btn-outline-primary dropdown-toggle fw-semibold px-3 py-2 rounded-3 shadow d-flex align-items-center gap-2" type="button" id="langSelector" data-bs-toggle="dropdown" aria-expanded="false">
+              <i class="bi bi-translate fs-5" aria-hidden="true"></i> <span>简体中文 (Simplified Chinese)</span>
+            </button>
+            <ul class="dropdown-menu dropdown-menu-dark dropdown-menu-end border-secondary shadow-lg mt-2 scrollable-menu" style="max-height: 380px; overflow-y: auto;" aria-labelledby="langSelector">
+              <li><a class="dropdown-item py-1 small" href="/showtell/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>English</a></li><li><a class="dropdown-item py-1 small" href="/showtell/de/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>Deutsch (German)</a></li><li><a class="dropdown-item py-1 small" href="/showtell/fr/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>Français (French)</a></li><li><a class="dropdown-item py-1 small" href="/showtell/es/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>Español (Spanish)</a></li><li><a class="dropdown-item py-1 small" href="/showtell/it/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>Italiano (Italian)</a></li><li><a class="dropdown-item py-1 small" href="/showtell/pt/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>Português (Brasil)</a></li><li><a class="dropdown-item py-1 small" href="/showtell/nl/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>Nederlands (Dutch)</a></li><li><a class="dropdown-item py-1 small" href="/showtell/pl/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>Polski (Polish)</a></li><li><a class="dropdown-item py-1 small" href="/showtell/cs/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>Čeština (Czech)</a></li><li><a class="dropdown-item py-1 small" href="/showtell/ro/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>Română (Romanian)</a></li><li><a class="dropdown-item py-1 small" href="/showtell/da/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>Dansk (Danish)</a></li><li><a class="dropdown-item py-1 small" href="/showtell/sv/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>Svenska (Swedish)</a></li><li><a class="dropdown-item py-1 small" href="/showtell/nb/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>Norsk (Norwegian)</a></li><li><a class="dropdown-item py-1 small" href="/showtell/fi/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>Suomi (Finnish)</a></li><li><a class="dropdown-item py-1 small" href="/showtell/uk/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>Українська (Ukrainian)</a></li><li><a class="dropdown-item py-1 small" href="/showtell/tr/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>Türkçe (Turkish)</a></li><li><a class="dropdown-item py-1 small" href="/showtell/ja/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>日本語 (Japanese)</a></li><li><a class="dropdown-item py-1 small" href="/showtell/ko/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>한국어 (Korean)</a></li><li><a class="dropdown-item py-1 small active fw-bold" href="/showtell/zh/" aria-current="true"><i class="bi bi-translate me-2" aria-hidden="true"></i>简体中文 (Simplified Chinese)</a></li><li><a class="dropdown-item py-1 small" href="/showtell/zh-tw/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>繁體中文 (Traditional Chinese)</a></li><li><a class="dropdown-item py-1 small" href="/showtell/th/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>ไทย (Thai)</a></li><li><a class="dropdown-item py-1 small" href="/showtell/vi/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>Tiếng Việt (Vietnamese)</a></li><li><a class="dropdown-item py-1 small" href="/showtell/id/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>Bahasa Indonesia (Indonesian)</a></li><li><a class="dropdown-item py-1 small" href="/showtell/ar/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>العربية (Arabic)</a></li><li><a class="dropdown-item py-1 small" href="/showtell/he/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>עברית (Hebrew)</a></li>
+            </ul>
+          </li>
+
+          <!-- Microsoft Store CTA -->
+          <li class="nav-item ms-lg-2 mt-3 mt-lg-0">
+            <a href="https://apps.microsoft.com/detail/9P9K7JCZCQB1?ocid=dhinovatech_showtell&amp;cid=FromDhinoWebsite" target="_blank" rel="noopener" class="btn btn-primary fw-bold px-3 py-2 rounded-3 shadow d-flex align-items-center gap-2">
+              <i class="bi bi-microsoft fs-5" aria-hidden="true"></i> 免费获取
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+<main id="main">
+
+  <section class="hero-section position-relative overflow-hidden">
+    <div class="container">
+      <div class="row align-items-center gy-5">
+        <div class="col-lg-6">
+          <div class="d-flex align-items-center gap-3 mb-4">
+            <span class="sh-hero-icon">
+              <img src="/assets/images/showtell-icon.webp" alt="" decoding="async" width="256" height="256">
+            </span>
+            <span>
+              <span class="d-block sh-hero-kind">录屏软件与教程视频制作</span>
+              <span class="d-block small text-secondary">
+                <i class="bi bi-microsoft me-1" aria-hidden="true"></i>Microsoft Store &middot; Windows 10 &amp; 11
+              </span>
+            </span>
+          </div>
+
+          <h1 class="hero-title mb-3"><span class="d-block">Showtell</span> <span class="d-block sh-hero-tagline">精美教程视频，几分钟搞定</span></h1>
+          <p class="lead text-secondary mb-4 pe-lg-4 fs-5">免费录屏软件和教程视频制作工具。只需录制一次，即可生成带自动缩放和字幕的精美教学视频，并附分步指南。离线 AI 旁白、隐私模糊，可导出到 YouTube、TikTok、PDF 和 Word。无需账号。</p>
+
+          <div class="d-flex flex-wrap gap-3 align-items-center">
+            <a href="https://apps.microsoft.com/detail/9P9K7JCZCQB1?ocid=dhinovatech_showtell&amp;cid=FromDhinoWebsite" target="_blank" rel="noopener" class="btn btn-store btn-store-ms shadow-lg">
+              <i class="bi bi-microsoft" aria-hidden="true"></i>
+              <span class="btn-store-copy">
+                <span class="btn-store-pre">获取自</span>
+                <span class="btn-store-name">Microsoft Store</span>
+              </span>
+            </a>
+            <a href="#screenshots" class="btn btn-dhin-outline btn-lg rounded-pill px-4">
+              <i class="bi bi-images me-2" aria-hidden="true"></i> 查看截图
+            </a>
+          </div>
+          <p class="sh-price mt-3 mb-0"><a class="sh-price-tag" href="#pricing"><i class="bi bi-unlock-fill me-1" aria-hidden="true"></i>100% 免费</a><span>全部功能</span></p>
+
+          <div class="sh-badge-row pt-4 mt-2">
+            <span class="badge bg-dark border border-secondary text-white-50 px-3 py-2 rounded-pill"><i class="bi bi-zoom-in text-info me-1" aria-hidden="true"></i> 每次点击自动缩放</span>
+            <span class="badge bg-dark border border-secondary text-white-50 px-3 py-2 rounded-pill"><i class="bi bi-list-ol text-warning me-1" aria-hidden="true"></i> 附带分步指南</span>
+            <span class="badge bg-dark border border-secondary text-white-50 px-3 py-2 rounded-pill"><i class="bi bi-stars text-success me-1" aria-hidden="true"></i> 离线 AI 字幕与语音</span>
+          </div>
+        </div>
+
+        <div class="col-lg-6">
+          <div class="position-relative">
+            <div class="position-absolute top-50 start-50 translate-middle w-100 h-100 rounded-circle bg-primary opacity-25 blur-3xl glow-aura-violet" aria-hidden="true"></div>
+            <div class="sh-window position-relative">
+              <img src="/assets/images/showtell/zh/tutorial-video-maker.webp" alt="免费录屏软件和教程视频制作工具：自动缩放、字幕和分步指南" decoding="async" fetchpriority="high" width="1200" height="675">
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- At a glance -->
+  <section class="py-5 border-top border-secondary-subtle" id="at-a-glance">
+    <div class="container py-3">
+      <div class="row justify-content-center">
+        <div class="col-lg-10">
+          <h2 class="h3 text-white fw-bold mb-3"><i class="bi bi-info-circle text-primary me-2" aria-hidden="true"></i>Showtell 概览</h2>
+          <p class="sh-glance-def mb-4">Showtell 是一款适用于 Windows 的免费录屏软件和教程视频制作工具。只需录制一次屏幕，几分钟内就能得到带字幕的精美教学视频和分步指南，每次点击自动缩放，光标平滑流畅，还有离线 AI 旁白。免费下载，所有功能都包含在内，无需账号。</p>
+          <dl class="sh-facts card card-glass border border-secondary-subtle overflow-hidden">
+            <div class="sh-fact"><dt>价格</dt><dd>免费下载，包含全部功能，没有时间限制。可选的 Pro（一次性购买）会去掉导出文件上的标签。</dd></div>
+            <div class="sh-fact"><dt>一次录制得到</dt><dd>成品视频、分步操作指南（PDF、Word、PowerPoint、HTML、Markdown）和字幕。</dd></div>
+            <div class="sh-fact"><dt>自动美化</dt><dd>跟随每次点击缩放、平滑光标、点击光圈、按键显示、自动剪掉停顿。</dd></div>
+            <div class="sh-fact"><dt>AI</dt><dd>旁白、字幕和翻译都在你的电脑上完成。模型可选，不上传任何内容。</dd></div>
+            <div class="sh-fact"><dt>隐私</dt><dd>无需账户，不上传云端。从不记录键盘输入；密码和隐私信息自动模糊。</dd></div>
+            <div class="sh-fact"><dt>语言</dt><dd>界面、步骤和字幕支持 25 种语言。</dd></div>
+            <div class="sh-fact"><dt>系统要求</dt><dd>Windows 10 22H2 版或 Windows 11，x64 或 ARM64，8 GB 内存（AI 工具建议 16 GB）。</dd></div>
+            <div class="sh-fact"><dt>开发者</dt><dd>Dhinovatech，上架 Microsoft Store。</dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Overview -->
+  <section class="py-5 bg-dark border-top border-bottom border-secondary-subtle" id="overview">
+    <div class="container py-4">
+      <div class="text-center mx-auto mb-5 sh-narrow">
+        <span class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill px-3 py-2 fw-semibold mb-2"><i class="bi bi-stars me-1" aria-hidden="true"></i> 一体化应用</span>
+        <h2 class="display-5 fw-bold text-white">录制、润色、讲解、分享</h2>
+        <p class="text-secondary fs-5 mb-0">培训视频、产品演示、软件操作讲解、客服答疑、学生课程：Showtell 把一次录制变成别人能跟着操作的视频，以及可以打印或分享的图文指南。录制、检查、导出。</p>
+      </div>
+      <div class="row g-4 justify-content-center">
+        <div class="col-xl-3 col-md-6">
+          <div class="card card-glass h-100 p-4 pillar-card border border-secondary-subtle">
+            <div class="d-flex align-items-center gap-3 mb-2">
+              <span class="sh-icon-box sh-icon-box-sm"><i class="bi bi-record-circle" aria-hidden="true"></i></span>
+              <h3 class="h6 text-white fw-bold mb-0">录屏</h3>
+            </div>
+            <p class="text-secondary small mb-0">屏幕、窗口或区域，含语音和摄像头</p>
+          </div>
+        </div>
+        <div class="col-xl-3 col-md-6">
+          <div class="card card-glass h-100 p-4 pillar-card border border-secondary-subtle">
+            <div class="d-flex align-items-center gap-3 mb-2">
+              <span class="sh-icon-box sh-icon-box-sm"><i class="bi bi-magic" aria-hidden="true"></i></span>
+              <h3 class="h6 text-white fw-bold mb-0">自动润色</h3>
+            </div>
+            <p class="text-secondary small mb-0">点击缩放、流畅光标、剪掉停顿</p>
+          </div>
+        </div>
+        <div class="col-xl-3 col-md-6">
+          <div class="card card-glass h-100 p-4 pillar-card border border-secondary-subtle">
+            <div class="d-flex align-items-center gap-3 mb-2">
+              <span class="sh-icon-box sh-icon-box-sm"><i class="bi bi-list-ol" aria-hidden="true"></i></span>
+              <h3 class="h6 text-white fw-bold mb-0">分步指南</h3>
+            </div>
+            <p class="text-secondary small mb-0">PDF、Word、PowerPoint、网页</p>
+          </div>
+        </div>
+        <div class="col-xl-3 col-md-6">
+          <div class="card card-glass h-100 p-4 pillar-card border border-secondary-subtle">
+            <div class="d-flex align-items-center gap-3 mb-2">
+              <span class="sh-icon-box sh-icon-box-sm"><i class="bi bi-film" aria-hidden="true"></i></span>
+              <h3 class="h6 text-white fw-bold mb-0">视频编辑器</h3>
+            </div>
+            <p class="text-secondary small mb-0">文字、转场、设备边框和音乐</p>
+          </div>
+        </div>
+        <div class="col-xl-3 col-md-6">
+          <div class="card card-glass h-100 p-4 pillar-card border border-secondary-subtle">
+            <div class="d-flex align-items-center gap-3 mb-2">
+              <span class="sh-icon-box sh-icon-box-sm"><i class="bi bi-stars" aria-hidden="true"></i></span>
+              <h3 class="h6 text-white fw-bold mb-0">离线 AI</h3>
+            </div>
+            <p class="text-secondary small mb-0">旁白、字幕和 12 种自然语音</p>
+          </div>
+        </div>
+        <div class="col-xl-3 col-md-6">
+          <div class="card card-glass h-100 p-4 pillar-card border border-secondary-subtle">
+            <div class="d-flex align-items-center gap-3 mb-2">
+              <span class="sh-icon-box sh-icon-box-sm"><i class="bi bi-eye-slash" aria-hidden="true"></i></span>
+              <h3 class="h6 text-white fw-bold mb-0">隐私模糊</h3>
+            </div>
+            <p class="text-secondary small mb-0">密码、邮箱、银行卡号自动隐藏</p>
+          </div>
+        </div>
+        <div class="col-xl-3 col-md-6">
+          <div class="card card-glass h-100 p-4 pillar-card border border-secondary-subtle">
+            <div class="d-flex align-items-center gap-3 mb-2">
+              <span class="sh-icon-box sh-icon-box-sm"><i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></span>
+              <h3 class="h6 text-white fw-bold mb-0">随处导出</h3>
+            </div>
+            <p class="text-secondary small mb-0">YouTube、TikTok、4K 和 GIF</p>
+          </div>
+        </div>
+        <div class="col-xl-3 col-md-6">
+          <div class="card card-glass h-100 p-4 pillar-card border border-secondary-subtle">
+            <div class="d-flex align-items-center gap-3 mb-2">
+              <span class="sh-icon-box sh-icon-box-sm"><i class="bi bi-translate" aria-hidden="true"></i></span>
+              <h3 class="h6 text-white fw-bold mb-0">25 种语言</h3>
+            </div>
+            <p class="text-secondary small mb-0">翻译字幕、步骤和旁白</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Screenshots -->
+  <section class="py-5" id="screenshots">
+    <div class="container py-4">
+      <div class="text-center mx-auto mb-5 sh-narrow">
+        <span class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill px-3 py-2 fw-semibold mb-2"><i class="bi bi-images me-1" aria-hidden="true"></i> 查看截图</span>
+        <h2 class="display-5 fw-bold text-white">Showtell 实际界面</h2>
+        <p class="text-secondary fs-5 mb-0">录制、润色、讲解、分享，尽在一个免费应用</p>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-6">
+          <figure class="card card-glass sh-shot h-100">
+            <img src="/assets/images/showtell/zh/auto-zoom-screen-recording.webp" alt="停止录制即有专业质感：自动缩放、流畅光标、剪掉停顿" loading="lazy" decoding="async" width="1200" height="675">
+            <figcaption>
+              <div class="sh-shot-kicker"><i class="bi bi-magic me-1" aria-hidden="true"></i>自动润色</div>
+              <h3 class="sh-shot-title">停止录制，即刻专业质感</h3>
+              <ul class="sh-shot-points"><li><i class="bi bi-check2" aria-hidden="true"></i>平滑缩放跟随每次点击</li><li><i class="bi bi-check2" aria-hidden="true"></i>点击圈、按键标记、流畅光标</li><li><i class="bi bi-check2" aria-hidden="true"></i>剪掉停顿，加速等待</li></ul>
+            </figcaption>
+          </figure>
+        </div>
+        <div class="col-md-6">
+          <figure class="card card-glass sh-shot h-100">
+            <img src="/assets/images/showtell/zh/step-by-step-guide.webp" alt="每次点击都成为一步：同时得到教学视频和图文指南" loading="lazy" decoding="async" width="1200" height="675">
+            <figcaption>
+              <div class="sh-shot-kicker"><i class="bi bi-list-ol me-1" aria-hidden="true"></i>步骤与指南</div>
+              <h3 class="sh-shot-title">每次点击，都成为一步</h3>
+              <ul class="sh-shot-points"><li><i class="bi bi-check2" aria-hidden="true"></i>识别按钮和菜单，而非像素</li><li><i class="bi bi-check2" aria-hidden="true"></i>一次录制，视频与指南兼得</li><li><i class="bi bi-check2" aria-hidden="true"></i>改一步，无需重录</li></ul>
+            </figcaption>
+          </figure>
+        </div>
+        <div class="col-md-6">
+          <figure class="card card-glass sh-shot h-100">
+            <img src="/assets/images/showtell/zh/record-screen-voice-webcam.webp" alt="录制屏幕、声音和摄像头，还有仅你可见的提词器" loading="lazy" decoding="async" width="1200" height="675">
+            <figcaption>
+              <div class="sh-shot-kicker"><i class="bi bi-record-circle me-1" aria-hidden="true"></i>录制</div>
+              <h3 class="sh-shot-title">录制屏幕，声音与摄像头</h3>
+              <ul class="sh-shot-points"><li><i class="bi bi-check2" aria-hidden="true"></i>全屏、窗口或任意区域</li><li><i class="bi bi-check2" aria-hidden="true"></i>仅你可见的提词器</li><li><i class="bi bi-check2" aria-hidden="true"></i>屏幕绘制，哎呀倒带</li></ul>
+            </figcaption>
+          </figure>
+        </div>
+        <div class="col-md-6">
+          <figure class="card card-glass sh-shot h-100">
+            <img src="/assets/images/showtell/zh/video-editor.webp" alt="简单易用的完整视频编辑器：文字、转场、外观和布局" loading="lazy" decoding="async" width="1200" height="675">
+            <figcaption>
+              <div class="sh-shot-kicker"><i class="bi bi-film me-1" aria-hidden="true"></i>编辑</div>
+              <h3 class="sh-shot-title">完整视频编辑器，简单易用</h3>
+              <ul class="sh-shot-points"><li><i class="bi bi-check2" aria-hidden="true"></i>拆分、裁剪、变速、重排</li><li><i class="bi bi-check2" aria-hidden="true"></i>动画文字、标题与转场</li><li><i class="bi bi-check2" aria-hidden="true"></i>一键外观、设备边框、品牌套件</li></ul>
+            </figcaption>
+          </figure>
+        </div>
+        <div class="col-md-6">
+          <figure class="card card-glass sh-shot h-100">
+            <img src="/assets/images/showtell/zh/ai-narration-captions.webp" alt="离线 AI 旁白、字幕和逼真语音，不上传任何内容" loading="lazy" decoding="async" width="1200" height="675">
+            <figcaption>
+              <div class="sh-shot-kicker"><i class="bi bi-stars me-1" aria-hidden="true"></i>离线 AI</div>
+              <h3 class="sh-shot-title">AI 旁白与字幕，就在你的电脑</h3>
+              <ul class="sh-shot-points"><li><i class="bi bi-check2" aria-hidden="true"></i>为你撰写自然旁白</li><li><i class="bi bi-check2" aria-hidden="true"></i>逐字精确字幕</li><li><i class="bi bi-check2" aria-hidden="true"></i>12 种逼真语音，零上传</li></ul>
+            </figcaption>
+          </figure>
+        </div>
+        <div class="col-md-6">
+          <figure class="card card-glass sh-shot h-100">
+            <img src="/assets/images/showtell/zh/blur-passwords-in-video.webp" alt="密码、邮箱和银行卡号自动模糊" loading="lazy" decoding="async" width="1200" height="675">
+            <figcaption>
+              <div class="sh-shot-kicker"><i class="bi bi-eye-slash me-1" aria-hidden="true"></i>默认私密</div>
+              <h3 class="sh-shot-title">隐私信息，自动模糊</h3>
+              <ul class="sh-shot-points"><li><i class="bi bi-check2" aria-hidden="true"></i>密码、邮箱、电话和银行卡号</li><li><i class="bi bi-check2" aria-hidden="true"></i>绝不记录键盘输入</li><li><i class="bi bi-check2" aria-hidden="true"></i>无需账号、无上传、无跟踪</li></ul>
+            </figcaption>
+          </figure>
+        </div>
+        <div class="col-md-6">
+          <figure class="card card-glass sh-shot h-100">
+            <img src="/assets/images/showtell/zh/export-youtube-tiktok-pdf.webp" alt="一键导出到 YouTube、Shorts、TikTok、Teams、PDF、Word 等" loading="lazy" decoding="async" width="1200" height="675">
+            <figcaption>
+              <div class="sh-shot-kicker"><i class="bi bi-box-arrow-up-right me-1" aria-hidden="true"></i>导出</div>
+              <h3 class="sh-shot-title">一键分享，随处可用</h3>
+              <ul class="sh-shot-points"><li><i class="bi bi-check2" aria-hidden="true"></i>YouTube、TikTok 等</li><li><i class="bi bi-check2" aria-hidden="true"></i>按大小压缩，适配邮件聊天</li><li><i class="bi bi-check2" aria-hidden="true"></i>PDF、Word、SCORM 等</li></ul>
+            </figcaption>
+          </figure>
+        </div>
+        <div class="col-md-6">
+          <figure class="card card-glass sh-shot h-100">
+            <img src="/assets/images/showtell/zh/languages.webp" alt="Showtell 支持 25 种语言：翻译并一次导出所有语言" loading="lazy" decoding="async" width="1200" height="675">
+            <figcaption>
+              <div class="sh-shot-kicker"><i class="bi bi-translate me-1" aria-hidden="true"></i>25 种语言</div>
+              <h3 class="sh-shot-title">Showtell说你的语言</h3>
+              <ul class="sh-shot-points"><li><i class="bi bi-check2" aria-hidden="true"></i>界面与字幕支持 25 语言</li><li><i class="bi bi-check2" aria-hidden="true"></i>一次翻译并导出所有语言</li><li><i class="bi bi-check2" aria-hidden="true"></i>免费下载，无需订阅</li></ul>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+      <div class="sh-cta-strip d-flex flex-column flex-md-row align-items-center justify-content-center gap-3 mt-5">
+        <a href="https://apps.microsoft.com/detail/9P9K7JCZCQB1?ocid=dhinovatech_showtell&amp;cid=FromDhinoWebsite" target="_blank" rel="noopener" class="btn btn-store btn-store-ms shadow-lg">
+              <i class="bi bi-microsoft" aria-hidden="true"></i>
+              <span class="btn-store-copy">
+                <span class="btn-store-pre">获取自</span>
+                <span class="btn-store-name">Microsoft Store</span>
+              </span>
+            </a>
+        <p class="sh-price mb-0"><a class="sh-price-tag" href="#pricing"><i class="bi bi-unlock-fill me-1" aria-hidden="true"></i>100% 免费</a><span>全部功能</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section class="py-5 bg-dark border-top border-bottom border-secondary-subtle" id="pricing">
+    <div class="container py-4">
+      <div class="text-center mx-auto mb-5 sh-narrow">
+        <span class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill px-3 py-2 fw-semibold mb-2"><i class="bi bi-unlock-fill me-1" aria-hidden="true"></i> 100% 免费</span>
+        <h2 class="display-5 fw-bold text-white">所有功能都免费</h2>
+        <p class="text-secondary fs-5 mb-0">不是试用版，没有时间限制，也没有锁定功能。Pro 只会去掉导出文件上的小标签。</p>
+      </div>
+      <div class="row justify-content-center g-4">
+        <div class="col-md-6 col-lg-5">
+          <div class="card card-glass h-100 p-4 p-lg-5 sh-plan sh-plan-free">
+            <h3 class="h5 text-white fw-bold mb-1">Showtell</h3>
+            <p class="sh-plan-price mb-3">免费</p>
+            <div class="sh-quota mb-4">
+              <span class="sh-quota-num"><i class="bi bi-infinity" aria-hidden="true"></i></span>
+              <span class="sh-quota-label">全部功能，没有时间限制</span>
+            </div>
+            <ul class="list-unstyled sh-check-list mb-4">
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>同时录制声音、电脑声音和摄像头</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>自动美化、完整编辑器和模糊</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>离线 AI 旁白、字幕和翻译</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>所有导出：视频、GIF、指南、SCORM、字幕</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>无需账户，无广告，无订阅</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>导出文件带有小小的“Made with Showtell from Dhinovatech.com”标签和片尾卡</span></li>
+            </ul>
+            <div class="mt-auto"><a href="https://apps.microsoft.com/detail/9P9K7JCZCQB1?ocid=dhinovatech_showtell&amp;cid=FromDhinoWebsite" target="_blank" rel="noopener" class="btn btn-store btn-store-ms shadow-lg">
+              <i class="bi bi-microsoft" aria-hidden="true"></i>
+              <span class="btn-store-copy">
+                <span class="btn-store-pre">获取自</span>
+                <span class="btn-store-name">Microsoft Store</span>
+              </span>
+            </a></div>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-5">
+          <div class="card card-glass h-100 p-4 p-lg-5 sh-plan">
+            <h3 class="h5 text-white fw-bold mb-1">Showtell Pro <span class="badge rounded-pill sh-plan-opt align-middle ms-1">可选</span></h3>
+            <p class="sh-plan-price sh-plan-price-sm mb-3">一次性购买</p>
+            <div class="sh-quota sh-quota-pro mb-4">
+              <span class="sh-quota-num"><i class="bi bi-patch-check" aria-hidden="true"></i></span>
+              <span class="sh-quota-label">无标签，无片尾卡</span>
+            </div>
+            <ul class="list-unstyled sh-check-list mb-0">
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>去掉所有导出文件中的角标和片尾卡</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>一次付费：无订阅，不会自动续费</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>使用同一 Microsoft 账户在其他电脑上恢复</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>其他都不变：Free 与 Pro 功能相同</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <p class="text-secondary small text-center mx-auto mt-4 mb-0 sh-narrow">价格按市场设定，购买前会在 Microsoft Store 中显示。</p>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section class="py-5" id="how-it-works">
+    <div class="container py-4">
+      <div class="text-center mx-auto mb-5 sh-narrow">
+        <span class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill px-3 py-2 fw-semibold mb-2"><i class="bi bi-signpost-split me-1" aria-hidden="true"></i> 使用方法</span>
+        <h2 class="display-5 fw-bold text-white">三步制作教程视频</h2>
+        <p class="text-secondary fs-5 mb-0">不需要剪辑技巧：你一停止录制，Showtell 就把繁琐的部分做完。</p>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="card card-glass h-100 p-4">
+            <div class="d-flex align-items-center gap-3 mb-3">
+              <div class="sh-step">1</div>
+              <i class="bi bi-record-circle fs-4 text-primary" aria-hidden="true"></i>
+            </div>
+            <h3 class="h6 text-white fw-bold mb-2">录制屏幕</h3>
+            <p class="text-secondary small mb-0">选择全屏、单个窗口或区域，打开麦克风、电脑声音或摄像头，把操作演示一遍。只有你能看到的提词器帮你照稿讲解，“哎呀”按钮可以回到上一次停顿处。</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card card-glass h-100 p-4">
+            <div class="d-flex align-items-center gap-3 mb-3">
+              <div class="sh-step">2</div>
+              <i class="bi bi-magic fs-4 text-primary" aria-hidden="true"></i>
+            </div>
+            <h3 class="h6 text-white fw-bold mb-2">Showtell 自动美化</h3>
+            <p class="text-secondary small mb-0">停止后，Showtell 会在每次点击处放大、平滑光标、剪掉空白停顿、模糊隐私信息、写好步骤并加上字幕。所有内容都可以在编辑器中修改或关闭。</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card card-glass h-100 p-4">
+            <div class="d-flex align-items-center gap-3 mb-3">
+              <div class="sh-step">3</div>
+              <i class="bi bi-send fs-4 text-primary" aria-hidden="true"></i>
+            </div>
+            <h3 class="h6 text-white fw-bold mb-2">随处分享</h3>
+            <p class="text-secondary small mb-0">选择 YouTube、Shorts、TikTok、Teams、邮件或演示文稿的预设，并勾选需要的附加内容：PDF 或 Word 指南、字幕、可点击演示或 SCORM 课程。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- What it does -->
+  <section class="py-5 bg-dark border-top border-bottom border-secondary-subtle" id="features">
+    <div class="container py-4">
+      <div class="text-center mx-auto mb-5 sh-narrow">
+        <span class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill px-3 py-2 fw-semibold mb-2"><i class="bi bi-camera-reels me-1" aria-hidden="true"></i> 功能</span>
+        <h2 class="display-5 fw-bold text-white">教程视频需要的一切，一个应用全搞定</h2>
+        <p class="text-secondary fs-5 mb-0">录制、美化、剪辑、配音和导出，无需第二个软件。</p>
+      </div>
+      <div class="row g-4">
+        <div class="col-lg-6">
+          <div class="card card-glass h-100 p-4 invariant-card">
+            <div class="d-flex align-items-center gap-3 mb-3">
+              <span class="sh-icon-box sh-icon-box-sm"><i class="bi bi-magic" aria-hidden="true"></i></span>
+              <h3 class="sh-deep-h text-white fw-bold mb-0">【停止录制即自动润色】</h3>
+            </div>
+            <ul class="list-unstyled sh-check-list mb-0">
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>平滑的自动缩放和平移跟随每一次点击，观众不会错过任何操作。</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>流畅的光标、点击圈和快捷键标记，清楚呈现你做了什么。</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>自动剪掉无声停顿，加速等待过程。所有自动编辑都可以关闭。</span></li>
+            </ul>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="card card-glass h-100 p-4 invariant-card">
+            <div class="d-flex align-items-center gap-3 mb-3">
+              <span class="sh-icon-box sh-icon-box-sm"><i class="bi bi-list-ol" aria-hidden="true"></i></span>
+              <h3 class="sh-deep-h text-white fw-bold mb-0">【每次点击都变成一个步骤】</h3>
+            </div>
+            <ul class="list-unstyled sh-check-list mb-0">
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Showtell 会识别你点击的按钮、菜单和控件，并以 25 种语言写出带编号的步骤。</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>一次录制，同时得到视频和图文并茂的分步指南。</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>指南中的图片可以单独于视频添加批注，过时的某一步也能单独替换，不必重录整个教程。</span></li>
+            </ul>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="card card-glass h-100 p-4 invariant-card">
+            <div class="d-flex align-items-center gap-3 mb-3">
+              <span class="sh-icon-box sh-icon-box-sm"><i class="bi bi-record-circle" aria-hidden="true"></i></span>
+              <h3 class="sh-deep-h text-white fw-bold mb-0">【录制更省心】</h3>
+            </div>
+            <ul class="list-unstyled sh-check-list mb-0">
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>全屏、单个窗口或任意区域，可搭配麦克风、电脑声音、单个应用的声音以及摄像头。</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>仅你自己可见的提词器，屏幕上的实时箭头、高亮、聚光灯和模糊，可倒回上一处停顿的“哎呀”，以及滚动截图。</span></li>
+            </ul>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="card card-glass h-100 p-4 invariant-card">
+            <div class="d-flex align-items-center gap-3 mb-3">
+              <span class="sh-icon-box sh-icon-box-sm"><i class="bi bi-film" aria-hidden="true"></i></span>
+              <h3 class="sh-deep-h text-white fw-bold mb-0">【简单易用的完整视频编辑器】</h3>
+            </div>
+            <ul class="list-unstyled sh-check-list mb-0">
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>在多轨时间线上拆分、裁剪、复制、重排、变速和定格画面。</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>裁剪、旋转、翻转、调色、滤镜、转场、动画文字、标题卡和关键帧。</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>设备边框（笔记本电脑、平板电脑、手机）、摄像头布局（圆形、并排、全屏）、图片、视频、贴纸、进度条和计时器叠加层，支持绿幕抠除。</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>品牌套件和模板让系列视频风格一致；内置降噪、免版税音乐和音效。</span></li>
+            </ul>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="card card-glass h-100 p-4 invariant-card">
+            <div class="d-flex align-items-center gap-3 mb-3">
+              <span class="sh-icon-box sh-icon-box-sm"><i class="bi bi-stars" aria-hidden="true"></i></span>
+              <h3 class="sh-deep-h text-white fw-bold mb-0">【离线 AI 字幕、旁白与翻译】</h3>
+            </div>
+            <ul class="list-unstyled sh-check-list mb-0">
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>主持人风格旁白、Windows 语音识别和 Windows 语音，开箱即用。</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>可选的免费本地模型，仅在你需要时下载，绝不上传任何内容：Gemma 4 撰写自然的旁白、标题和测验题；Whisper 生成逐字精确的字幕；Kokoro 增加 12 种逼真语音（英语、西班牙语、意大利语、巴西葡萄牙语）。</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>翻译字幕、步骤和文字，并一次导出多种语言的教程。</span></li>
+            </ul>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="card card-glass h-100 p-4 invariant-card">
+            <div class="d-flex align-items-center gap-3 mb-3">
+              <span class="sh-icon-box sh-icon-box-sm"><i class="bi bi-shield-lock" aria-hidden="true"></i></span>
+              <h3 class="sh-deep-h text-white fw-bold mb-0">【默认保护隐私】</h3>
+            </div>
+            <ul class="list-unstyled sh-check-list mb-0">
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>一切都在你的电脑上运行：无需账号，不上传云端，不跟踪。</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>绝不记录键盘输入，密码框自动模糊。</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>内置离线文字识别，可找出电子邮箱地址、电话号码、银行卡号和银行账号、IP 地址和证件号码，以及你自己设定的私密字词，方便你在分享前将其模糊。</span></li>
+            </ul>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="card card-glass h-100 p-4 invariant-card">
+            <div class="d-flex align-items-center gap-3 mb-3">
+              <span class="sh-icon-box sh-icon-box-sm"><i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></span>
+              <h3 class="sh-deep-h text-white fw-bold mb-0">【随处导出】</h3>
+            </div>
+            <ul class="list-unstyled sh-check-list mb-0">
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>一键预设：YouTube（1080p）、Shorts、Reels、TikTok（竖屏自动重构）、LinkedIn、方形、Teams 和 Slack、WhatsApp、电子邮件、演示文稿、4K 60 fps 和 GIF。</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>可按 MB 控制大小，适配邮件和聊天。</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>分步指南可导出为 PDF、Word、PowerPoint、网页（HTML）和 Markdown；还有可点击的交互式 HTML 演示、带测验的 SCORM 1.2 和 2004 课程包、错误报告 ZIP、SRT 和 VTT 字幕、文字稿、文章，以及 MP3、M4A 或 WAV 音频。</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>可导入视频、图片、PDF 幻灯片和 Steptell 指南。</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="sh-cta-strip d-flex flex-column flex-md-row align-items-center justify-content-center gap-3 mt-5">
+        <a href="https://apps.microsoft.com/detail/9P9K7JCZCQB1?ocid=dhinovatech_showtell&amp;cid=FromDhinoWebsite" target="_blank" rel="noopener" class="btn btn-store btn-store-ms shadow-lg">
+              <i class="bi bi-microsoft" aria-hidden="true"></i>
+              <span class="btn-store-copy">
+                <span class="btn-store-pre">获取自</span>
+                <span class="btn-store-name">Microsoft Store</span>
+              </span>
+            </a>
+        <p class="sh-price mb-0"><a class="sh-price-tag" href="#pricing"><i class="bi bi-unlock-fill me-1" aria-hidden="true"></i>100% 免费</a><span>全部功能</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Compare -->
+  <section class="py-5" id="compare">
+    <div class="container py-4">
+      <div class="text-center mx-auto mb-5 sh-narrow">
+        <span class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill px-3 py-2 fw-semibold mb-2"><i class="bi bi-bar-chart-steps me-1" aria-hidden="true"></i> 对比</span>
+        <h2 class="display-5 fw-bold text-white">为什么不只用一个录屏软件？</h2>
+        <p class="text-secondary fs-5 mb-0">普通录屏软件只给你原始视频。Showtell 给你完成的教程。</p>
+      </div>
+      <div class="card card-glass p-2 p-md-3 border border-secondary-subtle shadow-lg">
+        <div class="table-responsive">
+          <table class="table table-dark table-borderless mb-0 peer-table">
+            <thead>
+              <tr class="border-bottom border-secondary">
+                <th scope="col">你能得到什么</th>
+                <th scope="col" class="sh-col">Showtell</th>
+                <th scope="col">基础录屏软件</th>
+                <th scope="col">录屏软件 + 单独的视频编辑器</th>
+              </tr>
+            </thead>
+            <tbody>
+                <tr>
+                  <th scope="row" class="text-white">带声音和电脑声音录制屏幕、窗口或区域</th>
+                  <td class="sh-col"><i class="bi bi-check-circle-fill peer-y" role="img" aria-label="是" title="是" aria-hidden="true"></i></td>
+                  <td><i class="bi bi-check-circle-fill peer-y" role="img" aria-label="是" title="是" aria-hidden="true"></i></td>
+                  <td><i class="bi bi-check-circle-fill peer-y" role="img" aria-label="是" title="是" aria-hidden="true"></i></td>
+                </tr>
+                <tr>
+                  <th scope="row" class="text-white">自动跟随每次点击的缩放</th>
+                  <td class="sh-col"><i class="bi bi-check-circle-fill peer-y" role="img" aria-label="是" title="是" aria-hidden="true"></i></td>
+                  <td><i class="bi bi-x-circle-fill peer-n" role="img" aria-label="否" title="否" aria-hidden="true"></i></td>
+                  <td><i class="bi bi-dash-circle-fill peer-p" role="img" aria-label="部分或需手动" title="部分或需手动" aria-hidden="true"></i></td>
+                </tr>
+                <tr>
+                  <th scope="row" class="text-white">从同一段录制生成带编号的分步指南</th>
+                  <td class="sh-col"><i class="bi bi-check-circle-fill peer-y" role="img" aria-label="是" title="是" aria-hidden="true"></i></td>
+                  <td><i class="bi bi-x-circle-fill peer-n" role="img" aria-label="否" title="否" aria-hidden="true"></i></td>
+                  <td><i class="bi bi-x-circle-fill peer-n" role="img" aria-label="否" title="否" aria-hidden="true"></i></td>
+                </tr>
+                <tr>
+                  <th scope="row" class="text-white">自动模糊密码和隐私信息</th>
+                  <td class="sh-col"><i class="bi bi-check-circle-fill peer-y" role="img" aria-label="是" title="是" aria-hidden="true"></i></td>
+                  <td><i class="bi bi-x-circle-fill peer-n" role="img" aria-label="否" title="否" aria-hidden="true"></i></td>
+                  <td><i class="bi bi-dash-circle-fill peer-p" role="img" aria-label="部分或需手动" title="部分或需手动" aria-hidden="true"></i></td>
+                </tr>
+                <tr>
+                  <th scope="row" class="text-white">自动剪掉停顿、加速等待</th>
+                  <td class="sh-col"><i class="bi bi-check-circle-fill peer-y" role="img" aria-label="是" title="是" aria-hidden="true"></i></td>
+                  <td><i class="bi bi-x-circle-fill peer-n" role="img" aria-label="否" title="否" aria-hidden="true"></i></td>
+                  <td><i class="bi bi-dash-circle-fill peer-p" role="img" aria-label="部分或需手动" title="部分或需手动" aria-hidden="true"></i></td>
+                </tr>
+                <tr>
+                  <th scope="row" class="text-white">字幕和旁白在电脑上生成，不上传</th>
+                  <td class="sh-col"><i class="bi bi-check-circle-fill peer-y" role="img" aria-label="是" title="是" aria-hidden="true"></i></td>
+                  <td><i class="bi bi-x-circle-fill peer-n" role="img" aria-label="否" title="否" aria-hidden="true"></i></td>
+                  <td><i class="bi bi-dash-circle-fill peer-p" role="img" aria-label="部分或需手动" title="部分或需手动" aria-hidden="true"></i></td>
+                </tr>
+                <tr>
+                  <th scope="row" class="text-white">一键导出到 YouTube、Shorts、TikTok 和 Teams</th>
+                  <td class="sh-col"><i class="bi bi-check-circle-fill peer-y" role="img" aria-label="是" title="是" aria-hidden="true"></i></td>
+                  <td><i class="bi bi-dash-circle-fill peer-p" role="img" aria-label="部分或需手动" title="部分或需手动" aria-hidden="true"></i></td>
+                  <td><i class="bi bi-check-circle-fill peer-y" role="img" aria-label="是" title="是" aria-hidden="true"></i></td>
+                </tr>
+                <tr>
+                  <th scope="row" class="text-white">无需账户，无需订阅</th>
+                  <td class="sh-col"><i class="bi bi-check-circle-fill peer-y" role="img" aria-label="是" title="是" aria-hidden="true"></i></td>
+                  <td><i class="bi bi-dash-circle-fill peer-p" role="img" aria-label="部分或需手动" title="部分或需手动" aria-hidden="true"></i></td>
+                  <td><i class="bi bi-dash-circle-fill peer-p" role="img" aria-label="部分或需手动" title="部分或需手动" aria-hidden="true"></i></td>
+                </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="peer-legend mt-3"><span><i class="bi bi-check-circle-fill peer-y me-1" aria-hidden="true"></i>是</span><span><i class="bi bi-dash-circle-fill peer-p me-1" aria-hidden="true"></i>部分或需手动</span><span><i class="bi bi-x-circle-fill peer-n me-1" aria-hidden="true"></i>否</span></div>
+    </div>
+  </section>
+
+  <!-- On-device AI -->
+  <section class="py-5 bg-dark border-top border-bottom border-secondary-subtle" id="offline-ai">
+    <div class="container py-4">
+      <div class="text-center mx-auto mb-5 sh-narrow">
+        <span class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill px-3 py-2 fw-semibold mb-2"><i class="bi bi-cpu me-1" aria-hidden="true"></i> 离线 AI</span>
+        <h2 class="display-5 fw-bold text-white">永不离开电脑的 AI 旁白和字幕</h2>
+        <p class="text-secondary fs-5 mb-0">Showtell 直接使用 Windows 语音识别和 Windows 语音即可工作。三个可选模型让效果更好，全部在你的电脑上运行。</p>
+      </div>
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <div class="card card-glass h-100 p-4 pillar-card border border-secondary-subtle">
+            <div class="d-flex align-items-center gap-3 mb-2">
+              <span class="sh-icon-box sh-icon-box-sm"><i class="bi bi-pencil-square" aria-hidden="true"></i></span>
+              <div>
+                <h3 class="h6 text-white fw-bold mb-0">AI 写作（Gemma 4）</h3>
+                <span class="sh-ai-size">约 3.8 GB</span>
+              </div>
+            </div>
+            <p class="text-secondary small mb-0">撰写自然的旁白、标题、步骤语句、翻译和测验题目，并查看步骤图片来描述你点击了什么。</p>
+          </div>
+        </div>
+        <div class="col-lg-4">
+          <div class="card card-glass h-100 p-4 pillar-card border border-secondary-subtle">
+            <div class="d-flex align-items-center gap-3 mb-2">
+              <span class="sh-icon-box sh-icon-box-sm"><i class="bi bi-badge-cc" aria-hidden="true"></i></span>
+              <div>
+                <h3 class="h6 text-white fw-bold mb-0">精准字幕（Whisper）</h3>
+                <span class="sh-ai-size">574 MB</span>
+              </div>
+            </div>
+            <p class="text-secondary small mb-0">逐字字幕，每个字都在正确的时间出现，在你的电脑上生成。</p>
+          </div>
+        </div>
+        <div class="col-lg-4">
+          <div class="card card-glass h-100 p-4 pillar-card border border-secondary-subtle">
+            <div class="d-flex align-items-center gap-3 mb-2">
+              <span class="sh-icon-box sh-icon-box-sm"><i class="bi bi-soundwave" aria-hidden="true"></i></span>
+              <div>
+                <h3 class="h6 text-white fw-bold mb-0">自然语音（Kokoro）</h3>
+                <span class="sh-ai-size">312 MB</span>
+              </div>
+            </div>
+            <p class="text-secondary small mb-0">12 种逼真声音，支持美式和英式英语、西班牙语、意大利语和巴西葡萄牙语。其他语言使用 Windows 语音。</p>
+          </div>
+        </div>
+      </div>
+      <div class="card card-glass p-4 mt-4 border border-primary border-opacity-25">
+        <ul class="list-unstyled sh-check-list mb-0">
+          <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>每个模型只在你同意后下载一次，校验和一致才会保存。</span></li>
+          <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>模型在处理器上运行：不需要显卡，也不需要专门的 AI 电脑。</span></li>
+          <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>你录制、输入或说出的内容都不会上传。</span></li>
+          <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>AI 从不改动按钮名称：会改变控件名称的句子保留原文。</span></li>
+          <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>可随时在设置中删除模型。</span></li>
+        </ul>
+      </div>
+      <p class="extra-small text-secondary text-center mt-3 mb-0">AI 生成的旁白、标题、字幕和翻译可能出错，分享前请先检查。你可以在“设置”中举报 AI 生成的内容。</p>
+    </div>
+  </section>
+
+  <!-- Who it is for -->
+  <section class="py-5" id="use-cases">
+    <div class="container py-4">
+      <div class="text-center mx-auto mb-5 sh-narrow">
+        <span class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill px-3 py-2 fw-semibold mb-2"><i class="bi bi-people me-1" aria-hidden="true"></i> 适用人群</span>
+        <h2 class="display-5 fw-bold text-white">适合每一位讲解软件的人</h2>
+        
+      </div>
+      <div class="row g-4">
+        <div class="col-lg-4 col-md-6">
+          <div class="card card-glass h-100 p-4 pillar-card border border-secondary-subtle">
+            <span class="sh-icon-box mb-3"><i class="bi bi-mortarboard" aria-hidden="true"></i></span>
+            <h3 class="h6 text-white fw-bold mb-2">培训与新员工入职</h3>
+            <p class="text-secondary small mb-0">把流程录一次，就能用团队的每种语言给新同事一段带字幕的视频和一份可打印的操作手册。</p>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-6">
+          <div class="card card-glass h-100 p-4 pillar-card border border-secondary-subtle">
+            <span class="sh-icon-box mb-3"><i class="bi bi-display" aria-hidden="true"></i></span>
+            <h3 class="h6 text-white fw-bold mb-2">产品演示</h3>
+            <p class="text-secondary small mb-0">用每次点击都放大的精致画面展示功能，再导出到官网、YouTube 或 LinkedIn。</p>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-6">
+          <div class="card card-glass h-100 p-4 pillar-card border border-secondary-subtle">
+            <span class="sh-icon-box mb-3"><i class="bi bi-headset" aria-hidden="true"></i></span>
+            <h3 class="h6 text-white fw-bold mb-2">服务台与 IT 支持</h3>
+            <p class="text-secondary small mb-0">同一个问题只需回答一次：一段短视频加一份人人都能照着做的分步指南。</p>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-6">
+          <div class="card card-glass h-100 p-4 pillar-card border border-secondary-subtle">
+            <span class="sh-icon-box mb-3"><i class="bi bi-easel" aria-hidden="true"></i></span>
+            <h3 class="h6 text-white fw-bold mb-2">教师与在线学习</h3>
+            <p class="text-secondary small mb-0">把课程变成带字幕和测验的视频，并为学习平台导出 SCORM 1.2 或 2004 课程包。</p>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-6">
+          <div class="card card-glass h-100 p-4 pillar-card border border-secondary-subtle">
+            <span class="sh-icon-box mb-3"><i class="bi bi-youtube" aria-hidden="true"></i></span>
+            <h3 class="h6 text-white fw-bold mb-2">教程类创作者</h3>
+            <p class="text-secondary small mb-0">用自动竖屏重构、旁白和音乐制作 YouTube 教程、Shorts、Reels 和抖音（TikTok）视频。</p>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-6">
+          <div class="card card-glass h-100 p-4 pillar-card border border-secondary-subtle">
+            <span class="sh-icon-box mb-3"><i class="bi bi-bug" aria-hidden="true"></i></span>
+            <h3 class="h6 text-white fw-bold mb-2">缺陷报告与测试</h3>
+            <p class="text-secondary small mb-0">准确展示发生了什么，并导出包含视频、步骤和系统信息的缺陷报告 ZIP。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Private by design -->
+  <section class="py-5 bg-dark border-top border-bottom border-secondary-subtle" id="privacy">
+    <div class="container py-4">
+      <div class="text-center mx-auto mb-5 sh-narrow">
+        <span class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill px-3 py-2 fw-semibold mb-2"><i class="bi bi-shield-lock me-1" aria-hidden="true"></i> 隐私从设计开始</span>
+        <h2 class="display-5 fw-bold text-white">你的屏幕只留在你的电脑上</h2>
+        <p class="text-secondary fs-5 mb-0">无需账户，不上传云端，无跟踪。你录制的内容不会发送到任何地方。</p>
+      </div>
+      <div class="card card-glass p-4 p-md-5 invariant-card">
+        <div class="row g-3 mb-3">
+          <div class="col-md-6">
+            <ul class="list-unstyled sh-check-list mb-0">
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>所有录制、处理和存储都在你的电脑上、你选择的文件夹中完成。</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>从不记录键盘输入。只有 Ctrl + C 这样的快捷键会以按键标识显示。</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>密码框自动模糊。</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>离线文字识别会找出邮箱地址、电话、银行卡、账号、IP、证件号码以及你指定的词语，分享前即可模糊。</span></li>
+            </ul>
+          </div>
+          <div class="col-md-6">
+            <ul class="list-unstyled sh-check-list mb-0">
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Showtell 的录制栏和提词器绝不会出现在视频中。</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>唯一的下载是可选的 AI 模型，经你同意后下载，使用前校验。</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>日志只记录事件和错误，从不记录你录制或输入的内容。</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>应用内没有广告，也没有跟踪。</span></li>
+            </ul>
+          </div>
+        </div>
+        <a class="small" href="/showtell/privacy.html"><i class="bi bi-shield-check me-1" aria-hidden="true"></i>隐私政策</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Export formats -->
+  <section class="py-5" id="export">
+    <div class="container py-4">
+      <div class="text-center mx-auto mb-5 sh-narrow">
+        <span class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill px-3 py-2 fw-semibold mb-2"><i class="bi bi-box-arrow-up-right me-1" aria-hidden="true"></i> 随处导出</span>
+        <h2 class="display-5 fw-bold text-white">一次录制，导出所需的每种格式</h2>
+        <p class="text-secondary fs-5 mb-0">提供 YouTube（1080p）、Shorts、Reels、TikTok、LinkedIn、Teams 和 Slack、WhatsApp、邮件、演示文稿以及 4K 60 fps 的视频预设，还可为聊天和邮件设置以 MB 计的大小上限。</p>
+      </div>
+      <div class="d-flex flex-wrap justify-content-center gap-2 mx-auto mb-5" style="max-width: 900px;">
+          <span class="sh-format"><i class="bi bi-file-earmark-play" aria-hidden="true"></i>MP4 (H.264 / HEVC)</span>
+          <span class="sh-format"><i class="bi bi-file-earmark-play" aria-hidden="true"></i>GIF</span>
+          <span class="sh-format"><i class="bi bi-file-earmark-play" aria-hidden="true"></i>PDF</span>
+          <span class="sh-format"><i class="bi bi-file-earmark-play" aria-hidden="true"></i>Word (.docx)</span>
+          <span class="sh-format"><i class="bi bi-file-earmark-play" aria-hidden="true"></i>PowerPoint (.pptx)</span>
+          <span class="sh-format"><i class="bi bi-file-earmark-play" aria-hidden="true"></i>HTML</span>
+          <span class="sh-format"><i class="bi bi-file-earmark-play" aria-hidden="true"></i>Markdown</span>
+          <span class="sh-format"><i class="bi bi-file-earmark-play" aria-hidden="true"></i>SCORM 1.2 / 2004</span>
+          <span class="sh-format"><i class="bi bi-file-earmark-play" aria-hidden="true"></i>SRT</span>
+          <span class="sh-format"><i class="bi bi-file-earmark-play" aria-hidden="true"></i>VTT</span>
+          <span class="sh-format"><i class="bi bi-file-earmark-play" aria-hidden="true"></i>MP3</span>
+          <span class="sh-format"><i class="bi bi-file-earmark-play" aria-hidden="true"></i>M4A</span>
+          <span class="sh-format"><i class="bi bi-file-earmark-play" aria-hidden="true"></i>WAV</span>
+          <span class="sh-format"><i class="bi bi-file-earmark-play" aria-hidden="true"></i>ZIP</span>
+          <span class="sh-format"><i class="bi bi-file-earmark-play" aria-hidden="true"></i>.showtell</span>
+      </div>
+      <div class="card card-glass p-4 border border-primary border-opacity-25 mx-auto" style="max-width: 900px;">
+        <div class="d-flex gap-3 align-items-start">
+          <img src="/assets/images/steptell-icon.webp" alt="" width="52" height="52" loading="lazy" decoding="async" style="border-radius: 12px; flex-shrink: 0;">
+          <div>
+            <h3 class="h6 text-white fw-bold mb-2">只需要文字版指南？试试 Steptell</h3>
+            <p class="text-secondary small mb-2">Steptell 同样是 Dhinovatech 的免费应用，它把每次点击记录成带截图的步骤，不用视频就能生成 Word 或 PDF 指南，可替代 Windows 步骤记录器。Showtell 则同时生成视频和指南。</p>
+            <a class="small fw-semibold" href="/steptell/">了解 Steptell <i class="bi bi-arrow-right-short" aria-hidden="true"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Every feature -->
+  <section class="py-5 bg-dark border-top border-bottom border-secondary-subtle" id="all-features">
+    <div class="container py-4">
+      <div class="card card-glass p-4 p-md-5 border border-primary border-opacity-25">
+        <h2 class="h4 text-white fw-bold mb-4"><i class="bi bi-list-check text-primary me-2" aria-hidden="true"></i>Showtell 的全部功能</h2>
+        <div class="row g-3">
+          <div class="col-md-6">
+            <ul class="list-unstyled sh-check-list mb-0">
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>免费录屏软件：全屏、单个窗口或任意区域，可搭配摄像头、麦克风以及电脑或单个应用的声音</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>停止即自动润色：跟随每次点击的缩放、流畅光标、点击圈、按键标记和停顿剪辑</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>每次点击都变成带编号的步骤，一次录制同时得到教学视频和分步指南</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>只替换一个过时的步骤或章节，不必重录整个教程</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>仅你可见的提词器、屏幕实时绘制与模糊、“哎呀”倒带和滚动截图</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>多轨视频编辑器：拆分、裁剪、重排、复制、变速、定格、剪裁、旋转、调色和滤镜</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>动画文字、标题卡、转场、关键帧、设备边框，以及支持绿幕抠除的叠加层</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>每个章节可选摄像头布局：圆形或方形气泡、并排、全屏摄像头或仅摄像头</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>基于 Gemma 4 的离线 AI 旁白：在你的电脑上撰写自然的脚本、标题和测验题</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Whisper 逐字精确字幕，另有开箱即用的 Windows 语音识别</span></li>
+            </ul>
+          </div>
+          <div class="col-md-6">
+            <ul class="list-unstyled sh-check-list mb-0">
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>12 种逼真的 Kokoro 语音和 Windows 语音朗读你的旁白，不上传任何内容</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>翻译字幕、步骤和文字，并从 25 种语言中一次导出多语言教程</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>自动模糊密码、邮箱、电话、银行卡和银行账号、证件号码以及你自己设定的字词</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>一键导出到 YouTube、Shorts、Reels、TikTok、LinkedIn、Teams、WhatsApp、邮件、4K 60 fps 和 GIF</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>按 MB 控制大小，无需猜码率，视频也能满足邮件和聊天的限制</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>分步指南可导出为 PDF、Word、PowerPoint、网页（HTML）和 Markdown</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>可点击的 HTML 演示、带测验的 SCORM 1.2 和 2004 课程包，以及错误报告 ZIP</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>SRT 和 VTT 字幕、文字稿、Markdown 文章，以及 MP3、M4A 或 WAV 音频</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>内置品牌套件、可重复使用的模板、降噪、免版税音乐和音效</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>私密且离线：无需账号，不上传云端，不跟踪；所有功能免费，Pro 为一次性购买</span></li>
+            </ul>
+          </div>
+        </div>
+        <p class="extra-small text-secondary mt-4 mb-0">支持 25 种语言。适用于 Windows 10 和 Windows 11。 YouTube、TikTok、Instagram、LinkedIn、Microsoft Teams、Slack 和 WhatsApp 是其各自所有者的商标。Showtell 与它们没有隶属关系，也未获得它们的认可。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="py-5" id="faq">
+    <div class="container py-4">
+      <div class="text-center mx-auto mb-5 sh-narrow">
+        <span class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill px-3 py-2 fw-semibold mb-2"><i class="bi bi-question-circle me-1" aria-hidden="true"></i> 常见问题</span>
+        <h2 class="display-5 fw-bold text-white">常见问题</h2>
+        
+      </div>
+      <div class="row justify-content-center">
+        <div class="col-lg-9">
+          <div class="accordion accordion-flush" id="showtellFaqAccordion">
+            <div class="accordion-item bg-transparent border-bottom border-secondary">
+              <h3 class="accordion-header" id="faq1Heading">
+                <button class="accordion-button bg-transparent text-white fw-semibold py-4" type="button" data-bs-toggle="collapse" data-bs-target="#faq1" aria-expanded="true" aria-controls="faq1">
+                  Showtell 真的免费吗？
+                </button>
+              </h3>
+              <div id="faq1" class="accordion-collapse collapse show" aria-labelledby="faq1Heading" data-bs-parent="#showtellFaqAccordion">
+                <div class="accordion-body text-secondary small pb-4">
+                  是的。Showtell 可从 Microsoft Store 免费下载，所有功能都没有时间限制：录制、自动美化、编辑器、模糊、离线 AI 工具和所有导出格式。免费导出的文件角落有一个小小的“Made with Showtell from Dhinovatech.com”标签和一张片尾卡。Showtell Pro 是一次性购买、无需订阅，只会去掉这两样，其他什么都不变。
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item bg-transparent border-bottom border-secondary">
+              <h3 class="accordion-header" id="faq2Heading">
+                <button class="accordion-button collapsed bg-transparent text-white fw-semibold py-4" type="button" data-bs-toggle="collapse" data-bs-target="#faq2" aria-expanded="false" aria-controls="faq2">
+                  如何在 Windows 上制作教程视频？
+                </button>
+              </h3>
+              <div id="faq2" class="accordion-collapse collapse" aria-labelledby="faq2Heading" data-bs-parent="#showtellFaqAccordion">
+                <div class="accordion-body text-secondary small pb-4">
+                  打开 Showtell，选择全屏、窗口或区域，打开麦克风后开始录制。把操作做一遍然后停止。Showtell 会在每次点击处放大、平滑光标、剪掉停顿、写好步骤并加上字幕。在编辑器中检查结果，再选择导出预设，例如 YouTube 1080p 或 PDF 指南。
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item bg-transparent border-bottom border-secondary">
+              <h3 class="accordion-header" id="faq3Heading">
+                <button class="accordion-button collapsed bg-transparent text-white fw-semibold py-4" type="button" data-bs-toggle="collapse" data-bs-target="#faq3" aria-expanded="false" aria-controls="faq3">
+                  如何在 Windows 10 或 11 上带声音录屏？
+                </button>
+              </h3>
+              <div id="faq3" class="accordion-collapse collapse" aria-labelledby="faq3Heading" data-bs-parent="#showtellFaqAccordion">
+                <div class="accordion-body text-secondary small pb-4">
+                  Showtell 可以录制全屏、单个窗口或任意区域，同时录下麦克风、电脑声音或单个应用的声音，还可以加入摄像头。倒计时、暂停和“哎呀”（回到上一次停顿）都在录制栏上，而录制栏本身绝不会出现在视频中。
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item bg-transparent border-bottom border-secondary">
+              <h3 class="accordion-header" id="faq4Heading">
+                <button class="accordion-button collapsed bg-transparent text-white fw-semibold py-4" type="button" data-bs-toggle="collapse" data-bs-target="#faq4" aria-expanded="false" aria-controls="faq4">
+                  Showtell 会自动放大点击位置吗？
+                </button>
+              </h3>
+              <div id="faq4" class="accordion-collapse collapse" aria-labelledby="faq4Heading" data-bs-parent="#showtellFaqAccordion">
+                <div class="accordion-body text-secondary small pb-4">
+                  会。平滑的缩放和平移会跟随每次点击，观众始终能看清你在做什么；光标也会变得平滑，并显示点击光圈和键盘快捷键。你可以在时间线上移动、修改或删除任何缩放，也可以关闭自动缩放。
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item bg-transparent border-bottom border-secondary">
+              <h3 class="accordion-header" id="faq5Heading">
+                <button class="accordion-button collapsed bg-transparent text-white fw-semibold py-4" type="button" data-bs-toggle="collapse" data-bs-target="#faq5" aria-expanded="false" aria-controls="faq5">
+                  Showtell 能生成带截图的分步指南吗？
+                </button>
+              </h3>
+              <div id="faq5" class="accordion-collapse collapse" aria-labelledby="faq5Heading" data-bs-parent="#showtellFaqAccordion">
+                <div class="accordion-body text-secondary small pb-4">
+                  能。录制时，Showtell 会读取你点击的按钮、菜单和输入框，为每一步写出带图片的编号步骤。可以从同一段录制把指南导出为 PDF、Word、PowerPoint、网页（HTML）或 Markdown，与视频并列。
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item bg-transparent border-bottom border-secondary">
+              <h3 class="accordion-header" id="faq6Heading">
+                <button class="accordion-button collapsed bg-transparent text-white fw-semibold py-4" type="button" data-bs-toggle="collapse" data-bs-target="#faq6" aria-expanded="false" aria-controls="faq6">
+                  AI 旁白和字幕真的离线吗？
+                </button>
+              </h3>
+              <div id="faq6" class="accordion-collapse collapse" aria-labelledby="faq6Heading" data-bs-parent="#showtellFaqAccordion">
+                <div class="accordion-body text-secondary small pb-4">
+                  是的。Showtell 直接使用 Windows 语音识别和 Windows 语音即可工作。想要更好的效果，可以添加三个可选模型：AI 写作（Gemma 4，约 3.8 GB）、精准字幕（Whisper，574 MB）和自然语音（Kokoro，312 MB）。每个模型只在你要求时下载一次，之后在你的电脑上运行。录制内容不会上传。
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item bg-transparent border-bottom border-secondary">
+              <h3 class="accordion-header" id="faq7Heading">
+                <button class="accordion-button collapsed bg-transparent text-white fw-semibold py-4" type="button" data-bs-toggle="collapse" data-bs-target="#faq7" aria-expanded="false" aria-controls="faq7">
+                  Showtell 会上传我的录制内容或需要账户吗？
+                </button>
+              </h3>
+              <div id="faq7" class="accordion-collapse collapse" aria-labelledby="faq7Heading" data-bs-parent="#showtellFaqAccordion">
+                <div class="accordion-body text-secondary small pb-4">
+                  不会。没有账户、没有云端、没有跟踪。录制、脚本、字幕和语音都保存在你的电脑上。只有当你选择下载某个可选 AI 模型时，Showtell 才会联网。
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item bg-transparent border-bottom border-secondary">
+              <h3 class="accordion-header" id="faq8Heading">
+                <button class="accordion-button collapsed bg-transparent text-white fw-semibold py-4" type="button" data-bs-toggle="collapse" data-bs-target="#faq8" aria-expanded="false" aria-controls="faq8">
+                  能自动模糊密码和隐私信息吗？
+                </button>
+              </h3>
+              <div id="faq8" class="accordion-collapse collapse" aria-labelledby="faq8Heading" data-bs-parent="#showtellFaqAccordion">
+                <div class="accordion-body text-secondary small pb-4">
+                  能。密码框会自动模糊，键盘输入从不记录。录制后，离线文字识别会找出邮箱地址、电话号码、银行卡和账号、IP 地址、证件号码以及你自己指定的隐私词语，在它们出现在屏幕上时进行模糊。分享前可以逐一检查。
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item bg-transparent border-bottom border-secondary">
+              <h3 class="accordion-header" id="faq9Heading">
+                <button class="accordion-button collapsed bg-transparent text-white fw-semibold py-4" type="button" data-bs-toggle="collapse" data-bs-target="#faq9" aria-expanded="false" aria-controls="faq9">
+                  需要高配电脑或显卡吗？
+                </button>
+              </h3>
+              <div id="faq9" class="accordion-collapse collapse" aria-labelledby="faq9Heading" data-bs-parent="#showtellFaqAccordion">
+                <div class="accordion-body text-secondary small pb-4">
+                  不需要显卡：AI 模型在处理器上运行。Showtell 需要 Windows 10 22H2 版或 Windows 11，x64 或 ARM64 电脑，8 GB 内存。如果使用 AI 写作、精准字幕和自然语音，建议 16 GB。
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item bg-transparent border-bottom border-secondary">
+              <h3 class="accordion-header" id="faq10Heading">
+                <button class="accordion-button collapsed bg-transparent text-white fw-semibold py-4" type="button" data-bs-toggle="collapse" data-bs-target="#faq10" aria-expanded="false" aria-controls="faq10">
+                  可以导出哪些格式？
+                </button>
+              </h3>
+              <div id="faq10" class="accordion-collapse collapse" aria-labelledby="faq10Heading" data-bs-parent="#showtellFaqAccordion">
+                <div class="accordion-body text-secondary small pb-4">
+                  视频可导出最高 4K 60 fps 的 MP4（H.264 或 HEVC）和 GIF；指南可导出 PDF、Word、PowerPoint、HTML 和 Markdown；还有可点击的 HTML 演示、SCORM 1.2 和 2004 课程包、缺陷报告 ZIP、SRT 和 VTT 字幕、文字稿和文章，以及 MP3、M4A 或 WAV 音频。
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item bg-transparent border-bottom border-secondary">
+              <h3 class="accordion-header" id="faq11Heading">
+                <button class="accordion-button collapsed bg-transparent text-white fw-semibold py-4" type="button" data-bs-toggle="collapse" data-bs-target="#faq11" aria-expanded="false" aria-controls="faq11">
+                  能做抖音（TikTok）、Shorts 和 Reels 的竖屏视频吗？
+                </button>
+              </h3>
+              <div id="faq11" class="accordion-collapse collapse" aria-labelledby="faq11Heading" data-bs-parent="#showtellFaqAccordion">
+                <div class="accordion-body text-secondary small pb-4">
+                  能。选择 Shorts、Reels 或 TikTok 预设，Showtell 会跟随你的点击，自动把录制重构为竖屏。同一个项目也可以导出为 YouTube 横屏或正方形。
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item bg-transparent border-bottom border-secondary">
+              <h3 class="accordion-header" id="faq12Heading">
+                <button class="accordion-button collapsed bg-transparent text-white fw-semibold py-4" type="button" data-bs-toggle="collapse" data-bs-target="#faq12" aria-expanded="false" aria-controls="faq12">
+                  同一个教程可以做成多种语言吗？
+                </button>
+              </h3>
+              <div id="faq12" class="accordion-collapse collapse" aria-labelledby="faq12Heading" data-bs-parent="#showtellFaqAccordion">
+                <div class="accordion-body text-secondary small pb-4">
+                  可以。Showtell 会翻译字幕、步骤和屏幕文字，并一次导出每种语言的版本。步骤语句会用各语言自己的模板重新生成，屏幕上的按钮名称绝不改动。界面、步骤和字幕支持 25 种语言。
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item bg-transparent border-bottom border-secondary">
+              <h3 class="accordion-header" id="faq13Heading">
+                <button class="accordion-button collapsed bg-transparent text-white fw-semibold py-4" type="button" data-bs-toggle="collapse" data-bs-target="#faq13" aria-expanded="false" aria-controls="faq13">
+                  能为 LMS 制作 SCORM 课程和测验吗？
+                </button>
+              </h3>
+              <div id="faq13" class="accordion-collapse collapse" aria-labelledby="faq13Heading" data-bs-parent="#showtellFaqAccordion">
+                <div class="accordion-body text-secondary small pb-4">
+                  能。Showtell 可导出带播放器的 SCORM 1.2 和 SCORM 2004 课程包，你还可以加入根据步骤生成、带及格分数的测验。它也能生成一个无需联网即可运行的单个 HTML 文件交互式可点击演示。
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item bg-transparent border-bottom border-secondary">
+              <h3 class="accordion-header" id="faq14Heading">
+                <button class="accordion-button collapsed bg-transparent text-white fw-semibold py-4" type="button" data-bs-toggle="collapse" data-bs-target="#faq14" aria-expanded="false" aria-controls="faq14">
+                  Windows 本身就能录屏，为什么还要 Showtell？
+                </button>
+              </h3>
+              <div id="faq14" class="accordion-collapse collapse" aria-labelledby="faq14Heading" data-bs-parent="#showtellFaqAccordion">
+                <div class="accordion-body text-secondary small pb-4">
+                  Windows 的截图工具只是原样录下屏幕：缩放、剪掉停顿、字幕、旁白、模糊和文字指南都得你自己来。Showtell 在你停止录制的那一刻自动完成这些，而且每处改动都可以编辑。
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item bg-transparent border-bottom border-secondary">
+              <h3 class="accordion-header" id="faq15Heading">
+                <button class="accordion-button collapsed bg-transparent text-white fw-semibold py-4" type="button" data-bs-toggle="collapse" data-bs-target="#faq15" aria-expanded="false" aria-controls="faq15">
+                  Showtell 和 Steptell 有什么区别？
+                </button>
+              </h3>
+              <div id="faq15" class="accordion-collapse collapse" aria-labelledby="faq15Heading" data-bs-parent="#showtellFaqAccordion">
+                <div class="accordion-body text-secondary small pb-4">
+                  两者都是 Dhinovatech 的免费 Windows 应用。Steptell 像以前的步骤记录器一样，把点击记录成带截图的文字分步指南。Showtell 录制视频，并从同一段录制生成带缩放、字幕和旁白的指南。需要演示时选 Showtell，只要文档时选 Steptell。
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Final CTA -->
+  <section class="py-5">
+    <div class="container py-4">
+      <div class="card card-glass p-5 text-center border-0 position-relative overflow-hidden" style="background: linear-gradient(135deg, rgba(139,92,246,0.22) 0%, rgba(255,77,141,0.10) 100%);">
+        <div class="sh-narrow mx-auto position-relative" style="z-index: 2;">
+          <div class="mx-auto mb-3" style="width: 90px; height: 90px;">
+            <img src="/assets/images/showtell-icon.webp" alt="Showtell Icon" class="w-100 h-100 object-fit-contain" loading="lazy" decoding="async" width="256" height="256">
+          </div>
+          <h2 class="display-6 fw-bold text-white mb-3">精美教程视频，几分钟搞定</h2>
+          <p class="text-secondary fs-5 mb-4">录制、润色、讲解、分享，尽在一个免费应用</p>
+          <div class="d-flex justify-content-center">
+            <a href="https://apps.microsoft.com/detail/9P9K7JCZCQB1?ocid=dhinovatech_showtell&amp;cid=FromDhinoWebsite" target="_blank" rel="noopener" class="btn btn-store btn-store-ms shadow-lg">
+              <i class="bi bi-microsoft" aria-hidden="true"></i>
+              <span class="btn-store-copy">
+                <span class="btn-store-pre">获取自</span>
+                <span class="btn-store-name">Microsoft Store</span>
+              </span>
+            </a>
+          </div>
+          <p class="sh-price mt-3 mb-0 justify-content-center"><a class="sh-price-tag" href="#pricing"><i class="bi bi-unlock-fill me-1" aria-hidden="true"></i>100% 免费</a><span>全部功能</span></p>
+          <p class="small mt-4 mb-0"><a href="mailto:support@dhinovatech.com"><i class="bi bi-envelope me-1" aria-hidden="true"></i>support@dhinovatech.com</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+<!-- BEGIN root footer -->
+  <footer class="footer-dhin">
+    <div class="container">
+      <div class="row gy-4 mb-5">
+        <div class="col-lg-4">
+          <a class="d-inline-flex align-items-center gap-2 mb-3" href="/zh/">
+            <img src="/assets/images/LogoWithText.webp" alt="Dhinovatech" class="brand-logo-with-text-img" loading="lazy" decoding="async" width="512" height="82">
+          </a>
+          <p class="text-secondary small pe-lg-4">Dhinovatech 是一家独立应用工作室，为 Windows 和 Android 打造注重隐私的应用，可在 Microsoft Store 和 Google Play 获取。</p>
+          <div class="d-flex gap-3 fs-5">
+            <a href="/zh/apps/#cat-photos" class="footer-link" aria-label="Microsoft Store"><i class="bi bi-microsoft" aria-hidden="true"></i></a>
+            <a href="/zh/apps/#cat-wellbeing" class="footer-link" aria-label="Google Play"><i class="bi bi-google-play" aria-hidden="true"></i></a>
+            <a href="mailto:support@dhinovatech.com" class="footer-link" aria-label="support@dhinovatech.com"><i class="bi bi-envelope-fill" aria-hidden="true"></i></a>
+          </div>
+        </div>
+        <div class="col-lg-2 col-6">
+          <h2 class="h6 text-white fw-bold mb-3">工作室</h2>
+          <ul class="list-unstyled small d-flex flex-column gap-2 mb-0">
+            <li><a href="/zh/" class="footer-link">首页</a></li>
+            <li><a href="/zh/apps/" class="footer-link">全部应用</a></li>
+            <li><a href="/zh/about.html" class="footer-link">关于我们</a></li>
+            <li><a href="/zh/contact.html" class="footer-link">联系我们</a></li>
+            <li><a href="/privacy.html" class="footer-link">隐私政策</a></li>
+            <li><a href="/terms.html" class="footer-link">服务条款</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-3 col-6">
+          <h2 class="h6 text-white fw-bold mb-3">应用</h2>
+          <ul class="list-unstyled small footer-app-list mb-0">
+            <li><a href="/smart-photos/zh/" class="footer-link">Smart Photos</a></li>
+            <li><a href="/KeepOne/zh/" class="footer-link">KeepOne</a></li>
+            <li><a href="/datewise/zh/" class="footer-link">Datewise</a></li>
+            <li><a href="/Sortwise/zh/" class="footer-link">Sortwise</a></li>
+            <li><a href="/stow/zh/" class="footer-link">Stow</a></li>
+            <li><a href="/steptell/zh/" class="footer-link">Steptell</a></li>
+            <li><a href="/showtell/zh/" class="footer-link text-primary fw-semibold" aria-current="true">Showtell</a></li>
+            <li><a href="/pubmaker/zh/" class="footer-link">PubMaker</a></li>
+            <li><a href="/plantell/zh/" class="footer-link">PlanTell</a></li>
+            <li><a href="/aes-vault/zh/" class="footer-link">AES Vault</a></li>
+            <li><a href="/notelock/zh/" class="footer-link">Notelock</a></li>
+            <li><a href="/crownwise/zh/" class="footer-link">Crownwise</a></li>
+            <li><a href="/blockzen/zh/" class="footer-link">Blockzen</a></li>
+            <li><a href="/nudge/zh/" class="footer-link">NudgeInward</a></li>
+            <li><a href="/slouch-guard/zh/" class="footer-link">SlouchGuard</a></li>
+            <li><a href="/glowcompare-windows/zh/" class="footer-link">GlowCompare for Windows</a></li>
+            <li><a href="/glowcompare/" class="footer-link">GlowCompare</a></li>
+            <li><a href="/mortgage-loan-emi-pro/zh/" class="footer-link">Mortgage Loan EMI Pro</a></li>
+            <li><a href="/milk-monthly-expense-calendar/zh/" class="footer-link">Milk Monthly Expense Calendar</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-3">
+          <h2 class="h6 text-white fw-bold mb-3">支持</h2>
+          <a href="mailto:support@dhinovatech.com" class="text-info fw-semibold text-decoration-none d-block mb-2">support@dhinovatech.com</a>
+          <p class="text-secondary small mb-0">我们通常会在 24 小时内回复。</p>
+          <p class="small mt-2 mb-0"><a href="/showtell/privacy.html" class="footer-link"><i class="bi bi-shield-check me-2 text-info" aria-hidden="true"></i>Showtell · 隐私政策</a></p>
+        </div>
+      </div>
+      <div class="pt-4 border-top border-secondary-subtle d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2 small text-secondary">
+        <p class="mb-0">&copy; 2026 Dhinovatech. 保留所有权利。</p>
+        <p class="mb-0"><i class="bi bi-globe2 me-1" aria-hidden="true"></i>简体中文</p>
+      </div>
+    </div>
+  </footer>
+<!-- END root footer -->
+
+  <!-- Bootstrap 5.3 JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+  <script src="/assets/js/nav.js"></script>
+
+  <!-- BEGIN generated UX block -->
+<div class="install-bar" role="complementary" aria-label="Showtell">
+  <img src="/assets/images/showtell-icon.png" alt="" width="42" height="42" loading="lazy" decoding="async">
+  <div class="install-bar-text">
+    <div class="install-bar-title">Showtell</div>
+    <div class="install-bar-sub"><i class="bi bi-microsoft" aria-hidden="true"></i> Microsoft Store</div>
+  </div>
+  <a href="https://apps.microsoft.com/detail/9P9K7JCZCQB1?ocid=dhinovatech_showtell&amp;cid=FromDhinoWebsite" target="_blank" rel="noopener"
+     class="btn btn-dhin-primary btn-sm rounded-pill px-3">安装</a>
+</div>
+<button type="button" class="to-top" aria-label="返回顶部" title="返回顶部">
+  <i class="bi bi-arrow-up" aria-hidden="true"></i>
+</button>
+<script src="/assets/js/ux.js"></script>
+<!-- END generated UX block -->
+<!-- BEGIN generated consent banner -->
+<div class="consent-bar" id="consentBar" role="region" aria-label="Cookie 同意" hidden>
+  <p class="consent-bar-text">Google Analytics 了解本站的使用情况，Google 和 Microsoft 的广告代码衡量广告是否有效。两者可能为此设置 Cookie——拒绝即停止。都不会用来建立广告画像。 <a href="/privacy.html" class="consent-bar-link">隐私政策</a></p>
+  <div class="consent-bar-actions">
+    <button type="button" class="consent-btn consent-btn-ghost" data-consent="deny">拒绝</button>
+    <button type="button" class="consent-btn consent-btn-solid" data-consent="allow">接受</button>
+  </div>
+</div>
+<script src="/assets/js/consent.js"></script>
+<!-- END generated consent banner -->
+</body>
+</html>

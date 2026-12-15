@@ -33,6 +33,7 @@ STEPS = [
     ("build-nudge.py",               "regenerate the Nudge offline journal tree"),
     ("build-keepone.py",             "regenerate the KeepOne duplicate finder tree"),
     ("build-steptell.py",            "regenerate the Steptell steps recorder tree"),
+    ("build-showtell.py",            "regenerate the Showtell tutorial video maker tree"),
     ("build-mortgage.py",            "regenerate the Mortgage Loan EMI Pro tree"),
     ("build-sortwise.py",            "regenerate the Sortwise file organizer tree"),
     ("build-pubmaker.py",            "regenerate the PubMaker pub file editor tree"),

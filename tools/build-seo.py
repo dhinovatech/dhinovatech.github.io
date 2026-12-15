@@ -121,6 +121,12 @@ APPS = {
     icon="/assets/images/steptell-icon.png",
     og="/assets/images/steptell-og.png", ogw=1200, ogh=630,
     ogalt="Steptell - steps recorder and how-to guide maker for Windows", large=True),
+ 'showtell': dict(
+    name="Showtell: Tutorial Video Maker & Screen Recorder", os="Windows", cat="MultimediaApplication",
+    store="https://apps.microsoft.com/detail/9P9K7JCZCQB1",
+    icon="/assets/images/showtell-icon.png",
+    og="/assets/images/showtell-og.png", ogw=1200, ogh=630,
+    ogalt="Showtell - free screen recorder and tutorial video maker for Windows", large=True),
  # Mixed-case folder, like KeepOne: /Sortwise/privacy.html was published first.
  'Sortwise': dict(
     name="Sortwise: AI Photo & File Organizer", os="Windows", cat="UtilitiesApplication",
