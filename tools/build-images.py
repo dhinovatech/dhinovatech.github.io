@@ -90,6 +90,8 @@ SPEC = {
     "blockzen-icon.png":                  dict(max_dim=256,  webp=True,  q=90, keep=True),
     # Crownwise's icon, from the same game repo by tools/build-crownwise-shots.py.
     "crownwise-icon.png":                 dict(max_dim=256,  webp=True,  q=90, keep=True),
+    # Airstrike Defense's icon, from the game repo by tools/build-airstrike-defense-shots.py.
+    "airstrike-defense-icon.png":         dict(max_dim=256,  webp=True,  q=90, keep=True),
 
     # hero / preview art. og:image wants >=1200px on the long edge, so the
     # JPEG fallback is not downscaled below that.
@@ -129,6 +131,8 @@ SPEC = {
     "blockzen-og.png":                    dict(max_dim=1200, webp=False),
     # Drawn by tools/build-crownwise-shots.py.
     "crownwise-og.png":                   dict(max_dim=1200, webp=False),
+    # Drawn by tools/build-airstrike-defense-shots.py.
+    "airstrike-defense-og.png":           dict(max_dim=1200, webp=False),
 
     # store screenshots render at roughly 300 CSS px wide
     "glowcompare-screenshot-1.png":       dict(max_dim=592,  webp=True,  q=86, keep=False),

@@ -41,6 +41,7 @@ STEPS = [
     ("build-plantell.py",            "regenerate the PlanTell MPP viewer tree"),
     ("build-blockzen.py",            "regenerate the Blockzen block puzzle tree"),
     ("build-crownwise.py",           "regenerate the Crownwise queens puzzle tree"),
+    ("build-airstrike-defense.py",   "regenerate the Airstrike Defense: Lone Warrior game tree"),
     ("build-datewise.py",            "regenerate the Datewise photo date changer tree"),
     ("build-slouch-guard.py",        "regenerate the SlouchGuard posture reminder tree"),
     ("build-privacy.py",             "regenerate policy pages"),

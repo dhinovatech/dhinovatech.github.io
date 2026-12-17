@@ -1,0 +1,1278 @@
+<!DOCTYPE html>
+<html lang="de" dir="ltr" data-bs-theme="dark">
+<head>
+  <!-- BEGIN generated analytics + consent block -->
+  <!-- Google tag (gtag.js), gated by Consent Mode v2. -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-T0S5ZW1QGM"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+
+    /* Which version of the consent notice this page is showing.
+       assets/js/consent.js draws the banner again when a reader's stored
+       answer was given against an older one, and the block further down
+       refuses to read an older acceptance as consent to advertising. It is
+       declared here rather than in consent.js because the head block needs it
+       before consent.js has loaded, and one value beats two that can drift. */
+    window.DHIN_NOTICE = '2026-09-09b';
+
+    /* Two defaults. Order between them does not matter: Consent Mode applies
+       the most specific region match, and the call without a region key is the
+       catch-all for everyone the first one does not name.
+
+       Google resolves which one applies on its own side, from the request.
+       Nothing here reads, derives or stores a location, and the page itself
+       never learns where the reader is - which is why the banner below is
+       drawn for everyone rather than being hidden by region.
+
+       EEA/UK/CH: everything denied until the reader accepts. This runs before
+       gtag.js has loaded, so there is no window in which anything is granted
+       by default, and it holds even if the banner script never runs at all.
+       wait_for_update gives a returning reader's stored answer time to land
+       before the first hit is sent. */
+    gtag('consent', 'default', {
+      'ad_storage': 'denied',
+      'ad_user_data': 'denied',
+      'ad_personalization': 'denied',
+      'analytics_storage': 'denied',
+      'functionality_storage': 'granted',
+      'security_storage': 'granted',
+      'region': [
+        'AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR',
+        'DE', 'GR', 'HU', 'IE', 'IT', 'LV', 'LT', 'LU', 'MT', 'NL',
+        'PL', 'PT', 'RO', 'SK', 'SI', 'ES', 'SE', 'IS', 'LI', 'NO',
+        'GB', 'CH'
+      ],
+      'wait_for_update': 500
+    });
+    /* Everywhere else the notice is an opt-out rather than a gate, and that
+       now covers ad measurement as well as analytics. Section 2 of
+       /privacy.html says so in as many words.
+
+       ad_personalization stays denied in every region, accepted or not. It is
+       the one that builds remarketing audiences and personalises ads, and
+       none of the campaigns need it: what they need is to know whether a
+       click became a visit to a store listing, which is ad_storage and
+       ad_user_data. Denying the third costs nothing and is the difference
+       between measuring an ad and profiling a reader. */
+    gtag('consent', 'default', {
+      'ad_storage': 'granted',
+      'ad_user_data': 'granted',
+      'ad_personalization': 'denied',
+      'analytics_storage': 'granted',
+      'functionality_storage': 'granted',
+      'security_storage': 'granted'
+    });
+    /* A stored answer overrides the default in either direction. 'denied' has
+       to be re-applied and not just skipped: a reader outside the EEA who
+       declined would otherwise be granted again by the catch-all on their
+       next visit.
+
+       An acceptance only reaches advertising if it was given against the
+       notice currently on the page. Readers who accepted the previous one
+       agreed to analytics at a time when the notice promised no advertising
+       cookie was set; treating that as agreement to advertising would be
+       helping ourselves to consent that was never given. They keep analytics
+       and are asked again. A refusal carries in full either way - nobody who
+       declined meant "except for ads". */
+    (function () {
+      try {
+        var answered = localStorage.getItem('dhin-consent');
+        if (answered !== 'granted' && answered !== 'denied') return;
+        var update = {'analytics_storage': answered};
+        if (answered === 'denied') {
+          update.ad_storage = 'denied';
+          update.ad_user_data = 'denied';
+        } else if (localStorage.getItem('dhin-consent-notice') === window.DHIN_NOTICE) {
+          update.ad_storage = 'granted';
+          update.ad_user_data = 'granted';
+        }
+        gtag('consent', 'update', update);
+      } catch (e) { /* storage blocked - the defaults above stand */ }
+    })();
+    gtag('js', new Date());
+    gtag('config', 'G-T0S5ZW1QGM');
+    gtag('config', 'AW-18122344867');
+  </script>
+  <!-- Microsoft Advertising UET. -->
+  <script>
+    /* UET reads window.uetq as it initialises, so the default is queued
+       before the tag is inserted, exactly as the gtag defaults above are
+       armed before gtag.js loads.
+
+       Denied here for everyone, in every region, which is stricter than the
+       Google side above - not by preference but because UET has no region
+       parameter. Google resolves the reader's region on its own side, so a
+       default can be scoped to the EEA; Microsoft's consent call takes
+       ad_storage and nothing else, and this site deliberately never works out
+       where anyone is. Denying by default everywhere and granting on
+       acceptance is the only version of that which is correct in the EEA, so
+       it is the version everyone gets.
+
+       Microsoft's own guidance is that the tag must load before the reader
+       answers, with the default denied, and be updated to granted once they
+       accept - which is what the block below does on a return visit and
+       consent.js does on the click itself. */
+    window.uetq = window.uetq || [];
+    window.uetq.push('consent', 'default', {'ad_storage': 'denied'});
+    (function () {
+      try {
+        if (localStorage.getItem('dhin-consent') === 'granted' &&
+            localStorage.getItem('dhin-consent-notice') === window.DHIN_NOTICE) {
+          window.uetq.push('consent', 'update', {'ad_storage': 'granted'});
+        }
+      } catch (e) { /* storage blocked - denied stands */ }
+    })();
+  </script>
+  <script>(function(w, d, t, u, o) {w[u] = w[u] || [], o.ts = (new Date).getTime();var n = d.createElement(t);n.src = "https://bat.bing.net/bat.js?ti=" + o.ti + ("uetq" != u ? "&q=" + u : ""),n.async = 1, n.onload = n.onreadystatechange = function() {var s = this.readyState;s && "loaded" !== s && "complete" !== s ||(o.q = w[u], w[u] = new UET(o), w[u].push("pageLoad"),n.onload = n.onreadystatechange = null)};var i = d.getElementsByTagName(t)[0];i.parentNode.insertBefore(n, i);})(window, document, "script", "uetq", {ti:"97267869",enableAutoSpaTracking: true});</script>
+  <!-- END generated analytics + consent block -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Airstrike Defense: Einsamer Krieger – Drohnen- &amp; Raketenabwehr-Spiel für PC</title>
+  <meta name="description" content="Zerschneide Drohnen, Marschflugkörper und Kampfjets in diesem Arcade-Spiel zur Drohnenabwehr für Windows 11 und 10. 50 Wellen, 10 Bosse, gratis, ohne Werbung.">
+
+  <!-- Bootstrap 5.3 CDN & Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="/assets/css/custom.css">
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="apple-touch-icon" href="/favicon.png">
+
+  <style>
+    :root {
+      --dhin-accent-blue: #ff8a2a;
+      --dhin-border-glow: rgba(255, 138, 42, 0.32);
+      --dhin-shadow-glow: 0 0 25px rgba(255, 138, 42, 0.16);
+      --dhin-gradient-primary: linear-gradient(135deg, #ff8a2a 0%, #8a2c12 100%);
+      --av-gold: #ff8a2a;
+      --av-sky: #6fd3ff;
+      --av-ink: #14142a;
+    }
+    :root, [data-bs-theme="dark"] {
+      --bs-primary-rgb: 255, 138, 42;
+      --bs-primary-bg-subtle: rgba(255, 138, 42, 0.12);
+      --bs-primary-border-subtle: rgba(255, 138, 42, 0.32);
+      --bs-primary-text-emphasis: #ffc48a;
+    }
+    .text-gradient {
+      background: linear-gradient(135deg, #fff0d6 0%, #ff8a2a 55%, #6fd3ff 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .btn-dhin-primary { box-shadow: 0 4px 15px rgba(255, 138, 42, 0.24); }
+    .btn-dhin-primary:hover { box-shadow: 0 8px 25px rgba(255, 138, 42, 0.38); }
+    .btn-dhin-outline:hover { background: rgba(255, 138, 42, 0.1); }
+    .hero-section {
+      padding: 56px 0 64px;
+      background: radial-gradient(circle at 22% 18%, rgba(138, 44, 18, 0.42) 0%, rgba(8, 12, 20, 0) 62%);
+    }
+    @media (max-width: 991.98px) { .hero-section { padding: 32px 0 48px; } }
+    .hero-title { overflow-wrap: anywhere; }
+
+    .glow-aura-blue { box-shadow: 0 0 45px rgba(138, 44, 18, 0.5); }
+    .av-icon-box {
+      width: 52px; height: 52px; border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem; flex-shrink: 0;
+      background: linear-gradient(135deg, rgba(255, 138, 42,0.16), rgba(138, 44, 18,0.18));
+      color: var(--av-gold); border: 1px solid rgba(255, 138, 42,0.3);
+    }
+    .av-icon-box-sm { width: 38px; height: 38px; font-size: 1.1rem; border-radius: 10px; }
+    .av-badge-row { display: flex; flex-wrap: wrap; gap: .5rem; }
+    .av-step {
+      width: 42px; height: 42px; border-radius: 50%; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 1.1rem;
+      background: rgba(255, 138, 42,0.16); color: var(--av-gold);
+      border: 1px solid rgba(255, 138, 42,0.4);
+    }
+
+    .av-hero-icon { width: 60px; height: 60px; flex-shrink: 0; }
+    .av-hero-icon img { width: 100%; height: 100%; object-fit: contain; display: block; }
+    .av-hero-kind { font-weight: 600; color: #e2e8f0; font-size: .95rem; line-height: 1.3; }
+    .av-hero-tagline {
+      font-size: clamp(1.15rem, 1rem + 0.8vw, 1.6rem); font-weight: 500;
+      line-height: 1.35; letter-spacing: 0; color: #ffc48a; margin-top: .6rem;
+    }
+    .av-cta-strip .av-price { margin: 0; }
+    .av-price {
+      display: flex; align-items: center; gap: .5rem; flex-wrap: wrap;
+      font-size: .92rem; color: #cbd5e1;
+    }
+    .av-price-tag {
+      background: var(--av-gold); color: var(--av-ink);
+      border-radius: 20px; padding: 3px 14px; font-size: .95rem; font-weight: 800;
+      white-space: nowrap; text-decoration: none;
+      box-shadow: 0 0 18px rgba(255, 138, 42, .3);
+    }
+    .av-price-tag:hover { color: var(--av-ink); background: #ffa65c; }
+    .av-window {
+      border-radius: 14px; overflow: hidden; background: #8a2c12;
+      border: 1px solid rgba(255,255,255,.12);
+      box-shadow: 0 30px 70px -25px rgba(0,0,0,.9);
+    }
+    .av-window img { display: block; width: 100%; height: auto; }
+
+    .av-narrow { max-width: 760px; }
+    .av-level-size { font-size: 1.35rem; font-weight: 800; color: var(--av-gold); line-height: 1.2; }
+    [dir="rtl"] .av-level-size { text-align: right; }
+
+    .av-glance-def { font-size: 1.1rem; color: #e2e8f0; line-height: 1.6; }
+    .av-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0; margin: 0; }
+    .av-fact { padding: 1rem 1.1rem; border-top: 1px solid rgba(255,255,255,.08); }
+    .av-fact dt { font-size: .75rem; text-transform: uppercase; letter-spacing: .06em; color: var(--av-gold); font-weight: 700; margin-bottom: .3rem; }
+    .av-fact dd { margin: 0; font-size: .92rem; color: #cbd5e1; }
+
+    .av-notice { background: rgba(111, 211, 255, .07); border: 1px solid rgba(111, 211, 255, .3) !important; }
+    .av-notice-head { color: var(--av-sky); }
+    .av-warn { background: rgba(255, 138, 42, .07); border: 1px solid rgba(255, 138, 42, .32) !important; }
+
+    .av-shot { overflow: hidden; margin: 0; }
+    .av-shot img { display: block; width: 100%; height: auto; border-bottom: 1px solid rgba(255,255,255,.07); }
+    .av-shot figcaption { padding: 1rem 1.1rem 1.1rem; }
+    .av-shot-kicker { font-size: .72rem; letter-spacing: .08em; font-weight: 700; color: var(--av-gold); text-transform: uppercase; }
+    .av-shot-title { font-size: 1.02rem; font-weight: 700; color: #fff; margin: .25rem 0 .6rem; }
+    .av-shot ul { margin: 0; padding: 0; list-style: none; }
+    .av-shot li { font-size: .86rem; color: #cbd5e1; display: flex; gap: .5rem; margin-bottom: .25rem; }
+    .av-shot li i { color: var(--av-gold); flex-shrink: 0; }
+
+    .invariant-card { border-left: 3px solid var(--av-gold) !important; transition: transform .2s ease, box-shadow .2s ease; }
+    [dir="rtl"] .invariant-card { border-left: 0 !important; border-right: 3px solid var(--av-gold) !important; }
+    .invariant-card:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(255, 138, 42, 0.1); }
+    .pillar-card { transition: transform .2s ease, border-color .2s ease; }
+    .pillar-card:hover { transform: translateY(-3px); border-color: rgba(255, 138, 42, 0.4) !important; }
+    .av-check-list li { display: flex; gap: .6rem; margin-bottom: .6rem; font-size: .9rem; color: #cbd5e1; }
+    .av-check-list li i { color: var(--av-gold); flex-shrink: 0; margin-top: .1rem; }
+    .av-detail-head { font-size: .78rem; letter-spacing: .07em; font-weight: 700; color: var(--av-sky); text-transform: uppercase; }
+
+    .peer-table { font-size: .9rem; border-collapse: separate; border-spacing: 0; }
+    .peer-table th, .peer-table td { padding: .8rem .85rem; border-bottom: 1px solid rgba(255,255,255,.07); vertical-align: top; min-width: 150px; }
+    .peer-table thead th { background: rgba(17, 24, 39, .95); color: #94a3b8; font-weight: 600; }
+    .peer-table th.av-col, .peer-table td.av-col { background: rgba(255, 138, 42, .07); border-left: 1px solid rgba(255, 138, 42,.25); border-right: 1px solid rgba(255, 138, 42,.25); }
+    .peer-table thead th.av-col { color: var(--av-gold); border-top: 2px solid var(--av-gold); }
+    .peer-table tbody th { min-width: 170px; font-weight: 600; }
+    .peer-cell { display: flex; gap: .45rem; align-items: flex-start; }
+    .peer-cell i { flex-shrink: 0; margin-top: .15rem; }
+    .peer-y { color: #34d399; }
+    .peer-p { color: var(--av-gold); }
+    .peer-n { color: #f87171; }
+
+    .av-plan { display: flex; flex-direction: column; border: 1px solid rgba(255,255,255,.1) !important; }
+    .av-plan-main { border: 2px solid var(--av-gold) !important; box-shadow: 0 0 40px rgba(255, 138, 42, .14); }
+    .av-plan-price { font-size: 2.6rem; font-weight: 800; line-height: 1.1; color: var(--av-gold); }
+    .av-plan-price-sm { font-size: 1.15rem; font-weight: 600; color: #e2e8f0; line-height: 1.4; min-height: 2.6rem; display: flex; align-items: center; }
+    .av-quota {
+      display: flex; align-items: center; gap: .9rem;
+      padding: .9rem 1.1rem; border-radius: 14px;
+      background: rgba(255, 138, 42, .1); border: 1px solid rgba(255, 138, 42, .38);
+    }
+    .av-quota-num { font-size: 2.2rem; font-weight: 800; line-height: 1; color: var(--av-gold); flex-shrink: 0; }
+    .av-quota-label { font-weight: 700; color: #fff; line-height: 1.3; }
+    .av-quota-full { background: rgba(111, 211, 255, .1); border-color: rgba(111, 211, 255, .38); }
+    .av-quota-full .av-quota-num { color: var(--av-sky); }
+
+    .accordion-button:not(.collapsed) { background: rgba(255, 138, 42, 0.08); color: var(--av-gold); box-shadow: none; }
+    .accordion-button:focus { box-shadow: 0 0 0 0.2rem rgba(255, 138, 42, 0.25); }
+    .accordion-button::after { filter: invert(1) grayscale(100%) brightness(200%); }
+    [dir="rtl"] .accordion-button::after { margin-left: 0; margin-right: auto; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .invariant-card, .pillar-card { transition: none; }
+    }
+    .av-sector-waves { font-size: .78rem; font-weight: 700; color: var(--av-gold); letter-spacing: .04em; }
+    .av-sector-boss { font-size: .82rem; color: #e2e8f0; display: flex; gap: .45rem; align-items: center; margin-top: auto; padding-top: .6rem; border-top: 1px solid rgba(255,255,255,.08); }
+    .av-sector-boss i { color: var(--av-gold); }
+    .av-pro-tag { font-size: .66rem; vertical-align: middle; }
+  </style>
+
+  <!-- BEGIN SEO block (canonical/hreflang/social/schema) -->
+  <link rel="canonical" href="https://www.dhinovatech.com/airstrike-defense/de/">
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+  <link rel="alternate" hreflang="x-default" href="https://www.dhinovatech.com/airstrike-defense/">
+  <link rel="alternate" hreflang="en" href="https://www.dhinovatech.com/airstrike-defense/">
+  <link rel="alternate" hreflang="de" href="https://www.dhinovatech.com/airstrike-defense/de/">
+  <link rel="alternate" hreflang="fr" href="https://www.dhinovatech.com/airstrike-defense/fr/">
+  <link rel="alternate" hreflang="es" href="https://www.dhinovatech.com/airstrike-defense/es/">
+  <link rel="alternate" hreflang="it" href="https://www.dhinovatech.com/airstrike-defense/it/">
+  <link rel="alternate" hreflang="pt-BR" href="https://www.dhinovatech.com/airstrike-defense/pt/">
+  <link rel="alternate" hreflang="nl" href="https://www.dhinovatech.com/airstrike-defense/nl/">
+  <link rel="alternate" hreflang="pl" href="https://www.dhinovatech.com/airstrike-defense/pl/">
+  <link rel="alternate" hreflang="cs" href="https://www.dhinovatech.com/airstrike-defense/cs/">
+  <link rel="alternate" hreflang="ro" href="https://www.dhinovatech.com/airstrike-defense/ro/">
+  <link rel="alternate" hreflang="hu" href="https://www.dhinovatech.com/airstrike-defense/hu/">
+  <link rel="alternate" hreflang="sv" href="https://www.dhinovatech.com/airstrike-defense/sv/">
+  <link rel="alternate" hreflang="da" href="https://www.dhinovatech.com/airstrike-defense/da/">
+  <link rel="alternate" hreflang="nb" href="https://www.dhinovatech.com/airstrike-defense/nb/">
+  <link rel="alternate" hreflang="fi" href="https://www.dhinovatech.com/airstrike-defense/fi/">
+  <link rel="alternate" hreflang="uk" href="https://www.dhinovatech.com/airstrike-defense/uk/">
+  <link rel="alternate" hreflang="ru" href="https://www.dhinovatech.com/airstrike-defense/ru/">
+  <link rel="alternate" hreflang="tr" href="https://www.dhinovatech.com/airstrike-defense/tr/">
+  <link rel="alternate" hreflang="ja" href="https://www.dhinovatech.com/airstrike-defense/ja/">
+  <link rel="alternate" hreflang="ko" href="https://www.dhinovatech.com/airstrike-defense/ko/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://www.dhinovatech.com/airstrike-defense/zh/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://www.dhinovatech.com/airstrike-defense/zh-tw/">
+  <link rel="alternate" hreflang="id" href="https://www.dhinovatech.com/airstrike-defense/id/">
+  <link rel="alternate" hreflang="ms" href="https://www.dhinovatech.com/airstrike-defense/ms/">
+  <link rel="alternate" hreflang="fil" href="https://www.dhinovatech.com/airstrike-defense/fil/">
+  <link rel="alternate" hreflang="vi" href="https://www.dhinovatech.com/airstrike-defense/vi/">
+  <link rel="alternate" hreflang="th" href="https://www.dhinovatech.com/airstrike-defense/th/">
+  <link rel="alternate" hreflang="hi" href="https://www.dhinovatech.com/airstrike-defense/hi/">
+  <link rel="alternate" hreflang="ar" href="https://www.dhinovatech.com/airstrike-defense/ar/">
+  <link rel="alternate" hreflang="he" href="https://www.dhinovatech.com/airstrike-defense/he/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Dhinovatech">
+  <meta property="og:title" content="Airstrike Defense: Einsamer Krieger – Drohnen- &amp; Raketenabwehr-Spiel für PC">
+  <meta property="og:description" content="Zerschneide Drohnen, Marschflugkörper und Kampfjets in diesem Arcade-Spiel zur Drohnenabwehr für Windows 11 und 10. 50 Wellen, 10 Bosse, gratis, ohne Werbung.">
+  <meta property="og:url" content="https://www.dhinovatech.com/airstrike-defense/de/">
+  <meta property="og:image" content="https://www.dhinovatech.com/assets/images/airstrike-defense-og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Airstrike Defense: Einsamer Krieger – Drohnen- und Raketenabwehr-Spiel für Windows: Ein Soldat auf einem Dach verteidigt die Stadt gegen Drohnen und Jets">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="fr_FR">
+  <meta property="og:locale:alternate" content="es_ES">
+  <meta property="og:locale:alternate" content="it_IT">
+  <meta property="og:locale:alternate" content="pt_BR">
+  <meta property="og:locale:alternate" content="nl_NL">
+  <meta property="og:locale:alternate" content="pl_PL">
+  <meta property="og:locale:alternate" content="cs_CZ">
+  <meta property="og:locale:alternate" content="ro_RO">
+  <meta property="og:locale:alternate" content="hu_HU">
+  <meta property="og:locale:alternate" content="sv_SE">
+  <meta property="og:locale:alternate" content="da_DK">
+  <meta property="og:locale:alternate" content="nb_NO">
+  <meta property="og:locale:alternate" content="fi_FI">
+  <meta property="og:locale:alternate" content="uk_UA">
+  <meta property="og:locale:alternate" content="ru_RU">
+  <meta property="og:locale:alternate" content="tr_TR">
+  <meta property="og:locale:alternate" content="ja_JP">
+  <meta property="og:locale:alternate" content="ko_KR">
+  <meta property="og:locale:alternate" content="zh_CN">
+  <meta property="og:locale:alternate" content="zh_TW">
+  <meta property="og:locale:alternate" content="id_ID">
+  <meta property="og:locale:alternate" content="ms_MY">
+  <meta property="og:locale:alternate" content="fil_PH">
+  <meta property="og:locale:alternate" content="vi_VN">
+  <meta property="og:locale:alternate" content="th_TH">
+  <meta property="og:locale:alternate" content="hi_IN">
+  <meta property="og:locale:alternate" content="ar_AR">
+  <meta property="og:locale:alternate" content="he_IL">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Airstrike Defense: Einsamer Krieger – Drohnen- &amp; Raketenabwehr-Spiel für PC">
+  <meta name="twitter:description" content="Zerschneide Drohnen, Marschflugkörper und Kampfjets in diesem Arcade-Spiel zur Drohnenabwehr für Windows 11 und 10. 50 Wellen, 10 Bosse, gratis, ohne Werbung.">
+  <meta name="twitter:image" content="https://www.dhinovatech.com/assets/images/airstrike-defense-og.png">
+  <meta name="twitter:image:alt" content="Airstrike Defense: Einsamer Krieger – Drohnen- und Raketenabwehr-Spiel für Windows: Ein Soldat auf einem Dach verteidigt die Stadt gegen Drohnen und Jets">
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://www.dhinovatech.com/#organization","name":"Dhinovatech","url":"https://www.dhinovatech.com/"},{"@type":["SoftwareApplication","VideoGame"],"@id":"https://www.dhinovatech.com/airstrike-defense/#software","name":"Airstrike Defense: Lone Warrior","alternateName":["Airstrike Defense: Einsamer Krieger","Airstrike Defense"],"operatingSystem":"Windows 10, Windows 11","applicationCategory":"GameApplication","applicationSubCategory":"Arcade shooter / drone and missile defense game","genre":["Action","Arcade","Shooter"],"gamePlatform":"Windows","playMode":"SinglePlayer","numberOfPlayers":{"@type":"QuantitativeValue","value":1},"description":"Zerschneide Drohnen, Marschflugkörper und Kampfjets in diesem Arcade-Spiel zur Drohnenabwehr für Windows 11 und 10. 50 Wellen, 10 Bosse, gratis, ohne Werbung.","abstract":"Zerschneide Drohnen, Raketen und Kampfjets am Himmel und halte deine Stadt am Leben. Nur die Passagierflugzeuge darfst du nicht treffen.","url":"https://www.dhinovatech.com/airstrike-defense/de/","inLanguage":["en","de","fr","es","it","pt-BR","nl","pl","cs","ro","hu","sv","da","nb","fi","uk","ru","tr","ja","ko","zh-Hans","zh-Hant","id","ms","fil","vi","th","hi","ar","he"],"image":"https://www.dhinovatech.com/assets/images/airstrike-defense-icon.png","downloadUrl":"https://apps.microsoft.com/detail/9NGXJBLLJ8NL","installUrl":"https://apps.microsoft.com/detail/9NGXJBLLJ8NL","softwareVersion":"1","featureList":["Mit der Maus schneiden, per Klick schießen: leicht zu lernen, schwer zu meistern","10 Sektoren und 50 Wellen, mit einem Boss in jeder fünften Welle","Nacht-, Sturm-, Raffinerie- und Schneesektoren, die dein Spiel verändern","Verschone die Passagierflugzeuge: Triffst du eins, verlierst du Vertrauen","Große, vielschichtige Explosionen, Zeitlupe und Bildschirmwackeln","Overdrive mit Kettenblitzen, Nachschubkisten und Ansturm-Momente","Waffenkammer mit 4 Zweigen und je 5 Stufen, bezahlt mit Credits und Medaillen","Spezialwaffen: Schienenkanone, Orbitallaser, Flaksalve und EMP","Belagerung: endlose Runden und wöchentliche Top 5","Tageseinsatz: jeden Tag eine neue Welle mit Kniff, inklusive Serie","Kurze Anleitung beim ersten Start","Vollbild mit F11, Spielstände bleiben auf deinem PC"],"keywords":"Drohnenabwehr, Raketenabwehr, Schnittspiel, Arcade Shooter, Tower Defense, Luftabwehr, Stadtverteidigung","offers":{"@type":"Offer","price":"0","priceCurrency":"USD","description":"Kostenlos spielbar","availability":"https://schema.org/InStock","url":"https://apps.microsoft.com/detail/9NGXJBLLJ8NL"},"screenshot":["https://www.dhinovatech.com/assets/images/airstrike-defense/de/airstrike-defense-lone-warrior.webp","https://www.dhinovatech.com/assets/images/airstrike-defense/de/drone-defense-game-explosions.webp","https://www.dhinovatech.com/assets/images/airstrike-defense/de/night-boss-battle-passenger-planes.webp","https://www.dhinovatech.com/assets/images/airstrike-defense/de/swarm-drones-ballistic-missile.webp","https://www.dhinovatech.com/assets/images/airstrike-defense/de/pro-campaigns-20-cities.webp","https://www.dhinovatech.com/assets/images/airstrike-defense/de/pro-city-launch-coast.webp","https://www.dhinovatech.com/assets/images/airstrike-defense/de/command-airship-boss.webp","https://www.dhinovatech.com/assets/images/airstrike-defense/de/armory-upgrades-railgun-laser.webp","https://www.dhinovatech.com/assets/images/airstrike-defense/de/customize-blades-explosions.webp"],"publisher":{"@id":"https://www.dhinovatech.com/#organization"},"author":{"@id":"https://www.dhinovatech.com/#organization"}},{"@type":"WebPage","@id":"https://www.dhinovatech.com/airstrike-defense/de/#webpage","url":"https://www.dhinovatech.com/airstrike-defense/de/","name":"Airstrike Defense: Einsamer Krieger – Drohnen- & Raketenabwehr-Spiel für PC","description":"Zerschneide Drohnen, Marschflugkörper und Kampfjets in diesem Arcade-Spiel zur Drohnenabwehr für Windows 11 und 10. 50 Wellen, 10 Bosse, gratis, ohne Werbung.","inLanguage":"de","dateModified":"2026-12-17","about":{"@id":"https://www.dhinovatech.com/airstrike-defense/#software"},"mainEntity":{"@id":"https://www.dhinovatech.com/airstrike-defense/#software"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://www.dhinovatech.com/assets/images/airstrike-defense/de/airstrike-defense-lone-warrior.webp"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.dhinovatech.com/"},{"@type":"ListItem","position":2,"name":"Airstrike Defense: Lone Warrior","item":"https://www.dhinovatech.com/airstrike-defense/"},{"@type":"ListItem","position":3,"name":"Airstrike Defense: Lone Warrior (de)","item":"https://www.dhinovatech.com/airstrike-defense/de/"}]},{"@type":"HowTo","@id":"https://www.dhinovatech.com/airstrike-defense/de/#how-to","name":"Schneiden, schießen, die Stadt retten","inLanguage":"de","step":[{"@type":"HowToStep","position":1,"text":"Halte die Maustaste gedrückt und ziehe schnell, um Drohnen und Raketen in zwei Hälften zu schneiden."},{"@type":"HowToStep","position":2,"text":"Klicke für einen präzisen Schuss auf Jets, Panzerdrohnen und die glühenden Triebwerke der Bosse."},{"@type":"HowToStep","position":3,"text":"Verschone die Passagierflugzeuge. Triffst du eins, verlierst du Vertrauen; ist dein ganzes Vertrauen weg, scheitert die Welle."},{"@type":"HowToStep","position":4,"text":"Löse Spezialwaffen mit 1 bis 4 aus, starte Overdrive mit R und fange Nachschubkisten für Reparaturen und Schilde."}]},{"@type":"FAQPage","@id":"https://www.dhinovatech.com/airstrike-defense/de/#faq","inLanguage":"de","mainEntity":[{"@type":"Question","name":"Was ist Airstrike Defense: Einsamer Krieger?","acceptedAnswer":{"@type":"Answer","text":"Ein Arcade-Spiel zur Luftabwehr für Windows. Du bist der letzte Soldat auf einem Dach und zerschneidest und schießt Drohnen, Marschflugkörper, Kampfjets und Bomber ab, bevor sie deine Stadt treffen, während Passagierflugzeuge mitten durch die Schlacht fliegen."}},{"@type":"Question","name":"Wie spielt man?","acceptedAnswer":{"@type":"Answer","text":"Halte die linke Maustaste gedrückt und ziehe schnell, um Angreifer zu zerschneiden, und klicke für einen präzisen Schuss. Spezialwaffen feuerst du mit 1 bis 4 ab (Flak, EMP, Schienenkanone, Orbitallaser), R startet Overdrive. Triff keine Passagierflugzeuge: Jeder Treffer kostet Vertrauen."}},{"@type":"Question","name":"Ist Airstrike Defense: Einsamer Krieger kostenlos?","acceptedAnswer":{"@type":"Answer","text":"Ja. Alle 10 Sektoren und 50 Wellen, die Belagerung, der Tageseinsatz, die Waffenkammer und alle Spezialwaffen sind gratis und ohne Werbung. Das Pro-Add-on ist ein optionaler Einmalkauf für 20 weitere Kampagnen und 500 weitere Wellen."}},{"@type":"Question","name":"Hat das Spiel Werbung?","acceptedAnswer":{"@type":"Answer","text":"Nein. Im Windows-Spiel gibt es nirgends Werbung, weder im Gratisspiel noch in Pro: keine Videos zwischen den Wellen, keine Banner und keine Werbung zum Wiederbeleben."}},{"@type":"Question","name":"Was bekomme ich mit dem Pro-Add-on?","acceptedAnswer":{"@type":"Answer","text":"Zwanzig neue Kampagnen und 500 weitere Wellen, 18 neue Gegnertypen, 20 neue Bosse, 6 Pro-Modi (Boss-Rush, Himmelsprüfung, Stadtbelagerung, Wochenherausforderung, Mutator-Labor und Hardcore), neue Waffen sowie kosmetische Klingen und Explosionen. Ein einziger Kauf, kein Abo."}},{"@type":"Question","name":"Was sind Belagerung und Tageseinsatz?","acceptedAnswer":{"@type":"Answer","text":"Die Belagerung ist ein Endlosmodus, der nach Sektor 2 freigeschaltet wird: Überstehe so viele Runden wie möglich und schlage die Top 5 der Woche. Der Tageseinsatz ist eine Welle pro Tag mit einem Kniff, etwa nur Klinge oder Stromausfall, dazu ein Credits-Bonus und eine Serie, die du halten kannst."}},{"@type":"Question","name":"Was passiert, wenn ich ein Passagierflugzeug treffe?","acceptedAnswer":{"@type":"Answer","text":"Du verlierst einen Vertrauenspunkt. Ist dein ganzes Vertrauen weg, scheitert die Welle, selbst wenn die Stadt noch steht. Achte auf die grünen Ringe, die zivile Flüge markieren."}},{"@type":"Question","name":"Kann ich offline spielen?","acceptedAnswer":{"@type":"Answer","text":"Ja. Das ganze Spiel steckt in der App und läuft ohne Internetverbindung. Es gibt kein Konto und keine Anmeldung; dein Fortschritt bleibt auf deinem PC."}},{"@type":"Question","name":"Kann ich mit Touchscreen oder Tastatur spielen?","acceptedAnswer":{"@type":"Answer","text":"Ja. Auf einem Laptop mit Touchscreen wischst du zum Schneiden und tippst zum Schießen. Jede Spezialwaffe und Overdrive haben außerdem ein Tastenkürzel, und F11 schaltet in den Vollbildmodus."}},{"@type":"Question","name":"Unter welchen Windows-Versionen läuft es?","acceptedAnswer":{"@type":"Answer","text":"Windows 11 und Windows 10 (Version 1809 oder neuer), auf Laptops und Desktop-PCs im Querformat. Es wird über den Microsoft Store installiert, aktualisiert sich selbst und ist in 30 Sprachen verfügbar."}}]}]}
+  </script>
+  <!-- END SEO block -->
+  <!-- BEGIN resource hints -->
+  <link rel="preload" as="image" href="/assets/images/airstrike-defense/de/airstrike-defense-lone-warrior.webp" fetchpriority="high">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
+  <link rel="preconnect" href="https://www.googletagmanager.com">
+  <link rel="dns-prefetch" href="https://www.googletagmanager.com">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="theme-color" content="#080c14">
+  <meta name="color-scheme" content="dark light">
+  <!-- END resource hints -->
+</head>
+<body>
+<a class="skip-link" href="#main">Zum Hauptinhalt springen</a>
+<!-- Navigation Bar (independent Airstrike Defense tree) -->
+  <nav class="navbar navbar-expand-lg navbar-dhin sticky-top py-3">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="/de/">
+        <img src="/assets/images/LogoWithText.webp" alt="Dhinovatech" class="brand-logo-with-text-img" decoding="async" width="512" height="82">
+      </a>
+      <button class="navbar-toggler border-0 text-white" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <i class="bi bi-list fs-2" aria-hidden="true"></i>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto align-items-lg-center">
+          <li class="nav-item">
+            <a class="nav-link nav-link-custom" href="/de/">Start</a>
+          </li>
+
+          <!-- Our Apps - Airstrike Defense owns its own language tree; build-nav-apps.py
+               adds the other generated apps above it -->
+          <!-- BEGIN Apps nav link -->
+          <li class="nav-item">
+            <a class="nav-link nav-link-custom active" href="/de/apps/" aria-current="true"><i class="bi bi-grid-3x3-gap-fill me-1" aria-hidden="true"></i>Apps<span class="nav-count" aria-hidden="true">20</span></a>
+          </li>
+          <!-- END Apps nav link -->
+
+          <li class="nav-item">
+            <a class="nav-link nav-link-custom" href="/de/about.html">Über uns</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link nav-link-custom" href="/de/contact.html">Kontakt</a>
+          </li>
+
+          <!-- Language Selector - Airstrike Defense only -->
+          <li class="nav-item dropdown ms-lg-2 mt-2 mt-lg-0">
+            <button class="btn btn-outline-primary dropdown-toggle fw-semibold px-3 py-2 rounded-3 shadow d-flex align-items-center gap-2" type="button" id="langSelector" data-bs-toggle="dropdown" aria-expanded="false">
+              <i class="bi bi-translate fs-5" aria-hidden="true"></i> <span>Deutsch (German)</span>
+            </button>
+            <ul class="dropdown-menu dropdown-menu-dark dropdown-menu-end border-secondary shadow-lg mt-2 scrollable-menu" style="max-height: 380px; overflow-y: auto;" aria-labelledby="langSelector">
+              <li><a class="dropdown-item py-1 small" href="/airstrike-defense/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>English</a></li><li><a class="dropdown-item py-1 small active fw-bold" href="/airstrike-defense/de/" aria-current="true"><i class="bi bi-translate me-2" aria-hidden="true"></i>Deutsch (German)</a></li><li><a class="dropdown-item py-1 small" href="/airstrike-defense/fr/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>Français (French)</a></li><li><a class="dropdown-item py-1 small" href="/airstrike-defense/es/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>Español (Spanish)</a></li><li><a class="dropdown-item py-1 small" href="/airstrike-defense/it/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>Italiano (Italian)</a></li><li><a class="dropdown-item py-1 small" href="/airstrike-defense/pt/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>Português (Brasil)</a></li><li><a class="dropdown-item py-1 small" href="/airstrike-defense/nl/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>Nederlands (Dutch)</a></li><li><a class="dropdown-item py-1 small" href="/airstrike-defense/pl/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>Polski (Polish)</a></li><li><a class="dropdown-item py-1 small" href="/airstrike-defense/cs/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>Čeština (Czech)</a></li><li><a class="dropdown-item py-1 small" href="/airstrike-defense/ro/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>Română (Romanian)</a></li><li><a class="dropdown-item py-1 small" href="/airstrike-defense/hu/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>Magyar (Hungarian)</a></li><li><a class="dropdown-item py-1 small" href="/airstrike-defense/sv/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>Svenska (Swedish)</a></li><li><a class="dropdown-item py-1 small" href="/airstrike-defense/da/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>Dansk (Danish)</a></li><li><a class="dropdown-item py-1 small" href="/airstrike-defense/nb/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>Norsk bokmål (Norwegian)</a></li><li><a class="dropdown-item py-1 small" href="/airstrike-defense/fi/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>Suomi (Finnish)</a></li><li><a class="dropdown-item py-1 small" href="/airstrike-defense/uk/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>Українська (Ukrainian)</a></li><li><a class="dropdown-item py-1 small" href="/airstrike-defense/ru/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>Русский (Russian)</a></li><li><a class="dropdown-item py-1 small" href="/airstrike-defense/tr/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>Türkçe (Turkish)</a></li><li><a class="dropdown-item py-1 small" href="/airstrike-defense/ja/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>日本語 (Japanese)</a></li><li><a class="dropdown-item py-1 small" href="/airstrike-defense/ko/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>한국어 (Korean)</a></li><li><a class="dropdown-item py-1 small" href="/airstrike-defense/zh/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>简体中文 (Simplified Chinese)</a></li><li><a class="dropdown-item py-1 small" href="/airstrike-defense/zh-tw/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>繁體中文 (Traditional Chinese)</a></li><li><a class="dropdown-item py-1 small" href="/airstrike-defense/id/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>Bahasa Indonesia (Indonesian)</a></li><li><a class="dropdown-item py-1 small" href="/airstrike-defense/ms/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>Bahasa Melayu (Malay)</a></li><li><a class="dropdown-item py-1 small" href="/airstrike-defense/fil/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>Filipino</a></li><li><a class="dropdown-item py-1 small" href="/airstrike-defense/vi/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>Tiếng Việt (Vietnamese)</a></li><li><a class="dropdown-item py-1 small" href="/airstrike-defense/th/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>ไทย (Thai)</a></li><li><a class="dropdown-item py-1 small" href="/airstrike-defense/hi/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>हिन्दी (Hindi)</a></li><li><a class="dropdown-item py-1 small" href="/airstrike-defense/ar/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>العربية (Arabic)</a></li><li><a class="dropdown-item py-1 small" href="/airstrike-defense/he/"><i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>עברית (Hebrew)</a></li>
+            </ul>
+          </li>
+
+          <!-- Microsoft Store CTA -->
+          <li class="nav-item ms-lg-2 mt-3 mt-lg-0">
+            <a href="https://apps.microsoft.com/detail/9NGXJBLLJ8NL?ocid=dhinovatech_airstrike-defense&amp;cid=FromDhinoWebsite" target="_blank" rel="noopener" class="btn btn-primary fw-bold px-3 py-2 rounded-3 shadow d-flex align-items-center gap-2">
+              <i class="bi bi-microsoft fs-5" aria-hidden="true"></i> Gratis spielen
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+<main id="main">
+
+  <section class="hero-section position-relative overflow-hidden">
+    <div class="container">
+      <div class="row align-items-center gy-5">
+        <div class="col-lg-6">
+          <div class="d-flex align-items-center gap-3 mb-4">
+            <span class="av-hero-icon">
+              <img src="/assets/images/airstrike-defense-icon.webp" alt="" decoding="async" width="256" height="256">
+            </span>
+            <span>
+              <span class="d-block av-hero-kind">Arcade-Luftabwehrspiel</span>
+              <span class="d-block small text-secondary">
+                <i class="bi bi-microsoft me-1" aria-hidden="true"></i>Microsoft Store &middot; Windows 10 &amp; 11
+              </span>
+            </span>
+          </div>
+
+          <h1 class="hero-title mb-3"><span class="d-block">Airstrike Defense: Einsamer Krieger</span> <span class="d-block av-hero-tagline">Drohnen- und Raketenabwehr-Spiel für Windows</span></h1>
+          <p class="lead text-secondary mb-4 pe-lg-4 fs-5">Zerschneide Drohnen, Raketen und Kampfjets am Himmel und halte deine Stadt am Leben. Nur die Passagierflugzeuge darfst du nicht treffen.</p>
+
+          <div class="d-flex flex-wrap gap-3 align-items-center">
+            <a href="https://apps.microsoft.com/detail/9NGXJBLLJ8NL?ocid=dhinovatech_airstrike-defense&amp;cid=FromDhinoWebsite" target="_blank" rel="noopener" class="btn btn-store btn-store-ms shadow-lg">
+              <i class="bi bi-microsoft" aria-hidden="true"></i>
+              <span class="btn-store-copy">
+                <span class="btn-store-pre">Jetzt im</span>
+                <span class="btn-store-name">Microsoft Store</span>
+              </span>
+            </a>
+            <a href="#screenshots" class="btn btn-dhin-outline btn-lg rounded-pill px-4">
+              <i class="bi bi-images me-2" aria-hidden="true"></i> Screenshots ansehen
+            </a>
+          </div>
+          <p class="av-price mt-3 mb-0"><a class="av-price-tag" href="#pricing"><i class="bi bi-gift-fill me-1" aria-hidden="true"></i>Kostenlos spielbar</a><span>50 Wellen, Belagerung und Tageseinsatz gratis · ohne Werbung</span></p>
+
+          <div class="av-badge-row pt-4 mt-2">
+            <span class="badge bg-dark border border-secondary text-white-50 px-3 py-2 rounded-pill"><i class="bi bi-geo-alt text-warning me-1" aria-hidden="true"></i> 10 Sektoren · 50 Wellen</span>
+            <span class="badge bg-dark border border-secondary text-white-50 px-3 py-2 rounded-pill"><i class="bi bi-trophy text-info me-1" aria-hidden="true"></i> Ein Boss in jeder 5. Welle</span>
+            <span class="badge bg-dark border border-secondary text-white-50 px-3 py-2 rounded-pill"><i class="bi bi-slash-circle text-success me-1" aria-hidden="true"></i> Ohne Werbung, offline spielbar</span>
+          </div>
+        </div>
+
+        <div class="col-lg-6">
+          <div class="position-relative">
+            <div class="position-absolute top-50 start-50 translate-middle w-100 h-100 rounded-circle bg-primary opacity-25 blur-3xl glow-aura-blue" aria-hidden="true"></div>
+            <div class="av-window position-relative">
+              <img src="/assets/images/airstrike-defense/de/airstrike-defense-lone-warrior.webp" alt="Hauptmenü von Airstrike Defense: Einsamer Krieger: Ein Soldat auf einem Dach verteidigt eine brennende Stadt gegen Drohnen und Raketen" decoding="async" fetchpriority="high" width="1200" height="675">
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- At a glance -->
+  <section class="py-5 border-top border-secondary-subtle" id="at-a-glance">
+    <div class="container py-3">
+      <div class="row justify-content-center">
+        <div class="col-lg-10">
+          <h2 class="h3 text-white fw-bold mb-3"><i class="bi bi-info-circle text-primary me-2" aria-hidden="true"></i>Airstrike Defense: Einsamer Krieger auf einen Blick</h2>
+          <p class="av-glance-def mb-4">Du bist der letzte Soldat auf dem Dach. Wellen aus Drohnen, Marschflugkörpern, Kampfjets und schweren Bombern rasen auf deine Stadt zu, und mitten durch das Chaos starten und landen weiter Passagierflüge.</p>
+          <dl class="av-facts card card-glass border border-secondary-subtle overflow-hidden">
+            <div class="av-fact"><dt>Was es ist</dt><dd>Ein Arcade-Spiel zur Drohnen- und Raketenabwehr für Windows: Zerschneide und schieße Drohnen, Raketen, Kampfjets und Bomber ab, um deine Stadt zu verteidigen</dd></div>
+            <div class="av-fact"><dt>Preis</dt><dd>Kostenlos spielbar; optionales Pro-Add-on als Einmalkauf, kein Abo</dd></div>
+            <div class="av-fact"><dt>Werbung</dt><dd>Keine: keine Banner, keine Videos, keine Werbung zum Weiterspielen</dd></div>
+            <div class="av-fact"><dt>Kampagne</dt><dd>10 Sektoren und 50 Wellen, mit einem Boss in jeder fünften Welle</dd></div>
+            <div class="av-fact"><dt>Modi</dt><dd>Kampagne, Belagerung (endlos) und der Tageseinsatz; 20 Pro-Kampagnen und 6 Pro-Modi</dd></div>
+            <div class="av-fact"><dt>Steuerung</dt><dd>Maus (ziehen zum Schneiden, klicken zum Schießen), Tastenkürzel oder Touch</dd></div>
+            <div class="av-fact"><dt>Datenschutz</dt><dd>Offline spielbar. Kein Konto, keine Anmeldung; deine Spielstände bleiben auf deinem PC</dd></div>
+            <div class="av-fact"><dt>Läuft auf</dt><dd>Windows 10 (Version 1809 oder neuer) und Windows 11, in 30 Sprachen</dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How to play -->
+  <section class="py-5 bg-dark border-top border-bottom border-secondary-subtle" id="how-to-play">
+    <div class="container py-4">
+      <div class="text-center mx-auto mb-5 av-narrow">
+        <span class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill px-3 py-2 fw-semibold mb-2"><i class="bi bi-joystick me-1" aria-hidden="true"></i> So wird gespielt</span>
+        <h2 class="display-5 fw-bold text-white">Schneiden, schießen, die Stadt retten</h2>
+        <p class="text-secondary fs-5 mb-0">In Sekunden gelernt. Die Stadt bis Welle 50 zu halten, ist eine ganz andere Geschichte.</p>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-3">
+          <div class="card card-glass h-100 p-4">
+            <div class="av-step mb-3">1</div>
+            <p class="text-light small mb-0">Halte die Maustaste gedrückt und ziehe schnell, um Drohnen und Raketen in zwei Hälften zu schneiden.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <div class="card card-glass h-100 p-4">
+            <div class="av-step mb-3">2</div>
+            <p class="text-light small mb-0">Klicke für einen präzisen Schuss auf Jets, Panzerdrohnen und die glühenden Triebwerke der Bosse.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <div class="card card-glass h-100 p-4">
+            <div class="av-step mb-3">3</div>
+            <p class="text-light small mb-0">Verschone die Passagierflugzeuge. Triffst du eins, verlierst du Vertrauen; ist dein ganzes Vertrauen weg, scheitert die Welle.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <div class="card card-glass h-100 p-4">
+            <div class="av-step mb-3">4</div>
+            <p class="text-light small mb-0">Löse Spezialwaffen mit 1 bis 4 aus, starte Overdrive mit R und fange Nachschubkisten für Reparaturen und Schilde.</p>
+          </div>
+        </div>
+      </div>
+      <div class="card card-glass av-notice p-4 mt-5 mx-auto av-narrow">
+        <h3 class="h6 fw-bold av-notice-head mb-2"><i class="bi bi-mouse me-2" aria-hidden="true"></i>Maus, Tastatur oder Touch</h3>
+        <p class="text-light mb-0">Ziehen zum Schneiden, Klicken zum Schießen, Rechtsklick für die Flaksalve. 1 oder Q Flak, 2 oder E EMP, 3 Schienenkanone, 4 Orbitallaser, R Overdrive, Esc oder P für Pause, F11 für Vollbild. Auf einem Touchscreen wischst du zum Schneiden und tippst zum Schießen.</p>
+      </div>
+      <div class="av-cta-strip d-flex flex-column flex-md-row align-items-center justify-content-center gap-3 mt-5">
+        <a href="https://apps.microsoft.com/detail/9NGXJBLLJ8NL?ocid=dhinovatech_airstrike-defense&amp;cid=FromDhinoWebsite" target="_blank" rel="noopener" class="btn btn-store btn-store-ms shadow-lg">
+              <i class="bi bi-microsoft" aria-hidden="true"></i>
+              <span class="btn-store-copy">
+                <span class="btn-store-pre">Jetzt im</span>
+                <span class="btn-store-name">Microsoft Store</span>
+              </span>
+            </a>
+        <p class="av-price mb-0"><a class="av-price-tag" href="#pricing"><i class="bi bi-gift-fill me-1" aria-hidden="true"></i>Kostenlos spielbar</a><span>50 Wellen, Belagerung und Tageseinsatz gratis · ohne Werbung</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Screenshots -->
+  <section class="py-5 bg-dark border-top border-bottom border-secondary-subtle" id="screenshots">
+    <div class="container py-4">
+      <div class="text-center mx-auto mb-5 av-narrow">
+        <span class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill px-3 py-2 fw-semibold mb-2"><i class="bi bi-images me-1" aria-hidden="true"></i> Screenshots</span>
+        <h2 class="display-5 fw-bold text-white">Airstrike Defense: Einsamer Krieger in Aktion</h2>
+        
+      </div>
+      <div class="row g-4 justify-content-center">
+        <div class="col-md-6">
+          <figure class="card card-glass av-shot h-100">
+            <img src="/assets/images/airstrike-defense/de/drone-defense-game-explosions.webp" alt="Airstrike Defense: Lone Warrior - Jeder Treffer endet in einem Feuerball. Mehrstufige Explosionen, Kettenreaktionen, Zeitlupe und Bildschirmwackeln, wenn Jets über dem Flughafen zerbrechen." loading="lazy" decoding="async" width="1200" height="675">
+            <figcaption>
+              <div class="av-shot-kicker"><i class="bi bi-fire me-1" aria-hidden="true"></i>Explosionen</div>
+              <h3 class="av-shot-title">Jeder Treffer endet in einem Feuerball</h3>
+              <p class="text-secondary small mb-0">Mehrstufige Explosionen, Kettenreaktionen, Zeitlupe und Bildschirmwackeln, wenn Jets über dem Flughafen zerbrechen.</p>
+            </figcaption>
+          </figure>
+        </div>
+        <div class="col-md-6">
+          <figure class="card card-glass av-shot h-100">
+            <img src="/assets/images/airstrike-defense/de/night-boss-battle-passenger-planes.webp" alt="Airstrike Defense: Lone Warrior - Ein Boss in jeder fünften Welle. Der Nachtbomber überquert mit Jägereskorte die Skyline, während Passagierflugzeuge weiterfliegen." loading="lazy" decoding="async" width="1200" height="675">
+            <figcaption>
+              <div class="av-shot-kicker"><i class="bi bi-moon-stars me-1" aria-hidden="true"></i>Bosswellen</div>
+              <h3 class="av-shot-title">Ein Boss in jeder fünften Welle</h3>
+              <p class="text-secondary small mb-0">Der Nachtbomber überquert mit Jägereskorte die Skyline, während Passagierflugzeuge weiterfliegen.</p>
+            </figcaption>
+          </figure>
+        </div>
+        <div class="col-md-6">
+          <figure class="card card-glass av-shot h-100">
+            <img src="/assets/images/airstrike-defense/de/swarm-drones-ballistic-missile.webp" alt="Airstrike Defense: Lone Warrior - Schwärme, Raketen und Warnungen. Schwarmdrohnen fliegen im Rudel; eine rote Markierung zeigt, wo eine ballistische Rakete einschlagen wird." loading="lazy" decoding="async" width="1200" height="675">
+            <figcaption>
+              <div class="av-shot-kicker"><i class="bi bi-exclamation-triangle me-1" aria-hidden="true"></i>Bedrohungen</div>
+              <h3 class="av-shot-title">Schwärme, Raketen und Warnungen</h3>
+              <p class="text-secondary small mb-0">Schwarmdrohnen fliegen im Rudel; eine rote Markierung zeigt, wo eine ballistische Rakete einschlagen wird.</p>
+            </figcaption>
+          </figure>
+        </div>
+        <div class="col-md-6">
+          <figure class="card card-glass av-shot h-100">
+            <img src="/assets/images/airstrike-defense/de/pro-campaigns-20-cities.webp" alt="Airstrike Defense: Lone Warrior - 20 Pro-Kampagnen, 500 weitere Wellen. Zwanzig neue Städte, jede mit eigener Regel, eigener Bedrohung und eigenem Endboss, dazu sechs Pro-Modi." loading="lazy" decoding="async" width="1200" height="675">
+            <figcaption>
+              <div class="av-shot-kicker"><i class="bi bi-stars me-1" aria-hidden="true"></i>Pro <span class="badge rounded-pill text-bg-warning av-pro-tag">Pro</span></div>
+              <h3 class="av-shot-title">20 Pro-Kampagnen, 500 weitere Wellen</h3>
+              <p class="text-secondary small mb-0">Zwanzig neue Städte, jede mit eigener Regel, eigener Bedrohung und eigenem Endboss, dazu sechs Pro-Modi.</p>
+            </figcaption>
+          </figure>
+        </div>
+        <div class="col-md-6">
+          <figure class="card card-glass av-shot h-100">
+            <img src="/assets/images/airstrike-defense/de/pro-city-launch-coast.webp" alt="Airstrike Defense: Lone Warrior - Verteidige eine Raketenstartküste. Halte durch, bis der Countdown endet, während Hyperschallraketen mit nur einer Sekunde Vorwarnung anfliegen." loading="lazy" decoding="async" width="1200" height="675">
+            <figcaption>
+              <div class="av-shot-kicker"><i class="bi bi-rocket-takeoff me-1" aria-hidden="true"></i>Pro-Städte <span class="badge rounded-pill text-bg-warning av-pro-tag">Pro</span></div>
+              <h3 class="av-shot-title">Verteidige eine Raketenstartküste</h3>
+              <p class="text-secondary small mb-0">Halte durch, bis der Countdown endet, während Hyperschallraketen mit nur einer Sekunde Vorwarnung anfliegen.</p>
+            </figcaption>
+          </figure>
+        </div>
+        <div class="col-md-6">
+          <figure class="card card-glass av-shot h-100">
+            <img src="/assets/images/airstrike-defense/de/command-airship-boss.webp" alt="Airstrike Defense: Lone Warrior - Hol das Kommandoluftschiff vom Himmel. Vier Triebwerksgondeln, Drohnenwerfer und Raketengestelle über der Hauptstadt. Triff die Schwachstellen." loading="lazy" decoding="async" width="1200" height="675">
+            <figcaption>
+              <div class="av-shot-kicker"><i class="bi bi-trophy me-1" aria-hidden="true"></i>Endboss</div>
+              <h3 class="av-shot-title">Hol das Kommandoluftschiff vom Himmel</h3>
+              <p class="text-secondary small mb-0">Vier Triebwerksgondeln, Drohnenwerfer und Raketengestelle über der Hauptstadt. Triff die Schwachstellen.</p>
+            </figcaption>
+          </figure>
+        </div>
+        <div class="col-md-6">
+          <figure class="card card-glass av-shot h-100">
+            <img src="/assets/images/airstrike-defense/de/armory-upgrades-railgun-laser.webp" alt="Airstrike Defense: Lone Warrior - Verbessere Klinge, Waffe und Spezialwaffen. Vier Zweige mit je fünf Stufen, bezahlt mit Credits und Medaillen, bis hin zu Schienenkanone und Orbitallaser." loading="lazy" decoding="async" width="1200" height="675">
+            <figcaption>
+              <div class="av-shot-kicker"><i class="bi bi-tools me-1" aria-hidden="true"></i>Waffenkammer</div>
+              <h3 class="av-shot-title">Verbessere Klinge, Waffe und Spezialwaffen</h3>
+              <p class="text-secondary small mb-0">Vier Zweige mit je fünf Stufen, bezahlt mit Credits und Medaillen, bis hin zu Schienenkanone und Orbitallaser.</p>
+            </figcaption>
+          </figure>
+        </div>
+        <div class="col-md-6">
+          <figure class="card card-glass av-shot h-100">
+            <img src="/assets/images/airstrike-defense/de/customize-blades-explosions.webp" alt="Airstrike Defense: Lone Warrior - Klingen, Explosionen und HUD-Farben. Wähle Klingenspur, Explosionsstil, HUD-Farbe und Stadtthema. Looks ändern nie den Schwierigkeitsgrad." loading="lazy" decoding="async" width="1200" height="675">
+            <figcaption>
+              <div class="av-shot-kicker"><i class="bi bi-palette me-1" aria-hidden="true"></i>Pro-Looks <span class="badge rounded-pill text-bg-warning av-pro-tag">Pro</span></div>
+              <h3 class="av-shot-title">Klingen, Explosionen und HUD-Farben</h3>
+              <p class="text-secondary small mb-0">Wähle Klingenspur, Explosionsstil, HUD-Farbe und Stadtthema. Looks ändern nie den Schwierigkeitsgrad.</p>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+      <div class="av-cta-strip d-flex flex-column flex-md-row align-items-center justify-content-center gap-3 mt-5">
+        <a href="https://apps.microsoft.com/detail/9NGXJBLLJ8NL?ocid=dhinovatech_airstrike-defense&amp;cid=FromDhinoWebsite" target="_blank" rel="noopener" class="btn btn-store btn-store-ms shadow-lg">
+              <i class="bi bi-microsoft" aria-hidden="true"></i>
+              <span class="btn-store-copy">
+                <span class="btn-store-pre">Jetzt im</span>
+                <span class="btn-store-name">Microsoft Store</span>
+              </span>
+            </a>
+        <p class="av-price mb-0"><a class="av-price-tag" href="#pricing"><i class="bi bi-gift-fill me-1" aria-hidden="true"></i>Kostenlos spielbar</a><span>50 Wellen, Belagerung und Tageseinsatz gratis · ohne Werbung</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sectors -->
+  <section class="py-5" id="sectors">
+    <div class="container py-4">
+      <div class="text-center mx-auto mb-5 av-narrow">
+        <span class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill px-3 py-2 fw-semibold mb-2"><i class="bi bi-map me-1" aria-hidden="true"></i> Kampagne</span>
+        <h2 class="display-5 fw-bold text-white">10 Sektoren, 50 Wellen, 10 Bosse</h2>
+        <p class="text-secondary fs-5 mb-0">Jeder Sektor verändert den Himmel, an dem du kämpfst: Nacht, Stürme, Raffineriefackeln und Schnee verändern dein Spiel.</p>
+      </div>
+      <div class="row g-4 justify-content-center">
+        <div class="col-xl-3 col-lg-4 col-md-6">
+          <div class="card card-glass h-100 p-4 pillar-card border border-secondary-subtle d-flex flex-column">
+            <div class="d-flex align-items-center gap-3 mb-2">
+              <span class="av-icon-box av-icon-box-sm"><i class="bi bi-water" aria-hidden="true"></i></span>
+              <span>
+                <span class="d-block av-sector-waves">1 &middot; Wellen <span dir="ltr">1–5</span></span>
+                <h3 class="h6 text-white fw-bold mb-0">Hafen</h3>
+              </span>
+            </div>
+            <p class="text-secondary small mb-0">Ein sonniger Morgen über den Docks. Lerne zu schneiden und zu schießen.</p>
+            <p class="av-sector-boss mb-0"><i class="bi bi-trophy" aria-hidden="true"></i><span>Boss: Schwerer Bomber</span></p>
+          </div>
+        </div>
+        <div class="col-xl-3 col-lg-4 col-md-6">
+          <div class="card card-glass h-100 p-4 pillar-card border border-secondary-subtle d-flex flex-column">
+            <div class="d-flex align-items-center gap-3 mb-2">
+              <span class="av-icon-box av-icon-box-sm"><i class="bi bi-house" aria-hidden="true"></i></span>
+              <span>
+                <span class="d-block av-sector-waves">2 &middot; Wellen <span dir="ltr">6–10</span></span>
+                <h3 class="h6 text-white fw-bold mb-0">Altstadt</h3>
+              </span>
+            </div>
+            <p class="text-secondary small mb-0">Schwarmdrohnen, Panzerdrohnen und ballistische Raketen kommen dazu.</p>
+            <p class="av-sector-boss mb-0"><i class="bi bi-trophy" aria-hidden="true"></i><span>Boss: Bomberformation</span></p>
+          </div>
+        </div>
+        <div class="col-xl-3 col-lg-4 col-md-6">
+          <div class="card card-glass h-100 p-4 pillar-card border border-secondary-subtle d-flex flex-column">
+            <div class="d-flex align-items-center gap-3 mb-2">
+              <span class="av-icon-box av-icon-box-sm"><i class="bi bi-building" aria-hidden="true"></i></span>
+              <span>
+                <span class="d-block av-sector-waves">3 &middot; Wellen <span dir="ltr">11–15</span></span>
+                <h3 class="h6 text-white fw-bold mb-0">Bankenviertel</h3>
+              </span>
+            </div>
+            <p class="text-secondary small mb-0">Alle bisherigen Bedrohungen, in härteren Mischungen zwischen den Türmen.</p>
+            <p class="av-sector-boss mb-0"><i class="bi bi-trophy" aria-hidden="true"></i><span>Boss: Schwerer Bomber Mk II</span></p>
+          </div>
+        </div>
+        <div class="col-xl-3 col-lg-4 col-md-6">
+          <div class="card card-glass h-100 p-4 pillar-card border border-secondary-subtle d-flex flex-column">
+            <div class="d-flex align-items-center gap-3 mb-2">
+              <span class="av-icon-box av-icon-box-sm"><i class="bi bi-airplane-engines" aria-hidden="true"></i></span>
+              <span>
+                <span class="d-block av-sector-waves">4 &middot; Wellen <span dir="ltr">16–20</span></span>
+                <h3 class="h6 text-white fw-bold mb-0">Flughafen</h3>
+              </span>
+            </div>
+            <p class="text-secondary small mb-0">Dichter Passagierverkehr im Steigflug und im Landeanflug.</p>
+            <p class="av-sector-boss mb-0"><i class="bi bi-trophy" aria-hidden="true"></i><span>Boss: Raketenhagel</span></p>
+          </div>
+        </div>
+        <div class="col-xl-3 col-lg-4 col-md-6">
+          <div class="card card-glass h-100 p-4 pillar-card border border-secondary-subtle d-flex flex-column">
+            <div class="d-flex align-items-center gap-3 mb-2">
+              <span class="av-icon-box av-icon-box-sm"><i class="bi bi-signpost-split" aria-hidden="true"></i></span>
+              <span>
+                <span class="d-block av-sector-waves">5 &middot; Wellen <span dir="ltr">21–25</span></span>
+                <h3 class="h6 text-white fw-bold mb-0">Flussbrücken</h3>
+              </span>
+            </div>
+            <p class="text-secondary small mb-0">Sonnenuntergang über dem Fluss, mit Angreifern im Tiefflug.</p>
+            <p class="av-sector-boss mb-0"><i class="bi bi-trophy" aria-hidden="true"></i><span>Boss: Tarnkappen-Nurflügler</span></p>
+          </div>
+        </div>
+        <div class="col-xl-3 col-lg-4 col-md-6">
+          <div class="card card-glass h-100 p-4 pillar-card border border-secondary-subtle d-flex flex-column">
+            <div class="d-flex align-items-center gap-3 mb-2">
+              <span class="av-icon-box av-icon-box-sm"><i class="bi bi-moon-stars" aria-hidden="true"></i></span>
+              <span>
+                <span class="d-block av-sector-waves">6 &middot; Wellen <span dir="ltr">26–30</span></span>
+                <h3 class="h6 text-white fw-bold mb-0">Skyline bei Nacht</h3>
+              </span>
+            </div>
+            <p class="text-secondary small mb-0">Feinde sind nur zu sehen, wenn die Lichter der Stadt oder eine Explosion sie erfassen.</p>
+            <p class="av-sector-boss mb-0"><i class="bi bi-trophy" aria-hidden="true"></i><span>Boss: Nachtbomber</span></p>
+          </div>
+        </div>
+        <div class="col-xl-3 col-lg-4 col-md-6">
+          <div class="card card-glass h-100 p-4 pillar-card border border-secondary-subtle d-flex flex-column">
+            <div class="d-flex align-items-center gap-3 mb-2">
+              <span class="av-icon-box av-icon-box-sm"><i class="bi bi-cloud-lightning-rain" aria-hidden="true"></i></span>
+              <span>
+                <span class="d-block av-sector-waves">7 &middot; Wellen <span dir="ltr">31–35</span></span>
+                <h3 class="h6 text-white fw-bold mb-0">Sturmfront</h3>
+              </span>
+            </div>
+            <p class="text-secondary small mb-0">Regen und Blitze, und Feinde verstecken sich in den Wolken.</p>
+            <p class="av-sector-boss mb-0"><i class="bi bi-trophy" aria-hidden="true"></i><span>Boss: Sturmbomber</span></p>
+          </div>
+        </div>
+        <div class="col-xl-3 col-lg-4 col-md-6">
+          <div class="card card-glass h-100 p-4 pillar-card border border-secondary-subtle d-flex flex-column">
+            <div class="d-flex align-items-center gap-3 mb-2">
+              <span class="av-icon-box av-icon-box-sm"><i class="bi bi-fire" aria-hidden="true"></i></span>
+              <span>
+                <span class="d-block av-sector-waves">8 &middot; Wellen <span dir="ltr">36–40</span></span>
+                <h3 class="h6 text-white fw-bold mb-0">Industriegürtel</h3>
+              </span>
+            </div>
+            <p class="text-secondary small mb-0">Die Fackeln der Raffinerie heizen deine Klinge auf, wenn du an ihnen vorbeischneidest.</p>
+            <p class="av-sector-boss mb-0"><i class="bi bi-trophy" aria-hidden="true"></i><span>Boss: Zwillingsbomber</span></p>
+          </div>
+        </div>
+        <div class="col-xl-3 col-lg-4 col-md-6">
+          <div class="card card-glass h-100 p-4 pillar-card border border-secondary-subtle d-flex flex-column">
+            <div class="d-flex align-items-center gap-3 mb-2">
+              <span class="av-icon-box av-icon-box-sm"><i class="bi bi-snow" aria-hidden="true"></i></span>
+              <span>
+                <span class="d-block av-sector-waves">9 &middot; Wellen <span dir="ltr">41–45</span></span>
+                <h3 class="h6 text-white fw-bold mb-0">Gebirgspass</h3>
+              </span>
+            </div>
+            <p class="text-secondary small mb-0">Ein verschneiter Morgen mit Raketensalven über den Gipfeln.</p>
+            <p class="av-sector-boss mb-0"><i class="bi bi-trophy" aria-hidden="true"></i><span>Boss: Raketenträger</span></p>
+          </div>
+        </div>
+        <div class="col-xl-3 col-lg-4 col-md-6">
+          <div class="card card-glass h-100 p-4 pillar-card border border-secondary-subtle d-flex flex-column">
+            <div class="d-flex align-items-center gap-3 mb-2">
+              <span class="av-icon-box av-icon-box-sm"><i class="bi bi-bank" aria-hidden="true"></i></span>
+              <span>
+                <span class="d-block av-sector-waves">10 &middot; Wellen <span dir="ltr">46–50</span></span>
+                <h3 class="h6 text-white fw-bold mb-0">Die Hauptstadt</h3>
+              </span>
+            </div>
+            <p class="text-secondary small mb-0">Alles auf einmal, im goldenen Abendlicht über der Hauptstadt.</p>
+            <p class="av-sector-boss mb-0"><i class="bi bi-trophy" aria-hidden="true"></i><span>Boss: Kommandoluftschiff</span></p>
+          </div>
+        </div>
+      </div>
+      <p class="text-secondary small text-center mx-auto mt-4 mb-0 av-narrow">Kämpfe dich durch zehn Sektoren: von einem sonnigen Hafen über eine sturmgepeitschte Stadt, einen Raffineriegürtel mit Abfackeltürmen und einen verschneiten Gebirgspass bis in die Hauptstadt. Jede fünfte Welle bringt einen Boss: einen Tarnkappen-Nurflügler, der sich tarnt, einen Sturmbomber, der sich in Gewitterwolken versteckt, einen Raketenträger, Zwillingsbomber und ein riesiges Kommandoluftschiff.</p>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section class="py-5 bg-dark border-top border-bottom border-secondary-subtle" id="pricing">
+    <div class="container py-4">
+      <div class="text-center mx-auto mb-5 av-narrow">
+        <span class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill px-3 py-2 fw-semibold mb-2"><i class="bi bi-gift me-1" aria-hidden="true"></i> Kostenlos spielbar</span>
+        <h2 class="display-5 fw-bold text-white">Die ganze Kampagne ist gratis. Pro, wenn du mehr willst.</h2>
+        <p class="text-secondary fs-5 mb-0">In beiden keine Werbung. Kein Abo. Ein optionales Add-on im Microsoft Store.</p>
+      </div>
+      <div class="row justify-content-center g-4">
+        <div class="col-md-6 col-lg-5">
+          <div class="card card-glass h-100 p-4 p-lg-5 av-plan av-plan-main">
+            <h3 class="h5 text-white fw-bold mb-1">Airstrike Defense: Einsamer Krieger</h3>
+            <p class="av-plan-price mb-3">Gratis</p>
+            <div class="av-quota mb-4">
+              <span class="av-quota-num"><i class="bi bi-geo-alt" aria-hidden="true"></i></span>
+              <span class="av-quota-label">10 Sektoren, 50 Wellen und 10 Bosse</span>
+            </div>
+            <ul class="list-unstyled av-check-list mb-4">
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Belagerung, der Endlosmodus, mit wöchentlichen Top 5</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Der Tageseinsatz: jeden Tag eine neue Welle mit neuem Kniff</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Die Waffenkammer: 4 Zweige mit je 5 Stufen</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Schienenkanone, Orbitallaser, Flaksalve und EMP</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Ränge bis 20, Erfolge und 3 Nachschub-Token pro Tag</span></li>
+            </ul>
+            <div class="mt-auto"><a href="https://apps.microsoft.com/detail/9NGXJBLLJ8NL?ocid=dhinovatech_airstrike-defense&amp;cid=FromDhinoWebsite" target="_blank" rel="noopener" class="btn btn-store btn-store-ms shadow-lg">
+              <i class="bi bi-microsoft" aria-hidden="true"></i>
+              <span class="btn-store-copy">
+                <span class="btn-store-pre">Jetzt im</span>
+                <span class="btn-store-name">Microsoft Store</span>
+              </span>
+            </a></div>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-5">
+          <div class="card card-glass h-100 p-4 p-lg-5 av-plan">
+            <h3 class="h5 text-white fw-bold mb-1">Airstrike Defense: Einsamer Krieger Pro</h3>
+            <p class="av-plan-price av-plan-price-sm mb-3">Einmaliges Add-on im Microsoft Store</p>
+            <div class="av-quota av-quota-full mb-4">
+              <span class="av-quota-num"><i class="bi bi-stars" aria-hidden="true"></i></span>
+              <span class="av-quota-label">20 neue Kampagnen und 500 weitere Wellen</span>
+            </div>
+            <ul class="list-unstyled av-check-list mb-0">
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>20 neue Städte, jede mit eigener Regel und eigenem Endboss</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>18 neue Gegnertypen und 20 neue Bosse</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>6 Pro-Modi: Boss-Rush, Himmelsprüfung, Stadtbelagerung, Wochenherausforderung, Mutator-Labor und Hardcore</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>8 alternative Waffen, 30 Klingenspuren und neue Explosions- und HUD-Farben</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Ränge bis 50 und 10 Nachschub-Token pro Tag</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="card card-glass av-notice p-4 mt-4 mx-auto av-narrow">
+        <h3 class="av-detail-head mb-2"><i class="bi bi-stars me-2" aria-hidden="true"></i>Airstrike Defense: Einsamer Krieger Pro</h3>
+        <p class="text-light mb-0">Zwanzig neue Kampagnen und 500 weitere Wellen, 18 neue Feindtypen, 20 neue Bosse, 6 neue Spielmodi sowie kosmetische Klingen und Explosionen. Das Hauptspiel bleibt auch ohne Pro vollständig.</p>
+      </div>
+      <p class="text-secondary small text-center mx-auto mt-4 mb-0 av-narrow">Der Preis wird je Markt festgelegt und vor dem Kauf im Microsoft Store angezeigt. Pro ist optional: Das Gratisspiel ist vollständig, zeigt nie Werbung und verlangt nie Geld zum Weiterspielen.</p>
+    </div>
+  </section>
+
+  <!-- Why Lone Warrior -->
+  <section class="py-5" id="why-lone-warrior">
+    <div class="container py-4">
+      <div class="text-center mx-auto mb-5 av-narrow">
+        <span class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill px-3 py-2 fw-semibold mb-2"><i class="bi bi-heart me-1" aria-hidden="true"></i> Warum Einsamer Krieger</span>
+        <h2 class="display-5 fw-bold text-white">Ein Abwehrspiel, das du mit den Händen spielst, nicht mit Menüs</h2>
+        <p class="text-secondary fs-5 mb-0">Keine Türme zum Platzieren, keine Timer zum Abwarten. Du bist die Luftabwehr.</p>
+      </div>
+      <div class="row g-4">
+        <div class="col-lg-4 col-md-6">
+          <div class="card card-glass h-100 p-4 pillar-card border border-secondary-subtle">
+            <span class="av-icon-box mb-3"><i class="bi bi-hand-index-thumb" aria-hidden="true"></i></span>
+            <h3 class="h6 text-white fw-bold mb-2">Schneiden statt tippen</h3>
+            <p class="text-secondary small mb-0">Ein schneller Zug teilt Drohnen und Raketen in zwei Hälften, und ein langer Wisch kann einen ganzen Schwarm erledigen. Das fühlt sich an wie nichts anderes auf dem PC.</p>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-6">
+          <div class="card card-glass h-100 p-4 pillar-card border border-secondary-subtle">
+            <span class="av-icon-box mb-3"><i class="bi bi-airplane" aria-hidden="true"></i></span>
+            <h3 class="h6 text-white fw-bold mb-2">Verschone die Passagierflugzeuge</h3>
+            <p class="text-secondary small mb-0">Verkehrsflugzeuge fliegen mitten durch das Chaos. Jeder Wisch ist eine Entscheidung im Bruchteil einer Sekunde, und genau das macht es so spannend.</p>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-6">
+          <div class="card card-glass h-100 p-4 pillar-card border border-secondary-subtle">
+            <span class="av-icon-box mb-3"><i class="bi bi-fire" aria-hidden="true"></i></span>
+            <h3 class="h6 text-white fw-bold mb-2">Explosionen, die sich sehen lassen</h3>
+            <p class="text-secondary small mb-0">Feuerbälle, Druckwellen, brennende Trümmer und Jets, die in zwei Teile brechen, mit Treffer-Stopp und Zeitlupe bei großen Abschüssen.</p>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-6">
+          <div class="card card-glass h-100 p-4 pillar-card border border-secondary-subtle">
+            <span class="av-icon-box mb-3"><i class="bi bi-slash-circle" aria-hidden="true"></i></span>
+            <h3 class="h6 text-white fw-bold mb-2">Niemals Werbung</h3>
+            <p class="text-secondary small mb-0">Kein Video zwischen den Wellen, kein Banner am Himmel und keine Werbung zum Wiederbeleben. Weder im Gratisspiel noch in Pro.</p>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-6">
+          <div class="card card-glass h-100 p-4 pillar-card border border-secondary-subtle">
+            <span class="av-icon-box mb-3"><i class="bi bi-wifi-off" aria-hidden="true"></i></span>
+            <h3 class="h6 text-white fw-bold mb-2">Offline, ohne Konto</h3>
+            <p class="text-secondary small mb-0">Alles steckt im Spiel, also läuft es sogar im Flugzeug. Keine Anmeldung, kein Tracking; deine Spielstände bleiben auf deinem PC.</p>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-6">
+          <div class="card card-glass h-100 p-4 pillar-card border border-secondary-subtle">
+            <span class="av-icon-box mb-3"><i class="bi bi-heart-pulse" aria-hidden="true"></i></span>
+            <h3 class="h6 text-white fw-bold mb-2">Faire Schwierigkeit</h3>
+            <p class="text-secondary small mb-0">Scheiterst du zweimal an derselben Welle, schickt der nächste Versuch weniger Feinde. Eine kurze Anleitung beim ersten Start erklärt die Grundlagen.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- In detail -->
+  <section class="py-5 bg-dark border-top border-bottom border-secondary-subtle" id="details">
+    <div class="container py-4">
+      <div class="text-center mx-auto mb-5 av-narrow">
+        <span class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill px-3 py-2 fw-semibold mb-2"><i class="bi bi-controller me-1" aria-hidden="true"></i> Mehr als die Kampagne</span>
+        <h2 class="display-5 fw-bold text-white">Waffenkammer, Belagerung und Tageseinsatz</h2>
+        <p class="text-secondary fs-5 mb-0">Upgrades zum Verdienen, ein Endlosmodus zum Meistern und jeden Tag eine neue Herausforderung.</p>
+      </div>
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <div class="card card-glass h-100 p-4 invariant-card">
+            <div class="d-flex align-items-center gap-3 mb-3">
+              <span class="av-icon-box av-icon-box-sm"><i class="bi bi-tools" aria-hidden="true"></i></span>
+              <h3 class="av-detail-head mb-0">Waffenkammer und Spezialwaffen</h3>
+            </div>
+            <p class="text-secondary small mb-0">Gib Credits und Medaillen in der Waffenkammer aus: fünf Stufen für Klinge, Präzision, Spezialwaffen und Stadtverteidigung, bis hin zu einer Schienenkanone, die den ganzen Himmel durchquert, und einem Orbitallaser, der deiner Maus folgt.</p>
+          </div>
+        </div>
+        <div class="col-lg-4">
+          <div class="card card-glass h-100 p-4 invariant-card">
+            <div class="d-flex align-items-center gap-3 mb-3">
+              <span class="av-icon-box av-icon-box-sm"><i class="bi bi-infinity" aria-hidden="true"></i></span>
+              <h3 class="av-detail-head mb-0">Belagerung und Tageseinsatz</h3>
+            </div>
+            <p class="text-secondary small mb-0">Ist die Kampagne geschafft, halte in der Belagerung durch, einem endlosen Modus mit wöchentlichen Top 5, und komm jeden Tag zum Tageseinsatz zurück: eine Welle mit einem Kniff, ein Bonus und eine Serie, die du halten willst.</p>
+          </div>
+        </div>
+        <div class="col-lg-4">
+          <div class="card card-glass h-100 p-4 invariant-card">
+            <div class="d-flex align-items-center gap-3 mb-3">
+              <span class="av-icon-box av-icon-box-sm"><i class="bi bi-windows" aria-hidden="true"></i></span>
+              <h3 class="av-detail-head mb-0">Gemacht für Windows-PCs</h3>
+            </div>
+            <p class="text-secondary small mb-0">Gemacht für Windows-Laptops und -PCs im Querformat. Spielbar mit Maus, Tastatur oder Touch.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- No ads, no tracking -->
+  <section class="py-5" id="privacy">
+    <div class="container py-4">
+      <div class="text-center mx-auto mb-5 av-narrow">
+        <span class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill px-3 py-2 fw-semibold mb-2"><i class="bi bi-shield-check me-1" aria-hidden="true"></i> Keine Werbung, kein Tracking</span>
+        <h2 class="display-5 fw-bold text-white">Nur du und der Himmel</h2>
+        
+      </div>
+      <div class="card card-glass p-4 p-md-5 invariant-card">
+        <p class="text-white mb-4">Airstrike Defense: Einsamer Krieger speichert deinen Fortschritt auf deinem PC und sendet nichts irgendwohin. Das Netzwerk wird nur vom Microsoft Store selbst genutzt, um das Pro-Add-on zu prüfen und zu kaufen.</p>
+        <ul class="list-unstyled av-check-list mb-4">
+          <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Keine Werbung im Gratisspiel oder in Pro</span></li>
+          <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Kein Konto, keine Anmeldung und kein Tracking</span></li>
+          <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Offline spielbar; Spielstände, Punkte und Serien bleiben auf deinem PC</span></li>
+          <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Nur der Microsoft Store prüft, ob du Pro besitzt</span></li>
+        </ul>
+        <a class="small" href="/airstrike-defense/privacy.html"><i class="bi bi-shield-check me-1" aria-hidden="true"></i>Datenschutzerklärung von Airstrike Defense</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Every feature -->
+  <section class="py-5" id="features">
+    <div class="container py-4">
+      <div class="card card-glass p-4 p-md-5 border border-primary border-opacity-25">
+        <h2 class="h4 text-white fw-bold mb-4"><i class="bi bi-list-check text-primary me-2" aria-hidden="true"></i>Funktionen</h2>
+        <div class="row g-3">
+          <div class="col-md-6">
+            <ul class="list-unstyled av-check-list mb-0">
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Mit der Maus schneiden, per Klick schießen: leicht zu lernen, schwer zu meistern</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>10 Sektoren und 50 Wellen, mit einem Boss in jeder fünften Welle</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Nacht-, Sturm-, Raffinerie- und Schneesektoren, die dein Spiel verändern</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Verschone die Passagierflugzeuge: Triffst du eins, verlierst du Vertrauen</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Große, vielschichtige Explosionen, Zeitlupe und Bildschirmwackeln</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Overdrive mit Kettenblitzen, Nachschubkisten und Ansturm-Momente</span></li>
+            </ul>
+          </div>
+          <div class="col-md-6">
+            <ul class="list-unstyled av-check-list mb-0">
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Waffenkammer mit 4 Zweigen und je 5 Stufen, bezahlt mit Credits und Medaillen</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Spezialwaffen: Schienenkanone, Orbitallaser, Flaksalve und EMP</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Belagerung: endlose Runden und wöchentliche Top 5</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Tageseinsatz: jeden Tag eine neue Welle mit Kniff, inklusive Serie</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Kurze Anleitung beim ersten Start</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Vollbild mit F11, Spielstände bleiben auf deinem PC</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="py-5" id="faq">
+    <div class="container py-4">
+      <div class="text-center mx-auto mb-5 av-narrow">
+        <span class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill px-3 py-2 fw-semibold mb-2"><i class="bi bi-question-circle me-1" aria-hidden="true"></i> FAQ</span>
+        <h2 class="display-5 fw-bold text-white">Häufig gestellte Fragen</h2>
+        
+      </div>
+      <div class="row justify-content-center">
+        <div class="col-lg-9">
+          <div class="accordion accordion-flush" id="faqAccordion">
+            <div class="accordion-item bg-transparent border-bottom border-secondary">
+              <h3 class="accordion-header" id="faq1Heading">
+                <button class="accordion-button bg-transparent text-white fw-semibold py-4" type="button" data-bs-toggle="collapse" data-bs-target="#faq1" aria-expanded="true" aria-controls="faq1">
+                  Was ist Airstrike Defense: Einsamer Krieger?
+                </button>
+              </h3>
+              <div id="faq1" class="accordion-collapse collapse show" aria-labelledby="faq1Heading" data-bs-parent="#faqAccordion">
+                <div class="accordion-body text-secondary small pb-4">
+                  Ein Arcade-Spiel zur Luftabwehr für Windows. Du bist der letzte Soldat auf einem Dach und zerschneidest und schießt Drohnen, Marschflugkörper, Kampfjets und Bomber ab, bevor sie deine Stadt treffen, während Passagierflugzeuge mitten durch die Schlacht fliegen.
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item bg-transparent border-bottom border-secondary">
+              <h3 class="accordion-header" id="faq2Heading">
+                <button class="accordion-button collapsed bg-transparent text-white fw-semibold py-4" type="button" data-bs-toggle="collapse" data-bs-target="#faq2" aria-expanded="false" aria-controls="faq2">
+                  Wie spielt man?
+                </button>
+              </h3>
+              <div id="faq2" class="accordion-collapse collapse" aria-labelledby="faq2Heading" data-bs-parent="#faqAccordion">
+                <div class="accordion-body text-secondary small pb-4">
+                  Halte die linke Maustaste gedrückt und ziehe schnell, um Angreifer zu zerschneiden, und klicke für einen präzisen Schuss. Spezialwaffen feuerst du mit 1 bis 4 ab (Flak, EMP, Schienenkanone, Orbitallaser), R startet Overdrive. Triff keine Passagierflugzeuge: Jeder Treffer kostet Vertrauen.
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item bg-transparent border-bottom border-secondary">
+              <h3 class="accordion-header" id="faq3Heading">
+                <button class="accordion-button collapsed bg-transparent text-white fw-semibold py-4" type="button" data-bs-toggle="collapse" data-bs-target="#faq3" aria-expanded="false" aria-controls="faq3">
+                  Ist Airstrike Defense: Einsamer Krieger kostenlos?
+                </button>
+              </h3>
+              <div id="faq3" class="accordion-collapse collapse" aria-labelledby="faq3Heading" data-bs-parent="#faqAccordion">
+                <div class="accordion-body text-secondary small pb-4">
+                  Ja. Alle 10 Sektoren und 50 Wellen, die Belagerung, der Tageseinsatz, die Waffenkammer und alle Spezialwaffen sind gratis und ohne Werbung. Das Pro-Add-on ist ein optionaler Einmalkauf für 20 weitere Kampagnen und 500 weitere Wellen.
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item bg-transparent border-bottom border-secondary">
+              <h3 class="accordion-header" id="faq4Heading">
+                <button class="accordion-button collapsed bg-transparent text-white fw-semibold py-4" type="button" data-bs-toggle="collapse" data-bs-target="#faq4" aria-expanded="false" aria-controls="faq4">
+                  Hat das Spiel Werbung?
+                </button>
+              </h3>
+              <div id="faq4" class="accordion-collapse collapse" aria-labelledby="faq4Heading" data-bs-parent="#faqAccordion">
+                <div class="accordion-body text-secondary small pb-4">
+                  Nein. Im Windows-Spiel gibt es nirgends Werbung, weder im Gratisspiel noch in Pro: keine Videos zwischen den Wellen, keine Banner und keine Werbung zum Wiederbeleben.
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item bg-transparent border-bottom border-secondary">
+              <h3 class="accordion-header" id="faq5Heading">
+                <button class="accordion-button collapsed bg-transparent text-white fw-semibold py-4" type="button" data-bs-toggle="collapse" data-bs-target="#faq5" aria-expanded="false" aria-controls="faq5">
+                  Was bekomme ich mit dem Pro-Add-on?
+                </button>
+              </h3>
+              <div id="faq5" class="accordion-collapse collapse" aria-labelledby="faq5Heading" data-bs-parent="#faqAccordion">
+                <div class="accordion-body text-secondary small pb-4">
+                  Zwanzig neue Kampagnen und 500 weitere Wellen, 18 neue Gegnertypen, 20 neue Bosse, 6 Pro-Modi (Boss-Rush, Himmelsprüfung, Stadtbelagerung, Wochenherausforderung, Mutator-Labor und Hardcore), neue Waffen sowie kosmetische Klingen und Explosionen. Ein einziger Kauf, kein Abo.
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item bg-transparent border-bottom border-secondary">
+              <h3 class="accordion-header" id="faq6Heading">
+                <button class="accordion-button collapsed bg-transparent text-white fw-semibold py-4" type="button" data-bs-toggle="collapse" data-bs-target="#faq6" aria-expanded="false" aria-controls="faq6">
+                  Was sind Belagerung und Tageseinsatz?
+                </button>
+              </h3>
+              <div id="faq6" class="accordion-collapse collapse" aria-labelledby="faq6Heading" data-bs-parent="#faqAccordion">
+                <div class="accordion-body text-secondary small pb-4">
+                  Die Belagerung ist ein Endlosmodus, der nach Sektor 2 freigeschaltet wird: Überstehe so viele Runden wie möglich und schlage die Top 5 der Woche. Der Tageseinsatz ist eine Welle pro Tag mit einem Kniff, etwa nur Klinge oder Stromausfall, dazu ein Credits-Bonus und eine Serie, die du halten kannst.
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item bg-transparent border-bottom border-secondary">
+              <h3 class="accordion-header" id="faq7Heading">
+                <button class="accordion-button collapsed bg-transparent text-white fw-semibold py-4" type="button" data-bs-toggle="collapse" data-bs-target="#faq7" aria-expanded="false" aria-controls="faq7">
+                  Was passiert, wenn ich ein Passagierflugzeug treffe?
+                </button>
+              </h3>
+              <div id="faq7" class="accordion-collapse collapse" aria-labelledby="faq7Heading" data-bs-parent="#faqAccordion">
+                <div class="accordion-body text-secondary small pb-4">
+                  Du verlierst einen Vertrauenspunkt. Ist dein ganzes Vertrauen weg, scheitert die Welle, selbst wenn die Stadt noch steht. Achte auf die grünen Ringe, die zivile Flüge markieren.
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item bg-transparent border-bottom border-secondary">
+              <h3 class="accordion-header" id="faq8Heading">
+                <button class="accordion-button collapsed bg-transparent text-white fw-semibold py-4" type="button" data-bs-toggle="collapse" data-bs-target="#faq8" aria-expanded="false" aria-controls="faq8">
+                  Kann ich offline spielen?
+                </button>
+              </h3>
+              <div id="faq8" class="accordion-collapse collapse" aria-labelledby="faq8Heading" data-bs-parent="#faqAccordion">
+                <div class="accordion-body text-secondary small pb-4">
+                  Ja. Das ganze Spiel steckt in der App und läuft ohne Internetverbindung. Es gibt kein Konto und keine Anmeldung; dein Fortschritt bleibt auf deinem PC.
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item bg-transparent border-bottom border-secondary">
+              <h3 class="accordion-header" id="faq9Heading">
+                <button class="accordion-button collapsed bg-transparent text-white fw-semibold py-4" type="button" data-bs-toggle="collapse" data-bs-target="#faq9" aria-expanded="false" aria-controls="faq9">
+                  Kann ich mit Touchscreen oder Tastatur spielen?
+                </button>
+              </h3>
+              <div id="faq9" class="accordion-collapse collapse" aria-labelledby="faq9Heading" data-bs-parent="#faqAccordion">
+                <div class="accordion-body text-secondary small pb-4">
+                  Ja. Auf einem Laptop mit Touchscreen wischst du zum Schneiden und tippst zum Schießen. Jede Spezialwaffe und Overdrive haben außerdem ein Tastenkürzel, und F11 schaltet in den Vollbildmodus.
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item bg-transparent border-bottom border-secondary">
+              <h3 class="accordion-header" id="faq10Heading">
+                <button class="accordion-button collapsed bg-transparent text-white fw-semibold py-4" type="button" data-bs-toggle="collapse" data-bs-target="#faq10" aria-expanded="false" aria-controls="faq10">
+                  Unter welchen Windows-Versionen läuft es?
+                </button>
+              </h3>
+              <div id="faq10" class="accordion-collapse collapse" aria-labelledby="faq10Heading" data-bs-parent="#faqAccordion">
+                <div class="accordion-body text-secondary small pb-4">
+                  Windows 11 und Windows 10 (Version 1809 oder neuer), auf Laptops und Desktop-PCs im Querformat. Es wird über den Microsoft Store installiert, aktualisiert sich selbst und ist in 30 Sprachen verfügbar.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Final CTA -->
+  <section class="py-5">
+    <div class="container py-4">
+      <div class="card card-glass p-5 text-center border-0 position-relative overflow-hidden" style="background: linear-gradient(135deg, rgba(138, 44, 18,0.32) 0%, rgba(255, 138, 42,0.08) 100%);">
+        <div class="av-narrow mx-auto position-relative" style="z-index: 2;">
+          <div class="mx-auto mb-3" style="width: 90px; height: 90px;">
+            <img src="/assets/images/airstrike-defense-icon.webp" alt="Airstrike Defense: Lone Warrior icon" class="w-100 h-100 object-fit-contain" loading="lazy" decoding="async" width="256" height="256">
+          </div>
+          <h2 class="display-6 fw-bold text-white mb-3">Airstrike Defense: Einsamer Krieger</h2>
+          <p class="text-secondary fs-5 mb-4">Die Drohnen sind schon in der Luft. Bezieh Stellung auf dem Dach und halte die Stadt am Leben.</p>
+          <div class="d-flex justify-content-center">
+            <a href="https://apps.microsoft.com/detail/9NGXJBLLJ8NL?ocid=dhinovatech_airstrike-defense&amp;cid=FromDhinoWebsite" target="_blank" rel="noopener" class="btn btn-store btn-store-ms shadow-lg">
+              <i class="bi bi-microsoft" aria-hidden="true"></i>
+              <span class="btn-store-copy">
+                <span class="btn-store-pre">Jetzt im</span>
+                <span class="btn-store-name">Microsoft Store</span>
+              </span>
+            </a>
+          </div>
+          <p class="av-price mt-3 mb-0 justify-content-center"><a class="av-price-tag" href="#pricing"><i class="bi bi-gift-fill me-1" aria-hidden="true"></i>Kostenlos spielbar</a><span>50 Wellen, Belagerung und Tageseinsatz gratis · ohne Werbung</span></p>
+          <p class="small mt-4 mb-0"><a href="/airstrike-defense/privacy.html"><i class="bi bi-shield-check me-1" aria-hidden="true"></i>Datenschutzerklärung von Airstrike Defense</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+<!-- BEGIN root footer -->
+  <footer class="footer-dhin">
+    <div class="container">
+      <div class="row gy-4 mb-5">
+        <div class="col-lg-4">
+          <a class="d-inline-flex align-items-center gap-2 mb-3" href="/de/">
+            <img src="/assets/images/LogoWithText.webp" alt="Dhinovatech" class="brand-logo-with-text-img" loading="lazy" decoding="async" width="512" height="82">
+          </a>
+          <p class="text-secondary small pe-lg-4">Dhinovatech ist ein unabhängiges App-Studio für datenschutzfreundliche Apps für Windows und Android, erhältlich im Microsoft Store und bei Google Play.</p>
+          <div class="d-flex gap-3 fs-5">
+            <a href="/de/apps/#cat-photos" class="footer-link" aria-label="Microsoft Store"><i class="bi bi-microsoft" aria-hidden="true"></i></a>
+            <a href="/de/apps/#cat-wellbeing" class="footer-link" aria-label="Google Play"><i class="bi bi-google-play" aria-hidden="true"></i></a>
+            <a href="mailto:support@dhinovatech.com" class="footer-link" aria-label="support@dhinovatech.com"><i class="bi bi-envelope-fill" aria-hidden="true"></i></a>
+          </div>
+        </div>
+        <div class="col-lg-2 col-6">
+          <h2 class="h6 text-white fw-bold mb-3">Studio</h2>
+          <ul class="list-unstyled small d-flex flex-column gap-2 mb-0">
+            <li><a href="/de/" class="footer-link">Start</a></li>
+            <li><a href="/de/apps/" class="footer-link">Alle Apps</a></li>
+            <li><a href="/de/about.html" class="footer-link">Über uns</a></li>
+            <li><a href="/de/contact.html" class="footer-link">Kontakt</a></li>
+            <li><a href="/privacy.html" class="footer-link">Datenschutzerklärung</a></li>
+            <li><a href="/terms.html" class="footer-link">Nutzungsbedingungen</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-3 col-6">
+          <h2 class="h6 text-white fw-bold mb-3">Apps</h2>
+          <ul class="list-unstyled small footer-app-list mb-0">
+            <li><a href="/smart-photos/de/" class="footer-link">Smart Photos</a></li>
+            <li><a href="/KeepOne/de/" class="footer-link">KeepOne</a></li>
+            <li><a href="/datewise/de/" class="footer-link">Datewise</a></li>
+            <li><a href="/Sortwise/de/" class="footer-link">Sortwise</a></li>
+            <li><a href="/stow/de/" class="footer-link">Stow</a></li>
+            <li><a href="/steptell/de/" class="footer-link">Steptell</a></li>
+            <li><a href="/showtell/de/" class="footer-link">Showtell</a></li>
+            <li><a href="/pubmaker/de/" class="footer-link">PubMaker</a></li>
+            <li><a href="/plantell/de/" class="footer-link">PlanTell</a></li>
+            <li><a href="/aes-vault/de/" class="footer-link">AES Vault</a></li>
+            <li><a href="/notelock/de/" class="footer-link">Notelock</a></li>
+            <li><a href="/airstrike-defense/de/" class="footer-link text-primary fw-semibold" aria-current="true">Airstrike Defense: Lone Warrior</a></li>
+            <li><a href="/crownwise/de/" class="footer-link">Crownwise</a></li>
+            <li><a href="/blockzen/de/" class="footer-link">Blockzen</a></li>
+            <li><a href="/nudge/de/" class="footer-link">NudgeInward</a></li>
+            <li><a href="/slouch-guard/de/" class="footer-link">SlouchGuard</a></li>
+            <li><a href="/glowcompare-windows/de/" class="footer-link">GlowCompare for Windows</a></li>
+            <li><a href="/glowcompare/" class="footer-link">GlowCompare</a></li>
+            <li><a href="/mortgage-loan-emi-pro/de/" class="footer-link">Mortgage Loan EMI Pro</a></li>
+            <li><a href="/milk-monthly-expense-calendar/" class="footer-link">Milk Monthly Expense Calendar</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-3">
+          <h2 class="h6 text-white fw-bold mb-3">Support</h2>
+          <a href="mailto:support@dhinovatech.com" class="text-info fw-semibold text-decoration-none d-block mb-2">support@dhinovatech.com</a>
+          <p class="text-secondary small mb-0">Wir antworten in der Regel innerhalb von 24 Stunden.</p>
+          <p class="small mt-2 mb-0"><a href="/airstrike-defense/privacy.html" class="footer-link"><i class="bi bi-shield-check me-2 text-info" aria-hidden="true"></i>Airstrike Defense: Lone Warrior · Datenschutzerklärung</a></p>
+        </div>
+      </div>
+      <div class="pt-4 border-top border-secondary-subtle d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2 small text-secondary">
+        <p class="mb-0">&copy; 2026 Dhinovatech. Alle Rechte vorbehalten.</p>
+        <p class="mb-0"><i class="bi bi-globe2 me-1" aria-hidden="true"></i>Deutsch</p>
+      </div>
+    </div>
+  </footer>
+<!-- END root footer -->
+
+  <!-- Bootstrap 5.3 JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+  <script src="/assets/js/nav.js"></script>
+
+  <!-- BEGIN generated UX block -->
+<div class="install-bar" role="complementary" aria-label="Airstrike Defense">
+  <img src="/assets/images/airstrike-defense-icon.png" alt="" width="42" height="42" loading="lazy" decoding="async">
+  <div class="install-bar-text">
+    <div class="install-bar-title">Airstrike Defense</div>
+    <div class="install-bar-sub"><i class="bi bi-microsoft" aria-hidden="true"></i> Microsoft Store</div>
+  </div>
+  <a href="https://apps.microsoft.com/detail/9NGXJBLLJ8NL?ocid=dhinovatech_airstrike-defense&amp;cid=FromDhinoWebsite" target="_blank" rel="noopener"
+     class="btn btn-dhin-primary btn-sm rounded-pill px-3">Installieren</a>
+</div>
+<button type="button" class="to-top" aria-label="Nach oben" title="Nach oben">
+  <i class="bi bi-arrow-up" aria-hidden="true"></i>
+</button>
+<script src="/assets/js/ux.js"></script>
+<!-- END generated UX block -->
+<!-- BEGIN generated consent banner -->
+<div class="consent-bar" id="consentBar" role="region" aria-label="Cookie-Einwilligung" hidden>
+  <p class="consent-bar-text">Google Analytics zeigt uns, wie diese Website genutzt wird; Werbe-Tags von Google und Microsoft messen, ob unsere Anzeigen wirken. Beide können dafür Cookies setzen — bei Ablehnung hört das auf. Ein Werbeprofil entsteht daraus nie. <a href="/privacy.html" class="consent-bar-link">Datenschutz</a></p>
+  <div class="consent-bar-actions">
+    <button type="button" class="consent-btn consent-btn-ghost" data-consent="deny">Ablehnen</button>
+    <button type="button" class="consent-btn consent-btn-solid" data-consent="allow">Akzeptieren</button>
+  </div>
+</div>
+<script src="/assets/js/consent.js"></script>
+<!-- END generated consent banner -->
+</body>
+</html>

@@ -164,6 +164,12 @@ APPS = {
     icon="/assets/images/datewise-icon.png",
     og="/assets/images/datewise-og.png", ogw=1200, ogh=630,
     ogalt="Datewise - free photo date changer and EXIF date fixer for Windows", large=True),
+ 'airstrike-defense': dict(
+    name="Airstrike Defense: Lone Warrior", os="Windows", cat="GameApplication",
+    store="https://apps.microsoft.com/detail/9NGXJBLLJ8NL",
+    icon="/assets/images/airstrike-defense-icon.png",
+    og="/assets/images/airstrike-defense-og.png", ogw=1200, ogh=630,
+    ogalt="Airstrike Defense: Lone Warrior - free drone and missile defense game for Windows, no ads", large=True),
  'crownwise': dict(
     name="Crownwise: Queens Puzzle - Daily Logic Game", os="Windows", cat="GameApplication",
     store="https://apps.microsoft.com/detail/9P8JFJRPF7WK",

@@ -38,6 +38,7 @@ APP_ORDER = [
     ("/plantell/",                        "PlanTell MPP Viewer"),
     ("/blockzen/",                        "Blockzen Block Puzzle"),
     ("/crownwise/",                       "Crownwise Queens Puzzle"),
+    ("/airstrike-defense/",               "Airstrike Defense: Lone Warrior"),
     ("/nudge/",                           "Nudge Offline Journal & AI"),
     ("/stow/",                            "Stow Photo & File Organizer"),
     ("/glowcompare/",                     "GlowCompare"),
